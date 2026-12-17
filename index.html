@@ -731,15 +731,19 @@ async function renderAdmin(){
  try{const snap=await F.getDocs(F.collection(DB,'players'));const all=[];snap.forEach(d=>all.push({id:d.id,...d.data()}));
   const t=x=>(x.createdAt&&x.createdAt.seconds)||0;all.sort((a,b)=>t(b)-t(a));
   const card=p=>`<div class="admc"><div class="mbdet" style="grid-template-columns:44px 1fr">${av(p)}<div><b>${esc(p.name)}</b> <span class="stbadge st-${esc(p.status)}">${esc(p.status).toUpperCase()}</span><br>${esc(p.efId||'–')} · ${esc(p.platform||'')} · ${esc(p.device||'')}${p.fb?`<br><a href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${p.bio?`<br><i>${esc(p.bio)}</i>`:''}</div></div>
-   <div class="row">${p.status!=='approved'?`<button class="btn fill sm" data-a="approved" data-id="${esc(p.id)}">Approve</button>`:''}${p.status!=='rejected'?`<button class="btn sm" data-a="rejected" data-id="${esc(p.id)}">${p.status==='approved'?'Hide':'Reject'}</button>`:''}<button class="btn sm" data-a="delete" data-id="${esc(p.id)}">Delete</button></div></div>`;
+   <div class="row">${p.status!=='approved'?`<button class="btn fill sm" data-a="approved" data-id="${esc(p.id)}">Approve</button>`:''}${p.status!=='rejected'?`<button class="btn sm" data-a="rejected" data-id="${esc(p.id)}">${p.status==='approved'?'Hide':'Reject'}</button>`:''}<button class="btn sm" data-a="delete" data-id="${esc(p.id)}">Delete</button>${p.status==='approved'?`<button class="btn fill sm" data-tell="${esc(p.name)}" data-fb="${esc(p.fb||'')}">📣 Tell player</button>`:''}</div></div>`;
   const pend=all.filter(p=>p.status==='pending'),rest=all.filter(p=>p.status!=='pending');
   body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p><h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
    <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
    <p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
   $('bk').onclick=()=>{view='main';render()};
+  body.querySelectorAll('[data-tell]').forEach(b=>b.onclick=async()=>{const n=b.dataset.tell,fb=b.dataset.fb;
+   const t=`Hi ${n}! 🎉 Your WCG player profile is approved and now live on the club website. Check it out in "Registered players": https://wcgefootball.com/#members`;
+   if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+   try{await navigator.clipboard.writeText(t);msg('Message copied. Paste it to '+n+' on Messenger or WhatsApp.'+(fb?' Opening their Facebook…':''),'ok');if(fb)setTimeout(()=>{const l=document.createElement('a');l.href=fb;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()},900)}catch(e){prompt('Copy this message and send it to '+n+':',t)}});
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,a=b.dataset.a;
    if(a==='delete'&&!confirm('Delete this player\'s profile for good?'))return;
-   try{if(a==='delete')await F.deleteDoc(F.doc(DB,'players',id));else await F.updateDoc(F.doc(DB,'players',id),{status:a});renderAdmin();loadPublic()}catch(x){alert(errText(x))}});
+   try{if(a==='delete')await F.deleteDoc(F.doc(DB,'players',id));else await F.updateDoc(F.doc(DB,'players',id),{status:a});await renderAdmin();loadPublic();if(a==='approved'){const nm=(b.closest('.admc')||{}).querySelector?.('b')?.textContent||'the player';msg('Approved! Tap "📣 Tell player" on '+nm+'\'s card to let them know.','ok')}}catch(x){alert(errText(x))}});
  }catch(x){body.innerHTML=`<p class="acmsg err">${esc(errText(x))}</p>`}
 }
 async function loadMine(){mine=null;if(!user)return;try{const s=await F.getDoc(F.doc(DB,'players',user.uid));if(s.exists())mine=s.data()}catch(e){}}
