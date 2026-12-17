@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wcgefootball.com/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsTeam","name":"WCG eFootball Club","alternateName":["WCG","WhiteCow Gaming","WCG eFootball"],"sport":"eFootball","url":"https://wcgefootball.com/","logo":"https://wcgefootball.com/logo.png","image":"https://wcgefootball.com/og.jpg","description":"WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG and TTSBD. Join WCG or sign up as a player.","location":{"@type":"Place","name":"Dhaka, Bangladesh"},"sameAs":["https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8","https://cobegbd.com/club/1163","https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsTeam","name":"WCG eFootball Club","alternateName":["WCG","WhiteCow Gaming","WCG eFootball","ডব্লিউসিজি ইফুটবল ক্লাব","হোয়াইটকাউ গেমিং"],"sport":"eFootball","url":"https://wcgefootball.com/","logo":"https://wcgefootball.com/logo.png","image":"https://wcgefootball.com/og.jpg","description":"WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG and TTSBD. Join WCG or sign up as a player.","location":{"@type":"Place","name":"Dhaka, Bangladesh"},"slogan":"ঢাকার ইফুটবল মোবাইল ও কনসোল ক্লাব","knowsLanguage":["en","bn"],"sameAs":["https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8","https://cobegbd.com/club/1163","https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901","https://www.facebook.com/share/g/1FwJCzRDLu/"]}</script>
 <meta name="claude:search" content="Club website for WCG eFootball Club, an eFootball club. Visitors see club stats, player achievement cards in a slideshow, a searchable squad list, upcoming fixtures and results, mobile and console player rankings, weekly stars, club news, the anniversary coin event and a join form. Charcoal, red and white look matching the WCG home jersey, with the club bull logo, like an esports club or tournament organiser homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -118,6 +118,68 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 .club4 div{border-top:3px solid #1b1d21;padding-top:10px}.club4 b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;color:#1b1d21}.club4 span{font-size:13px;color:#5c6068}
 @media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.flead{min-height:380px}.mrow4,.club4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.shbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#d71920;color:#fff;font:700 13px Inter,sans-serif;padding:8px 14px;cursor:pointer;min-height:36px}
+.shbtn svg{width:15px;height:15px}
+.moshare{margin-top:8px}
+.bnseo{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;font-size:13px;opacity:.85}
+.nlinks{margin-top:18px}.nlinks h3{font-size:18px;margin:0 0 8px}.nlinks a{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e3e3df;border-radius:12px;padding:10px 14px;margin:6px 0;text-decoration:none;color:#1b1d21}.nlinks a b{font-size:14px}.nlinks a span{font-size:12px;color:#5c6068}@media(max-width:700px){.moshare{padding:5px 12px;min-height:30px;font-size:12px;margin-top:6px}}
+#shPrev{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#shPrev[hidden]{display:none}
+#shPrev img{max-width:min(92vw,420px);max-height:70vh;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#shPrev .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#shPrev a,#shPrev button{border:0;border-radius:999px;padding:10px 18px;font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+#shPrev .go{background:#d71920;color:#fff}#shPrev .x{background:#fff;color:#1b1d21}
+#shPrev p{color:#d3d6db;font:13px Inter,sans-serif;margin:0;text-align:center}
+</style>
+<script>
+(function(){
+ const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+ window.WCG_SHARE_ICON=ICON;
+ const load=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+ function fit(ctx,t,max,size,weight){let s=size;do{ctx.font=weight+' '+s+'px Inter,Arial,sans-serif';s-=2}while(ctx.measureText(t).width>max&&s>24);return s+2}
+ function wrap(ctx,t,x,y,max,lh){const w=String(t).split(' ');let line='';for(const word of w){const tt=line?line+' '+word:word;if(ctx.measureText(tt).width>max&&line){ctx.fillText(line,x,y);y+=lh;line=word}else line=tt}if(line)ctx.fillText(line,x,y);return y}
+ async function draw(d){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#24272d');bg.addColorStop(1,'#111316');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=3;for(let i=-H;i<W;i+=70){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke()}
+  g.fillStyle='#d71920';g.fillRect(0,0,W,14);g.fillRect(0,H-14,W,14);
+  const [ph,lg]=await Promise.all([load(d.img),load('wmark.png')]);
+  if(lg){g.drawImage(lg,60,52,70,70)}
+  g.fillStyle='#fff';g.font='800 34px Inter,Arial,sans-serif';g.fillText('WCG eFootball Club',150,100);
+  g.fillStyle='#ffcf3d';g.font='800 30px Inter,Arial,sans-serif';const kw=g.measureText(d.kicker).width;
+  g.fillStyle='rgba(255,207,61,.14)';g.beginPath();g.roundRect(60,160,kw+44,54,27);g.fill();g.fillStyle='#ffcf3d';g.fillText(d.kicker,82,198);
+  const cx=W/2,cy=480,R=210;
+  g.save();g.beginPath();g.arc(cx,cy,R+12,0,7);g.fillStyle='#d71920';g.fill();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
+  if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height);const w=ph.width*s,h=ph.height*s;g.drawImage(ph,cx-w/2,cy-R*1.0,w,h)}
+  else{g.fillStyle='#30343a';g.fillRect(cx-R,cy-R,2*R,2*R);g.fillStyle='#fff';g.font='800 150px Inter,Arial,sans-serif';g.textAlign='center';g.fillText(d.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(),cx,cy+52);g.textAlign='left'}
+  g.restore();
+  g.textAlign='center';g.fillStyle='#fff';const ns=fit(g,d.name,W-120,84,'800');g.font='800 '+ns+'px Inter,Arial,sans-serif';g.fillText(d.name,cx,800);
+  g.fillStyle='#a8adb5';g.font='500 32px Inter,Arial,sans-serif';let y=wrap(g,d.sub||'',cx,856,W-160,42);
+  if(d.line){g.fillStyle='#fff';g.font='700 36px Inter,Arial,sans-serif';y=wrap(g,d.line,cx,y+52,W-160,46)}
+  const st=(d.stats||[]).slice(0,3),n=st.length||1,bw=(W-120-(n-1)*20)/n,by=Math.max(y+50,1000);
+  st.forEach(([v,l],i)=>{const x=60+i*(bw+20);g.fillStyle='#2a2e35';g.beginPath();g.roundRect(x,by,bw,170,22);g.fill();
+   g.fillStyle='#ffcf3d';const vs=fit(g,String(v),bw-30,64,'800');g.font='800 '+vs+'px Inter,Arial,sans-serif';g.fillText(String(v),x+bw/2,by+88);
+   g.fillStyle='#c9ccd1';const ls=fit(g,l,bw-30,28,'600');g.font='600 '+ls+'px Inter,Arial,sans-serif';g.fillText(l,x+bw/2,by+136)});
+  g.fillStyle='#fff';g.font='800 40px Inter,Arial,sans-serif';g.fillText('wcgefootball.com',cx,H-60);g.textAlign='left';
+  return new Promise(r=>c.toBlob(b=>r({blob:b,url:c.toDataURL('image/png')}),'image/png'));
+ }
+ function preview(url,file,name){let p=document.getElementById('shPrev');
+  if(!p){p=document.createElement('div');p.id='shPrev';p.setAttribute('role','dialog');p.setAttribute('aria-label','Share card');document.body.appendChild(p)}
+  p.innerHTML='<img alt="Share card for '+name.replace(/"/g,'')+'"><div class="row"><a class="go" download="'+file+'">Download image</a><button class="x" type="button">Close</button></div><p>Post it on Facebook, WhatsApp or your story. The site link is on the image.</p>';
+  p.querySelector('img').src=url;p.querySelector('a').href=url;p.hidden=false;
+  const close=()=>{p.hidden=true};p.querySelector('.x').onclick=close;p.onclick=e=>{if(e.target===p)close()}}
+ window.wcgShare=async function(d,btn){
+  if(btn){btn.disabled=true;var old=btn.innerHTML;btn.textContent='Making image…'}
+  try{const {blob,url}=await draw(d);const file=('WCG '+d.name).replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')+'.png';
+   const f=new File([blob],file,{type:'image/png'});const text=d.kicker+': '+d.name+' · WCG eFootball Club\nhttps://wcgefootball.com';
+   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text});return}catch(e){if(e&&e.name==='AbortError')return}}
+   preview(url,file,d.name)}
+  catch(e){alert('Sorry, the share image could not be made on this device.')}
+  finally{if(btn){btn.disabled=false;btn.innerHTML=old}}};
+})();
+</script>
+
 <section id="top"><div class="wrap">
  <div class="feat hero-in">
   <a class="flead" href="#anniversary"><img src="news-anniversary.jpg" alt="WCG anniversary celebration poster with fireworks and gold coins"><div class="fcap"><span class="kick">Anniversary</span><h1>WCG eFootball Club gives 70,000+ coins to players this December</h1><span class="dt">1 – 31 December 2026</span></div></a>
@@ -345,6 +407,11 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
  <h2>Club news</h2>
  <div class="slides" id="slides" tabindex="0" aria-label="Club news slideshow"></div>
  <div class="snav"><button class="ar" id="sPrev" aria-label="Previous">&#8249;</button><button class="ar" id="sNext" aria-label="Next">&#8250;</button><div class="dots" id="dots"></div></div>
+ <div class="nlinks"><h3>More club news</h3>
+  <a href="news/results-december-2026.html"><b>WCG results and fixtures: December 2026</b><span>17 December 2026</span></a>
+  <a href="news/anniversary-2026.html"><b>WCG gives 70,000+ coins to players this December</b><span>1 – 31 December 2026</span></a>
+  <a href="news/player-milestones-2026.html"><b>Md. Raju passes 300 wins as WCG players hit new milestones</b><span>21 November 2026</span></a>
+ </div>
 </div></section>
 <section id="about"><div class="wrap about">
  <div>
@@ -897,7 +964,8 @@ window.MO_LIST=MO;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl=document.getElementById('moSl'),dots=document.getElementById('moDots');
 document.getElementById('moSum').innerHTML='<span><b>'+MO.length+'</b> MOTM awards</span><span><b>'+MO.reduce((a,m)=>a+m.g,0)+'</b> goals</span><span><b>'+MO.filter(m=>m.cs).length+'</b> clean sheets</span>';
-sl.innerHTML=MO.map((m,i)=>'<article class="moc" aria-label="'+(i+1)+' of '+MO.length+'"><div class="moph">'+(m.img?'<img src="'+e(m.img)+'" alt="'+e(m.n)+'" loading="lazy">':'<div class="mi0">'+e(m.n.split(' ').map(w=>w[0]).slice(0,2).join(''))+'</div>')+'<span class="mobadge">★ MOTM</span></div><div><div class="t">'+e(m.d)+' · eFCOB</div><h3>'+e(m.n)+'</h3><p class="m">'+e(m.t)+'<br>'+e(m.sc)+'</p><div class="mostat"><span><b>'+m.g+'</b>Goals</span><span><b>'+e(m.r)+'</b>vs '+e(m.v)+'</span><span><b class="st">'+'★'.repeat(m.rt)+'☆'.repeat(5-m.rt)+'</b>'+m.rt+'/5 rating'+(m.cs?' · clean sheet':'')+'</span></div></div></article>').join('');
+sl.innerHTML=MO.map((m,i)=>'<article class="moc" aria-label="'+(i+1)+' of '+MO.length+'"><div class="moph">'+(m.img?'<img src="'+e(m.img)+'" alt="'+e(m.n)+'" loading="lazy">':'<div class="mi0">'+e(m.n.split(' ').map(w=>w[0]).slice(0,2).join(''))+'</div>')+'<span class="mobadge">★ MOTM</span></div><div><div class="t">'+e(m.d)+' · eFCOB</div><h3>'+e(m.n)+'</h3><p class="m">'+e(m.t)+'<br>'+e(m.sc)+'</p><div class="mostat"><span><b>'+m.g+'</b>Goals</span><span><b>'+e(m.r)+'</b>vs '+e(m.v)+'</span><span><b class="st">'+'★'.repeat(m.rt)+'☆'.repeat(5-m.rt)+'</b>'+m.rt+'/5 rating'+(m.cs?' · clean sheet':'')+'</span></div><button type="button" class="shbtn moshare" data-i="'+i+'">'+(window.WCG_SHARE_ICON||'')+'Share</button></div></article>').join('');
+ sl.addEventListener('click',ev=>{const b=ev.target.closest('.moshare');if(!b)return;ev.stopPropagation();const m=MO[+b.dataset.i];wcgShare({name:m.n,img:m.img,kicker:'★ MAN OF THE MATCH',sub:m.t+' · '+m.d,line:m.sc,stats:[[m.g,'Goals'],[m.r,'vs '+m.v.split(' ')[0]],[m.rt+'/5','Rating']]},b)});
 dots.innerHTML=MO.map((m,i)=>'<button type="button" aria-label="Show '+e(m.n)+'"></button>').join('');
 let cur=0,tm=null;
 const go=i=>{cur=(i+MO.length)%MO.length;sl.scrollTo({left:sl.clientWidth*cur+cur*12,behavior:'smooth'});[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
@@ -1110,9 +1178,10 @@ footer a{color:#d3d6db;text-decoration:none}footer a:hover{color:#fff}
 <footer><div class="wrap">
  <div class="fgrid">
   <div><h3>WCG eFootball Club</h3><p>An eFootball club for mobile and console players. Founded in 2022.</p>
+   <p lang="bn" class="bnseo">ডব্লিউসিজি ইফুটবল ক্লাব (হোয়াইটকাউ গেমিং) ঢাকা, বাংলাদেশের একটি ইফুটবল মোবাইল ও কনসোল ক্লাব। eFCOB, COBEG ও TTSBD-তে খেলে। ম্যাচের ফলাফল, ফিক্সচার, ম্যান অব দ্য ম্যাচ, প্লেয়ার কার্ড ও র‍্যাঙ্কিং দেখুন, অথবা WCG-তে যোগ দিন।</p>
    <div class="soc"><a href="https://www.tiktok.com/">TikTok</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/">Instagram</a><a href="https://discord.com/">Discord</a><a href="https://www.facebook.com/share/g/1FwJCzRDLu/">Facebook group</a></div></div>
   <div><h3>Club</h3><ul><li><a href="#about">About</a></li><li><a href="#squad">Squad</a></li><li><a href="#matches">Matches</a></li><li><a href="#rankings">Rankings</a></li><li><a href="#join">Join</a></li><li><a href="#register">Register your club</a></li></ul></div>
-  <div><h3>Events</h3><ul><li><a href="#anniversary">Anniversary rewards</a></li><li><a href="#stars">Stars</a></li><li><a href="#news">News</a></li></ul></div>
+  <div><h3>Events</h3><ul><li><a href="#anniversary">Anniversary rewards</a></li><li><a href="#stars">Stars</a></li><li><a href="#news">News</a></li><li><a href="news/results-december-2026.html">December results</a></li><li><a href="news/player-milestones-2026.html">Player milestones</a></li></ul></div>
  </div>
  <div class="copy">© 2026 WCG eFootball Club. eFootball is a trademark of KONAMI; this is an unofficial fan club.</div>
 </div></footer>
@@ -1271,7 +1340,11 @@ function open(n,btn){last=btn;const r=findR(n),a=findA(n),ef=EF[k(n)],c=capOf(n)
  if(a)h+='<h4>COBEG all-time</h4><div class="pcs">'+st(a[3],'Played')+st(a[4],'Wins')+st(a[6],'Goals')+st(a[7],'Win rate')+st(a[8],'All-time rank')+st(a[1],'Milestone')+'</div>';
  if(m.length)h+='<h4>Man of the Match</h4><ul class="pcm">'+m.map(x=>'<li><b>'+esc(x.d)+'</b> · '+esc(x.sc)+' · '+x.g+' goals</li>').join('')+'</ul>';
  if(!r&&!a&&!ef&&!m.length)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
- document.getElementById('pcBody').innerHTML=h;dlg.hidden=false;document.body.classList.add('rlock');dlg.querySelector('.pcx').focus()}
+ h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Share this player card</button></p>';
+ document.getElementById('pcBody').innerHTML=h;
+ {const sd=ef?{sub:'eFCOB 2025/26 season',stats:[[ef[0],'Played'],[ef[1],'Goals'],[ef[5],'Win rate']]}:r?{sub:'Club performance sheet',stats:[['#'+r.rk,'Club rank'],[r.gf,'Goals'],[r.win+'%','Win rate']]}:a?{sub:'COBEG all-time',stats:[[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate']]}:{sub:'WCG eFootball Club player',stats:[]};
+  const sb=document.getElementById('pcShare');sb.onclick=()=>wcgShare({name:n,img:img||'',kicker:m.length?'★ '+m.length+'× MAN OF THE MATCH':'WCG PLAYER CARD',sub:sd.sub,line:tags.join(' · '),stats:sd.stats},sb)}
+ dlg.hidden=false;document.body.classList.add('rlock');dlg.querySelector('.pcx').focus()}
 $('sqList').addEventListener('click',e=>{const b=e.target.closest('button.pl');if(b)open(b.dataset.n,b)});
 setTimeout(()=>{
 const score=n=>{const r=findR(n),e=EF[k(n)],a=findA(n);return (r?r.pts:0)+(e?e[6]/3:0)+(a?a[4]/3:0)+motm(n).length*20};
@@ -1325,7 +1398,7 @@ $('rList').innerHTML=l.length?l.map(r=>{const[v,u]=big(r);return `<div class="rc
 $('rMore').addEventListener('click',()=>{rAll=!rAll;ranks();if(!rAll)$('rankings').scrollIntoView({block:'start'})});
 $('rQ').addEventListener('input',()=>ranks());
 $('sList').innerHTML=S.map(([n,a,d])=>`<div class="star"><div class="av">${esc(n[0])}</div><span class="award">${esc(a)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
-$('slides').innerHTML=N.map(([src,alt,d,tag,t,p],i)=>`<article class="slide" aria-label="Slide ${i+1} of ${N.length}"><img src="${src}" alt="${esc(alt)}" loading="lazy"><div><span class="tag">${esc(tag)}</span><br><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(p)}</p><a class="btn" style="color:#fff;margin-top:6px" href="#anniversary">See the reward rules</a></div></article>`).join('');
+$('slides').innerHTML=N.map(([src,alt,d,tag,t,p],i)=>`<article class="slide" aria-label="Slide ${i+1} of ${N.length}"><img src="${src}" alt="${esc(alt)}" loading="lazy"><div><span class="tag">${esc(tag)}</span><br><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(p)}</p><a class="btn" style="color:#fff;margin-top:6px" href="news/anniversary-2026.html">Read the full story</a></div></article>`).join('');
 const AC=[["Al Vèè","200 wins","Gazipur",412,200,84,815,"59%","#469"],["Md Yousuf Howlader","200 wins","Dhaka",369,200,73,751,"64%","#503"],["Rakin Ahmed Zyan","201 wins","Dhaka",361,201,44,871,"62%","#363"],["Md. Raju","300+ wins","Narayanganj",583,303,104,1231,"52%","#151"],["Fa Him","150 wins","Bangladesh",300,150,36,647,"56%","#923"],["Antu","150 wins","Jhenaidah",319,150,51,680,"55%","#863"],["Nazmul Nayem","150 wins","Barisal",300,150,40,709,"50%","#516"],["Tasriq Alam","100 wins","Jhenaidah",188,100,31,439,"61%","#1021"],["Nizamul Islam Ramim","100 wins","Dhaka",184,100,16,362,"54%","#1157"]];
 const AIMG={"Al Vèè":0,"Md Yousuf Howlader":1,"Fa Him":2,"Antu":3,"Rakin Ahmed Zyan":4,"Md. Raju":5,"Tasriq Alam":6,"Nizamul Islam Ramim":7,"Nazmul Nayem":8};
 $('aSl').innerHTML=AC.map(([n,m,c,p,w,d,g,wp,rk],i)=>`<article class="slide" aria-label="Slide ${i+1} of ${AC.length}"><img src="a/${AIMG[n]}.jpg" alt="${esc(n)} all-time stats card" loading="lazy"><div><span class="tag">All-time rank ${esc(rk)}</span><h3>${esc(n)}</h3><div class="big">${esc(m)}</div><div class="st"><div><b>${p}</b><small>Played</small></div><div><b>${w}</b><small>Wins</small></div><div><b>${d}</b><small>Draws</small></div><div><b>${g}</b><small>Goals</small></div><div><b>${esc(wp)}</b><small>Win %</small></div><div><b>${esc(rk)}</b><small>Rank</small></div></div><p>WCG eFootball Club · ${esc(c)}</p></div></article>`).join('');
