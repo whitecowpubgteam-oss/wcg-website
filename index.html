@@ -130,7 +130,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 #shPrev img{max-width:min(92vw,420px);max-height:70vh;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #shPrev .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #shPrev a,#shPrev button{border:0;border-radius:999px;padding:10px 18px;font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
-#shPrev .go{background:#d71920;color:#fff}#shPrev .x{background:#fff;color:#1b1d21}
+#shPrev .sh{background:#d71920;color:#fff}#shPrev .go{background:#ffcf3d;color:#1b1d21}#shPrev .x{background:#fff;color:#1b1d21}
 #shPrev p{color:#d3d6db;font:13px Inter,sans-serif;margin:0;text-align:center}
 </style>
 <script>
@@ -165,17 +165,17 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   g.fillStyle='#fff';g.font='800 40px Inter,Arial,sans-serif';g.fillText('wcgefootball.com',cx,H-60);g.textAlign='left';
   return new Promise(r=>c.toBlob(b=>r({blob:b,url:c.toDataURL('image/png')}),'image/png'));
  }
- function preview(url,file,name){let p=document.getElementById('shPrev');
+ function preview(url,file,name,shareFn){let p=document.getElementById('shPrev');
   if(!p){p=document.createElement('div');p.id='shPrev';p.setAttribute('role','dialog');p.setAttribute('aria-label','Share card');document.body.appendChild(p)}
-  p.innerHTML='<img alt="Share card for '+name.replace(/"/g,'')+'"><div class="row"><a class="go" download="'+file+'">Download image</a><button class="x" type="button">Close</button></div><p>Post it on Facebook, WhatsApp or your story. The site link is on the image.</p>';
+  p.innerHTML='<img alt="Share card for '+name.replace(/"/g,'')+'"><div class="row">'+(shareFn?'<button class="sh" type="button">Share</button>':'')+'<a class="go" download="'+file+'">Download image</a><button class="x" type="button">Close</button></div><p>Tap Share to post it on Facebook, WhatsApp or your story, or Download image to save it. The site link is on the image.</p>';
   p.querySelector('img').src=url;p.querySelector('a').href=url;p.hidden=false;
-  const close=()=>{p.hidden=true};p.querySelector('.x').onclick=close;p.onclick=e=>{if(e.target===p)close()}}
+  if(shareFn)p.querySelector('.sh').onclick=shareFn;const close=()=>{p.hidden=true};p.querySelector('.x').onclick=close;p.onclick=e=>{if(e.target===p)close()}}
  window.wcgShare=async function(d,btn){
   if(btn){btn.disabled=true;var old=btn.innerHTML;btn.textContent='Making image…'}
   try{const {blob,url}=await draw(d);const file=('WCG '+d.name).replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')+'.png';
    const f=new File([blob],file,{type:'image/png'});const text=d.kicker+': '+d.name+' · WCG eFootball Club\nhttps://wcgefootball.com';
-   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text});return}catch(e){if(e&&e.name==='AbortError')return}}
-   preview(url,file,d.name)}
+   const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+   preview(url,file,d.name,can?async()=>{try{await navigator.share({files:[f],text})}catch(e){}}:null)}
   catch(e){alert('Sorry, the share image could not be made on this device.')}
   finally{if(btn){btn.disabled=false;btn.innerHTML=old}}};
 })();
