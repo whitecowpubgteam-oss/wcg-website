@@ -652,6 +652,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const av=(p)=>p.photo&&/^https:\/\//.test(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
+/* EmailJS: fill these three in to turn on automatic approval emails */
+const EJ={service:'',template:'',key:''};
+const saveContact=async()=>{try{if(user&&user.email)await F.setDoc(F.doc(DB,'contacts',user.uid),{email:user.email})}catch(e){}};
+const mailApproved=async(id,name)=>{if(!EJ.service||!EJ.template||!EJ.key)return 'off';
+ try{const c=await F.getDoc(F.doc(DB,'contacts',id));const to=c.exists()&&c.data().email;if(!to)return 'noemail';
+  const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.template,user_id:EJ.key,template_params:{to_email:to,player_name:name,site_link:'https://wcgefootball.com/#members'}})});
+  return r.ok?'sent':'fail'}catch(e){return 'fail'}};
 const acct=$('acct'),body=$('acBody');
 let A,DB,F={},user=null,mine=null,view='main';
 const open=()=>{acct.hidden=false;document.body.style.overflow='hidden';render()};
@@ -721,7 +728,7 @@ function renderProfile(){
   if(ph&&!/^https:\/\//.test(ph)){msg('Photo link must start with https://','err');return}
   const d={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
   try{const ref=F.doc(DB,'players',user.uid);
-   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}
+   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}saveContact();
    await loadMine();render();msg(mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! A WCG admin will approve your profile soon.','ok');loadPublic()
   }catch(x){msg(errText(x),'err')}};
 }
@@ -743,7 +750,8 @@ async function renderAdmin(){
    try{await navigator.clipboard.writeText(t);msg('Message copied. Paste it to '+n+' on Messenger or WhatsApp.'+(fb?' Opening their Facebook…':''),'ok');if(fb)setTimeout(()=>{const l=document.createElement('a');l.href=fb;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()},900)}catch(e){prompt('Copy this message and send it to '+n+':',t)}});
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,a=b.dataset.a;
    if(a==='delete'&&!confirm('Delete this player\'s profile for good?'))return;
-   try{if(a==='delete')await F.deleteDoc(F.doc(DB,'players',id));else await F.updateDoc(F.doc(DB,'players',id),{status:a});await renderAdmin();loadPublic();if(a==='approved'){const nm=(b.closest('.admc')||{}).querySelector?.('b')?.textContent||'the player';msg('Approved! Tap "📣 Tell player" on '+nm+'\'s card to let them know.','ok')}}catch(x){alert(errText(x))}});
+   try{if(a==='delete')await F.deleteDoc(F.doc(DB,'players',id));else await F.updateDoc(F.doc(DB,'players',id),{status:a});await renderAdmin();loadPublic();if(a==='approved'){const nm=(b.closest('.admc')||{}).querySelector?.('b')?.textContent||'the player';const r=await mailApproved(id,nm);
+    msg(r==='sent'?'Approved! An email was sent to '+nm+'.':r==='noemail'?'Approved! '+nm+' has no saved email yet (they need to open the site once while logged in). Tap "📣 Tell player" to message them.':r==='fail'?'Approved, but the email could not be sent. Tap "📣 Tell player" instead.':'Approved! Tap "📣 Tell player" on '+nm+'\'s card to let them know.','ok')}}catch(x){alert(errText(x))}});
  }catch(x){body.innerHTML=`<p class="acmsg err">${esc(errText(x))}</p>`}
 }
 async function loadMine(){mine=null;if(!user)return;try{const s=await F.getDoc(F.doc(DB,'players',user.uid));if(s.exists())mine=s.data()}catch(e){}}
@@ -767,7 +775,7 @@ async function loadPublic(){
   const fa=app.initializeApp({apiKey:"AIzaSyBvPQeo3vxTwKzwWMmqmVHBVKjoOgNoATo",authDomain:"wcg-efootball.firebaseapp.com",projectId:"wcg-efootball",storageBucket:"wcg-efootball.firebasestorage.app",messagingSenderId:"398906752016",appId:"1:398906752016:web:e0633388ccf76907175e95"});
   A=auth.getAuth(fa);DB=fs.getFirestore(fa);
   auth.getRedirectResult(A).catch(()=>{});
-  auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
+  auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();if(u&&mine)saveContact();const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
   loadPublic();
  }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.'}
 })();
