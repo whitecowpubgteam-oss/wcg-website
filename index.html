@@ -287,7 +287,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 @media(max-width:700px){#members{padding:18px 0}#members h2{font-size:19px}.mbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mbc{padding:6px 8px;grid-template-columns:34px minmax(0,1fr)}.mbc img,.mbi{width:34px;height:34px;font-size:12px}.mbtns .btn{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.mbtns a.btn[href="#join"]{display:none}}
 </style>
 <section id="members" aria-labelledby="mbT"><div class="wrap">
- <div class="mbhd"><div><h2 id="mbT">Registered players</h2><p id="mbSub">Players who signed up on the WCG website.</p></div>
+ <div class="mbhd"><div><h2 id="mbT">Registered players</h2><p id="mbSub">Players who signed up and were approved by WCG.</p></div>
  <button class="btn fill sm" type="button" data-acct="open">Sign up / Log in</button></div>
  <div class="mbgrid" id="mbGrid"></div>
  <p class="mbempty" id="mbEmpty">Loading players…</p>
@@ -326,7 +326,7 @@ function render(){
 }
 function renderLogin(){
  $('acT').textContent='Sign up / Log in';
- body.innerHTML=`<p style="color:var(--soft);margin-top:0">Create your WCG player account. After you fill in your profile and tap Save, it appears on the website straight away.</p>
+ body.innerHTML=`<p style="color:var(--soft);margin-top:0">Create your WCG player account. After you fill in your profile, a WCG admin approves it and it appears on the website.</p>
  <button class="gbtn" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
  <div class="acor">or use email</div>
  <form id="eF"><label>Email<input id="eM" type="email" required autocomplete="email"></label>
@@ -344,7 +344,7 @@ function renderProfile(){
  const p=mine||{name:user.displayName||'',efId:'',platform:'Mobile',device:'',fb:'',bio:'',photo:user.photoURL||''};
  const st=mine?mine.status:'';
  const badge=st?`<span class="stbadge st-${esc(st)}">${{pending:'WAITING FOR APPROVAL',approved:'APPROVED',rejected:'NOT APPROVED'}[st]||esc(st)}</span>`:'';
- const note=!mine?'Fill in your profile and tap <b>Save</b>. It appears on the website straight away.':st==='pending'?'Your profile is waiting for a WCG admin to approve it.':st==='approved'?'Your profile is live in <b>Registered players</b>. Changes you save show straight away.':'Your profile was not approved. Contact a WCG admin in the Facebook group.';
+ const note=!mine?'Fill in your profile and tap <b>Save</b>. A WCG admin will check it before it appears on the website.':st==='pending'?'Your profile is waiting for a WCG admin to approve it.':st==='approved'?'Your profile is live in <b>Registered players</b>. Changes you save show straight away.':'Your profile was not approved. Contact a WCG admin in the Facebook group.';
  const plats=['Mobile','PlayStation','Xbox','PC'];
  body.innerHTML=`<div class="mbdet">${av(p)}<div><b style="font-size:17px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')}</small><br>${badge}</div></div>
  <p class="acmsg">${note}</p>
@@ -356,7 +356,7 @@ function renderProfile(){
  <label>Facebook profile link (optional)<input id="pFb" maxlength="200" value="${esc(p.fb)}" placeholder="https://facebook.com/…"></label>
  <label>About you (optional)<textarea id="pB" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
  <label>Photo link (optional)<input id="pPh" maxlength="500" value="${esc(p.photo)}" placeholder="https://…"><small style="font-weight:400;color:var(--soft)">Your Google photo is used if you signed in with Google.</small></label>
- <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN?'<button class="btn" type="button" id="toAdm">Admin: manage players</button>':''}</div>
+ <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
  </form>
  <p class="acmsg" id="acMsg" hidden></p>
  <p class="row" style="margin-top:18px"><button class="btn sm" type="button" id="sOut">Log out</button></p>`;
@@ -368,8 +368,8 @@ function renderProfile(){
   if(ph&&!/^https:\/\//.test(ph)){msg('Photo link must start with https://','err');return}
   const d={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
   try{const ref=F.doc(DB,'players',user.uid);
-   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'approved',createdAt:F.serverTimestamp()})}
-   await loadMine();render();msg(mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! Your profile is now live in Registered players.','ok');loadPublic()
+   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}
+   await loadMine();render();msg(mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! A WCG admin will approve your profile soon.','ok');loadPublic()
   }catch(x){msg(errText(x),'err')}};
 }
 async function renderAdmin(){
@@ -394,7 +394,7 @@ async function loadPublic(){
  const g=$('mbGrid'),em=$('mbEmpty');
  try{const snap=await F.getDocs(F.query(F.collection(DB,'players'),F.where('status','==','approved')));
   const L=[];snap.forEach(d=>L.push(d.data()));L.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  $('mbSub').textContent=L.length?`${L.length} player${L.length>1?'s':''} signed up · tap a player`:'Players who signed up on the WCG website.';
+  $('mbSub').textContent=L.length?`${L.length} player${L.length>1?'s':''} signed up and approved by WCG · tap a player`:'Players who signed up and were approved by WCG.';
   em.textContent=L.length?'':'No approved players yet. Be the first: tap "Sign up / Log in".';em.hidden=!!L.length;
   g.innerHTML=L.map((p,i)=>`<button type="button" class="mbc" data-i="${i}">${av(p)}<span><b>${esc(p.name)}</b><small>${esc([p.platform,p.efId].filter(Boolean).join(' · '))}</small></span></button>`).join('');
   g.querySelectorAll('.mbc').forEach(b=>b.onclick=()=>{const p=L[+b.dataset.i];acct.hidden=false;document.body.style.overflow='hidden';view='peek';$('acT').textContent=p.name;
