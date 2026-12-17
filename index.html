@@ -662,7 +662,7 @@ if(hdr&&!$('acctBtn')){const j=hdr.querySelector('a.btn[href="#join"]'),w=docume
 const msg=(t,k='')=>{const m=$('acMsg');if(m){m.className='acmsg '+k;m.textContent=t;m.hidden=!t}};
 const errText=e=>{const c=(e&&e.code)||'';return({
  'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email. Tap "Create account".',
- 'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/weak-password':'Password must be at least 6 characters.',
+ 'auth/email-already-in-use':'That email already has an account (maybe from Google). Log in, or tap "Forgot password?" to set a password.','auth/weak-password':'Password must be at least 6 characters.',
  'auth/invalid-email':'That email address doesn\'t look right.','auth/popup-closed-by-user':'Google sign-in was closed.','auth/unauthorized-domain':'Logins are not switched on for this web address yet.',
  'auth/operation-not-allowed':'This sign-in method is not switched on yet.','permission-denied':'Not allowed. Please log in again.','auth/too-many-requests':'Too many tries. Wait a minute and try again.'
 })[c]||('Something went wrong: '+(e&&e.message||e))};
@@ -683,9 +683,9 @@ function renderLogin(){
  <div class="row"><button class="btn fill" type="submit" id="eIn">Log in</button><button class="btn" type="button" id="eUp">Create account</button></div></form>
  <p><button class="linkb" type="button" id="eRs">Forgot password?</button></p>
  <p class="acmsg" id="acMsg" hidden></p>`;
- $('gBtn').onclick=async()=>{msg('');const p=new F.GoogleAuthProvider();try{await F.signInWithPopup(A,p)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))F.signInWithRedirect(A,p);else msg(errText(e),'err')}};
+ $('gBtn').onclick=async()=>{msg('');const p=new F.GoogleAuthProvider();try{await F.signInWithPopup(A,p)}catch(e){if(/popup-blocked|operation-not-supported|cancelled-popup/.test(e.code||''))msg('Your browser blocked the Google window. Allow pop-ups for wcgefootball.com and try again, or log in with email and password below.','err');else msg(errText(e),'err')}};
  $('eF').onsubmit=async e=>{e.preventDefault();msg('');try{await F.signInWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value)}catch(x){msg(errText(x),'err')}};
- $('eUp').onclick=async()=>{msg('');if(!$('eF').reportValidity())return;try{await F.createUserWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value)}catch(x){msg(errText(x),'err')}};
+ $('eUp').onclick=async()=>{msg('');if(!$('eF').reportValidity())return;try{const c=await F.createUserWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value);try{await F.sendEmailVerification(c.user)}catch(_){}}catch(x){msg(errText(x),'err')}};
  $('eRs').onclick=async()=>{const m=$('eM').value.trim();if(!m){msg('Type your email above first, then tap "Forgot password?".','err');return}try{await F.sendPasswordResetEmail(A,m);msg('Password reset email sent. Check your inbox (and spam).','ok')}catch(x){msg(errText(x),'err')}};
 }
 function renderProfile(){
@@ -705,12 +705,15 @@ function renderProfile(){
  <label>Facebook profile link (optional)<input id="pFb" maxlength="200" value="${esc(p.fb)}" placeholder="https://facebook.com/…"></label>
  <label>About you (optional)<textarea id="pB" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
  <label>Photo link (optional)<input id="pPh" maxlength="500" value="${esc(p.photo)}" placeholder="https://…"><small style="font-weight:400;color:var(--soft)">Your Google photo is used if you signed in with Google.</small></label>
- <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
+ <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN&&user.emailVerified?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
+ ${user.email===ADMIN&&!user.emailVerified?'<p class="acmsg err">Admin: confirm your email first. We sent a link to '+esc(user.email)+' (check spam). Open it, then tap the button below.</p><div class="row"><button class="btn fill" type="button" id="vChk">I\'ve confirmed my email</button><button class="btn" type="button" id="vRe">Send link again</button></div>':''}
  </form>
  <p class="acmsg" id="acMsg" hidden></p>
  <p class="row" style="margin-top:18px"><button class="btn sm" type="button" id="sOut">Log out</button></p>`;
  $('sOut').onclick=()=>F.signOut(A);
  if($('toAdm'))$('toAdm').onclick=()=>{view='admin';render()};
+ if($('vChk'))$('vChk').onclick=async()=>{try{await user.reload();user=A.currentUser;await user.getIdToken(true);if(user.emailVerified)render();else msg('Not confirmed yet. Open the link in the email first.','err')}catch(x){msg(errText(x),'err')}};
+ if($('vRe'))$('vRe').onclick=async()=>{try{await F.sendEmailVerification(user);msg('Link sent to '+user.email+'. Check your inbox and spam.','ok')}catch(x){msg(errText(x),'err')}};
  $('pF').onsubmit=async e=>{e.preventDefault();msg('Saving…');
   const fb=$('pFb').value.trim(),ph=$('pPh').value.trim();
   if(fb&&!/^https:\/\//.test(fb)){msg('Facebook link must start with https://','err');return}
