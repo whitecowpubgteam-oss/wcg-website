@@ -72,7 +72,7 @@ nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size
  <a class="btn" href="#join">Join WCG</a>
 </div></div>
 <header><div class="wrap">
- <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">TTSBD</a><a href="#rankings">Rankings</a><a href="#progress">Achievements</a><a href="#motm">MOTM</a><a href="#squad">Squad</a><a href="#pcards">Player cards</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#register">Register club</a><a href="#about">About</a></nav>
+ <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">TTSBD</a><a href="#rankings">Rankings</a><a href="#progress">Achievements</a><a href="#motm">MOTM</a><a href="#squad">Squad</a><a href="#pcards">Player cards</a><a href="#members">Sign up</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#register">Register club</a><a href="#about">About</a></nav>
 </div></header>
 <div class="strip" aria-label="Match centre"><div class="wrap" id="strip"></div></div>
 
@@ -247,6 +247,175 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 .perf ol{margin:6px 0 0;padding-left:16px;font-size:13px;color:#d3d6db}
 
 </style>
+<style>
+#members{padding:28px 0}
+#members h2{margin:0;font-size:26px}
+.mbhd{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mbhd p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.mbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mbc{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.mbc img,.mbi{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#2c3036;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.mbc b{display:block;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbc small{display:block;font-size:11px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbempty{color:var(--soft);font-size:14px;margin:6px 0}
+.mbtns{justify-self:end;display:flex;gap:6px;align-items:center}.mbtns .btn{justify-self:auto}
+.acct{position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--ink);overflow:auto}
+.acct[hidden]{display:none}
+.acbar{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.acbar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:20px;cursor:pointer}
+.acbar b{font-size:17px;flex:1}
+.acbody{max-width:560px;margin:0 auto;padding:16px 16px 60px}
+.acbody h3{margin:18px 0 8px;font-size:18px}
+.acbody label{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:10px}
+.acbody input,.acbody select,.acbody textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}
+.acbody .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acmsg{font-size:13.5px;padding:8px 10px;border-radius:10px;background:var(--card);margin:8px 0}
+.acmsg.err{background:#3a1416;color:#ffb4b4}
+.acmsg.ok{background:#12301f;color:#9ff0bf}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1b1d21;font-weight:700;font-size:15px;cursor:pointer}
+.acor{text-align:center;color:var(--soft);font-size:13px;margin:14px 0}
+.linkb{background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
+.stbadge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.st-pending{background:#4a3b0a;color:#ffd666}.st-approved{background:#12301f;color:#7ee2a8}.st-rejected{background:#3a1416;color:#ff9b9b}
+.adm{display:grid;gap:8px}
+.admc{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-size:13.5px}
+.admc b{font-size:15px}
+.admc .row{margin-top:8px}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.mbdet{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
+.mbdet img,.mbdet .mbi{width:72px;height:72px;font-size:24px}
+@media(max-width:700px){#members{padding:18px 0}#members h2{font-size:19px}.mbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mbc{padding:6px 8px;grid-template-columns:34px minmax(0,1fr)}.mbc img,.mbi{width:34px;height:34px;font-size:12px}.mbtns .btn{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.mbtns a.btn[href="#join"]{display:none}}
+</style>
+<section id="members" aria-labelledby="mbT"><div class="wrap">
+ <div class="mbhd"><div><h2 id="mbT">Registered players</h2><p id="mbSub">Players who signed up and were approved by WCG.</p></div>
+ <button class="btn fill sm" type="button" data-acct="open">Sign up / Log in</button></div>
+ <div class="mbgrid" id="mbGrid"></div>
+ <p class="mbempty" id="mbEmpty">Loading players…</p>
+</div></section>
+<div class="acct" id="acct" hidden role="dialog" aria-modal="true" aria-labelledby="acT">
+ <div class="acbar"><button type="button" id="acClose" aria-label="Back">←</button><b id="acT">My WCG account</b></div>
+ <div class="acbody" id="acBody"></div>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+const av=(p)=>p.photo&&/^https:\/\//.test(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
+const ADMIN='whitecowpubgteam@gmail.com';
+const acct=$('acct'),body=$('acBody');
+let A,DB,F={},user=null,mine=null,view='main';
+const open=()=>{acct.hidden=false;document.body.style.overflow='hidden';render()};
+const close=()=>{acct.hidden=true;document.body.style.overflow='';view='main'};
+$('acClose').onclick=()=>{if(view==='admin'){view='main';render()}else close()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-acct="open"]')){e.preventDefault();open()}});
+const hdr=document.querySelector('.mast .wrap');
+if(hdr&&!$('acctBtn')){const j=hdr.querySelector('a.btn[href="#join"]'),w=document.createElement('span');w.className='mbtns';const b=document.createElement('button');b.type='button';b.className='btn';b.id='acctBtn';b.dataset.acct='open';b.textContent='Log in';if(j){j.replaceWith(w);w.append(j)}else hdr.append(w);w.append(b)}
+const msg=(t,k='')=>{const m=$('acMsg');if(m){m.className='acmsg '+k;m.textContent=t;m.hidden=!t}};
+const errText=e=>{const c=(e&&e.code)||'';return({
+ 'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email. Tap "Create account".',
+ 'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/weak-password':'Password must be at least 6 characters.',
+ 'auth/invalid-email':'That email address doesn\'t look right.','auth/popup-closed-by-user':'Google sign-in was closed.','auth/unauthorized-domain':'Logins are not switched on for this web address yet.',
+ 'auth/operation-not-allowed':'This sign-in method is not switched on yet.','permission-denied':'Not allowed. Please log in again.','auth/too-many-requests':'Too many tries. Wait a minute and try again.'
+})[c]||('Something went wrong: '+(e&&e.message||e))};
+
+function render(){
+ if(!A){body.innerHTML='<p class="acmsg">Accounts are loading… If this stays, open <a href="https://wcgefootball.com/#members">wcgefootball.com</a> to sign up.</p>';return}
+ if(!user){renderLogin();return}
+ if(view==='admin'&&user.email===ADMIN){renderAdmin();return}
+ renderProfile();
+}
+function renderLogin(){
+ $('acT').textContent='Sign up / Log in';
+ body.innerHTML=`<p style="color:var(--soft);margin-top:0">Create your WCG player account. After you fill in your profile, a WCG admin approves it and it appears on the website.</p>
+ <button class="gbtn" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+ <div class="acor">or use email</div>
+ <form id="eF"><label>Email<input id="eM" type="email" required autocomplete="email"></label>
+ <label>Password<input id="eP" type="password" required minlength="6" autocomplete="current-password"></label>
+ <div class="row"><button class="btn fill" type="submit" id="eIn">Log in</button><button class="btn" type="button" id="eUp">Create account</button></div></form>
+ <p><button class="linkb" type="button" id="eRs">Forgot password?</button></p>
+ <p class="acmsg" id="acMsg" hidden></p>`;
+ $('gBtn').onclick=async()=>{msg('');const p=new F.GoogleAuthProvider();try{await F.signInWithPopup(A,p)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))F.signInWithRedirect(A,p);else msg(errText(e),'err')}};
+ $('eF').onsubmit=async e=>{e.preventDefault();msg('');try{await F.signInWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value)}catch(x){msg(errText(x),'err')}};
+ $('eUp').onclick=async()=>{msg('');if(!$('eF').reportValidity())return;try{await F.createUserWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value)}catch(x){msg(errText(x),'err')}};
+ $('eRs').onclick=async()=>{const m=$('eM').value.trim();if(!m){msg('Type your email above first, then tap "Forgot password?".','err');return}try{await F.sendPasswordResetEmail(A,m);msg('Password reset email sent. Check your inbox (and spam).','ok')}catch(x){msg(errText(x),'err')}};
+}
+function renderProfile(){
+ $('acT').textContent='My profile';
+ const p=mine||{name:user.displayName||'',efId:'',platform:'Mobile',device:'',fb:'',bio:'',photo:user.photoURL||''};
+ const st=mine?mine.status:'';
+ const badge=st?`<span class="stbadge st-${esc(st)}">${{pending:'WAITING FOR APPROVAL',approved:'APPROVED',rejected:'NOT APPROVED'}[st]||esc(st)}</span>`:'';
+ const note=!mine?'Fill in your profile and tap <b>Save</b>. A WCG admin will check it before it appears on the website.':st==='pending'?'Your profile is waiting for a WCG admin to approve it.':st==='approved'?'Your profile is live in <b>Registered players</b>. Changes you save show straight away.':'Your profile was not approved. Contact a WCG admin in the Facebook group.';
+ const plats=['Mobile','PlayStation','Xbox','PC'];
+ body.innerHTML=`<div class="mbdet">${av(p)}<div><b style="font-size:17px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')}</small><br>${badge}</div></div>
+ <p class="acmsg">${note}</p>
+ <form id="pF">
+ <label>Name (as in the club)<input id="pN" required maxlength="60" value="${esc(p.name)}"></label>
+ <label>eFootball ID / username<input id="pE" maxlength="40" value="${esc(p.efId)}" placeholder="e.g. ASAA-123-456-789"></label>
+ <label>Platform<select id="pPl">${plats.map(x=>`<option${x===p.platform?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Device<input id="pD" maxlength="60" value="${esc(p.device)}" placeholder="e.g. iPhone 13, iQOO Neo 9"></label>
+ <label>Facebook profile link (optional)<input id="pFb" maxlength="200" value="${esc(p.fb)}" placeholder="https://facebook.com/…"></label>
+ <label>About you (optional)<textarea id="pB" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
+ <label>Photo link (optional)<input id="pPh" maxlength="500" value="${esc(p.photo)}" placeholder="https://…"><small style="font-weight:400;color:var(--soft)">Your Google photo is used if you signed in with Google.</small></label>
+ <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
+ </form>
+ <p class="acmsg" id="acMsg" hidden></p>
+ <p class="row" style="margin-top:18px"><button class="btn sm" type="button" id="sOut">Log out</button></p>`;
+ $('sOut').onclick=()=>F.signOut(A);
+ if($('toAdm'))$('toAdm').onclick=()=>{view='admin';render()};
+ $('pF').onsubmit=async e=>{e.preventDefault();msg('Saving…');
+  const fb=$('pFb').value.trim(),ph=$('pPh').value.trim();
+  if(fb&&!/^https:\/\//.test(fb)){msg('Facebook link must start with https://','err');return}
+  if(ph&&!/^https:\/\//.test(ph)){msg('Photo link must start with https://','err');return}
+  const d={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
+  try{const ref=F.doc(DB,'players',user.uid);
+   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}
+   await loadMine();render();msg(mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! A WCG admin will approve your profile soon.','ok');loadPublic()
+  }catch(x){msg(errText(x),'err')}};
+}
+async function renderAdmin(){
+ $('acT').textContent='Admin: players';
+ body.innerHTML='<p class="acmsg">Loading sign-ups…</p>';
+ try{const snap=await F.getDocs(F.collection(DB,'players'));const all=[];snap.forEach(d=>all.push({id:d.id,...d.data()}));
+  const t=x=>(x.createdAt&&x.createdAt.seconds)||0;all.sort((a,b)=>t(b)-t(a));
+  const card=p=>`<div class="admc"><div class="mbdet" style="grid-template-columns:44px 1fr">${av(p)}<div><b>${esc(p.name)}</b> <span class="stbadge st-${esc(p.status)}">${esc(p.status).toUpperCase()}</span><br>${esc(p.efId||'–')} · ${esc(p.platform||'')} · ${esc(p.device||'')}${p.fb?`<br><a href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${p.bio?`<br><i>${esc(p.bio)}</i>`:''}</div></div>
+   <div class="row">${p.status!=='approved'?`<button class="btn fill sm" data-a="approved" data-id="${esc(p.id)}">Approve</button>`:''}${p.status!=='rejected'?`<button class="btn sm" data-a="rejected" data-id="${esc(p.id)}">${p.status==='approved'?'Hide':'Reject'}</button>`:''}<button class="btn sm" data-a="delete" data-id="${esc(p.id)}">Delete</button></div></div>`;
+  const pend=all.filter(p=>p.status==='pending'),rest=all.filter(p=>p.status!=='pending');
+  body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p><h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
+   <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
+   <p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
+  $('bk').onclick=()=>{view='main';render()};
+  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,a=b.dataset.a;
+   if(a==='delete'&&!confirm('Delete this player\'s profile for good?'))return;
+   try{if(a==='delete')await F.deleteDoc(F.doc(DB,'players',id));else await F.updateDoc(F.doc(DB,'players',id),{status:a});renderAdmin();loadPublic()}catch(x){alert(errText(x))}});
+ }catch(x){body.innerHTML=`<p class="acmsg err">${esc(errText(x))}</p>`}
+}
+async function loadMine(){mine=null;if(!user)return;try{const s=await F.getDoc(F.doc(DB,'players',user.uid));if(s.exists())mine=s.data()}catch(e){}}
+async function loadPublic(){
+ const g=$('mbGrid'),em=$('mbEmpty');
+ try{const snap=await F.getDocs(F.query(F.collection(DB,'players'),F.where('status','==','approved')));
+  const L=[];snap.forEach(d=>L.push(d.data()));L.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  $('mbSub').textContent=L.length?`${L.length} player${L.length>1?'s':''} signed up and approved by WCG · tap a player`:'Players who signed up and were approved by WCG.';
+  em.textContent=L.length?'':'No approved players yet. Be the first: tap "Sign up / Log in".';em.hidden=!!L.length;
+  g.innerHTML=L.map((p,i)=>`<button type="button" class="mbc" data-i="${i}">${av(p)}<span><b>${esc(p.name)}</b><small>${esc([p.platform,p.efId].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  g.querySelectorAll('.mbc').forEach(b=>b.onclick=()=>{const p=L[+b.dataset.i];acct.hidden=false;document.body.style.overflow='hidden';view='peek';$('acT').textContent=p.name;
+   body.innerHTML=`<div class="mbdet">${av(p)}<div><b style="font-size:19px">${esc(p.name)}</b><br><span class="stbadge st-approved">WCG PLAYER</span></div></div>
+   <p><b>eFootball ID:</b> ${esc(p.efId||'–')}<br><b>Platform:</b> ${esc(p.platform||'–')}<br><b>Device:</b> ${esc(p.device||'–')}</p>${p.bio?`<p>${esc(p.bio)}</p>`:''}${p.fb?`<p><a class="btn sm" href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook profile</a></p>`:''}`;});
+ }catch(e){em.hidden=false;em.textContent='Player sign-ups open on wcgefootball.com.'}
+}
+(async()=>{
+ const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
+ try{
+  const [app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  Object.assign(F,auth,fs);
+  const fa=app.initializeApp({apiKey:"AIzaSyBvPQeo3vxTwKzwWMmqmVHBVKjoOgNoATo",authDomain:"wcg-efootball.firebaseapp.com",projectId:"wcg-efootball",storageBucket:"wcg-efootball.firebasestorage.app",messagingSenderId:"398906752016",appId:"1:398906752016:web:e0633388ccf76907175e95"});
+  A=auth.getAuth(fa);DB=fs.getFirestore(fa);
+  auth.getRedirectResult(A).catch(()=>{});
+  auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
+  loadPublic();
+ }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.'}
+})();
+</script>
+
 <section id="matches"><div class="wrap">
  <h2>Fixtures and results</h2>
  <div class="tabs plat" role="tablist" aria-label="Platform">
