@@ -653,7 +653,7 @@ const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join
 const av=(p)=>p.photo&&/^https:\/\//.test(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
 /* EmailJS: fill these three in to turn on automatic approval emails */
-const EJ={service:'',template:'',key:''};
+const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o'};
 const saveContact=async()=>{try{if(user&&user.email)await F.setDoc(F.doc(DB,'contacts',user.uid),{email:user.email})}catch(e){}};
 const mailApproved=async(id,name)=>{if(!EJ.service||!EJ.template||!EJ.key)return 'off';
  try{const c=await F.getDoc(F.doc(DB,'contacts',id));const to=c.exists()&&c.data().email;if(!to)return 'noemail';
