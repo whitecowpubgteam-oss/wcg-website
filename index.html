@@ -72,7 +72,7 @@ nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size
  <a class="btn" href="#join">Join WCG</a>
 </div></div>
 <header><div class="wrap">
- <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">Club rankings</a><a href="#rankings">Rankings</a><a href="#progress">Achievements</a><a href="#motm">MOTM</a><a href="#squad">Squad</a><a href="#pcards">Player cards</a><a href="#members">Sign up</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#register">Register club</a><a href="#about">About</a></nav>
+ <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">Club rankings</a><a href="#progress">Achievements</a><a href="#motm">MOTM</a><a href="#pcards">Player cards</a><a href="#squad">Squad</a><a href="#rankings">Rankings</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#about">About</a><a href="#members">Sign up</a><a href="#register">Register club</a></nav>
 </div></header>
 <div class="strip" aria-label="Match centre"><div class="wrap" id="strip"></div></div>
 
@@ -121,6 +121,287 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   <a class="mcard" href="#progress"><span class="ph"><img src="a/8.jpg" alt="Nazmul Nayem stats card" loading="lazy"></span><span class="kt">Achievement</span><b>Nazmul Nayem reaches 150 wins</b></a>
  </div>
 </div></section>
+<section id="anniversary"><div class="wrap anni">
+ <div>
+  <h2><em>70,000+ eFootball coins</em> for club players this December</h2>
+  <p>All of December, 1st to 31st. No competition: take part to claim. 40+ players have joined.</p>
+  <div class="cats">
+   <div><b>1,500</b><span>coins</span>Reach Division 1</div>
+   <div><b>2,000</b><span>coins</span>Funny meme post</div>
+   <div><b>3,000</b><span>coins</span>Video post</div>
+  </div>
+  <p style="margin-top:8px">Coins go out soon. Post memes and videos in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/" style="color:#fff"><b>WCG Facebook group</b></a>.</p>
+ </div>
+ <div>
+  <div class="count" id="cd" aria-live="polite"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div></div>
+  <p style="text-align:center;margin-top:14px">Until it ends on <b>31 December</b></p>
+ </div>
+</div></section>
+<section id="matches"><div class="wrap">
+ <h2>Fixtures and results</h2>
+ <div class="tabs plat" role="tablist" aria-label="Platform">
+  <button role="tab" aria-selected="true" data-p="pEf">eFCOB</button><button role="tab" aria-selected="false" data-p="pCb">COBEG</button><button role="tab" aria-selected="false" data-p="pTt">TTSBD</button>
+ </div>
+ <div id="pEf">
+ <p style="color:#d3d6db;margin:0 0 16px">Official club record from eFCOB, the eFootball Council of Bangladesh. Recent form: <span class="form" aria-label="Last 5 results: win, draw, win, win, loss"><i class="fW">W</i><i class="fD">D</i><i class="fW">W</i><i class="fW">W</i><i class="fL">L</i></span></p>
+ <div class="slides msl" id="mSl" tabindex="0" aria-label="Matches slideshow"></div>
+ <div class="snav"><button class="ar" id="mPrev" aria-label="Previous">&#8249;</button><button class="ar" id="mNext" aria-label="Next">&#8250;</button><div class="dots" id="mDots"></div></div>
+ <div class="tabs" role="tablist" data-group="m" style="margin-top:28px">
+  <button role="tab" aria-selected="true" data-k="up">Upcoming fixtures</button><button role="tab" aria-selected="false" data-k="res">Recent results</button>
+ </div>
+ <div class="mlist" id="mList"></div>
+ <button class="btn" type="button" id="mMore" aria-expanded="false"></button>
+ <p style="font-size:13px;color:#8f949c;margin-top:14px">Source: <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8" style="color:#d3d6db">WCG eFootball Club on efcob.com</a>, checked 17 December 2026. Kick-off times are Bangladesh time (GMT+6). Academy team WCG Titans (WCGA) is #218 with 3 wins from 3.</p>
+ </div>
+ <div id="pCb" hidden>
+  <p style="color:#d3d6db;margin:0 0 16px">Club record from COBEG (cobegbd.com). WCG plays there as an Apex-tier club from Dhaka, founded 1 December 2021, under the motto "Join the revolution".</p>
+  <div class="slides msl" id="cSl2" tabindex="0" aria-label="COBEG matches slideshow"></div>
+  <div class="snav"><button class="ar" id="c2Prev" aria-label="Previous">&#8249;</button><button class="ar" id="c2Next" aria-label="Next">&#8250;</button><div class="dots" id="c2Dots"></div></div>
+  <h3 style="font-size:22px;margin:24px 0 8px;color:#fff">December match days</h3>
+  <div class="mdays" id="cbDays"></div>
+  <h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3>
+  <div class="mlist" id="cbList"></div>
+  <button class="btn" type="button" id="cbMore" style="margin-top:12px;color:#fff"></button>
+  <p style="font-size:13px;color:#8f949c;margin-top:14px">Source: <a href="https://cobegbd.com/club/1163" style="color:#d3d6db">Wcg Efootball Club on cobegbd.com</a>, checked 16 December 2026. COBEG shows results newest first but not every date; WCG Main, B, D and Academy teams are all included.</p>
+ </div>
+ <div id="pTt" hidden>
+  <p style="color:#d3d6db;margin:0 0 16px">WCG's match record on TTSBD across all three teams.</p>
+  <div class="mlist">
+   <div class="mrow w"><div class="a"><b>All teams</b></div><div class="m">37-3-17</div><div><b>57 played</b></div><small>Won 37 · drew 3 · lost 17 · goal difference +288</small></div>
+   <div class="mrow w"><div class="a"><b>WCG Main</b></div><div class="m">26-2-8</div><div><b>36 played</b></div><small>Won 26 · drew 2 · lost 8 · captain Al Vèè</small></div>
+   <div class="mrow w"><div class="a"><b>WCG Academy</b></div><div class="m">11-1-9</div><div><b>21 played</b></div><small>Won 11 · drew 1 · lost 9 · captain Nazmul Nayem</small></div>
+   <div class="mrow d"><div class="a"><b>WCG Youth</b></div><div class="m">0-0-0</div><div><b>0 played</b></div><small>No matches yet</small></div>
+  </div>
+  <p style="font-size:13px;color:#8f949c;margin-top:14px">Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901" style="color:#d3d6db">WCG on ttsbd.xyz</a>. Updated 17 December 2026.</p>
+ </div>
+</div></section>
+<section id="h2h" aria-labelledby="h2T"><div class="wrap">
+ <div class="h2hd"><div><h2 id="h2T">Head to head</h2><p>WCG's record against every club we've played recently on eFCOB and COBEG.</p></div><input id="hQ" type="search" placeholder="Search a club" aria-label="Search a club"></div>
+ <div class="h2l" id="h2List"></div>
+ <button class="btn" type="button" id="hMore" aria-expanded="false"></button>
+</div></section>
+<section id="ttsbd" aria-labelledby="ttT"><div class="wrap">
+<style>
+#ttsbd{padding:26px 0;background:#0b1020;color:#e8ecf3}
+#ttsbd h2{margin:0;font-size:24px;color:#fff}
+.tthd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tthd p{margin:2px 0 0;font-size:12px;color:#9aa4b5}
+.ttov{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:linear-gradient(120deg,#2a2208,#111827 60%);border:1px solid #6b5a12;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.ttrk{width:64px;height:64px;border-radius:14px;background:#0b1020;border:1px solid #6b5a12;display:grid;place-items:center;text-align:center;line-height:1}
+.ttrk b{font:800 28px "Barlow Condensed",sans-serif;color:#ffcf3d}.ttrk small{display:block;font-size:9px;letter-spacing:.12em;color:#9aa4b5;margin-top:2px}
+.ttov h3{margin:0 0 4px;font-size:17px;color:#fff}
+.ttnums{display:flex;flex-wrap:wrap;gap:4px}
+.ttnums span{background:#0b1020;border:1px solid #243049;border-radius:8px;padding:3px 7px;font-size:11px;color:#9aa4b5}
+.ttnums b{color:#fff;font-size:13px;margin-right:3px}.ttnums .w b{color:#4ade80}.ttnums .l b{color:#f87171}.ttnums .p b{color:#ffcf3d}
+.ttteams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ttt{background:#111827;border:1px solid #243049;border-radius:12px;padding:9px 8px;text-align:center}
+.ttt .n{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9aa4b5}
+.ttt .r{font:800 24px/1.1 "Barlow Condensed",sans-serif;color:#ffcf3d}
+.ttt .s{font-size:11px;color:#cbd3df}.ttt .s em{font-style:normal;color:#4ade80}
+.ttt .c{font-size:10px;color:#9aa4b5;margin-top:2px}
+.ttsrc{font-size:11px;color:#8f949c;margin:8px 0 0}.ttsrc a{color:#cbd3df}
+#progress,#motm,#pcards{border-top:1px solid #2e333b}
+#ttsbd .club div{background:#111827;border:1px solid #243049}
+#ttsbd .rkt button{background:#111827;color:#fff;border-color:#243049;min-height:32px;padding:6px 14px;font-size:13px}#ttsbd .rkt button[aria-selected=true]{background:#fff;color:#0b1020}
+@media(max-width:700px){#rkEf div:nth-child(n+5){display:none}}
+@media(max-width:700px){#ttsbd{padding:18px 0}#ttsbd h2{font-size:19px}.ttrk{width:54px;height:54px}.ttrk b{font-size:24px}.ttov{padding:10px}.ttov h3{font-size:15px}.ttt{padding:7px 4px}.ttt .r{font-size:20px}}
+</style>
+<div class="tthd"><div><h2 id="ttT">Club rankings</h2><p>Where WCG stands on eFCOB, COBEG and TTSBD.</p></div></div>
+<div class="tabs rkt" role="tablist" aria-label="Ranking platform"><button role="tab" aria-selected="true" data-r="rkPEf">eFCOB</button><button role="tab" aria-selected="false" data-r="rkPCb">COBEG</button><button role="tab" aria-selected="false" data-r="rkPTt">TTSBD</button></div>
+<div id="rkPEf">
+<div class="club" id="rkEf">
+  <div class="hi"><b>#11</b><span>Overall eFCOB club ranking, of 336 clubs</span></div>
+  <div><b>1,440</b><span>Matches played</span></div>
+  <div><b>766</b><span>Wins · 247 draws</span></div>
+  <div><b>2,104.65</b><span>Ranking points</span></div>
+  <div><b>31</b><span>Registered players · 1 foreign</span></div>
+  <div><b>5.1B</b><span>Market value · 4-star rating</span></div>
+  <div><b>Mahbubur Rahmn</b><span>Manager</span></div>
+  <div><b>Nazmul Nayem</b><span>Captain · Vice-captain Al Vèè</span></div>
+ </div>
+<p class="ttsrc">From <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a> club page. Updated 17 December 2026.</p>
+</div>
+<div id="rkPCb" hidden>
+<div class="club" id="cbTop"></div>
+<p class="ttsrc">From <a href="https://cobegbd.com/club/1163">COBEG</a> club page.</p>
+</div>
+<div id="rkPTt" hidden>
+<p class="ttsrc" style="margin:0 0 8px">All-time club ranking · ranked in 3 divisions · 54 players</p>
+<div class="ttov"><div class="ttrk"><div><b>#5</b><small>OVERALL</small></div></div>
+<div><h3>Combined, all teams · Prime</h3><div class="ttnums"><span class="p"><b>1058</b>pts</span><span><b>57</b>played</span><span class="w"><b>37</b>W</span><span><b>3</b>D</span><span class="l"><b>17</b>L</span><span><b>64.9%</b>win</span><span><b>+288</b>GD</span></div></div></div>
+<div class="ttteams">
+<div class="ttt"><div class="n">Main</div><div class="r">#9</div><div class="s">26W 2D 8L · <em>72.2%</em></div><div class="c">743 pts · Capt. Al Vèè</div></div>
+<div class="ttt"><div class="n">Academy</div><div class="r">#10</div><div class="s">11W 1D 9L · <em>52.4%</em></div><div class="c">315 pts · Capt. Nazmul Nayem</div></div>
+<div class="ttt"><div class="n">Youth</div><div class="r">#117</div><div class="s">No matches yet</div><div class="c">Foundation</div></div>
+</div>
+<p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 17 December 2026.</p>
+</div>
+</div></section>
+<section id="progress"><div class="wrap">
+ <h2>Players' achievements</h2>
+ <p style="color:#d3d6db;max-width:40em;margin:0">Milestones, all-time stats and who's leading this season.</p>
+ <div class="slides ach" id="aSl" tabindex="0" aria-label="Player achievements slideshow" style="margin-top:24px"></div>
+ <div class="snav"><button class="ar" id="aPrev" aria-label="Previous">&#8249;</button><button class="ar" id="aNext" aria-label="Next">&#8250;</button><div class="dots" id="aDots"></div></div>
+ <p style="font-size:13px;color:#8f949c;margin:8px 0 0">All-time stats cards from COBEG (cobegbd.com).</p>
+ <div class="pgrid">
+  <div>
+   <h3 style="font-size:24px;color:#a8adb5;margin:24px 0 16px">Milestones</h3>
+   <div class="mile">
+    <div class="mi">
+     <time>15 December 2026</time>
+     <h3><b>200 wins</b> for the club</h3>
+     <p>Congratulations to Al Vèè and Md Yousuf Howlader on reaching the 200-win milestone with WCG. Here's to much more for the club, with the same dedication.</p>
+     <div class="who"><div><img src="p/13.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%">Al Vèè</div><div><img src="p/29.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%">Md Yousuf Howlader</div></div>
+     <div class="road"><div class="t"><span>Road to 250 wins</span><span>200 / 250</span></div><div class="bar"><i style="width:80%"></i></div></div>
+     <p style="font-size:13px;color:#8f949c;margin-top:10px">Shared in the WCG Facebook group by Nazmul Nayem.</p>
+    </div>
+    <div class="mi"><time>21 November 2026</time><h3>Md. Raju passes <b>300 wins</b></h3><p>583 matches, 303 wins and 1,231 goals. All-time rank #151 on COBEG.</p></div>
+    <div class="mi"><time>5 October 2026</time><h3>Nizamul Islam Ramim reaches <b>100 wins</b></h3><p>184 matches, 100 wins and 362 goals. All-time rank #1157.</p></div>
+    <div class="mi"><time>19 August 2026</time><h3>Nazmul Nayem reaches <b>150 wins</b></h3><p>300 matches, 150 wins and 709 goals. All-time rank #516.</p></div>
+   </div>
+  </div>
+  <div>
+   <h3 style="font-size:24px;color:#a8adb5;margin:24px 0 16px">November–December leaders</h3>
+   <div class="lead" id="lead"></div>
+  </div>
+ </div>
+</div></section>
+<section id="motm" aria-labelledby="motmT"><div class="wrap">
+ <div class="mohd"><h2 id="motmT">Man of the Match</h2><div class="mosum" id="moSum"></div></div>
+ <div class="mosl" id="moSl" tabindex="0" aria-label="Man of the Match slideshow" aria-roledescription="carousel"></div>
+ <div class="monav"><div class="dots" id="moDots"></div></div>
+ <p class="mosrc">From official match cards on <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a>. <span id="moUpd">Updated 17 December 2026.</span></p>
+</div></section>
+<section id="pcards" aria-labelledby="pcT"><div class="wrap">
+ <div class="pchd"><div><h2 id="pcT">Player cards</h2><p><span id="pcCount"></span> players · <span id="pcPos"></span> · tap a card for the full profile</p></div><div class="pcnav"><button type="button" id="pcPrev" aria-label="Previous cards">&#8249;</button><button type="button" id="pcNext" aria-label="Next cards">&#8250;</button></div></div>
+ <div class="pcsl" id="pcSl" tabindex="0" aria-label="Player cards slideshow"></div>
+</div></section>
+<section id="squad"><div class="wrap">
+ <div class="sqhead">
+  <div><h2>Squad and admins</h2><p style="margin:0;color:var(--soft)"><span class="sqcount" id="sqN"></span> club members, with admins marked in red</p></div>
+  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="sqQ" type="search" placeholder="Type a name"></label>
+ </div>
+ <p class="sqhint">Tap a player to see his card.</p><div class="sqgrid" id="sqList"></div>
+ <p id="sqNone" style="display:none;color:var(--soft)">No player with that name.</p>
+ <button class="btn" type="button" id="sqMore" aria-expanded="false"></button>
+</div></section>
+<section id="rankings"><div class="wrap">
+ <div class="sqhead">
+  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
+  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="rQ" type="search" placeholder="Type a name"></label>
+ </div>
+ <div class="tabs" role="tablist" data-group="r">
+  <button role="tab" aria-selected="true" data-k="pts">Rank points</button><button role="tab" aria-selected="false" data-k="win">Win %</button><button role="tab" aria-selected="false" data-k="gd">Goal difference</button><button role="tab" aria-selected="false" data-k="gf">Goals scored</button>
+ </div>
+ <div class="rgrid" id="rList"></div>
+ <button class="btn" type="button" id="rMore" style="margin-top:14px"></button>
+ <p class="note" style="margin-top:12px;font-size:13px;color:var(--soft)">P played · W won · D drawn · L lost · GD goal difference. Sorting by win % counts players with 20+ matches.</p>
+</div></section>
+<section id="captains"><div class="wrap">
+ <h2>Captains</h2>
+ <p style="color:var(--soft);margin:0 0 20px;max-width:40em">The WCG players who lead our teams in each community.</p>
+ <div class="slides cap" id="cSl" tabindex="0" aria-label="Captains slideshow"></div>
+ <div class="snav"><button class="ar" id="cPrev" aria-label="Previous">&#8249;</button><button class="ar" id="cNext" aria-label="Next">&#8250;</button><div class="dots" id="cDots"></div></div>
+</div></section>
+<section id="videos"><div class="wrap">
+ <h2>Gameplay videos from WCG players</h2>
+ <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips posted by club players, newest first.</p>
+ <div class="vgrid" id="vList"><p class="vempty" id="vEmpty">Loading videos…</p></div>
+ <button class="btn fill" type="button" id="vToggle" hidden aria-expanded="false" aria-controls="vForm" style="margin-top:12px">+ Post your gameplay</button>
+ <form id="vForm" novalidate hidden>
+  <h3 class="full" style="font-size:24px;margin:0">Post your gameplay</h3>
+  <label>Your name<input id="vName" autocomplete="name" maxlength="60"><span class="verr" data-for="vName"></span></label>
+  <label>Game<select id="vGame"><option>eFootball Mobile</option><option>eFootball Console</option><option>eFootball PC</option></select></label>
+  <label>Community name<input id="vComm" placeholder="COBEG" maxlength="60"><span class="verr" data-for="vComm"></span></label>
+  <label>Tournament name<input id="vTour" placeholder="CR7 Legacy Cup" maxlength="80"><span class="verr" data-for="vTour"></span></label>
+  <label class="full">Opponent's name<input id="vOpp" placeholder="Black Knight FC" maxlength="80"><span class="verr" data-for="vOpp"></span></label>
+  <label class="full">Upload a file<input id="vFile" type="file" accept="video/mp4,video/webm,video/quicktime"><span style="font-weight:400;font-size:13px;color:var(--soft)">MP4 or WebM, up to 32 MB.</span><span class="verr" data-for="vFile"></span></label>
+  <div class="full"><button class="btn fill" type="submit" id="vSend">Post my video</button> <span id="vMsg" role="status"></span></div>
+ </form>
+ <div id="vAsk" class="vempty" style="margin-top:24px;text-align:left" hidden>
+  <b style="color:var(--ink)">Want your match here?</b> Posting is open to club admins. Send your clip to an admin in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a> with your name, game, community, tournament and opponent, and it will appear here.
+ </div>
+</div></section>
+<section id="stars"><div class="wrap">
+ <h2>Stars of November–December</h2>
+ <p style="color:var(--soft);margin:0 0 20px">Picked from the club performance sheet.</p>
+ <div class="grid3" id="sList"></div>
+</div></section>
+<section id="news"><div class="wrap">
+ <h2>Club news</h2>
+ <div class="slides" id="slides" tabindex="0" aria-label="Club news slideshow"></div>
+ <div class="snav"><button class="ar" id="sPrev" aria-label="Previous">&#8249;</button><button class="ar" id="sNext" aria-label="Next">&#8250;</button><div class="dots" id="dots"></div></div>
+</div></section>
+<section id="about"><div class="wrap about">
+ <div>
+  <img src="wlogo.png" alt="WCG eFootball Club W logo" width="160" height="170" style="width:140px;height:auto;display:block;margin-bottom:16px">
+  <h2>About WCG eFootball Club</h2>
+  <p>WCG eFootball Club is an eFootball club from Dhaka, Bangladesh, founded in 2022. It plays in national online competitions and is a proud part of Bangladesh's eFootball community.</p>
+  <p>The club enters teams in leagues and cups run by eFCOB and COBEG. On eFCOB it is ranked #11 of 336 clubs, with 766 wins from 1,440 matches. On COBEG it plays in the Apex tier, with a Main team, B and D teams, an Academy, and the WCG Titans youth side.</p>
+  <p>Whether it's matchday or a night in the community, WCG stands for three things: excellence, passion and unity.</p>
+ </div>
+ <div class="vals">
+  <div><b>Club leadership</b><ul class="lead-list">
+   <li><span>Founder</span>Romel Is Romeo</li>
+   <li><span>Manager</span>Mahbubur Rahman</li>
+   <li><span>Founding members</span>Bandhan Das, Rifat Ul Islam, Tanvir Ahmed, Mohammad Omor</li>
+   <li><span>Captains</span>Al Vèè (COBEG and PESBD) · Nazmul Nayem (eFCOB and GKEC) · Antu (TTSBD) · Muhammad Sabid (EFOB)</li>
+   <li><span>Academy captain</span>Nizamul Islam Ramim (COBEG, PESBD and TTSBD)</li>
+  </ul></div>
+  <div><b>Our community</b>69 members in the WCG eFOOTBALL CLUB Facebook group, a public group open to everyone since 10 September 2024.</div>
+  <div><b>Where we play</b>eFootball on mobile and console, in eFCOB and COBEG tournaments across Bangladesh.</div>
+  <div><b>What we stand for</b>Excellence, passion and unity, on matchday and in the community.</div>
+ </div>
+</div></section>
+<section id="join"><div class="wrap">
+ <h2>Joining WCG in two steps</h2>
+ <p style="max-width:40em">Step 1: request to join the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/"><b>WCG Facebook group</b></a>. Step 2: fill this in and send the message it creates to a WCG admin.</p>
+ <button class="btn fill" type="button" id="jToggle" aria-expanded="false" aria-controls="jf">Join WCG →</button>
+ <form id="jf" hidden>
+  <label>Name<input id="jName" required autocomplete="name"></label>
+  <label>eFootball username<input id="jUser" required></label>
+  <label>Platform<select id="jPlat"><option>Mobile</option><option>Console (PlayStation)</option><option>Console (Xbox)</option><option>PC</option></select></label>
+  <label>Team strength<input id="jStr" inputmode="numeric" placeholder="e.g. 3150"></label>
+  <label class="full">Why do you want to join?<textarea id="jWhy" rows="3"></textarea></label>
+  <div class="full"><button class="btn fill" type="submit">Create my join message</button></div>
+ </form>
+ <div id="out"><pre id="outTxt"></pre><button class="btn" type="button" id="copy">Copy message</button> <span id="copied" style="margin-left:8px;color:var(--soft)"></span></div>
+</div></section>
+<section id="members" aria-labelledby="mbT"><div class="wrap">
+ <div class="mbhd"><div><h2 id="mbT">Registered players</h2><p id="mbSub">Players who signed up and were approved by WCG.</p></div>
+ <button class="btn fill sm" type="button" data-acct="open">Sign up / Log in</button></div>
+ <div class="mbgrid" id="mbGrid"></div>
+ <p class="mbempty" id="mbEmpty">Loading players…</p>
+</div></section>
+<section id="register"><div class="wrap">
+ <div class="rcard">
+  <div><h2>Register your club</h2>
+  <p>Captains: sign your club up with WCG. Add your club name and up to 20 players with their game ID and device.</p></div>
+  <button class="btn fill" type="button" id="rOpen">Register your club →</button>
+ </div>
+ <div id="rPage" class="rpage" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+ <div class="rbar"><button type="button" id="rClose" aria-label="Back">←</button><b id="rTitle">Club registration</b></div>
+ <div class="rbody">
+ <p class="rnote">Fill in your club details, tap <b>Create registration</b>, then send it to a WCG admin or post it in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/"><b>WCG Facebook group</b></a>. Nothing you type is saved on this site or shown to anyone else.</p>
+ <form id="rf">
+  <div class="rtop">
+   <label>Club name<input id="rClub" required maxlength="60"></label>
+   <label>Captain name<input id="rCap" required maxlength="60" autocomplete="name"></label>
+   <label>Contact (WhatsApp or FB)<input id="rCon" maxlength="80"></label>
+   <label>Community<select id="rCom"><option>eFCOB</option><option>COBEG</option><option>PESBD</option><option>TTSBD</option><option>GKEC</option><option>EFOB</option><option>Other</option></select></label>
+  </div>
+  <div class="rhead"><b>Players</b><span id="rCount">0 / 20</span></div>
+  <div class="rcols" aria-hidden="true"><span>#</span><span>Player name</span><span>Game ID</span><span>Device</span><span></span></div>
+  <div id="rRows"></div>
+  <button class="btn" type="button" id="rAdd">+ Add player</button>
+  <p class="verr" id="rErr" role="alert"></p>
+  <div><button class="btn fill" type="submit">Create registration</button></div>
+ </form>
+ <div id="rOut" hidden><pre id="rTxt"></pre>
+  <div class="rbtns"><button class="btn fill" type="button" id="rCopy">Copy</button><button class="btn" type="button" id="rShare">Share</button><span id="rMsg" style="color:var(--soft);font-size:14px"></span></div>
+ </div>
+</div></div>
+</div></section>
 
 <style>
 #anniversary{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27160%27%20viewBox%3D%270%200%20240%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.07%29%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M0%2040h60l20-20h70%27/%3E%3Cpath%20d%3D%27M0%20120h40l25-25h90l20%2020h65%27/%3E%3Cpath%20d%3D%27M150%2020v30h50%27/%3E%3Cpath%20d%3D%27M100%2095v-30h40%27/%3E%3C/g%3E%3Cg%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2720%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2750%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%2765%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27115%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E"),#1b1d21;color:#fff}
@@ -143,22 +424,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 #anniversary .anni>div:last-child>p{margin-top:6px!important;font-size:13px}
 
 </style>
-<section id="anniversary"><div class="wrap anni">
- <div>
-  <h2><em>70,000+ eFootball coins</em> for club players this December</h2>
-  <p>All of December, 1st to 31st. No competition: take part to claim. 40+ players have joined.</p>
-  <div class="cats">
-   <div><b>1,500</b><span>coins</span>Reach Division 1</div>
-   <div><b>2,000</b><span>coins</span>Funny meme post</div>
-   <div><b>3,000</b><span>coins</span>Video post</div>
-  </div>
-  <p style="margin-top:8px">Coins go out soon. Post memes and videos in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/" style="color:#fff"><b>WCG Facebook group</b></a>.</p>
- </div>
- <div>
-  <div class="count" id="cd" aria-live="polite"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div></div>
-  <p style="text-align:center;margin-top:14px">Until it ends on <b>31 December</b></p>
- </div>
-</div></section>
+
 
 <style>
 #squad{background:var(--card)}
@@ -175,15 +441,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 @media(max-width:400px){.sqgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #sqMore{margin-top:16px}
 </style>
-<section id="squad"><div class="wrap">
- <div class="sqhead">
-  <div><h2>Squad and admins</h2><p style="margin:0;color:var(--soft)"><span class="sqcount" id="sqN"></span> club members, with admins marked in red</p></div>
-  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="sqQ" type="search" placeholder="Type a name"></label>
- </div>
- <p class="sqhint">Tap a player to see his card.</p><div class="sqgrid" id="sqList"></div>
- <p id="sqNone" style="display:none;color:var(--soft)">No player with that name.</p>
- <button class="btn" type="button" id="sqMore" aria-expanded="false"></button>
-</div></section>
+
 <style>
 #pcards{background:#111316;color:#fff;padding:30px 0}
 #pcards h2{color:#fff}
@@ -206,10 +464,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 @media(max-width:700px){#pcards{padding:22px 0}.pcc{flex-basis:calc((100% - 10px)/2)}.pcnav button{width:32px;height:32px}}
 @media(max-width:700px){#squad .sqhead{gap:8px;margin-bottom:8px}#squad .sqhead p{font-size:13px}.sqcount{font-size:30px!important}#squad .sqhead label{font-size:12px!important}#sqQ{min-height:38px!important;padding:8px 12px!important}#squad .sqhint{font-size:12px;margin:0 0 6px}}
 </style>
-<section id="pcards" aria-labelledby="pcT"><div class="wrap">
- <div class="pchd"><div><h2 id="pcT">Player cards</h2><p><span id="pcCount"></span> players · <span id="pcPos"></span> · tap a card for the full profile</p></div><div class="pcnav"><button type="button" id="pcPrev" aria-label="Previous cards">&#8249;</button><button type="button" id="pcNext" aria-label="Next cards">&#8250;</button></div></div>
- <div class="pcsl" id="pcSl" tabindex="0" aria-label="Player cards slideshow"></div>
-</div></section>
+
 
 
 <style>
@@ -286,12 +541,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 .mbdet img,.mbdet .mbi{width:72px;height:72px;font-size:24px}
 @media(max-width:700px){#members{padding:18px 0}#members h2{font-size:19px}.mbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mbc{padding:6px 8px;grid-template-columns:34px minmax(0,1fr)}.mbc img,.mbi{width:34px;height:34px;font-size:12px}.mbtns .btn{min-height:38px!important;padding:0 12px!important;font-size:14px!important}.mbtns a.btn[href="#join"]{display:none}}
 </style>
-<section id="members" aria-labelledby="mbT"><div class="wrap">
- <div class="mbhd"><div><h2 id="mbT">Registered players</h2><p id="mbSub">Players who signed up and were approved by WCG.</p></div>
- <button class="btn fill sm" type="button" data-acct="open">Sign up / Log in</button></div>
- <div class="mbgrid" id="mbGrid"></div>
- <p class="mbempty" id="mbEmpty">Loading players…</p>
-</div></section>
+
 <div class="acct" id="acct" hidden role="dialog" aria-modal="true" aria-labelledby="acT">
  <div class="acbar"><button type="button" id="acClose" aria-label="Back">←</button><b id="acT">My WCG account</b></div>
  <div class="acbody" id="acBody"></div>
@@ -417,44 +667,7 @@ async function loadPublic(){
 })();
 </script>
 
-<section id="matches"><div class="wrap">
- <h2>Fixtures and results</h2>
- <div class="tabs plat" role="tablist" aria-label="Platform">
-  <button role="tab" aria-selected="true" data-p="pEf">eFCOB</button><button role="tab" aria-selected="false" data-p="pCb">COBEG</button><button role="tab" aria-selected="false" data-p="pTt">TTSBD</button>
- </div>
- <div id="pEf">
- <p style="color:#d3d6db;margin:0 0 16px">Official club record from eFCOB, the eFootball Council of Bangladesh. Recent form: <span class="form" aria-label="Last 5 results: win, draw, win, win, loss"><i class="fW">W</i><i class="fD">D</i><i class="fW">W</i><i class="fW">W</i><i class="fL">L</i></span></p>
- <div class="slides msl" id="mSl" tabindex="0" aria-label="Matches slideshow"></div>
- <div class="snav"><button class="ar" id="mPrev" aria-label="Previous">&#8249;</button><button class="ar" id="mNext" aria-label="Next">&#8250;</button><div class="dots" id="mDots"></div></div>
- <div class="tabs" role="tablist" data-group="m" style="margin-top:28px">
-  <button role="tab" aria-selected="true" data-k="up">Upcoming fixtures</button><button role="tab" aria-selected="false" data-k="res">Recent results</button>
- </div>
- <div class="mlist" id="mList"></div>
- <button class="btn" type="button" id="mMore" aria-expanded="false"></button>
- <p style="font-size:13px;color:#8f949c;margin-top:14px">Source: <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8" style="color:#d3d6db">WCG eFootball Club on efcob.com</a>, checked 17 December 2026. Kick-off times are Bangladesh time (GMT+6). Academy team WCG Titans (WCGA) is #218 with 3 wins from 3.</p>
- </div>
- <div id="pCb" hidden>
-  <p style="color:#d3d6db;margin:0 0 16px">Club record from COBEG (cobegbd.com). WCG plays there as an Apex-tier club from Dhaka, founded 1 December 2021, under the motto "Join the revolution".</p>
-  <div class="slides msl" id="cSl2" tabindex="0" aria-label="COBEG matches slideshow"></div>
-  <div class="snav"><button class="ar" id="c2Prev" aria-label="Previous">&#8249;</button><button class="ar" id="c2Next" aria-label="Next">&#8250;</button><div class="dots" id="c2Dots"></div></div>
-  <h3 style="font-size:22px;margin:24px 0 8px;color:#fff">December match days</h3>
-  <div class="mdays" id="cbDays"></div>
-  <h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3>
-  <div class="mlist" id="cbList"></div>
-  <button class="btn" type="button" id="cbMore" style="margin-top:12px;color:#fff"></button>
-  <p style="font-size:13px;color:#8f949c;margin-top:14px">Source: <a href="https://cobegbd.com/club/1163" style="color:#d3d6db">Wcg Efootball Club on cobegbd.com</a>, checked 16 December 2026. COBEG shows results newest first but not every date; WCG Main, B, D and Academy teams are all included.</p>
- </div>
- <div id="pTt" hidden>
-  <p style="color:#d3d6db;margin:0 0 16px">WCG's match record on TTSBD across all three teams.</p>
-  <div class="mlist">
-   <div class="mrow w"><div class="a"><b>All teams</b></div><div class="m">37-3-17</div><div><b>57 played</b></div><small>Won 37 · drew 3 · lost 17 · goal difference +288</small></div>
-   <div class="mrow w"><div class="a"><b>WCG Main</b></div><div class="m">26-2-8</div><div><b>36 played</b></div><small>Won 26 · drew 2 · lost 8 · captain Al Vèè</small></div>
-   <div class="mrow w"><div class="a"><b>WCG Academy</b></div><div class="m">11-1-9</div><div><b>21 played</b></div><small>Won 11 · drew 1 · lost 9 · captain Nazmul Nayem</small></div>
-   <div class="mrow d"><div class="a"><b>WCG Youth</b></div><div class="m">0-0-0</div><div><b>0 played</b></div><small>No matches yet</small></div>
-  </div>
-  <p style="font-size:13px;color:#8f949c;margin-top:14px">Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901" style="color:#d3d6db">WCG on ttsbd.xyz</a>. Updated 17 December 2026.</p>
- </div>
-</div></section>
+
 <style>
 #h2h{background:var(--card);padding:30px 0}
 .h2hd{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -470,11 +683,7 @@ async function loadPublic(){
 #hMore{margin-top:10px}
 @media(max-width:700px){#h2h{padding:20px 0}.h2hd p{font-size:12px}.h2l{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.h2r{padding:7px 8px;gap:2px 6px;grid-template-columns:minmax(0,1fr)}.h2r b{font-size:12px}.h2r .rec{font-size:15px}.h2r small{font-size:10px}#hMore{padding:6px 14px!important;font-size:13px!important;min-height:34px!important}}
 </style>
-<section id="h2h" aria-labelledby="h2T"><div class="wrap">
- <div class="h2hd"><div><h2 id="h2T">Head to head</h2><p>WCG's record against every club we've played recently on eFCOB and COBEG.</p></div><input id="hQ" type="search" placeholder="Search a club" aria-label="Search a club"></div>
- <div class="h2l" id="h2List"></div>
- <button class="btn" type="button" id="hMore" aria-expanded="false"></button>
-</div></section>
+
 <script>
 addEventListener('DOMContentLoaded',()=>{
  const src=[...(window.RS_ALL||[]).map(r=>[...r,'eFCOB']),...(window.CB_ALL||[]).map(r=>[...r,'COBEG'])];
@@ -524,91 +733,8 @@ addEventListener('DOMContentLoaded',()=>{
 .lead em{font:normal 800 32px/1 "Barlow Condensed",sans-serif;color:#ffcf3d}
 @media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="ttsbd" aria-labelledby="ttT"><div class="wrap">
-<style>
-#ttsbd{padding:26px 0;background:#0b1020;color:#e8ecf3}
-#ttsbd h2{margin:0;font-size:24px;color:#fff}
-.tthd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.tthd p{margin:2px 0 0;font-size:12px;color:#9aa4b5}
-.ttov{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:linear-gradient(120deg,#2a2208,#111827 60%);border:1px solid #6b5a12;border-radius:14px;padding:12px 14px;margin-bottom:8px}
-.ttrk{width:64px;height:64px;border-radius:14px;background:#0b1020;border:1px solid #6b5a12;display:grid;place-items:center;text-align:center;line-height:1}
-.ttrk b{font:800 28px "Barlow Condensed",sans-serif;color:#ffcf3d}.ttrk small{display:block;font-size:9px;letter-spacing:.12em;color:#9aa4b5;margin-top:2px}
-.ttov h3{margin:0 0 4px;font-size:17px;color:#fff}
-.ttnums{display:flex;flex-wrap:wrap;gap:4px}
-.ttnums span{background:#0b1020;border:1px solid #243049;border-radius:8px;padding:3px 7px;font-size:11px;color:#9aa4b5}
-.ttnums b{color:#fff;font-size:13px;margin-right:3px}.ttnums .w b{color:#4ade80}.ttnums .l b{color:#f87171}.ttnums .p b{color:#ffcf3d}
-.ttteams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ttt{background:#111827;border:1px solid #243049;border-radius:12px;padding:9px 8px;text-align:center}
-.ttt .n{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9aa4b5}
-.ttt .r{font:800 24px/1.1 "Barlow Condensed",sans-serif;color:#ffcf3d}
-.ttt .s{font-size:11px;color:#cbd3df}.ttt .s em{font-style:normal;color:#4ade80}
-.ttt .c{font-size:10px;color:#9aa4b5;margin-top:2px}
-.ttsrc{font-size:11px;color:#8f949c;margin:8px 0 0}.ttsrc a{color:#cbd3df}
-#ttsbd .club div{background:#111827;border:1px solid #243049}
-#ttsbd .rkt button{background:#111827;color:#fff;border-color:#243049;min-height:32px;padding:6px 14px;font-size:13px}#ttsbd .rkt button[aria-selected=true]{background:#fff;color:#0b1020}
-@media(max-width:700px){#rkEf div:nth-child(n+5){display:none}}
-@media(max-width:700px){#ttsbd{padding:18px 0}#ttsbd h2{font-size:19px}.ttrk{width:54px;height:54px}.ttrk b{font-size:24px}.ttov{padding:10px}.ttov h3{font-size:15px}.ttt{padding:7px 4px}.ttt .r{font-size:20px}}
-</style>
-<div class="tthd"><div><h2 id="ttT">Club rankings</h2><p>Where WCG stands on eFCOB, COBEG and TTSBD.</p></div></div>
-<div class="tabs rkt" role="tablist" aria-label="Ranking platform"><button role="tab" aria-selected="true" data-r="rkPEf">eFCOB</button><button role="tab" aria-selected="false" data-r="rkPCb">COBEG</button><button role="tab" aria-selected="false" data-r="rkPTt">TTSBD</button></div>
-<div id="rkPEf">
-<div class="club" id="rkEf">
-  <div class="hi"><b>#11</b><span>Overall eFCOB club ranking, of 336 clubs</span></div>
-  <div><b>1,440</b><span>Matches played</span></div>
-  <div><b>766</b><span>Wins · 247 draws</span></div>
-  <div><b>2,104.65</b><span>Ranking points</span></div>
-  <div><b>31</b><span>Registered players · 1 foreign</span></div>
-  <div><b>5.1B</b><span>Market value · 4-star rating</span></div>
-  <div><b>Mahbubur Rahmn</b><span>Manager</span></div>
-  <div><b>Nazmul Nayem</b><span>Captain · Vice-captain Al Vèè</span></div>
- </div>
-<p class="ttsrc">From <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a> club page. Updated 17 December 2026.</p>
-</div>
-<div id="rkPCb" hidden>
-<div class="club" id="cbTop"></div>
-<p class="ttsrc">From <a href="https://cobegbd.com/club/1163">COBEG</a> club page.</p>
-</div>
-<div id="rkPTt" hidden>
-<p class="ttsrc" style="margin:0 0 8px">All-time club ranking · ranked in 3 divisions · 54 players</p>
-<div class="ttov"><div class="ttrk"><div><b>#5</b><small>OVERALL</small></div></div>
-<div><h3>Combined, all teams · Prime</h3><div class="ttnums"><span class="p"><b>1058</b>pts</span><span><b>57</b>played</span><span class="w"><b>37</b>W</span><span><b>3</b>D</span><span class="l"><b>17</b>L</span><span><b>64.9%</b>win</span><span><b>+288</b>GD</span></div></div></div>
-<div class="ttteams">
-<div class="ttt"><div class="n">Main</div><div class="r">#9</div><div class="s">26W 2D 8L · <em>72.2%</em></div><div class="c">743 pts · Capt. Al Vèè</div></div>
-<div class="ttt"><div class="n">Academy</div><div class="r">#10</div><div class="s">11W 1D 9L · <em>52.4%</em></div><div class="c">315 pts · Capt. Nazmul Nayem</div></div>
-<div class="ttt"><div class="n">Youth</div><div class="r">#117</div><div class="s">No matches yet</div><div class="c">Foundation</div></div>
-</div>
-<p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 17 December 2026.</p>
-</div>
-</div></section>
-<section id="progress"><div class="wrap">
- <h2>Players' achievements</h2>
- <p style="color:#d3d6db;max-width:40em;margin:0">Milestones, all-time stats and who's leading this season.</p>
- <div class="slides ach" id="aSl" tabindex="0" aria-label="Player achievements slideshow" style="margin-top:24px"></div>
- <div class="snav"><button class="ar" id="aPrev" aria-label="Previous">&#8249;</button><button class="ar" id="aNext" aria-label="Next">&#8250;</button><div class="dots" id="aDots"></div></div>
- <p style="font-size:13px;color:#8f949c;margin:8px 0 0">All-time stats cards from COBEG (cobegbd.com).</p>
- <div class="pgrid">
-  <div>
-   <h3 style="font-size:24px;color:#a8adb5;margin:24px 0 16px">Milestones</h3>
-   <div class="mile">
-    <div class="mi">
-     <time>15 December 2026</time>
-     <h3><b>200 wins</b> for the club</h3>
-     <p>Congratulations to Al Vèè and Md Yousuf Howlader on reaching the 200-win milestone with WCG. Here's to much more for the club, with the same dedication.</p>
-     <div class="who"><div><img src="p/13.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%">Al Vèè</div><div><img src="p/29.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%">Md Yousuf Howlader</div></div>
-     <div class="road"><div class="t"><span>Road to 250 wins</span><span>200 / 250</span></div><div class="bar"><i style="width:80%"></i></div></div>
-     <p style="font-size:13px;color:#8f949c;margin-top:10px">Shared in the WCG Facebook group by Nazmul Nayem.</p>
-    </div>
-    <div class="mi"><time>21 November 2026</time><h3>Md. Raju passes <b>300 wins</b></h3><p>583 matches, 303 wins and 1,231 goals. All-time rank #151 on COBEG.</p></div>
-    <div class="mi"><time>5 October 2026</time><h3>Nizamul Islam Ramim reaches <b>100 wins</b></h3><p>184 matches, 100 wins and 362 goals. All-time rank #1157.</p></div>
-    <div class="mi"><time>19 August 2026</time><h3>Nazmul Nayem reaches <b>150 wins</b></h3><p>300 matches, 150 wins and 709 goals. All-time rank #516.</p></div>
-   </div>
-  </div>
-  <div>
-   <h3 style="font-size:24px;color:#a8adb5;margin:24px 0 16px">November–December leaders</h3>
-   <div class="lead" id="lead"></div>
-  </div>
- </div>
-</div></section>
+
+
 
 <style>
 #rankings{background:var(--card)}
@@ -715,12 +841,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #rcard p,.rcard p{font-size:12px!important}.rcard{padding:12px!important}
 }
 </style>
-<section id="motm" aria-labelledby="motmT"><div class="wrap">
- <div class="mohd"><h2 id="motmT">Man of the Match</h2><div class="mosum" id="moSum"></div></div>
- <div class="mosl" id="moSl" tabindex="0" aria-label="Man of the Match slideshow" aria-roledescription="carousel"></div>
- <div class="monav"><div class="dots" id="moDots"></div></div>
- <p class="mosrc">From official match cards on <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a>. <span id="moUpd">Updated 17 December 2026.</span></p>
-</div></section>
+
 <script>
 {
 /* MOTM-DATA: newest first. Checked every eFCOB WCG match from 22 Aug 2026 up to 2026-12-17 (last match checked: efcob:u460r0oolktug7vueex1gnpu, 17 Dec 2026, walkover win, no MOTM). */
@@ -801,18 +922,7 @@ go(0);restart();
 .lead small{font-size:9.5px!important;line-height:1.2}
 }
 </style>
-<section id="rankings"><div class="wrap">
- <div class="sqhead">
-  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
-  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="rQ" type="search" placeholder="Type a name"></label>
- </div>
- <div class="tabs" role="tablist" data-group="r">
-  <button role="tab" aria-selected="true" data-k="pts">Rank points</button><button role="tab" aria-selected="false" data-k="win">Win %</button><button role="tab" aria-selected="false" data-k="gd">Goal difference</button><button role="tab" aria-selected="false" data-k="gf">Goals scored</button>
- </div>
- <div class="rgrid" id="rList"></div>
- <button class="btn" type="button" id="rMore" style="margin-top:14px"></button>
- <p class="note" style="margin-top:12px;font-size:13px;color:var(--soft)">P played · W won · D drawn · L lost · GD goal difference. Sorting by win % counts players with 20+ matches.</p>
-</div></section>
+
 
 <style>
 #captains{background:var(--card)}
@@ -825,12 +935,7 @@ go(0);restart();
 .comms span{background:#30343a;border:1px solid #4a1014;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;color:#fff}
 @media(max-width:720px){.cap .slide{grid-template-columns:minmax(0,1fr)}.cap .slide .ph{max-height:420px;object-position:top}}
 </style>
-<section id="captains"><div class="wrap">
- <h2>Captains</h2>
- <p style="color:var(--soft);margin:0 0 20px;max-width:40em">The WCG players who lead our teams in each community.</p>
- <div class="slides cap" id="cSl" tabindex="0" aria-label="Captains slideshow"></div>
- <div class="snav"><button class="ar" id="cPrev" aria-label="Previous">&#8249;</button><button class="ar" id="cNext" aria-label="Next">&#8250;</button><div class="dots" id="cDots"></div></div>
-</div></section>
+
 
 <style>
 #videos{background:var(--card)}
@@ -849,25 +954,7 @@ go(0);restart();
 #vForm[hidden],#vAsk[hidden]{display:none}
 @media(max-width:600px){#vForm{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="videos"><div class="wrap">
- <h2>Gameplay videos from WCG players</h2>
- <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips posted by club players, newest first.</p>
- <div class="vgrid" id="vList"><p class="vempty" id="vEmpty">Loading videos…</p></div>
- <button class="btn fill" type="button" id="vToggle" hidden aria-expanded="false" aria-controls="vForm" style="margin-top:12px">+ Post your gameplay</button>
- <form id="vForm" novalidate hidden>
-  <h3 class="full" style="font-size:24px;margin:0">Post your gameplay</h3>
-  <label>Your name<input id="vName" autocomplete="name" maxlength="60"><span class="verr" data-for="vName"></span></label>
-  <label>Game<select id="vGame"><option>eFootball Mobile</option><option>eFootball Console</option><option>eFootball PC</option></select></label>
-  <label>Community name<input id="vComm" placeholder="COBEG" maxlength="60"><span class="verr" data-for="vComm"></span></label>
-  <label>Tournament name<input id="vTour" placeholder="CR7 Legacy Cup" maxlength="80"><span class="verr" data-for="vTour"></span></label>
-  <label class="full">Opponent's name<input id="vOpp" placeholder="Black Knight FC" maxlength="80"><span class="verr" data-for="vOpp"></span></label>
-  <label class="full">Upload a file<input id="vFile" type="file" accept="video/mp4,video/webm,video/quicktime"><span style="font-weight:400;font-size:13px;color:var(--soft)">MP4 or WebM, up to 32 MB.</span><span class="verr" data-for="vFile"></span></label>
-  <div class="full"><button class="btn fill" type="submit" id="vSend">Post my video</button> <span id="vMsg" role="status"></span></div>
- </form>
- <div id="vAsk" class="vempty" style="margin-top:24px;text-align:left" hidden>
-  <b style="color:var(--ink)">Want your match here?</b> Posting is open to club admins. Send your clip to an admin in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a> with your name, game, community, tournament and opponent, and it will appear here.
- </div>
-</div></section>
+
 
 <style>
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
@@ -877,11 +964,7 @@ go(0);restart();
 .star p{margin:0;color:#e6d0d0}
 .star .award{display:inline-block;margin-bottom:10px;background:var(--red);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
 </style>
-<section id="stars"><div class="wrap">
- <h2>Stars of November–December</h2>
- <p style="color:var(--soft);margin:0 0 20px">Picked from the club performance sheet.</p>
- <div class="grid3" id="sList"></div>
-</div></section>
+
 
 
 
@@ -897,11 +980,7 @@ go(0);restart();
 .dots{display:flex;gap:6px;margin-left:6px}.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}.dots button[aria-current=true]{background:var(--red);width:28px;border-radius:6px}
 @media(max-width:720px){.slide{grid-template-columns:minmax(0,1fr);gap:14px}}
 </style>
-<section id="news"><div class="wrap">
- <h2>Club news</h2>
- <div class="slides" id="slides" tabindex="0" aria-label="Club news slideshow"></div>
- <div class="snav"><button class="ar" id="sPrev" aria-label="Previous">&#8249;</button><button class="ar" id="sNext" aria-label="Next">&#8250;</button><div class="dots" id="dots"></div></div>
-</div></section>
+
 
 <style>
 #about{background:#fff;color:#1b1d21;border-top:6px solid #d71920}
@@ -913,27 +992,7 @@ go(0);restart();
 .vals b{font:800 22px "Barlow Condensed",sans-serif;display:block;color:#1b1d21;margin-bottom:4px}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="about"><div class="wrap about">
- <div>
-  <img src="wlogo.png" alt="WCG eFootball Club W logo" width="160" height="170" style="width:140px;height:auto;display:block;margin-bottom:16px">
-  <h2>About WCG eFootball Club</h2>
-  <p>WCG eFootball Club is an eFootball club from Dhaka, Bangladesh, founded in 2022. It plays in national online competitions and is a proud part of Bangladesh's eFootball community.</p>
-  <p>The club enters teams in leagues and cups run by eFCOB and COBEG. On eFCOB it is ranked #11 of 336 clubs, with 766 wins from 1,440 matches. On COBEG it plays in the Apex tier, with a Main team, B and D teams, an Academy, and the WCG Titans youth side.</p>
-  <p>Whether it's matchday or a night in the community, WCG stands for three things: excellence, passion and unity.</p>
- </div>
- <div class="vals">
-  <div><b>Club leadership</b><ul class="lead-list">
-   <li><span>Founder</span>Romel Is Romeo</li>
-   <li><span>Manager</span>Mahbubur Rahman</li>
-   <li><span>Founding members</span>Bandhan Das, Rifat Ul Islam, Tanvir Ahmed, Mohammad Omor</li>
-   <li><span>Captains</span>Al Vèè (COBEG and PESBD) · Nazmul Nayem (eFCOB and GKEC) · Antu (TTSBD) · Muhammad Sabid (EFOB)</li>
-   <li><span>Academy captain</span>Nizamul Islam Ramim (COBEG, PESBD and TTSBD)</li>
-  </ul></div>
-  <div><b>Our community</b>69 members in the WCG eFOOTBALL CLUB Facebook group, a public group open to everyone since 10 September 2024.</div>
-  <div><b>Where we play</b>eFootball on mobile and console, in eFCOB and COBEG tournaments across Bangladesh.</div>
-  <div><b>What we stand for</b>Excellence, passion and unity, on matchday and in the community.</div>
- </div>
-</div></section>
+
 
 <style>
 #join form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
@@ -944,50 +1003,9 @@ go(0);restart();
 #out pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0 0 14px}
 @media(max-width:600px){#join form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="join"><div class="wrap">
- <h2>Joining WCG in two steps</h2>
- <p style="max-width:40em">Step 1: request to join the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/"><b>WCG Facebook group</b></a>. Step 2: fill this in and send the message it creates to a WCG admin.</p>
- <button class="btn fill" type="button" id="jToggle" aria-expanded="false" aria-controls="jf">Join WCG →</button>
- <form id="jf" hidden>
-  <label>Name<input id="jName" required autocomplete="name"></label>
-  <label>eFootball username<input id="jUser" required></label>
-  <label>Platform<select id="jPlat"><option>Mobile</option><option>Console (PlayStation)</option><option>Console (Xbox)</option><option>PC</option></select></label>
-  <label>Team strength<input id="jStr" inputmode="numeric" placeholder="e.g. 3150"></label>
-  <label class="full">Why do you want to join?<textarea id="jWhy" rows="3"></textarea></label>
-  <div class="full"><button class="btn fill" type="submit">Create my join message</button></div>
- </form>
- <div id="out"><pre id="outTxt"></pre><button class="btn" type="button" id="copy">Copy message</button> <span id="copied" style="margin-left:8px;color:var(--soft)"></span></div>
-</div></section>
 
-<section id="register"><div class="wrap">
- <div class="rcard">
-  <div><h2>Register your club</h2>
-  <p>Captains: sign your club up with WCG. Add your club name and up to 20 players with their game ID and device.</p></div>
-  <button class="btn fill" type="button" id="rOpen">Register your club →</button>
- </div>
- <div id="rPage" class="rpage" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
- <div class="rbar"><button type="button" id="rClose" aria-label="Back">←</button><b id="rTitle">Club registration</b></div>
- <div class="rbody">
- <p class="rnote">Fill in your club details, tap <b>Create registration</b>, then send it to a WCG admin or post it in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/"><b>WCG Facebook group</b></a>. Nothing you type is saved on this site or shown to anyone else.</p>
- <form id="rf">
-  <div class="rtop">
-   <label>Club name<input id="rClub" required maxlength="60"></label>
-   <label>Captain name<input id="rCap" required maxlength="60" autocomplete="name"></label>
-   <label>Contact (WhatsApp or FB)<input id="rCon" maxlength="80"></label>
-   <label>Community<select id="rCom"><option>eFCOB</option><option>COBEG</option><option>PESBD</option><option>TTSBD</option><option>GKEC</option><option>EFOB</option><option>Other</option></select></label>
-  </div>
-  <div class="rhead"><b>Players</b><span id="rCount">0 / 20</span></div>
-  <div class="rcols" aria-hidden="true"><span>#</span><span>Player name</span><span>Game ID</span><span>Device</span><span></span></div>
-  <div id="rRows"></div>
-  <button class="btn" type="button" id="rAdd">+ Add player</button>
-  <p class="verr" id="rErr" role="alert"></p>
-  <div><button class="btn fill" type="submit">Create registration</button></div>
- </form>
- <div id="rOut" hidden><pre id="rTxt"></pre>
-  <div class="rbtns"><button class="btn fill" type="button" id="rCopy">Copy</button><button class="btn" type="button" id="rShare">Share</button><span id="rMsg" style="color:var(--soft);font-size:14px"></span></div>
- </div>
-</div></div>
-</div></section>
+
+
 <style>
 #register{background:var(--bg)}
 .rcard{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#1b1d21;color:#fff;border-radius:18px;padding:22px 24px;border-left:6px solid #d71920}
