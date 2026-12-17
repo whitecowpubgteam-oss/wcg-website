@@ -56,6 +56,7 @@ input:focus,select:focus,textarea:focus{border-color:#d71920;box-shadow:0 0 0 3p
 .m-enter #top .pitch{animation:settle 900ms var(--ease-enter) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes settle{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.phup{display:grid;gap:6px;margin:4px 0 12px}.phup .phl{font-weight:600;font-size:14px}.phup .row{margin:0}#pAv{display:contents}
 </style>
 </head>
 <body>
@@ -650,7 +651,8 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
-const av=(p)=>p.photo&&/^https:\/\//.test(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
+const okPh=x=>typeof x==='string'&&(/^https:\/\//.test(x)||/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x));
+const av=(p)=>p.photo&&okPh(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
 /* EmailJS: fill these three in to turn on automatic approval emails */
 const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o'};
@@ -696,6 +698,14 @@ function renderLogin(){
  $('eUp').onclick=async()=>{msg('');if(!$('eF').reportValidity())return;try{const c=await F.createUserWithEmailAndPassword(A,$('eM').value.trim(),$('eP').value);try{await F.sendEmailVerification(c.user)}catch(_){}}catch(x){msg(errText(x),'err')}};
  $('eRs').onclick=async()=>{const m=$('eM').value.trim();if(!m){msg('Type your email above first, then tap "Forgot password?".','err');return}try{await F.sendPasswordResetEmail(A,m);msg('Password reset email sent. Check your inbox (and spam).','ok')}catch(x){msg(errText(x),'err')}};
 }
+function shrinkPhoto(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(u);const S=200,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+  const W=im.naturalWidth,H=im.naturalHeight,m=Math.min(W,H);if(!m){rej();return}
+  g.fillStyle='#fff';g.fillRect(0,0,S,S);g.imageSmoothingQuality='high';
+  g.drawImage(im,(W-m)/2,H>W?Math.max(0,(H-m)/2-m*0.15):(H-m)/2,m,m,0,0,S,S);
+  let q=0.82,d=c.toDataURL('image/jpeg',q);while(d.length>30000&&q>0.4){q-=0.1;d=c.toDataURL('image/jpeg',q)}
+  d.length>40000?rej():res(d)};
+ im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 function renderProfile(){
  $('acT').textContent='My profile';
  const p=mine||{name:user.displayName||'',efId:'',platform:'Mobile',device:'',fb:'',bio:'',photo:user.photoURL||''};
@@ -703,7 +713,8 @@ function renderProfile(){
  const badge=st?`<span class="stbadge st-${esc(st)}">${{pending:'WAITING FOR APPROVAL',approved:'APPROVED',rejected:'NOT APPROVED'}[st]||esc(st)}</span>`:'';
  const note=!mine?'Fill in your profile and tap <b>Save</b>. A WCG admin will check it before it appears on the website.':st==='pending'?'Your profile is waiting for a WCG admin to approve it.':st==='approved'?'Your profile is live in <b>Registered players</b>. Changes you save show straight away.':'Your profile was not approved. Contact a WCG admin in the Facebook group.';
  const plats=['Mobile','PlayStation','Xbox','PC'];
- body.innerHTML=`<div class="mbdet">${av(p)}<div><b style="font-size:17px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')}</small><br>${badge}</div></div>
+ let phNew=p.photo||'';
+ body.innerHTML=`<div class="mbdet"><span id="pAv">${av(p)}</span><div><b style="font-size:17px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')}</small><br>${badge}</div></div>
  <p class="acmsg">${note}</p>
  <form id="pF">
  <label>Name (as in the club)<input id="pN" required maxlength="60" value="${esc(p.name)}"></label>
@@ -712,7 +723,7 @@ function renderProfile(){
  <label>Device<input id="pD" maxlength="60" value="${esc(p.device)}" placeholder="e.g. iPhone 13, iQOO Neo 9"></label>
  <label>Facebook profile link (optional)<input id="pFb" maxlength="200" value="${esc(p.fb)}" placeholder="https://facebook.com/…"></label>
  <label>About you (optional)<textarea id="pB" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
- <label>Photo link (optional)<input id="pPh" maxlength="500" value="${esc(p.photo)}" placeholder="https://…"><small style="font-weight:400;color:var(--soft)">Your Google photo is used if you signed in with Google.</small></label>
+ <div class="phup"><span class="phl">Your photo (optional)</span><div class="row"><button class="btn sm" type="button" id="pPhB">📷 Upload photo</button><button class="btn sm" type="button" id="pPhX"${p.photo?'':' hidden'}>Remove photo</button></div><input id="pPhF" type="file" accept="image/*" hidden><small style="color:var(--soft)">Pick a clear photo of your face. It's cropped to a square and made small.</small></div>
  <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN&&user.emailVerified?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
  ${user.email===ADMIN&&!user.emailVerified?'<p class="acmsg err">Admin: confirm your email first. We sent a link to '+esc(user.email)+' (check spam). Open it, then tap the button below.</p><div class="row"><button class="btn fill" type="button" id="vChk">I\'ve confirmed my email</button><button class="btn" type="button" id="vRe">Send link again</button></div>':''}
  </form>
@@ -722,10 +733,15 @@ function renderProfile(){
  if($('toAdm'))$('toAdm').onclick=()=>{view='admin';render()};
  if($('vChk'))$('vChk').onclick=async()=>{try{await user.reload();user=A.currentUser;await user.getIdToken(true);if(user.emailVerified)render();else msg('Not confirmed yet. Open the link in the email first.','err')}catch(x){msg(errText(x),'err')}};
  if($('vRe'))$('vRe').onclick=async()=>{try{await F.sendEmailVerification(user);msg('Link sent to '+user.email+'. Check your inbox and spam.','ok')}catch(x){msg(errText(x),'err')}};
+ const showPh=()=>{$('pAv').innerHTML=av({name:$('pN').value||p.name,photo:phNew});$('pPhX').hidden=!phNew};
+ $('pPhB').onclick=()=>$('pPhF').click();
+ $('pPhX').onclick=()=>{phNew='';showPh();msg('Photo removed. Tap Save to keep the change.','ok')};
+ $('pPhF').onchange=async()=>{const f=$('pPhF').files[0];$('pPhF').value='';if(!f)return;msg('Preparing photo…');
+  try{phNew=await shrinkPhoto(f);showPh();msg('Photo ready. Tap Save to keep it.','ok')}catch(_){msg('That picture could not be opened. Try a JPG or PNG photo.','err')}};
  $('pF').onsubmit=async e=>{e.preventDefault();msg('Saving…');
-  const fb=$('pFb').value.trim(),ph=$('pPh').value.trim();
+  const fb=$('pFb').value.trim(),ph=phNew;
   if(fb&&!/^https:\/\//.test(fb)){msg('Facebook link must start with https://','err');return}
-  if(ph&&!/^https:\/\//.test(ph)){msg('Photo link must start with https://','err');return}
+  if(ph&&!okPh(ph)){msg('Please upload the photo again.','err');return}
   const d={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
   try{const ref=F.doc(DB,'players',user.uid);
    if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}saveContact();
