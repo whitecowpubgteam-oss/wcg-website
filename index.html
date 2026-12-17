@@ -72,7 +72,7 @@ nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size
  <a class="btn" href="#join">Join WCG</a>
 </div></div>
 <header><div class="wrap">
- <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">Club rankings</a><a href="#progress">Achievements</a><a href="#motm">MOTM</a><a href="#pcards">Player cards</a><a href="#squad">Squad</a><a href="#rankings">Rankings</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#about">About</a><a href="#members">Sign up</a><a href="#register">Register club</a></nav>
+ <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#h2h">Head to head</a><a href="#ttsbd">Club rankings</a><a href="#progress">Achievements</a><a href="#rankings">Rankings</a><a href="#motm">MOTM</a><a href="#pcards">Player cards</a><a href="#squad">Squad</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#about">About</a><a href="#members">Sign up</a><a href="#register">Register club</a></nav>
 </div></header>
 <div class="strip" aria-label="Match centre"><div class="wrap" id="strip"></div></div>
 
@@ -200,7 +200,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 .ttt .s{font-size:11px;color:#cbd3df}.ttt .s em{font-style:normal;color:#4ade80}
 .ttt .c{font-size:10px;color:#9aa4b5;margin-top:2px}
 .ttsrc{font-size:11px;color:#8f949c;margin:8px 0 0}.ttsrc a{color:#cbd3df}
-#progress,#motm,#pcards{border-top:1px solid #2e333b}
+#progress,#rankings,#motm,#pcards{border-top:1px solid #2e333b}
 #ttsbd .club div{background:#111827;border:1px solid #243049}
 #ttsbd .rkt button{background:#111827;color:#fff;border-color:#243049;min-height:32px;padding:6px 14px;font-size:13px}#ttsbd .rkt button[aria-selected=true]{background:#fff;color:#0b1020}
 @media(max-width:700px){#rkEf div:nth-child(n+5){display:none}}
@@ -266,6 +266,18 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   </div>
  </div>
 </div></section>
+<section id="rankings"><div class="wrap">
+ <div class="sqhead">
+  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
+  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="rQ" type="search" placeholder="Type a name"></label>
+ </div>
+ <div class="tabs" role="tablist" data-group="r">
+  <button role="tab" aria-selected="true" data-k="pts">Rank points</button><button role="tab" aria-selected="false" data-k="win">Win %</button><button role="tab" aria-selected="false" data-k="gd">Goal difference</button><button role="tab" aria-selected="false" data-k="gf">Goals scored</button>
+ </div>
+ <div class="rgrid" id="rList"></div>
+ <button class="btn" type="button" id="rMore" style="margin-top:14px"></button>
+ <p class="note" style="margin-top:12px;font-size:13px;color:var(--soft)">P played · W won · D drawn · L lost · GD goal difference. Sorting by win % counts players with 20+ matches.</p>
+</div></section>
 <section id="motm" aria-labelledby="motmT"><div class="wrap">
  <div class="mohd"><h2 id="motmT">Man of the Match</h2><div class="mosum" id="moSum"></div></div>
  <div class="mosl" id="moSl" tabindex="0" aria-label="Man of the Match slideshow" aria-roledescription="carousel"></div>
@@ -284,18 +296,6 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
  <p class="sqhint">Tap a player to see his card.</p><div class="sqgrid" id="sqList"></div>
  <p id="sqNone" style="display:none;color:var(--soft)">No player with that name.</p>
  <button class="btn" type="button" id="sqMore" aria-expanded="false"></button>
-</div></section>
-<section id="rankings"><div class="wrap">
- <div class="sqhead">
-  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
-  <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="rQ" type="search" placeholder="Type a name"></label>
- </div>
- <div class="tabs" role="tablist" data-group="r">
-  <button role="tab" aria-selected="true" data-k="pts">Rank points</button><button role="tab" aria-selected="false" data-k="win">Win %</button><button role="tab" aria-selected="false" data-k="gd">Goal difference</button><button role="tab" aria-selected="false" data-k="gf">Goals scored</button>
- </div>
- <div class="rgrid" id="rList"></div>
- <button class="btn" type="button" id="rMore" style="margin-top:14px"></button>
- <p class="note" style="margin-top:12px;font-size:13px;color:var(--soft)">P played · W won · D drawn · L lost · GD goal difference. Sorting by win % counts players with 20+ matches.</p>
 </div></section>
 <section id="captains"><div class="wrap">
  <h2>Captains</h2>
@@ -402,6 +402,23 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
  </div>
 </div></div>
 </div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <style>
 #anniversary{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27160%27%20viewBox%3D%270%200%20240%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.07%29%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M0%2040h60l20-20h70%27/%3E%3Cpath%20d%3D%27M0%20120h40l25-25h90l20%2020h65%27/%3E%3Cpath%20d%3D%27M150%2020v30h50%27/%3E%3Cpath%20d%3D%27M100%2095v-30h40%27/%3E%3C/g%3E%3Cg%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2720%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2750%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%2765%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27115%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E"),#1b1d21;color:#fff}
