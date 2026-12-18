@@ -119,6 +119,14 @@ nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size
 .strip a:first-child{border-left:0}.strip small{display:block;font-size:12px;color:#a8adb5;font-weight:600;letter-spacing:.02em}
 .strip b{font:700 17px/1.3 Inter,sans-serif}.strip .sc{color:#ffcf3d}
 @media(max-width:760px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip a{border-left:0;border-top:1px solid #30343a}.strip a:first-child{border-top:0}}
+.strip .wrap{display:flex!important;align-items:stretch;gap:0;padding:0}
+.strip .lv{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 12px;font:800 11px Inter,sans-serif;letter-spacing:.08em;color:#fff;background:#e11d2a}
+.strip .lv i{width:7px;height:7px;border-radius:50%;background:#fff;animation:lvp 1.2s infinite}
+@keyframes lvp{0%,100%{opacity:1}50%{opacity:.25}}
+.strip .stk{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}.strip .stk::-webkit-scrollbar{display:none}
+.strip .stk a{flex:0 0 33.333%;scroll-snap-align:start;border-left:1px solid #30343a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .stk a b{display:block;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.strip .stk a{flex-basis:100%;border-left:0;padding:8px 14px}.strip .stk a b{font-size:15px}.strip .stk .dt{font-size:11.5px}.strip .lv{padding:0 9px;font-size:10px}}
 </style>
 <div class="mast"><div class="wrap">
  <div class="msoc"><a href="https://www.facebook.com/share/g/1FwJCzRDLu/">Facebook</a><a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a><a href="https://cobegbd.com/club/1163">COBEG</a></div>
@@ -2064,8 +2072,23 @@ cbList();$('cbMore').addEventListener('click',()=>{cbAll=!cbAll;cbList()});
 document.querySelector('.rkt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.rkt button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.r).hidden=x!==b})});
 document.querySelector('.plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.plat button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b})});
 
-{const nx=UP.find(u=>u[2]&&new Date(u[2]).getTime()+2*3600e3>Date.now()),r=RS[0],c=CB[0];
-$('strip').innerHTML=(nx?`<a href="#matches"><small>Next match · eFCOB</small><b>${esc(nx[3])} vs ${esc(nx[4])}</b> <span class="dt">${esc(fmtK(nx[2]))}</span></a>`:'')+`<a href="#matches"><small>Last result · eFCOB</small><b>${esc(r[2])} <span class="sc">${scs(r)}</span> ${esc(r[5])}</b></a><a href="#matches"><small>Last result · COBEG</small><b>${esc(c[2])} <span class="sc">${c[3]}–${c[4]}</span> ${esc(c[5])}</b></a>`;}
+{const nx=UP.find(u=>u[2]&&new Date(u[2]).getTime()+2*3600e3>Date.now()),r=RS[0],c=CB[0],G=window.GK||{},gr=(G.res||[])[0],gf=(G.fx||[])[0],gc=(G.club||[])[0];
+const it=[],A=(lab,html)=>it.push(`<a href="#matches"><small>${lab}</small><b>${html}</b></a>`);
+const sh=t=>esc(String(t).replace(/ eFootball Club$/,'').replace(/^WCG eFootball Club$/,'WCG'));
+if(nx)A('Next match · eFCOB',`${esc(nx[3])} vs ${esc(nx[4])} <span class="dt">${esc(fmtK(nx[2]))}</span>`);
+if(r)A('Last result · eFCOB',`${esc(r[2])} <span class="sc">${scs(r)}</span> ${esc(r[5])}`);
+if(gf)A('Next match · GKEC',`${sh(gf[1])} vs ${sh(gf[2])} <span class="dt">${gf[0]?esc(new Date(gf[0]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Date TBA'}</span>`);
+if(c)A('Last result · COBEG',`${esc(c[2])} <span class="sc">${c[3]}–${c[4]}</span> ${esc(c[5])}`);
+if(gr)A('Last result · GKEC',`${sh(gr[1])} <span class="sc">${gr[2]}–${gr[3]}</span> ${sh(gr[4])}`);
+if(gc)A('Club rank · GKEC',`WCG <span class="sc">#${gc.rk}</span> of ${gc.of} · ${gc.w}W ${gc.d}D ${gc.l}L`);
+{const t=document.querySelector('#rkPTt .ttrk b');if(t)A('Club rank · TTSBD',`WCG <span class="sc">${esc(t.textContent)}</span> overall`)}
+const S=$('strip');S.innerHTML='<span class="lv" aria-hidden="true"><i></i>LIVE</span><div class="stk" id="stk">'+it.join('')+'</div>';
+const tk=$('stk'),n=it.length;let p=0,hold=0;
+const per=()=>innerWidth<700?1:3,mx=()=>Math.max(0,n-per());
+const go=k=>{p=k>mx()?0:k;const a=tk.children[p];tk.scrollTo({left:a.offsetLeft-tk.offsetLeft,behavior:'smooth'})};
+['pointerdown','touchstart','wheel'].forEach(e=>tk.addEventListener(e,()=>hold=Date.now(),{passive:true}));
+tk.addEventListener('scroll',()=>{const w=tk.children[0].getBoundingClientRect().width;p=Math.round(tk.scrollLeft/w)},{passive:true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden||Date.now()-hold<5000)return;go(p+1)},3000);}
 show($('slides'),$('dots'),$('sPrev'),$('sNext'),window.__NWN||N.length,4500);
 matches('up');ranks('pts');$('mMore').addEventListener('click',()=>{mAll=!mAll;matches();if(!mAll)$('mList').scrollIntoView({block:'nearest'})});
 
