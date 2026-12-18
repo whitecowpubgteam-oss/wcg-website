@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="wmark.png">
 <title>WCG eFootball Club | WhiteCow Gaming, Bangladesh</title>
-<meta name="description" content="WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG and TTSBD. Join WCG or sign up as a player.">
+<meta name="description" content="WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG, TTSBD and GKEC. Join WCG or sign up as a player.">
 <link rel="canonical" href="https://wcgefootball.com/">
 <meta name="theme-color" content="#1b1d21">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wcgefootball.com/og.jpg?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsTeam","name":"WCG eFootball Club","alternateName":["WCG","WhiteCow Gaming","WCG eFootball","ডব্লিউসিজি ইফুটবল ক্লাব","হোয়াইটকাউ গেমিং"],"sport":"eFootball","url":"https://wcgefootball.com/","logo":"https://wcgefootball.com/logo.png","image":"https://wcgefootball.com/og.jpg?v=2","description":"WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG and TTSBD. Join WCG or sign up as a player.","location":{"@type":"Place","name":"Dhaka, Bangladesh"},"slogan":"ঢাকার ইফুটবল মোবাইল ও কনসোল ক্লাব","knowsLanguage":["en","bn"],"sameAs":["https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8","https://cobegbd.com/club/1163","https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901","https://www.facebook.com/share/g/1FwJCzRDLu/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsTeam","name":"WCG eFootball Club","alternateName":["WCG","WhiteCow Gaming","WCG eFootball","ডব্লিউসিজি ইফুটবল ক্লাব","হোয়াইটকাউ গেমিং"],"sport":"eFootball","url":"https://wcgefootball.com/","logo":"https://wcgefootball.com/logo.png","image":"https://wcgefootball.com/og.jpg?v=2","description":"WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG, TTSBD and GKEC. Join WCG or sign up as a player.","location":{"@type":"Place","name":"Dhaka, Bangladesh"},"slogan":"ঢাকার ইফুটবল মোবাইল ও কনসোল ক্লাব","knowsLanguage":["en","bn"],"sameAs":["https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8","https://cobegbd.com/club/1163","https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901","https://gkecbd.com/club_profile.php?customId=GKEC-CL-00115","https://www.facebook.com/share/g/1FwJCzRDLu/"]}</script>
 <meta name="claude:search" content="Club website for WCG eFootball Club, an eFootball club. Visitors see club stats, player achievement cards in a slideshow, a searchable squad list, upcoming fixtures and results, mobile and console player rankings, weekly stars, club news, the anniversary coin event and a join form. Charcoal, red and white look matching the WCG home jersey, with the club bull logo, like an esports club or tournament organiser homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -240,7 +240,8 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   if(r)secs.push(['Club performance sheet',[['#'+r.rk,'Club rank'],[r.pts.toFixed(1),'Points'],[r.p,'Played'],[r.w+'-'+r.d+'-'+r.l,'W-D-L'],[r.gf,'Goals'],[sg(r.gd),'Goal diff'],[r.win+'%','Win rate'],[(r.gf/r.p).toFixed(1),'Goals/game']]]);
   if(ef)secs.push(['eFCOB 2025/26',[[ef[0],'Played'],[ef[2]+'-'+ef[3]+'-'+ef[4],'W-D-L'],[ef[1],'Goals'],[ef[5],'Win rate'],[ef[6],'Points'],[(ef[1]/ef[0]).toFixed(1),'Goals/game']]]);
   if(a)secs.push(['COBEG all-time',[[a[3],'Played'],[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate'],[a[8],'All-time rank'],[a[1],'Milestone']]]);
-  return {r,a,ef,m,secs}}
+  const gk=d.gk;if(gk)secs.push(['GKEC 2026',[['#'+gk.rk,'World rank'],[gk.pts,'Points'],[gk.p,'Played'],[gk.w+'-'+gk.d+'-'+gk.l,'W-D-L'],[gk.win+'%','Win rate'],[sg(gk.gd),'Goal diff']]]);
+  return {r,a,ef,m,secs,gk}}
 
  /* ---------- 1. FULL STATS ---------- */
  async function full(d,ph,lg){
@@ -251,7 +252,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   F(g,'800',24,IN);const kw=g.measureText('FULL PLAYER CARD').width;rr(g,W-60-kw-40,52,kw+40,50,25,'rgba(255,207,61,.15)');T(g,'FULL PLAYER CARD',W-60-kw-20,86,'800 24px '+IN,GOLD);
   photo(g,ph,185,272,118,RED,9,d.name);
   const ns=fit(g,d.name,660,86,'800',BC,48);T(g,d.name,350,232,'800 '+ns+'px '+BC,'#fff');
-  const bd=[r&&'Club sheet',ef&&'eFCOB',a&&'COBEG',m.length&&('★ '+m.length+' MOTM'),...(d.tags||[])].filter(Boolean);
+  const bd=[r&&'Club sheet',ef&&'eFCOB',a&&'COBEG',d.gk&&'GKEC',m.length&&('★ '+m.length+' MOTM'),...(d.tags||[])].filter(Boolean);
   let bx=350,by=258;F(g,'700',21,IN);
   for(const b of bd){const w=g.measureText(b).width+28;if(bx+w>W-50){bx=350;by+=44}rr(g,bx,by,w,36,18,'#2a2e35');T(g,b,bx+14,by+25,'700 21px '+IN,GOLD);bx+=w+8}
   if(r){let x=350;const y=by+108;[[ '#'+r.rk,'Club rank'],[r.win+'%','Win rate']].forEach(([v,l])=>{T(g,v,x,y,'800 74px '+BC,GOLD);F(g,'800',74,BC);x+=g.measureText(v).width+12;T(g,l,x,y,'500 22px '+IN,'#aab0ba');F(g,'500',22,IN);x+=g.measureText(l).width+36})}
@@ -260,17 +261,19 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
   const extra=[];if(r&&(blocks.length<2||(blocks.length<3&&!m.length)))extra.push('bd');if(m.length)extra.push('motm');
   let top=430,bottom=H-110;
   const rowsOf=b=>Math.ceil(b.ts.length/b.cols);
-  const need=th=>blocks.reduce((s,b)=>s+64+rowsOf(b)*(th+10)+14,0)+(extra.includes('bd')?250:0)+(extra.includes('motm')?70+Math.min(3,m.length)*40:0)+(blocks.length+extra.length-1)*18;
+  let hd=64,gp=18,mm=3;
+  const need=th=>blocks.reduce((s,b)=>s+hd+rowsOf(b)*(th+10)+14,0)+(extra.includes('bd')?250:0)+(extra.includes('motm')?70+Math.min(mm,m.length)*40:0)+(blocks.length+extra.length-1)*gp;
   let th=132;while(need(th)>bottom-top&&th>84)th-=4;
+  if(need(th)>bottom-top){hd=52;gp=12;mm=2;blocks.forEach(b=>{if(b.ts.length===8)b.cols=8});th=110;while(need(th)>bottom-top&&th>62)th-=2}
   let y=top+(blocks.length||extra.length?Math.max(0,Math.min(60,(bottom-top-need(th))/2)):0);
   if(!blocks.length&&!m.length){rr(g,60,y+40,W-120,220,22,'#20232a');T(g,'Stats coming soon',W/2,y+140,'800 54px '+BC,GOLD,'center');T(g,'Play club matches to fill your card.',W/2,y+196,'500 28px '+IN,'#d3d6db','center')}
-  for(const b of blocks){const h=64+rowsOf(b)*(th+10)+14;rr(g,60,y,W-120,h,22,'#20232a');
-   T(g,b.t.toUpperCase(),84,y+44,'800 22px '+IN,GOLD);
+  for(const b of blocks){const h=hd+rowsOf(b)*(th+10)+14;rr(g,60,y,W-120,h,22,'#20232a');
+   T(g,b.t.toUpperCase(),84,y+hd-20,'800 22px '+IN,GOLD);
    const tw=(W-120-48-(b.cols-1)*10)/b.cols;
-   b.ts.forEach(([v,l],i)=>{const cx=84+(i%b.cols)*(tw+10),cy=y+62+Math.floor(i/b.cols)*(th+10);rr(g,cx,cy,tw,th,14,'#2b2f37');
-    const vs=fit(g,String(v),tw-14,Math.min(b.cols===6?40:48,th*0.42),'800',IN,20);T(g,v,cx+tw/2,cy+th*0.56,'800 '+vs+'px '+IN,'#fff','center');
+   b.ts.forEach(([v,l],i)=>{const cx=84+(i%b.cols)*(tw+10),cy=y+hd-2+Math.floor(i/b.cols)*(th+10);rr(g,cx,cy,tw,th,14,'#2b2f37');
+    const vs=fit(g,String(v),tw-14,Math.min(b.cols===8?32:b.cols===6?40:48,th*0.42),'800',IN,20);T(g,v,cx+tw/2,cy+th*0.56,'800 '+vs+'px '+IN,'#fff','center');
     const ls=fit(g,l,tw-12,Math.min(20,th*0.2),'500',IN,13);T(g,l,cx+tw/2,cy+th-th*0.16,'500 '+ls+'px '+IN,'#aab0ba','center')});
-   y+=h+18}
+   y+=h+gp}
   if(extra.includes('bd')){const h=232;rr(g,60,y,W-120,h,22,'#20232a');T(g,'RESULTS BREAKDOWN',84,y+44,'800 22px '+IN,GOLD);
    const bw=W-168,x0=84;let x=x0;[[r.w,'#16a34a','W'],[r.d,'#6b7280','D'],[r.l,RED,'L']].forEach(([v,col,k],i)=>{const w=bw*v/r.p;if(w<=0)return;
     g.save();g.beginPath();g.roundRect(x0,y+64,bw,62,14);g.clip();g.fillStyle=col;g.fillRect(x,y+64,w,62);g.restore();
@@ -278,8 +281,8 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
    const mx=Math.max(r.gf,r.ga);[[ 'Goals scored',r.gf,GOLD],['Goals conceded',r.ga,'#8f96a1']].forEach(([l,v,col],i)=>{const yy=y+160+i*44;T(g,l,84,yy+8,'500 22px '+IN,'#d3d6db');
     rr(g,300,yy-10,W-470,20,10,'#2b2f37');rr(g,300,yy-10,(W-470)*v/mx,20,10,col);T(g,v,W-84,yy+10,'800 28px '+IN,'#fff','right')});
    y+=h+18}
-  if(extra.includes('motm')){const k=Math.min(3,m.length),h=70+k*40;rr(g,60,y,W-120,h,22,'#20232a');T(g,'MAN OF THE MATCH'+(m.length>3?' ('+m.length+')':''),84,y+44,'800 22px '+IN,GOLD);
-   m.slice(0,3).forEach((x,i)=>{const t='★ '+x.d+' · '+x.sc+' · '+x.g+' goals';const s=fit(g,t,W-180,24,'600',IN,16);T(g,t,84,y+86+i*40,'600 '+s+'px '+IN,'#e6e8eb')});y+=h+18}
+  if(extra.includes('motm')){const k=Math.min(mm,m.length),h=70+k*40;rr(g,60,y,W-120,h,22,'#20232a');T(g,'MAN OF THE MATCH'+(m.length>3?' ('+m.length+')':''),84,y+44,'800 22px '+IN,GOLD);
+   m.slice(0,k).forEach((x,i)=>{const t='★ '+x.d+' · '+x.sc+' · '+x.g+' goals';const s=fit(g,t,W-180,24,'600',IN,16);T(g,t,84,y+86+i*40,'600 '+s+'px '+IN,'#e6e8eb')});y+=h+18}
   T(g,'wcgefootball.com',W/2,H-50,'800 32px '+IN,'#fff','center');
   return c}
 
@@ -354,6 +357,104 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 <style>
 #shPrev .cstyles{display:flex;gap:6px;background:rgba(255,255,255,.1);padding:5px;border-radius:999px}#shPrev .cstyles button{background:transparent;color:#fff;padding:8px 14px}#shPrev .cstyles button[aria-selected="true"]{background:#ffcf3d;color:#1b1d21}#shPrev img{transition:opacity .2s}
 </style>
+<script>
+/*GK-START*/
+window.GK={upd:"18 December 2026",
+club:[
+ {t:"WCG eFootball Club",id:"GKEC-CL-00115",rk:53,of:237,pts:338,win:66.7,p:15,w:10,d:1,l:4,gf:338,ga:188,sq:22,cap:"Md. Raju"},
+ {t:"WCG Titans",id:"",rk:80,of:237,pts:161,win:55.6,p:9,w:5,d:0,l:4,gd:15,sq:19,cap:""}
+],
+/* [GKEC name, team (C=WCG eFootball Club, T=WCG Titans), world rank, points, win %, played, W, D, L, GD, MOTM, position, GKEC id] */
+pl:[
+["Shojib Hossain","C",33,423,61.8,55,34,9,12,45,3,"CF","GKEC-PL-00430"],
+["Md Yousuf Howlader","C",72,343,52.4,42,22,11,9,26,6,"CF","GKEC-PL-00483"],
+["Md. Nipu Sheikh","C",77,338,58.5,41,24,9,8,36,4,"CF","GKEC-PL-01010"],
+["Md. Raju","C",81,329,38,50,19,12,19,11,2,"LWF","GKEC-PL-00108"],
+["Antu","C",87,320,58.5,41,24,8,9,24,1,"CF","GKEC-PL-00460"],
+["S M Taj Ahmed","C",89,318,50,46,23,8,15,29,3,"CF","GKEC-PL-00438"],
+["Md wahidurzzaman","C",136,269,55.6,36,20,2,14,30,3,"CF","GKEC-PL-00435"],
+["Al Vèè","C",161,254,46.2,39,18,8,13,18,0,"CF","GKEC-PL-00436"],
+["Mahbubur Rahmn","C",226,225,45.5,33,15,7,11,8,0,"CF","GKEC-PL-00499"],
+["Fazle Rabby","C",332,183,40,30,12,7,11,7,0,"CF","GKEC-PL-00432"],
+["Md Ferdous Hossen","C",368,173,39.3,28,11,4,13,-11,0,"CF","GKEC-PL-02993"],
+["Tasriq Alam","T",385,169,35.7,28,10,5,13,-15,0,"CF",""],
+["Tanvir Ahmed Tanin","T",435,155,50,24,12,4,8,-5,0,"CF",""],
+["NH Rony","C",487,143,42.9,21,9,4,8,6,1,"CF","GKEC-PL-04205"],
+["Montasir Masud Sajal","T",712,109,35,20,7,0,13,-19,0,"CF",""],
+["Mahmudul Islam","T",775,100,72.7,11,8,2,1,15,1,"CF",""],
+["Fahim","C",845,94,52.9,17,9,0,8,-2,0,"CF","GKEC-PL-00509"],
+["Muhammad Sabid","T",886,90,46.7,15,7,3,5,9,0,"CF",""],
+["Abdullah Al Rafi","T",1111,74,66.7,9,6,0,3,1,1,"CF",""],
+["RAIYAN ZAMAN","T",1135,72,66.7,9,6,1,2,6,0,"CF",""],
+["Nazmul Nayem","T",1170,70,38.5,13,5,3,5,-4,0,"AMF",""],
+["Touhidul Islam Roudra","T",1261,65,55.6,9,5,1,3,2,0,"CF",""],
+["Dewan Mehetesham","C",1314,62,62.5,8,5,1,2,7,0,"CF","GKEC-PL-65387"],
+["Md Zihadul Islam Sohel","C",1420,57,50,8,4,0,4,2,1,"CF","GKEC-PL-65031"],
+["MD TAMZID HASAN","T",1663,48,37.5,8,3,1,4,3,0,"CF",""],
+["Mahdin Hasan Ifte","C",1687,47,27.3,11,3,1,7,0,1,"CF","GKEC-PL-03265"],
+["Nit Romeo","C",1712,46,66.7,6,4,0,2,6,0,"CF","GKEC-PL-63950"],
+["Shahadat sikdar","T",1761,45,37.5,8,3,0,5,-12,0,"CF",""],
+["Redoan Al Aziz","T",1843,42,50,6,3,1,2,1,0,"CF",""],
+["Inzamul hassan","C",2177,33,75,4,3,0,1,2,0,"CF","GKEC-PL-65390"],
+["আসিফ আহমেদ","T",2710,23,66.7,3,2,0,1,0,0,"CF",""],
+["Oasif SABAB","C",2778,22,20,5,1,0,4,-6,0,"CF","GKEC-PL-01790"],
+["Ruhul Talukder","C",2826,21,0,7,0,0,7,-12,0,"CF","GKEC-PL-63824"],
+["Showroar Islam Shajib","T",2985,19,25,4,1,0,3,-3,0,"CF",""],
+["Noor Alam Sajid","C",3055,18,0,3,0,3,0,0,0,"CF","GKEC-PL-65501"],
+["Arafat Ahmed","T",3173,16,33.3,3,1,0,2,-1,0,"CF",""],
+["Md Abir Hasan","T",3321,15,0,4,0,1,3,-8,0,"CF",""],
+["Ruhul Amin","T",3545,13,33.3,3,1,0,2,-5,0,"CF",""],
+["Tahsinul Islam","T",4469,3,0,1,0,0,1,-1,0,"CF",""],
+["Romel Is Romeo","T",4542,3,0,1,0,0,1,-1,0,"CF",""],
+["Sanin Saadat","C",4780,3,0,1,0,0,1,-2,0,"CF","GKEC-PL-65455"]
+],
+/* results, newest first: [date, home, home goals, away goals, away, round] */
+res:[
+["","PBOC NextGen",21,12,"WCG eFootball Club","Round of 32"],
+["2026-11-22","WCG eFootball Club",21,18,"Lynx Mac Attackers","Round 5"],
+["2026-11-21","WCG eFootball Club",20,14,"PBOC NextGen",""],
+["","WCG eFootball Club",21,0,"Gladiator Gang FC",""],
+["2026-05-05","Aether athletic",2,32,"WCG eFootball Club","Round 4"],
+["2026-04-29","ULTRAS",3,33,"WCG eFootball Club","Round 3"],
+["2026-04-23","BMG-OFFICIAL",14,20,"WCG eFootball Club","Round 2"],
+["2026-04-17","Shock The System",30,6,"WCG eFootball Club","Round 1"]
+],
+/* fixtures: [date or "" for TBA, home, away, round / tournament] */
+fx:[
+["","WCG eFootball Club","Phoenix Future Force","GKEC Clubs Clash · Round 4 (Leg 1)"],
+["2026-12-17","WCG eFootball Club","NARCOS ATHLETICO EFC","Round 2 (Leg 1) · result to come"],
+["2026-12-13","WCG eFootball Club","The Potterheads Team","Round 3 (Leg 1) · result to come"]
+]};
+/*GK-END*/
+
+(function(){
+const kk=x=>{const y=String(x).toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');return y||String(x).trim()};
+const AL={"mdtamzidhossen":"MD TAMZID HASAN","redoanalazizrafy":"Redoan Al Aziz","ওয়াসিফ সাবাব":"Oasif SABAB","wasifsabab":"Oasif SABAB"};
+const TM={C:"WCG eFootball Club",T:"WCG Titans"};
+const I={};GK.pl.forEach(a=>{I[kk(a[0])]={n:a[0],team:TM[a[1]],rk:a[2],pts:a[3],win:a[4],p:a[5],w:a[6],d:a[7],l:a[8],gd:a[9],motm:a[10],pos:a[11],id:a[12]}});
+window.gkOf=n=>{if(!n)return null;const q=kk(n);return I[q]||(AL[q]&&I[kk(AL[q])])||null};
+const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sg=v=>(v>0?'+':'')+v;
+const dt=d=>{if(!d)return'Date TBA';const t=new Date(d+'T12:00:00');return t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+function draw(){
+ const rk=document.getElementById('rkGkBody'),fx=document.getElementById('gkFx');if(!rk||!fx)return;
+ const c=GK.club;
+ rk.innerHTML=c.map((t,i)=>{const gd=t.gd!=null?t.gd:t.gf-t.ga;return '<div class="ttov"><div class="ttrk"><div><b>#'+t.rk+'</b><small>OF '+t.of+'</small></div></div><div><h3>'+e(t.t)+'</h3><div class="ttnums"><span class="p"><b>'+t.pts+'</b>pts</span><span><b>'+t.p+'</b>played</span><span class="w"><b>'+t.w+'</b>W</span><span><b>'+t.d+'</b>D</span><span class="l"><b>'+t.l+'</b>L</span><span><b>'+t.win+'%</b>win</span><span><b>'+sg(gd)+'</b>GD</span><span><b>'+t.sq+'</b>players</span>'+(t.cap?'<span>Capt. <b style="font-size:11px">'+e(t.cap)+'</b></span>':'')+'</div></div></div>'}).join('');
+ const L=GK.pl;let all=false;
+ const row=(a,i)=>'<li><span class="gkr">#'+a[2]+'</span><button type="button" class="gkn" data-n="'+e(a[0])+'">'+e(a[0])+'<small>'+(a[1]==='T'?'Titans':'Club')+(a[10]?' · ★'+a[10]+' MOTM':'')+'</small></button><span class="gkp"><b>'+a[3]+'</b> pts</span><span class="gks">'+a[6]+'-'+a[7]+'-'+a[8]+' · '+a[4]+'%</span></li>';
+ const pl=document.getElementById('gkPl'),mb=document.getElementById('gkMore');
+ const pr=()=>{pl.innerHTML=(all?L:L.slice(0,10)).map(row).join('');mb.textContent=all?'Show top 10':'Show all '+L.length+' players';mb.setAttribute('aria-expanded',all)};
+ pr();mb.onclick=()=>{all=!all;pr()};
+ pl.onclick=ev=>{const b=ev.target.closest('.gkn');if(b&&window.wcgOpenPlayer)wcgOpenPlayer(b.dataset.n,b)};
+ const W=n=>/^WCG/.test(n);
+ const res=GK.res.map(r=>{const wh=W(r[1]),us=wh?r[2]:r[3],th=wh?r[3]:r[2],cl=us>th?'w':us<th?'l':'d';return '<div class="mrow '+cl+'"><div class="a"><b>'+e(r[1])+'</b></div><div class="m">'+r[2]+'-'+r[3]+'</div><div><b>'+e(r[4])+'</b></div><small>'+dt(r[0])+(r[5]?' · '+e(r[5]):'')+' · WCG '+(cl==='w'?'win':cl==='l'?'loss':'draw')+'</small></div>'}).join('');
+ const up=GK.fx.map(f=>'<div class="mrow d"><div class="a"><b>'+e(f[1])+'</b></div><div class="m">vs</div><div><b>'+e(f[2])+'</b></div><small>'+dt(f[0])+' · '+e(f[3])+'</small></div>').join('');
+ fx.innerHTML='<h3 style="font-size:22px;margin:0 0 8px;color:#fff">Upcoming fixtures</h3><div class="mlist">'+up+'</div><h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3><div class="mlist">'+res+'</div>';
+ document.querySelectorAll('.gkUpd').forEach(x=>x.textContent=GK.upd);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
+})();
+</script>
 <section id="top"><div class="wrap">
  <div class="feat hero-in">
   <a class="flead" href="#anniversary"><img src="news-anniversary.jpg" alt="WCG anniversary celebration poster with fireworks and gold coins"><div class="fcap"><span class="kick">Anniversary</span><h1>WCG eFootball Club gives 70,000+ coins to players this December</h1><span class="dt">1 – 31 December 2026</span></div></a>
@@ -390,7 +491,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 <section id="matches"><div class="wrap">
  <h2>Fixtures and results</h2>
  <div class="tabs plat" role="tablist" aria-label="Platform">
-  <button role="tab" aria-selected="true" data-p="pEf">eFCOB</button><button role="tab" aria-selected="false" data-p="pCb">COBEG</button><button role="tab" aria-selected="false" data-p="pTt">TTSBD</button>
+  <button role="tab" aria-selected="true" data-p="pEf">eFCOB</button><button role="tab" aria-selected="false" data-p="pCb">COBEG</button><button role="tab" aria-selected="false" data-p="pTt">TTSBD</button><button role="tab" aria-selected="false" data-p="pGk">GKEC</button>
  </div>
  <div id="pEf">
  <p style="color:#d3d6db;margin:0 0 16px">Official club record from eFCOB, the eFootball Council of Bangladesh. Recent form: <span class="form" aria-label="Last 5 results: win, draw, win, win, loss"><i class="fW">W</i><i class="fD">D</i><i class="fW">W</i><i class="fW">W</i><i class="fL">L</i></span></p>
@@ -423,6 +524,11 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
    <div class="mrow d"><div class="a"><b>WCG Youth</b></div><div class="m">0-0-0</div><div><b>0 played</b></div><small>No matches yet</small></div>
   </div>
   <p style="font-size:13px;color:#8f949c;margin-top:14px">Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901" style="color:#d3d6db">WCG on ttsbd.xyz</a>. Updated 17 December 2026.</p>
+</div>
+ <div id="pGk" hidden>
+  <p style="color:#d3d6db;margin:0 0 16px">WCG's fixtures and results on GKEC, the Glorious Knights eFootball Community of Bangladesh.</p>
+  <div id="gkFx"></div>
+  <p style="font-size:13px;color:#8f949c;margin-top:14px">Source: <a href="https://gkecbd.com/club_profile.php?customId=GKEC-CL-00115" style="color:#d3d6db">WCG eFootball Club on gkecbd.com</a>, checked <span class="gkUpd">18 December 2026</span>. GKEC has not set kick-off times for most fixtures yet.</p>
  </div>
 </div></section>
 <section id="h2h" aria-labelledby="h2T"><div class="wrap">
@@ -455,9 +561,16 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 #ttsbd .rkt button{background:#111827;color:#fff;border-color:#243049;min-height:32px;padding:6px 14px;font-size:13px}#ttsbd .rkt button[aria-selected=true]{background:#fff;color:#0b1020}
 @media(max-width:700px){#rkEf div:nth-child(n+5){display:none}}
 @media(max-width:700px){#ttsbd{padding:18px 0}#ttsbd h2{font-size:19px}.ttrk{width:54px;height:54px}.ttrk b{font-size:24px}.ttov{padding:10px}.ttov h3{font-size:15px}.ttt{padding:7px 4px}.ttt .r{font-size:20px}}
+.gkl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gkl li{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"r n p" "r n s";align-items:center;gap:0 8px;background:#111827;border:1px solid #243049;border-radius:10px;padding:6px 10px}
+.gkr{grid-area:r;font:800 18px "Barlow Condensed",sans-serif;color:#ffcf3d}
+.gkn{grid-area:n;background:none;border:0;color:#fff;font:600 14px Inter,sans-serif;text-align:left;padding:0;cursor:pointer;min-height:0}
+.gkn small{display:block;font-size:11px;color:#9aa4b5;font-weight:400}
+.gkp{grid-area:p;font-size:11px;color:#9aa4b5;text-align:right}.gkp b{color:#fff;font-size:14px}
+.gks{grid-area:s;font-size:11px;color:#9aa4b5;text-align:right}
 </style>
-<div class="tthd"><div><h2 id="ttT">Club rankings</h2><p>Where WCG stands on eFCOB, COBEG and TTSBD.</p></div></div>
-<div class="tabs rkt" role="tablist" aria-label="Ranking platform"><button role="tab" aria-selected="true" data-r="rkPEf">eFCOB</button><button role="tab" aria-selected="false" data-r="rkPCb">COBEG</button><button role="tab" aria-selected="false" data-r="rkPTt">TTSBD</button></div>
+<div class="tthd"><div><h2 id="ttT">Club rankings</h2><p>Where WCG stands on eFCOB, COBEG, TTSBD and GKEC.</p></div></div>
+<div class="tabs rkt" role="tablist" aria-label="Ranking platform"><button role="tab" aria-selected="true" data-r="rkPEf">eFCOB</button><button role="tab" aria-selected="false" data-r="rkPCb">COBEG</button><button role="tab" aria-selected="false" data-r="rkPTt">TTSBD</button><button role="tab" aria-selected="false" data-r="rkPGk">GKEC</button></div>
 <div id="rkPEf">
 <div class="club" id="rkEf">
   <div class="hi"><b>#11</b><span>Overall eFCOB club ranking, of 336 clubs</span></div>
@@ -485,6 +598,14 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 <div class="ttt"><div class="n">Youth</div><div class="r">#117</div><div class="s">No matches yet</div><div class="c">Foundation</div></div>
 </div>
 <p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 17 December 2026.</p>
+</div>
+<div id="rkPGk" hidden>
+<p class="ttsrc" style="margin:0 0 8px">GKEC club power standings · 2 WCG teams · 41 players</p>
+<div id="rkGkBody"></div>
+<h3 style="font-size:16px;margin:12px 0 6px;color:#fff">WCG players in the GKEC world ranking</h3>
+<ol class="gkl" id="gkPl"></ol>
+<button class="btn" type="button" id="gkMore" aria-expanded="false" style="margin-top:8px;color:#fff;min-height:34px;font-size:13px"></button>
+<p class="ttsrc">From <a href="https://gkecbd.com/club_ranking.php">GKEC club ranking</a> and <a href="https://gkecbd.com/player_ranking.php">player world ranking</a>. Updated <span class="gkUpd">18 December 2026</span>.</p>
 </div>
 </div></section>
 <section id="progress"><div class="wrap">
@@ -793,7 +914,7 @@ const EFW=[
 @media(max-width:720px){.club span{font-size:13px;line-height:1.25;display:block}}
 @media(max-width:480px){.club{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #mMore{margin-top:12px;color:#fff}
-.plat{margin-bottom:16px}.plat button{min-width:110px}
+.plat{margin-bottom:16px}.plat button{min-width:110px}@media(max-width:560px){.plat{flex-wrap:nowrap;gap:6px}.plat button{min-width:0;flex:1 1 0;padding-left:6px;padding-right:6px}}
 .mdays{display:flex;flex-wrap:wrap;gap:6px}.mdays span{background:#262a30;border:1px solid #3c4047;border-radius:10px;padding:6px 10px;font:700 15px Inter,sans-serif;min-width:44px;text-align:center}
 .mdays span.today{background:var(--red);border-color:var(--red)}
 .perf ol{margin:6px 0 0;padding-left:16px;font-size:13px;color:#d3d6db}
@@ -1610,7 +1731,7 @@ footer a{color:#d3d6db;text-decoration:none}footer a:hover{color:#fff}
 <footer><div class="wrap">
  <div class="fgrid">
   <div><h3>WCG eFootball Club</h3><p>An eFootball club for mobile and console players. Founded in 2022.</p>
-   <p lang="bn" class="bnseo">ডব্লিউসিজি ইফুটবল ক্লাব (হোয়াইটকাউ গেমিং) ঢাকা, বাংলাদেশের একটি ইফুটবল মোবাইল ও কনসোল ক্লাব। eFCOB, COBEG ও TTSBD-তে খেলে। ম্যাচের ফলাফল, ফিক্সচার, ম্যান অব দ্য ম্যাচ, প্লেয়ার কার্ড ও র‍্যাঙ্কিং দেখুন, অথবা WCG-তে যোগ দিন।</p>
+   <p lang="bn" class="bnseo">ডব্লিউসিজি ইফুটবল ক্লাব (হোয়াইটকাউ গেমিং) ঢাকা, বাংলাদেশের একটি ইফুটবল মোবাইল ও কনসোল ক্লাব। eFCOB, COBEG, TTSBD ও GKEC-তে খেলে। ম্যাচের ফলাফল, ফিক্সচার, ম্যান অব দ্য ম্যাচ, প্লেয়ার কার্ড ও র‍্যাঙ্কিং দেখুন, অথবা WCG-তে যোগ দিন।</p>
    <div class="soc"><a href="https://www.tiktok.com/">TikTok</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/">Instagram</a><a href="https://discord.com/">Discord</a><a href="https://www.facebook.com/share/g/1FwJCzRDLu/">Facebook group</a></div></div>
   <div><h3>Club</h3><ul><li><a href="#about">About</a></li><li><a href="#squad">Squad</a></li><li><a href="#matches">Matches</a></li><li><a href="#rankings">Rankings</a></li><li><a href="#join">Join</a></li><li><a href="#register">Register your club</a></li></ul></div>
   <div><h3>Events</h3><ul><li><a href="#anniversary">Anniversary rewards</a></li><li><a href="#stars">Stars</a></li><li><a href="#news">News</a></li><li><a href="news/results-december-2026.html">December results</a></li><li><a href="news/player-milestones-2026.html">Player milestones</a></li></ul></div>
@@ -1764,18 +1885,19 @@ const close=()=>{dlg.hidden=true;document.body.classList.remove('rlock');last&&l
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.pcx'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)close()});
 const st=(v,l)=>'<div><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
-function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=findA(n),ef=EF[k(n)],c=capOf(n),m=motm(n),img=(c&&c[3])||PH[n];
+function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=findA(n),ef=EF[k(n)],c=capOf(n),m=motm(n),img=(c&&c[3])||PH[n],gk=window.gkOf?(gkOf(n)||gkOf(orig)):null;
  const tags=[];if(ROLE[n])tags.push(ROLE[n]);if(c)tags.push(c[1]+' · '+c[2].join(', '));if(ADM.has(n))tags.push('Admin');
  const head='<div class="pch">'+(img?'<img src="'+esc(img)+'" alt="">':'<span class="pci">'+esc(ini(n).toUpperCase())+'</span>')+'<div><h3 id="pcN">'+esc(n)+'</h3><p>WCG eFootball Club</p><div class="pct">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+(m.length?'<span class="gold">★ '+m.length+' MOTM</span>':'')+'</div></div></div>';
  let h='';
  if(r)h+='<h4>Club performance sheet</h4><div class="pcs">'+st('#'+r.rk,'Rank')+st(r.pts.toFixed(2),'Points')+st(r.p,'Played')+st(r.w,'Wins')+st(r.gf,'Goals')+st(r.win+'%','Win rate')+'</div>';
  if(ef)h+='<h4>eFCOB 2025/26 season</h4><div class="pcs">'+st(ef[0],'Played')+st(ef[2]+'-'+ef[3]+'-'+ef[4],'W-D-L')+st(ef[1],'Goals')+st(ef[5],'Win rate')+st(ef[6],'Points')+st((ef[1]/ef[0]).toFixed(1),'Goals a game')+'</div>';
  if(a)h+='<h4>COBEG all-time</h4><div class="pcs">'+st(a[3],'Played')+st(a[4],'Wins')+st(a[6],'Goals')+st(a[7],'Win rate')+st(a[8],'All-time rank')+st(a[1],'Milestone')+'</div>';
+ if(gk)h+='<h4>GKEC 2026 · '+esc(gk.team)+'</h4><div class="pcs">'+st('#'+gk.rk,'World rank')+st(gk.pts,'Points')+st(gk.p,'Played')+st(gk.w+'-'+gk.d+'-'+gk.l,'W-D-L')+st(gk.win+'%','Win rate')+st((gk.gd>0?'+':'')+gk.gd,'Goal difference')+'</div>';
  if(m.length)h+='<h4>Man of the Match</h4><ul class="pcm">'+m.map(x=>'<li><b>'+esc(x.d)+'</b> · '+esc(x.sc)+' · '+x.g+' goals</li>').join('')+'</ul>';
- const has=!!(r||a||ef||m.length);
- const sd=ef?{sub:'eFCOB 2025/26 season',stats:[[ef[0],'Played'],[ef[1],'Goals'],[ef[5],'Win rate']]}:r?{sub:'Club performance sheet',stats:[['#'+r.rk,'Club rank'],[r.gf,'Goals'],[r.win+'%','Win rate']]}:a?{sub:'COBEG all-time',stats:[[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate']]}:{sub:'WCG eFootball Club player',stats:[]};
+ const has=!!(r||a||ef||gk||m.length);
+ const sd=ef?{sub:'eFCOB 2025/26 season',stats:[[ef[0],'Played'],[ef[1],'Goals'],[ef[5],'Win rate']]}:r?{sub:'Club performance sheet',stats:[['#'+r.rk,'Club rank'],[r.gf,'Goals'],[r.win+'%','Win rate']]}:a?{sub:'COBEG all-time',stats:[[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate']]}:gk?{sub:'GKEC 2026',stats:[['#'+gk.rk,'World rank'],[gk.pts,'Points'],[gk.win+'%','Win rate']]}:{sub:'WCG eFootball Club player',stats:[]};
  let aimg=null;try{if(typeof AIMG!=='undefined'&&AIMG[n]!=null)aimg='a/'+AIMG[n]+'.jpg'}catch(e){}
- return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg,r,a,ef,c};}
+ return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg,r,a,ef,c,gk};}
 function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;const img=d.img,tags=d.tags,m=d.m;
  if(!d.has)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
  h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Get player card · 3 styles</button></p>';
@@ -1786,13 +1908,13 @@ function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;co
 $('sqList').addEventListener('click',e=>{const b=e.target.closest('button.pl');if(b)open(b.dataset.n,b)});
 const R2SQ={};SQ.forEach(n=>{const r=findR(n);if(r&&!R2SQ[r.n])R2SQ[r.n]=n});
 const RAL={"Mir Raiyan Zaman":"Raiyan Zaman","Noor Al Sajid":"Noor Alam Sajid","Md Tamzid Hossain":"Md Tamzid Hossen","Wasif Sabab":"ওয়াসিফ সাবাব","Asif Ahmed":"আসিফ আহমেদ"};
-window.wcgSqName=n=>R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)===k(n)))||n;
+window.wcgSqName=n=>R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)&&k(q)===k(n)))||(SQ.includes(n)?n:0)||n;
 window.wcgPhoto=n=>{const q=window.wcgSqName(n);let c=null;try{c=capOf(q)}catch(e){}return (c&&c[3])||PH[q]||''};
 window.wcgOpenPlayer=(n,btn)=>open(window.wcgSqName(n),btn,n);
 window.wcgPlayerBuild=n=>build(window.wcgSqName(n),n);window.wcgSquadNames=()=>SQ.slice();
 setTimeout(()=>{
-const score=n=>{const r=findR(n),e=EF[k(n)],a=findA(n);return (r?r.pts:0)+(e?e[6]/3:0)+(a?a[4]/3:0)+motm(n).length*20};
-const has=n=>!!(findR(n)||EF[k(n)]||findA(n)||motm(n).length);
+const score=n=>{const r=findR(n),e=EF[k(n)],a=findA(n),g=window.gkOf&&gkOf(n);return (r?r.pts:0)+(e?e[6]/3:0)+(a?a[4]/3:0)+(g?g.pts/3:0)+motm(n).length*20};
+const has=n=>!!(findR(n)||EF[k(n)]||findA(n)||(window.gkOf&&gkOf(n))||motm(n).length);
 window.HAS_ST=has;
 const orig=SQ.slice();SQ.sort((x,y)=>{const hx=has(x),hy=has(y);if(hx!==hy)return hx?-1:1;return hx?score(y)-score(x):orig.indexOf(x)-orig.indexOf(y)});
 squad();
@@ -1996,7 +2118,7 @@ html[lang=bn] body{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,sans-se
 <div id="langB" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="bn" aria-pressed="false">বাংলা</button></div>
 <script>
 {
-const BN={"My WCG records":"আমার WCG রেকর্ড","Downloads":"ডাউনলোড","⬇ My player card":"⬇ আমার প্লেয়ার কার্ড","⬇ My all-time stats card":"⬇ আমার অল-টাইম স্ট্যাটস কার্ড","See stats →":"পরিসংখ্যান দেখুন →","Source: Konami (official)":"সূত্র: Konami (অফিসিয়াল)","🔔 Get news alerts on your phone":"🔔 ফোনে নিউজ অ্যালার্ট পান","🔔 News alerts are on":"🔔 নিউজ অ্যালার্ট চালু আছে","On iPhone: tap Share, then \"Add to Home Screen\". Open WCG from your Home Screen and tap this button again.":"আইফোনে: Share চাপুন, তারপর \"Add to Home Screen\"। হোম স্ক্রিন থেকে WCG খুলে আবার এই বাটনটি চাপুন।","This browser can't show alerts. Try Chrome.":"এই ব্রাউজারে অ্যালার্ট দেখানো যায় না। Chrome ব্যবহার করুন।","Alerts are blocked. Allow notifications for this site in your browser settings.":"অ্যালার্ট বন্ধ করা আছে। ব্রাউজার সেটিংসে এই সাইটের নোটিফিকেশন চালু করুন।","Turning on…":"চালু হচ্ছে…","No problem. You can turn alerts on any time.":"সমস্যা নেই। যেকোনো সময় অ্যালার্ট চালু করতে পারবেন।","Done! You'll get a notification when we add news.":"হয়ে গেছে! নতুন খবর এলে নোটিফিকেশন পাবেন।","Could not turn on alerts here. Please try again later.":"এখন অ্যালার্ট চালু করা গেল না। পরে আবার চেষ্টা করুন।","in News":"নিউজে","See":"দেখুন","News":"খবর","Club news and the latest official eFootball updates, in one place.":"ক্লাবের খবর ও ইফুটবলের সর্বশেষ অফিসিয়াল আপডেট, এক জায়গায়।","This week in eFootball":"এই সপ্তাহে ইফুটবলে","Gameplay videos":"গেমপ্লে ভিডিও","Match clips from WCG players and players from other clubs, newest first. Any eFootball player can sign up and post. Videos play automatically (sound off) as you scroll; tap for sound.":"WCG ও অন্য ক্লাবের খেলোয়াড়দের ম্যাচ ক্লিপ, নতুনগুলো আগে। যেকোনো ইফুটবল খেলোয়াড় সাইন আপ করে ভিডিও পোস্ট করতে পারেন। স্ক্রল করলে ভিডিও নিজে থেকে চলে (শব্দ বন্ধ); শব্দের জন্য ট্যাপ করুন।","Club rankings":"ক্লাব র‍্যাঙ্কিং","Where WCG stands on eFCOB, COBEG and TTSBD.":"eFCOB, COBEG ও TTSBD-তে WCG-এর অবস্থান।","WCG's match record on TTSBD across all three teams.":"তিনটি দল মিলিয়ে TTSBD-তে WCG-এর ম্যাচ রেকর্ড।","All teams":"সব দল","No matches yet":"এখনও কোনো ম্যাচ নেই","Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on ":"TTSBD-এর প্রতিটি ম্যাচের ফিক্সচার ও ফলাফল শিগগিরই আসছে। ততক্ষণ সব ম্যাচ দেখুন ","All-time club ranking · ranked in 3 divisions · 54 players":"সর্বকালের ক্লাব র‍্যাঙ্কিং · ৩টি বিভাগে র‍্যাঙ্কড · ৫৪ জন খেলোয়াড়","Most wins":"সর্বোচ্চ জয়","Most goals":"সর্বোচ্চ গোল","Best goal difference":"সেরা গোল ব্যবধান","Most matches played":"সর্বোচ্চ ম্যাচ","Best goals per match (20+ games)":"ম্যাচপ্রতি সেরা গোল (২০+ ম্যাচ)","Draws":"ড্র","Losses":"হার","Top of the rankings":"র‍্যাঙ্কিংয়ে শীর্ষে","Best win rate":"সেরা জয়ের হার","Best defence":"সেরা ডিফেন্স","Show all":"সব দেখুন","No club with that name.":"এই নামে কোনো ক্লাব নেই।","Home": "হোম", "Matches": "ম্যাচ", "Rankings": "র‍্যাঙ্কিং", "Achievements": "অর্জন", "Squad": "স্কোয়াড", "Player cards": "প্লেয়ার কার্ড", "Captains": "ক্যাপ্টেন", "Videos": "ভিডিও", "Anniversary": "বর্ষপূর্তি", "News": "খবর", "Register club": "ক্লাব রেজিস্টার", "About": "আমাদের কথা", "Head to head": "মুখোমুখি রেকর্ড", "H2H": "মুখোমুখি", "Join WCG": "WCG-তে যোগ দিন", "Club members": "ক্লাব মেম্বার", "eFCOB club ranking": "eFCOB ক্লাব র‍্যাঙ্কিং", "eFCOB wins": "eFCOB জয়", "Founded": "প্রতিষ্ঠা", "Latest milestones": "সাম্প্রতিক মাইলফলক", "View all →": "সব দেখুন →", "Achievement": "অর্জন", "Milestone": "মাইলফলক", "WCG eFootball Club gives 70,000+ coins to players this December": "এই ডিসেম্বরে WCG eFootball Club প্লেয়ারদের ৭০,০০০+ কয়েন দিচ্ছে", "Md. Raju passes 300 career wins": "Md. Raju ক্যারিয়ারে ৩০০ জয় পার করলেন", "WCG ranked #11 of 336 clubs on eFCOB": "eFCOB-এ ৩৩৬ ক্লাবের মধ্যে WCG #১১", "70,000+ eFootball coins": "৭০,০০০+ eFootball কয়েন", "for club players this December": "এই ডিসেম্বরে ক্লাব প্লেয়ারদের জন্য", "coins": "কয়েন", "Reach Division 1": "ডিভিশন ১-এ পৌঁছান", "Funny meme post": "মজার মিম পোস্ট", "Video post": "ভিডিও পোস্ট", "Coins go out soon. Post memes and videos in the": "শীঘ্রই কয়েন দেওয়া হবে। মিম আর ভিডিও পোস্ট করুন", "WCG Facebook group": "WCG ফেসবুক গ্রুপে", "Days": "দিন", "Hours": "ঘণ্টা", "Minutes": "মিনিট", "Seconds": "সেকেন্ড", "Mins": "মিনিট", "Secs": "সেকেন্ড", "Until it ends on": "শেষ হবে", "31 December": "৩১ ডিসেম্বর", "Squad and admins": "স্কোয়াড ও অ্যাডমিন", "club members, with admins marked in red": "জন ক্লাব মেম্বার, অ্যাডমিনরা লাল রঙে", "Find a player": "প্লেয়ার খুঁজুন", "Tap a player to see his card.": "প্লেয়ারের কার্ড দেখতে নামে ট্যাপ করুন।", "No player with that name.": "এই নামে কোনো প্লেয়ার নেই।", "Fixtures and results": "ফিক্সচার ও ফলাফল", "Official club record from eFCOB, the eFootball Council of Bangladesh. Recent form:": "eFCOB (eFootball Council of Bangladesh)-এর অফিসিয়াল ক্লাব রেকর্ড। সাম্প্রতিক ফর্ম:", "Next match": "পরের ম্যাচ", "Upcoming": "আসন্ন", "Upcoming fixtures": "আসন্ন ম্যাচ", "Recent results": "সাম্প্রতিক ফলাফল", "Source:": "সূত্র:", "December match days": "ডিসেম্বরের ম্যাচ দিন", "WCG win": "WCG জয়", "WCG loss": "WCG হার", "WCG draw": "WCG ড্র", "Players' achievements": "প্লেয়ারদের অর্জন", "Milestones, all-time stats and who's leading this season.": "মাইলফলক, সর্বকালের পরিসংখ্যান আর এই মৌসুমে কে এগিয়ে।", "All-time stats cards from COBEG (cobegbd.com).": "COBEG (cobegbd.com)-এর অল-টাইম স্ট্যাটস কার্ড।", "Milestones": "মাইলফলক", "for the club": "ক্লাবের হয়ে", "Road to 250 wins": "২৫০ জয়ের পথে", "November–December leaders": "নভেম্বর–ডিসেম্বরের সেরা", "Man of the Match": "ম্যান অফ দ্য ম্যাচ", "MOTM awards": "MOTM পুরস্কার", "goals": "গোল", "clean sheets": "ক্লিন শিট", "From official match cards on": "অফিসিয়াল ম্যাচ কার্ড থেকে:", "Player rankings": "প্লেয়ার র‍্যাঙ্কিং", "Rank points": "র‍্যাঙ্ক পয়েন্ট", "Win %": "জয় %", "Goal difference": "গোল ব্যবধান", "Goals scored": "গোল করেছে", "The WCG players who lead our teams in each community.": "প্রতিটি কমিউনিটিতে আমাদের দলের নেতৃত্বে থাকা WCG প্লেয়াররা।", "Captain": "ক্যাপ্টেন", "Leads WCG in:": "WCG-র নেতৃত্ব:", "Academy captain": "একাডেমি ক্যাপ্টেন", "Gameplay videos from WCG players": "WCG প্লেয়ারদের গেমপ্লে ভিডিও", "Match clips posted by club players, newest first.": "ক্লাব প্লেয়ারদের পোস্ট করা ম্যাচ ক্লিপ, নতুনগুলো আগে।", "+ Post your gameplay": "+ আপনার গেমপ্লে পোস্ট করুন", "Post your gameplay": "আপনার গেমপ্লে পোস্ট করুন", "Your name": "আপনার নাম", "Game": "গেম", "Community name": "কমিউনিটির নাম", "Tournament name": "টুর্নামেন্টের নাম", "Opponent's name": "প্রতিপক্ষের নাম", "Upload a file": "ফাইল আপলোড করুন", "Post my video": "আমার ভিডিও পোস্ট করুন", "Want your match here?": "আপনার ম্যাচ এখানে চান?", "Stars of November–December": "নভেম্বর–ডিসেম্বরের তারকা", "Picked from the club performance sheet.": "ক্লাব পারফরম্যান্স শিট থেকে বাছাই করা।", "Club news": "ক্লাবের খবর", "Event live": "ইভেন্ট চলছে", "WCG Anniversary Celebration": "WCG বর্ষপূর্তি উদযাপন", "See the reward rules": "পুরস্কারের নিয়ম দেখুন", "Rewards": "পুরস্কার", "About WCG eFootball Club": "WCG eFootball Club সম্পর্কে", "Club leadership": "ক্লাব নেতৃত্ব", "Founder": "প্রতিষ্ঠাতা", "Manager": "ম্যানেজার", "Founding members": "প্রতিষ্ঠাতা সদস্য", "Our community": "আমাদের কমিউনিটি", "Where we play": "আমরা কোথায় খেলি", "What we stand for": "আমাদের মূলমন্ত্র", "WCG eFootball Club is an eFootball club from Dhaka, Bangladesh, founded in 2022. It plays in national online competitions and is a proud part of Bangladesh's eFootball community.": "WCG eFootball Club ঢাকা, বাংলাদেশের একটি eFootball ক্লাব, প্রতিষ্ঠিত ২০২২ সালে। ক্লাবটি জাতীয় অনলাইন প্রতিযোগিতায় খেলে এবং বাংলাদেশের eFootball কমিউনিটির গর্বিত অংশ।", "The club enters teams in leagues and cups run by eFCOB and COBEG. On eFCOB it is ranked #11 of 336 clubs, with 766 wins from 1,440 matches. On COBEG it plays in the Apex tier, with a Main team, B and D teams, an Academy, and the WCG Titans youth side.": "ক্লাবটি eFCOB ও COBEG-এর লিগ ও কাপে দল নামায়। eFCOB-এ ৩৩৬ ক্লাবের মধ্যে এর র‍্যাঙ্ক #১১, ১,৪৪০ ম্যাচে ৭৬৬ জয়। COBEG-এ ক্লাবটি Apex টিয়ারে খেলে, আছে মেইন দল, B ও D দল, একাডেমি এবং WCG Titans যুব দল।", "Whether it's matchday or a night in the community, WCG stands for three things: excellence, passion and unity.": "ম্যাচের দিন হোক বা কমিউনিটির আড্ডা, WCG মানে তিনটি জিনিস: শ্রেষ্ঠত্ব, আবেগ আর ঐক্য।", "69 members in the WCG eFOOTBALL CLUB Facebook group, a public group open to everyone since 10 September 2024.": "WCG eFOOTBALL CLUB ফেসবুক গ্রুপে ৬৯ জন সদস্য; ১০ সেপ্টেম্বর ২০২৪ থেকে সবার জন্য খোলা পাবলিক গ্রুপ।", "eFootball on mobile and console, in eFCOB and COBEG tournaments across Bangladesh.": "মোবাইল ও কনসোলে eFootball, সারা বাংলাদেশের eFCOB ও COBEG টুর্নামেন্টে।", "Excellence, passion and unity, on matchday and in the community.": "ম্যাচের দিনে এবং কমিউনিটিতে, শ্রেষ্ঠত্ব, আবেগ আর ঐক্য।", "Joining WCG in two steps": "দুই ধাপে WCG-তে যোগ দিন", "Step 1: request to join the": "ধাপ ১: যোগ দেওয়ার অনুরোধ পাঠান", "Name": "নাম", "eFootball username": "eFootball ইউজারনেম", "Platform": "প্ল্যাটফর্ম", "Mobile": "মোবাইল", "Team strength": "টিম স্ট্রেংথ", "Why do you want to join?": "কেন যোগ দিতে চান?", "Create my join message": "আমার যোগদানের মেসেজ তৈরি করুন", "Copy message": "মেসেজ কপি করুন", "Register your club": "আপনার ক্লাব রেজিস্টার করুন", "Register your club →": "আপনার ক্লাব রেজিস্টার করুন →", "Club registration": "ক্লাব রেজিস্ট্রেশন", "Create registration": "রেজিস্ট্রেশন তৈরি করুন", "Club name": "ক্লাবের নাম", "Captain name": "ক্যাপ্টেনের নাম", "Contact (WhatsApp or FB)": "যোগাযোগ (WhatsApp বা FB)", "Community": "কমিউনিটি", "Other": "অন্যান্য", "Players": "প্লেয়ার", "Player name": "প্লেয়ারের নাম", "Game ID": "গেম আইডি", "Device": "ডিভাইস", "+ Add player": "+ প্লেয়ার যোগ করুন", "Copy": "কপি", "Share": "শেয়ার", "Captains: sign your club up with WCG. Add your club name and up to 20 players with their game ID and device.": "ক্যাপ্টেনরা: WCG-তে আপনার ক্লাব রেজিস্টার করুন। ক্লাবের নাম আর সর্বোচ্চ ২০ জন প্লেয়ারের গেম আইডি ও ডিভাইস দিন।", "An eFootball club for mobile and console players. Founded in 2022.": "মোবাইল ও কনসোল প্লেয়ারদের eFootball ক্লাব। প্রতিষ্ঠা ২০২২।", "Facebook group": "ফেসবুক গ্রুপ", "Club": "ক্লাব", "Join": "যোগ দিন", "Events": "ইভেন্ট", "Anniversary rewards": "বর্ষপূর্তি পুরস্কার", "Stars": "তারকা", "WCG's record against every club we've played recently on eFCOB and COBEG.": "eFCOB ও COBEG-এ সাম্প্রতিক প্রতিপক্ষ প্রতিটি ক্লাবের বিপক্ষে WCG-র রেকর্ড।", "Search a club": "ক্লাব খুঁজুন", "Played": "খেলেছে", "Won": "জয়", "Drawn": "ড্র", "Lost": "হার", "Goals": "গোল", "Win rate": "জয়ের হার", "Rank": "র‍্যাঙ্ক", "Points": "পয়েন্ট", "Wins": "জয়", "Club performance sheet": "ক্লাব পারফরম্যান্স শিট", "eFCOB 2025/26 season": "eFCOB ২০২৫/২৬ মৌসুম", "COBEG all-time": "COBEG সর্বকালের", "Goals a game": "ম্যাচপ্রতি গোল", "All-time rank": "সর্বকালের র‍্যাঙ্ক", "W-D-L": "জ-ড্র-হা", "Stats": "স্ট্যাটস", "Admin": "অ্যাডমিন", "Stats coming soon": "স্ট্যাটস শীঘ্রই আসছে", "Stats for this player are coming soon. Play in club matches to get on the board!": "এই প্লেয়ারের স্ট্যাটস শীঘ্রই আসছে। বোর্ডে উঠতে ক্লাবের ম্যাচে খেলুন!"};
+const BN={"My WCG records":"আমার WCG রেকর্ড","Downloads":"ডাউনলোড","⬇ My player card":"⬇ আমার প্লেয়ার কার্ড","⬇ My all-time stats card":"⬇ আমার অল-টাইম স্ট্যাটস কার্ড","See stats →":"পরিসংখ্যান দেখুন →","Source: Konami (official)":"সূত্র: Konami (অফিসিয়াল)","🔔 Get news alerts on your phone":"🔔 ফোনে নিউজ অ্যালার্ট পান","🔔 News alerts are on":"🔔 নিউজ অ্যালার্ট চালু আছে","On iPhone: tap Share, then \"Add to Home Screen\". Open WCG from your Home Screen and tap this button again.":"আইফোনে: Share চাপুন, তারপর \"Add to Home Screen\"। হোম স্ক্রিন থেকে WCG খুলে আবার এই বাটনটি চাপুন।","This browser can't show alerts. Try Chrome.":"এই ব্রাউজারে অ্যালার্ট দেখানো যায় না। Chrome ব্যবহার করুন।","Alerts are blocked. Allow notifications for this site in your browser settings.":"অ্যালার্ট বন্ধ করা আছে। ব্রাউজার সেটিংসে এই সাইটের নোটিফিকেশন চালু করুন।","Turning on…":"চালু হচ্ছে…","No problem. You can turn alerts on any time.":"সমস্যা নেই। যেকোনো সময় অ্যালার্ট চালু করতে পারবেন।","Done! You'll get a notification when we add news.":"হয়ে গেছে! নতুন খবর এলে নোটিফিকেশন পাবেন।","Could not turn on alerts here. Please try again later.":"এখন অ্যালার্ট চালু করা গেল না। পরে আবার চেষ্টা করুন।","in News":"নিউজে","See":"দেখুন","News":"খবর","Club news and the latest official eFootball updates, in one place.":"ক্লাবের খবর ও ইফুটবলের সর্বশেষ অফিসিয়াল আপডেট, এক জায়গায়।","This week in eFootball":"এই সপ্তাহে ইফুটবলে","Gameplay videos":"গেমপ্লে ভিডিও","Match clips from WCG players and players from other clubs, newest first. Any eFootball player can sign up and post. Videos play automatically (sound off) as you scroll; tap for sound.":"WCG ও অন্য ক্লাবের খেলোয়াড়দের ম্যাচ ক্লিপ, নতুনগুলো আগে। যেকোনো ইফুটবল খেলোয়াড় সাইন আপ করে ভিডিও পোস্ট করতে পারেন। স্ক্রল করলে ভিডিও নিজে থেকে চলে (শব্দ বন্ধ); শব্দের জন্য ট্যাপ করুন।","Club rankings":"ক্লাব র‍্যাঙ্কিং","Where WCG stands on eFCOB, COBEG, TTSBD and GKEC.":"eFCOB, COBEG, TTSBD ও GKEC-তে WCG-এর অবস্থান।","WCG players in the GKEC world ranking":"GKEC বিশ্ব র‍্যাঙ্কিংয়ে WCG প্লেয়াররা","WCG's fixtures and results on GKEC, the Glorious Knights eFootball Community of Bangladesh.":"GKEC (Glorious Knights eFootball Community of Bangladesh)-এ WCG-এর ফিক্সচার ও ফলাফল।","GKEC 2026":"GKEC ২০২৬","World rank":"বিশ্ব র‍্যাঙ্ক","WCG's match record on TTSBD across all three teams.":"তিনটি দল মিলিয়ে TTSBD-তে WCG-এর ম্যাচ রেকর্ড।","All teams":"সব দল","No matches yet":"এখনও কোনো ম্যাচ নেই","Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on ":"TTSBD-এর প্রতিটি ম্যাচের ফিক্সচার ও ফলাফল শিগগিরই আসছে। ততক্ষণ সব ম্যাচ দেখুন ","All-time club ranking · ranked in 3 divisions · 54 players":"সর্বকালের ক্লাব র‍্যাঙ্কিং · ৩টি বিভাগে র‍্যাঙ্কড · ৫৪ জন খেলোয়াড়","Most wins":"সর্বোচ্চ জয়","Most goals":"সর্বোচ্চ গোল","Best goal difference":"সেরা গোল ব্যবধান","Most matches played":"সর্বোচ্চ ম্যাচ","Best goals per match (20+ games)":"ম্যাচপ্রতি সেরা গোল (২০+ ম্যাচ)","Draws":"ড্র","Losses":"হার","Top of the rankings":"র‍্যাঙ্কিংয়ে শীর্ষে","Best win rate":"সেরা জয়ের হার","Best defence":"সেরা ডিফেন্স","Show all":"সব দেখুন","No club with that name.":"এই নামে কোনো ক্লাব নেই।","Home": "হোম", "Matches": "ম্যাচ", "Rankings": "র‍্যাঙ্কিং", "Achievements": "অর্জন", "Squad": "স্কোয়াড", "Player cards": "প্লেয়ার কার্ড", "Captains": "ক্যাপ্টেন", "Videos": "ভিডিও", "Anniversary": "বর্ষপূর্তি", "News": "খবর", "Register club": "ক্লাব রেজিস্টার", "About": "আমাদের কথা", "Head to head": "মুখোমুখি রেকর্ড", "H2H": "মুখোমুখি", "Join WCG": "WCG-তে যোগ দিন", "Club members": "ক্লাব মেম্বার", "eFCOB club ranking": "eFCOB ক্লাব র‍্যাঙ্কিং", "eFCOB wins": "eFCOB জয়", "Founded": "প্রতিষ্ঠা", "Latest milestones": "সাম্প্রতিক মাইলফলক", "View all →": "সব দেখুন →", "Achievement": "অর্জন", "Milestone": "মাইলফলক", "WCG eFootball Club gives 70,000+ coins to players this December": "এই ডিসেম্বরে WCG eFootball Club প্লেয়ারদের ৭০,০০০+ কয়েন দিচ্ছে", "Md. Raju passes 300 career wins": "Md. Raju ক্যারিয়ারে ৩০০ জয় পার করলেন", "WCG ranked #11 of 336 clubs on eFCOB": "eFCOB-এ ৩৩৬ ক্লাবের মধ্যে WCG #১১", "70,000+ eFootball coins": "৭০,০০০+ eFootball কয়েন", "for club players this December": "এই ডিসেম্বরে ক্লাব প্লেয়ারদের জন্য", "coins": "কয়েন", "Reach Division 1": "ডিভিশন ১-এ পৌঁছান", "Funny meme post": "মজার মিম পোস্ট", "Video post": "ভিডিও পোস্ট", "Coins go out soon. Post memes and videos in the": "শীঘ্রই কয়েন দেওয়া হবে। মিম আর ভিডিও পোস্ট করুন", "WCG Facebook group": "WCG ফেসবুক গ্রুপে", "Days": "দিন", "Hours": "ঘণ্টা", "Minutes": "মিনিট", "Seconds": "সেকেন্ড", "Mins": "মিনিট", "Secs": "সেকেন্ড", "Until it ends on": "শেষ হবে", "31 December": "৩১ ডিসেম্বর", "Squad and admins": "স্কোয়াড ও অ্যাডমিন", "club members, with admins marked in red": "জন ক্লাব মেম্বার, অ্যাডমিনরা লাল রঙে", "Find a player": "প্লেয়ার খুঁজুন", "Tap a player to see his card.": "প্লেয়ারের কার্ড দেখতে নামে ট্যাপ করুন।", "No player with that name.": "এই নামে কোনো প্লেয়ার নেই।", "Fixtures and results": "ফিক্সচার ও ফলাফল", "Official club record from eFCOB, the eFootball Council of Bangladesh. Recent form:": "eFCOB (eFootball Council of Bangladesh)-এর অফিসিয়াল ক্লাব রেকর্ড। সাম্প্রতিক ফর্ম:", "Next match": "পরের ম্যাচ", "Upcoming": "আসন্ন", "Upcoming fixtures": "আসন্ন ম্যাচ", "Recent results": "সাম্প্রতিক ফলাফল", "Source:": "সূত্র:", "December match days": "ডিসেম্বরের ম্যাচ দিন", "WCG win": "WCG জয়", "WCG loss": "WCG হার", "WCG draw": "WCG ড্র", "Players' achievements": "প্লেয়ারদের অর্জন", "Milestones, all-time stats and who's leading this season.": "মাইলফলক, সর্বকালের পরিসংখ্যান আর এই মৌসুমে কে এগিয়ে।", "All-time stats cards from COBEG (cobegbd.com).": "COBEG (cobegbd.com)-এর অল-টাইম স্ট্যাটস কার্ড।", "Milestones": "মাইলফলক", "for the club": "ক্লাবের হয়ে", "Road to 250 wins": "২৫০ জয়ের পথে", "November–December leaders": "নভেম্বর–ডিসেম্বরের সেরা", "Man of the Match": "ম্যান অফ দ্য ম্যাচ", "MOTM awards": "MOTM পুরস্কার", "goals": "গোল", "clean sheets": "ক্লিন শিট", "From official match cards on": "অফিসিয়াল ম্যাচ কার্ড থেকে:", "Player rankings": "প্লেয়ার র‍্যাঙ্কিং", "Rank points": "র‍্যাঙ্ক পয়েন্ট", "Win %": "জয় %", "Goal difference": "গোল ব্যবধান", "Goals scored": "গোল করেছে", "The WCG players who lead our teams in each community.": "প্রতিটি কমিউনিটিতে আমাদের দলের নেতৃত্বে থাকা WCG প্লেয়াররা।", "Captain": "ক্যাপ্টেন", "Leads WCG in:": "WCG-র নেতৃত্ব:", "Academy captain": "একাডেমি ক্যাপ্টেন", "Gameplay videos from WCG players": "WCG প্লেয়ারদের গেমপ্লে ভিডিও", "Match clips posted by club players, newest first.": "ক্লাব প্লেয়ারদের পোস্ট করা ম্যাচ ক্লিপ, নতুনগুলো আগে।", "+ Post your gameplay": "+ আপনার গেমপ্লে পোস্ট করুন", "Post your gameplay": "আপনার গেমপ্লে পোস্ট করুন", "Your name": "আপনার নাম", "Game": "গেম", "Community name": "কমিউনিটির নাম", "Tournament name": "টুর্নামেন্টের নাম", "Opponent's name": "প্রতিপক্ষের নাম", "Upload a file": "ফাইল আপলোড করুন", "Post my video": "আমার ভিডিও পোস্ট করুন", "Want your match here?": "আপনার ম্যাচ এখানে চান?", "Stars of November–December": "নভেম্বর–ডিসেম্বরের তারকা", "Picked from the club performance sheet.": "ক্লাব পারফরম্যান্স শিট থেকে বাছাই করা।", "Club news": "ক্লাবের খবর", "Event live": "ইভেন্ট চলছে", "WCG Anniversary Celebration": "WCG বর্ষপূর্তি উদযাপন", "See the reward rules": "পুরস্কারের নিয়ম দেখুন", "Rewards": "পুরস্কার", "About WCG eFootball Club": "WCG eFootball Club সম্পর্কে", "Club leadership": "ক্লাব নেতৃত্ব", "Founder": "প্রতিষ্ঠাতা", "Manager": "ম্যানেজার", "Founding members": "প্রতিষ্ঠাতা সদস্য", "Our community": "আমাদের কমিউনিটি", "Where we play": "আমরা কোথায় খেলি", "What we stand for": "আমাদের মূলমন্ত্র", "WCG eFootball Club is an eFootball club from Dhaka, Bangladesh, founded in 2022. It plays in national online competitions and is a proud part of Bangladesh's eFootball community.": "WCG eFootball Club ঢাকা, বাংলাদেশের একটি eFootball ক্লাব, প্রতিষ্ঠিত ২০২২ সালে। ক্লাবটি জাতীয় অনলাইন প্রতিযোগিতায় খেলে এবং বাংলাদেশের eFootball কমিউনিটির গর্বিত অংশ।", "The club enters teams in leagues and cups run by eFCOB and COBEG. On eFCOB it is ranked #11 of 336 clubs, with 766 wins from 1,440 matches. On COBEG it plays in the Apex tier, with a Main team, B and D teams, an Academy, and the WCG Titans youth side.": "ক্লাবটি eFCOB ও COBEG-এর লিগ ও কাপে দল নামায়। eFCOB-এ ৩৩৬ ক্লাবের মধ্যে এর র‍্যাঙ্ক #১১, ১,৪৪০ ম্যাচে ৭৬৬ জয়। COBEG-এ ক্লাবটি Apex টিয়ারে খেলে, আছে মেইন দল, B ও D দল, একাডেমি এবং WCG Titans যুব দল।", "Whether it's matchday or a night in the community, WCG stands for three things: excellence, passion and unity.": "ম্যাচের দিন হোক বা কমিউনিটির আড্ডা, WCG মানে তিনটি জিনিস: শ্রেষ্ঠত্ব, আবেগ আর ঐক্য।", "69 members in the WCG eFOOTBALL CLUB Facebook group, a public group open to everyone since 10 September 2024.": "WCG eFOOTBALL CLUB ফেসবুক গ্রুপে ৬৯ জন সদস্য; ১০ সেপ্টেম্বর ২০২৪ থেকে সবার জন্য খোলা পাবলিক গ্রুপ।", "eFootball on mobile and console, in eFCOB and COBEG tournaments across Bangladesh.": "মোবাইল ও কনসোলে eFootball, সারা বাংলাদেশের eFCOB ও COBEG টুর্নামেন্টে।", "Excellence, passion and unity, on matchday and in the community.": "ম্যাচের দিনে এবং কমিউনিটিতে, শ্রেষ্ঠত্ব, আবেগ আর ঐক্য।", "Joining WCG in two steps": "দুই ধাপে WCG-তে যোগ দিন", "Step 1: request to join the": "ধাপ ১: যোগ দেওয়ার অনুরোধ পাঠান", "Name": "নাম", "eFootball username": "eFootball ইউজারনেম", "Platform": "প্ল্যাটফর্ম", "Mobile": "মোবাইল", "Team strength": "টিম স্ট্রেংথ", "Why do you want to join?": "কেন যোগ দিতে চান?", "Create my join message": "আমার যোগদানের মেসেজ তৈরি করুন", "Copy message": "মেসেজ কপি করুন", "Register your club": "আপনার ক্লাব রেজিস্টার করুন", "Register your club →": "আপনার ক্লাব রেজিস্টার করুন →", "Club registration": "ক্লাব রেজিস্ট্রেশন", "Create registration": "রেজিস্ট্রেশন তৈরি করুন", "Club name": "ক্লাবের নাম", "Captain name": "ক্যাপ্টেনের নাম", "Contact (WhatsApp or FB)": "যোগাযোগ (WhatsApp বা FB)", "Community": "কমিউনিটি", "Other": "অন্যান্য", "Players": "প্লেয়ার", "Player name": "প্লেয়ারের নাম", "Game ID": "গেম আইডি", "Device": "ডিভাইস", "+ Add player": "+ প্লেয়ার যোগ করুন", "Copy": "কপি", "Share": "শেয়ার", "Captains: sign your club up with WCG. Add your club name and up to 20 players with their game ID and device.": "ক্যাপ্টেনরা: WCG-তে আপনার ক্লাব রেজিস্টার করুন। ক্লাবের নাম আর সর্বোচ্চ ২০ জন প্লেয়ারের গেম আইডি ও ডিভাইস দিন।", "An eFootball club for mobile and console players. Founded in 2022.": "মোবাইল ও কনসোল প্লেয়ারদের eFootball ক্লাব। প্রতিষ্ঠা ২০২২।", "Facebook group": "ফেসবুক গ্রুপ", "Club": "ক্লাব", "Join": "যোগ দিন", "Events": "ইভেন্ট", "Anniversary rewards": "বর্ষপূর্তি পুরস্কার", "Stars": "তারকা", "WCG's record against every club we've played recently on eFCOB and COBEG.": "eFCOB ও COBEG-এ সাম্প্রতিক প্রতিপক্ষ প্রতিটি ক্লাবের বিপক্ষে WCG-র রেকর্ড।", "Search a club": "ক্লাব খুঁজুন", "Played": "খেলেছে", "Won": "জয়", "Drawn": "ড্র", "Lost": "হার", "Goals": "গোল", "Win rate": "জয়ের হার", "Rank": "র‍্যাঙ্ক", "Points": "পয়েন্ট", "Wins": "জয়", "Club performance sheet": "ক্লাব পারফরম্যান্স শিট", "eFCOB 2025/26 season": "eFCOB ২০২৫/২৬ মৌসুম", "COBEG all-time": "COBEG সর্বকালের", "Goals a game": "ম্যাচপ্রতি গোল", "All-time rank": "সর্বকালের র‍্যাঙ্ক", "W-D-L": "জ-ড্র-হা", "Stats": "স্ট্যাটস", "Admin": "অ্যাডমিন", "Stats coming soon": "স্ট্যাটস শীঘ্রই আসছে", "Stats for this player are coming soon. Play in club matches to get on the board!": "এই প্লেয়ারের স্ট্যাটস শীঘ্রই আসছে। বোর্ডে উঠতে ক্লাবের ম্যাচে খেলুন!"};
 const PAT=[[/^Show all (\d+) (players|fixtures|results|clubs)$/,(m,n,w)=>n+'টি '+({players:'প্লেয়ার',fixtures:'ফিক্সচার',results:'ফলাফল',clubs:'ক্লাব'})[w]+' সব দেখুন'],[/^Show fewer$/,()=>'কম দেখান'],[/^(\d+) played · goals (.+)$/,(m,a,b)=>a+' ম্যাচ · গোল '+b],[/^Updated (.+)\.$/,(m,d)=>'আপডেট: '+d]];
 const ORIG=new WeakMap();let L='en';
 const skip=el=>el.closest('script,style,#langB,#sqList b,#pcSl b,.pcb h3,input,textarea,select');
