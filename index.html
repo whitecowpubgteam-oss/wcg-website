@@ -723,8 +723,9 @@ async function loadClips(){try{const snap=await F.getDocs(F.query(F.collection(D
  const note=t=>{const n=$('vNote');n.textContent=t;n.hidden=!t};
  $('vPost').onclick=()=>{const f=$('vF');note('');
   if(!A){note('Posting is loading… try again in a moment.');return}
-  if(!user){note('Log in first. After your player profile is approved you can post videos.');open();return}
-  if(!mine){note('Create your player profile first (tap My profile). After WCG approves it, you can post videos.');open();return}
+  const why=t=>setTimeout(()=>{const p=document.createElement('p');p.className='acmsg ok';p.style.marginTop='0';p.textContent='🎮 '+t;body.prepend(p);body.scrollTop=0},60);
+  if(!user){note('Log in first. After your player profile is approved you can post videos.');open();why('To post gameplay videos, log in or create an account first. Then fill in your player profile and wait for WCG approval.');return}
+  if(!mine){note('Create your player profile first. After WCG approves it, you can post videos.');open();why('To post gameplay videos, first fill in your player profile below and tap Save. After a WCG admin approves it, you can post videos.');return}
   if(mine.status!=='approved'){note('Your player profile is waiting for approval. Once WCG approves it, you can post videos.');return}
   f.hidden=!f.hidden;if(!f.hidden)$('vUrl').focus()};
  const vf=$('vF'),err=(i,t)=>{vf.querySelector(`.verr[data-for="${i}"]`).textContent=t};
