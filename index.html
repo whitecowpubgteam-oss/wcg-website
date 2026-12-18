@@ -1645,6 +1645,9 @@ button.pl:focus-visible{outline:3px solid #d71920;outline-offset:2px}
 .pcb h4{font:800 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffcf3d;margin:16px 0 8px}
 .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pcs div{background:#262a30;border-radius:10px;padding:8px;text-align:center}.pcs b{display:block;font:800 20px/1.1 "Barlow Condensed",sans-serif;color:#fff}.pcs span{font-size:11px;color:#a8adb5}
+.pcb{padding:16px 14px 18px}.pcb h4{font-size:13px;margin:10px 0 5px}.pch{gap:10px}.pch img,.pci{width:64px;height:64px;border-radius:14px;font-size:24px}.pch h3{font-size:22px}
+.pcs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.pcs div{padding:5px 2px;border-radius:8px}.pcs b{font-size:16px}.pcs span{font-size:10px;line-height:1.15;display:block}.pcs.p5{grid-template-columns:repeat(5,minmax(0,1fr))}.pcs:has(>div:nth-child(6):last-child),.pcs:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.myrec .pcs:has(>div:nth-child(6):last-child),.myrec .pcs:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.myrec .pcs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}.myrec .pcs div{padding:5px 2px!important}.myrec .pcs b{font-size:15px!important}.myrec .pcs span{font-size:10px!important;display:block;line-height:1.15}.myrec .pcs.p5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .pcm{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;color:#d3d6db}.pcm b{color:#ffcf3d}
 .pce{color:#c4c8ce;font-size:14px;margin:14px 0 0}
 #squad .sqhint{font-size:13px;color:var(--soft);margin:0 0 10px}
@@ -2092,12 +2095,12 @@ function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=fin
  const tags=[];if(ROLE[n])tags.push(ROLE[n]);if(c)tags.push(c[1]+' · '+c[2].join(', '));if(ADM.has(n))tags.push('Admin');
  const head='<div class="pch">'+(img?'<img src="'+esc(img)+'" alt="">':'<span class="pci">'+esc(ini(n).toUpperCase())+'</span>')+'<div><h3 id="pcN">'+esc(n)+'</h3><p>WCG eFootball Club</p><div class="pct">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+(mt?'<span class="gold">★ '+mt+' MOTM</span>':'')+'</div></div></div>';
  let h='';
- if(mt)h+='<h4>Man of the Match awards</h4><div class="pcs">'+st(mt,'Total MOTM')+st(mo.ef,'eFCOB')+st(mo.gk,'GKEC')+st(mo.ec,'ECOB')+st(mo.eb,'EFOB')+'</div>';
+ if(mt)h+='<h4>Man of the Match awards</h4><div class="pcs p5">'+st(mt,'Total MOTM')+st(mo.ef,'eFCOB')+st(mo.gk,'GKEC')+st(mo.ec,'ECOB')+st(mo.eb,'EFOB')+'</div>';
  if(r)h+='<h4>Club performance sheet</h4><div class="pcs">'+st('#'+r.rk,'Rank')+st(r.pts.toFixed(2),'Points')+st(r.p,'Played')+st(r.w,'Wins')+st(r.gf,'Goals')+st(r.win+'%','Win rate')+'</div>';
  if(ef)h+='<h4>eFCOB 2025/26 season</h4><div class="pcs">'+st(ef[0],'Played')+st(ef[2]+'-'+ef[3]+'-'+ef[4],'W-D-L')+st(ef[1],'Goals')+st(ef[5],'Win rate')+st(ef[6],'Points')+st((ef[1]/ef[0]).toFixed(1),'Goals a game')+'</div>';
  if(a)h+='<h4>COBEG all-time</h4><div class="pcs">'+st(a[3],'Played')+st(a[4],'Wins')+st(a[6],'Goals')+st(a[7],'Win rate')+st(a[8],'All-time rank')+st(a[1],'Milestone')+'</div>';
- if(gk)h+='<h4>GKEC 2026 · '+esc(gk.team)+'</h4><div class="pcs">'+st('#'+gk.rk,'World rank')+st(gk.pts,'Points')+st(gk.p,'Played')+st(gk.w+'-'+gk.d+'-'+gk.l,'W-D-L')+st(gk.win+'%','Win rate')+st((gk.gd>0?'+':'')+gk.gd,'Goal difference')+'</div>';
- if(eb)h+='<h4>EFOB · eFootball Federation</h4><div class="pcs">'+st('#'+eb.rk,'Player rank')+st(eb.pts,'Points')+st(eb.p,'Played')+st(eb.w+'-'+eb.d+'-'+eb.l,'W-D-L')+st(eb.win+'%','Win rate')+st(eb.gf,'Goals')+st((eb.gd>0?'+':'')+eb.gd,'Goal difference')+st(eb.motm,'MOTM')+'</div>';
+ if(gk)h+='<h4>GKEC 2026 · '+esc(gk.team)+'</h4><div class="pcs">'+st('#'+gk.rk,'World rank')+st(gk.pts,'Points')+st(gk.p,'Played')+st(gk.w+'-'+gk.d+'-'+gk.l,'W-D-L')+st(gk.win+'%','Win rate')+st((gk.gd>0?'+':'')+gk.gd,'Goal diff')+'</div>';
+ if(eb)h+='<h4>EFOB · eFootball Federation</h4><div class="pcs">'+st('#'+eb.rk,'Player rank')+st(eb.pts,'Points')+st(eb.p,'Played')+st(eb.w+'-'+eb.d+'-'+eb.l,'W-D-L')+st(eb.win+'%','Win rate')+st(eb.gf,'Goals')+st((eb.gd>0?'+':'')+eb.gd,'Goal diff')+st(eb.motm,'MOTM')+'</div>';
  if(ec)h+='<h4>ECOB</h4><div class="pcs">'+st(ec.p,'Played')+st(ec.w,'Wins')+st(ec.win+'%','Win rate')+st(ec.motm,'MOTM')+'</div>';
  if(m.length)h+='<h4>Recent eFCOB MOTM</h4><ul class="pcm">'+m.map(x=>'<li><b>'+esc(x.d)+'</b> · '+esc(x.sc)+' · '+x.g+' goals</li>').join('')+'</ul>';
  const has=!!(r||a||ef||gk||ec||eb||m.length||mt);
