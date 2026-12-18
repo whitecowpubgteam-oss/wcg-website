@@ -77,6 +77,7 @@ input:focus,select:focus,textarea:focus{border-color:#d71920;box-shadow:0 0 0 3p
 @media(max-width:560px){#vF{grid-template-columns:1fr}}
 #vMore[hidden],#vNote[hidden]{display:none!important}
 .vcard .vplay[hidden]{display:none!important}
+a.vplay{text-decoration:none}.vfbt{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -402,14 +403,14 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 </div></section>
 <section id="videos"><div class="wrap">
  <h2>Gameplay videos from WCG players</h2>
- <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips posted by club players, newest first. Videos play automatically (sound off) as you scroll; tap a video for sound.</p>
+ <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips posted by club players, newest first. YouTube videos play automatically (sound off) as you scroll; Facebook videos open in Facebook.</p>
  <div class="vgrid" id="vList"><p class="vempty" id="vEmpty">Loading videos…</p></div>
  <button class="btn" type="button" id="vMore" hidden style="margin-top:12px">Show more videos</button>
  <div style="margin-top:14px"><button class="btn fill" type="button" id="vPost">+ Post your gameplay</button></div>
  <p class="vnote" id="vNote" hidden></p>
  <form id="vF" novalidate hidden>
   <h3 class="full" style="font-size:22px;margin:0">Post your gameplay</h3>
-  <p class="full vhint">Upload your video to <b>YouTube</b> or post it <b>publicly</b> on <b>Facebook</b>, then paste the link here. YouTube links always play on the site. Facebook videos play only if the post is set to Public (videos posted inside a private group can't play here, but a "Watch on Facebook" button is shown).</p>
+  <p class="full vhint">Upload your video to <b>YouTube</b> or post it <b>publicly</b> on <b>Facebook</b>, then paste the link here. YouTube videos play right here on the site. Facebook videos (including posts in the WCG group) open in Facebook when tapped.</p>
   <label class="full">Video link<input id="vUrl" inputmode="url" maxlength="400" placeholder="https://youtu.be/… or https://www.facebook.com/…"><span class="verr" data-for="vUrl"></span></label>
   <label>Game<select id="vGame"><option>eFootball Mobile</option><option>eFootball Console</option><option>eFootball PC</option></select></label>
   <label>Community<input id="vComm" placeholder="eFCOB" maxlength="60"><span class="verr" data-for="vComm"></span></label>
@@ -708,7 +709,9 @@ const parseClip=u=>{u=String(u||'').trim();let x;try{x=new URL(/^https?:\/\//i.t
 let CL=[],clShown=6;
 const clipCard=c=>{const yt=c.kind==='yt'&&/^[A-Za-z0-9_-]{11}$/.test(c.vid),link=yt?'https://www.youtube.com/watch?v='+c.vid:String(c.url||'');
  if(!/^https:\/\/(www\.youtube\.com|www\.facebook\.com|fb\.watch)\//.test(link))return '';
- return `<article class="vcard"><div class="vmed"><button type="button" class="vplay${yt?'':' vfb'}" data-k="${yt?'yt':'fb'}" data-v="${esc(yt?c.vid:link)}" aria-label="Play video">${yt?`<img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy">`:'<span class="vfbl">f</span>'}<span class="vpi">▶</span></button></div>
+ const media=yt?`<button type="button" class="vplay" data-k="yt" data-v="${esc(c.vid)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy"><span class="vpi">▶</span></button>`
+  :`<a class="vplay vfb" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Watch on Facebook"><span class="vfbl">f</span><span class="vpi">▶</span><span class="vfbt">Tap to watch on Facebook</span></a>`;
+ return `<article class="vcard"><div class="vmed">${media}</div>
  <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p><a class="vext" href="${esc(link)}" target="_blank" rel="noopener">Watch on ${yt?'YouTube':'Facebook'} ↗</a></div></article>`};
 function drawClips(){const g=$('vList');if(!g)return;
  if(!CL.length){g.innerHTML='<p class="vempty" id="vEmpty">No videos yet. Be the first: tap "Post your gameplay".</p>';$('vMore').hidden=true;return}
@@ -718,8 +721,8 @@ const vStop=b=>{const f=b.nextElementSibling;if(f&&f.classList.contains('vfr'))f
 const vStart=(b,auto)=>{if(!b.hidden)document.querySelectorAll('.vplay[hidden]').forEach(x=>{if(x!==b)vStop(x)});vStop(b);const f=document.createElement('iframe');
  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='vfr';f.title='Gameplay video';f.dataset.auto=auto?'1':'';
  f.src=vSrc(b.dataset.k,b.dataset.v,auto);b.hidden=true;b.after(f)};
-document.addEventListener('click',e=>{const b=e.target.closest('.vplay');if(b)vStart(b,false)});
-const vIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{const b=en.target.querySelector('.vplay');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('button.vplay');if(b)vStart(b,false)});
+const vIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{const b=en.target.querySelector('button.vplay');if(!b)return;
  if(en.isIntersecting&&en.intersectionRatio>=0.6){if(!b.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)vStart(b,true)}
  else if(b.hidden&&!en.isIntersecting)vStop(b)})},{threshold:[0,0.6]}):null;
 async function loadClips(){try{const snap=await F.getDocs(F.query(F.collection(DB,'clips'),F.where('status','==','approved')));
