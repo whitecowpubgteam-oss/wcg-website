@@ -1544,7 +1544,7 @@ const close=()=>{dlg.hidden=true;document.body.classList.remove('rlock');last&&l
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.pcx'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)close()});
 const st=(v,l)=>'<div><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
-function open(n,btn){last=btn;const r=findR(n),a=findA(n),ef=EF[k(n)],c=capOf(n),m=motm(n),img=(c&&c[3])||PH[n];
+function open(n,btn,orig){last=btn;const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=findA(n),ef=EF[k(n)],c=capOf(n),m=motm(n),img=(c&&c[3])||PH[n];
  const tags=[];if(ROLE[n])tags.push(ROLE[n]);if(c)tags.push(c[1]+' · '+c[2].join(', '));if(ADM.has(n))tags.push('Admin');
  let h='<div class="pch">'+(img?'<img src="'+esc(img)+'" alt="">':'<span class="pci">'+esc(ini(n).toUpperCase())+'</span>')+'<div><h3 id="pcN">'+esc(n)+'</h3><p>WCG eFootball Club</p><div class="pct">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+(m.length?'<span class="gold">★ '+m.length+' MOTM</span>':'')+'</div></div></div>';
  if(r)h+='<h4>Club performance sheet</h4><div class="pcs">'+st('#'+r.rk,'Rank')+st(r.pts.toFixed(2),'Points')+st(r.p,'Played')+st(r.w,'Wins')+st(r.gf,'Goals')+st(r.win+'%','Win rate')+'</div>';
@@ -1559,9 +1559,10 @@ function open(n,btn){last=btn;const r=findR(n),a=findA(n),ef=EF[k(n)],c=capOf(n)
  dlg.hidden=false;document.body.classList.add('rlock');dlg.querySelector('.pcx').focus()}
 $('sqList').addEventListener('click',e=>{const b=e.target.closest('button.pl');if(b)open(b.dataset.n,b)});
 const R2SQ={};SQ.forEach(n=>{const r=findR(n);if(r&&!R2SQ[r.n])R2SQ[r.n]=n});
-window.wcgSqName=n=>R2SQ[n]||(SQ.find(q=>k(q)===k(n)))||n;
+const RAL={"Mir Raiyan Zaman":"Raiyan Zaman","Noor Al Sajid":"Noor Alam Sajid","Md Tamzid Hossain":"Md Tamzid Hossen","Wasif Sabab":"ওয়াসিফ সাবাব","Asif Ahmed":"আসিফ আহমেদ"};
+window.wcgSqName=n=>R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)===k(n)))||n;
 window.wcgPhoto=n=>{const q=window.wcgSqName(n);let c=null;try{c=capOf(q)}catch(e){}return (c&&c[3])||PH[q]||''};
-window.wcgOpenPlayer=(n,btn)=>open(window.wcgSqName(n),btn);
+window.wcgOpenPlayer=(n,btn)=>open(window.wcgSqName(n),btn,n);
 setTimeout(()=>{
 const score=n=>{const r=findR(n),e=EF[k(n)],a=findA(n);return (r?r.pts:0)+(e?e[6]/3:0)+(a?a[4]/3:0)+motm(n).length*20};
 const has=n=>!!(findR(n)||EF[k(n)]||findA(n)||motm(n).length);
