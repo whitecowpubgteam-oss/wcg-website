@@ -716,6 +716,26 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const okPh=x=>typeof x==='string'&&(/^https:\/\//.test(x)||/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x));
+const POS=['GK','CB','LB','RB','DMF','CMF','LMF','RMF','AMF','LWF','RWF','SS','CF'],FORMS=['4-3-3','4-2-1-3','4-2-2-2','4-1-2-3','4-2-3-1','4-3-1-2','4-4-2','4-1-4-1','3-2-4-1','3-4-3','5-2-1-2','Other'],TSTY=['Possession Game','Quick Counter','Long Ball Counter','Out Wide','Long Ball'];
+const PCOL={red:['#d71920','Club red'],black:['#1b1d21','Black'],gold:['#c99a1e','Gold'],blue:['#1d4ed8','Blue'],green:['#15803d','Green'],purple:['#6d28d9','Purple']};
+const XK=['avail','availTimes','pos','form','style','favClub','favPlayer','color','tiktok','yt','ig','pin'];
+const pcol=p=>(PCOL[p&&p.color]||PCOL.red)[0];
+const okU=(u,re)=>typeof u==='string'&&/^https:\/\//.test(u)&&(!re||re.test(u));
+const profUrl=id=>'https://wcgefootball.com/#player/'+encodeURIComponent(id);
+function pExtras(p){let h='';
+ if(p.avail)h+=`<div class="pavl on">● Available for club matches${p.availTimes?' · '+esc(p.availTimes):''}</div>`;
+ const ch=[p.pos&&['Position',p.pos],p.form&&['Formation',p.form],p.style&&['Playstyle',p.style],p.favClub&&['Favourite club',p.favClub],p.favPlayer&&['Favourite player',p.favPlayer]].filter(Boolean);
+ if(ch.length)h+=`<div class="pchips">${ch.map(([l,v])=>`<span><small>${esc(l)}</small>${esc(v)}</span>`).join('')}</div>`;
+ const so=[[p.fb,'Facebook',/^https:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.com)\//i],[p.tiktok,'TikTok',/^https:\/\/([a-z0-9-]+\.)?tiktok\.com\//i],[p.yt,'YouTube',/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be)\//i],[p.ig,'Instagram',/^https:\/\/([a-z0-9-]+\.)?instagram\.com\//i]].filter(x=>okU(x[0],x[2]));
+ if(so.length)h+=`<div class="psoc">${so.map(([u,l])=>`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener nofollow">${l}</a>`).join('')}</div>`;
+ return h}
+function pClips(uid,pin){const m=(CL||[]).filter(c=>c.uid===uid);if(pin){const i=m.findIndex(c=>c.id===pin);if(i>0)m.unshift(m.splice(i,1)[0])}return m}
+function pClipsHTML(uid,pin){const m=pClips(uid,pin);if(!m.length)return '';
+ return `<div class="pvids"><h4>${m.length===1?'Gameplay video':'Gameplay videos ('+m.length+')'}</h4>${m.slice(0,4).map((c,i)=>(i===0&&pin&&c.id===pin?'<div class="ppin">📌 Pinned</div>':'')+clipCard(c)).join('')}</div>`}
+function pVidsWire(){if(vIO)body.querySelectorAll('.pvids .vmed').forEach(x=>vIO.observe(x));body.querySelectorAll('.pvids video.vcl').forEach(v=>v.addEventListener('error',()=>{if(v.dataset.raw&&v.src!==v.dataset.raw){v.src=v.dataset.raw}},{once:true}))}
+async function shareLink(id,name,btn){const u=profUrl(id),t=name+' on WCG eFootball Club';
+ if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);btn.textContent='✓ Link copied'}catch(e){prompt('Copy your profile link:',u)}}
 const av=(p)=>p.photo&&okPh(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
 /* EmailJS: fill these three in to turn on automatic approval emails */
@@ -866,9 +886,14 @@ function renderProfile(){
   +(P.aimg?'<img class="myach" src="'+esc(P.aimg)+'" alt="My all-time stats card" loading="lazy">':'')+'</div>';}
  else if(mine&&st==='approved')rec='<div class="myrec"><h3>My WCG records</h3><p class="mysoft">We couldn\'t find club stats for <b>'+esc(mine.name)+'</b>. If you play for WCG, open <b>Edit my profile</b>, set your name exactly as it is in the club (start typing to pick from the list) and tap Save.</p></div>';
  const sqOpts=(window.wcgSquadNames?window.wcgSquadNames():[]).map(n=>'<option value="'+esc(n)+'">').join('');
- body.innerHTML=`<div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&st==='approved'&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')} · only you see this</small><br>${badge}${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
+ const isAp=mine&&st==='approved';
+ const myClips=user?pClips(user.uid):[];
+ body.innerHTML=`<div class="pband" style="background:${pcol(p)}"></div><div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&st==='approved'&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')} · only you see this</small><br>${badge}${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
  <p class="acmsg">${note}</p>
+ ${mine?pExtras(p):''}
+ ${isAp?`<p class="row" style="margin:6px 0 4px"><button type="button" class="btn sm" id="myLink">🔗 Share my profile link</button></p>`:''}
  ${rec}
+ ${isAp?pClipsHTML(user.uid,p.pin):''}
  <details class="myedit"${mine?'':' open'}><summary>✏️ ${mine?'Edit my profile':'Fill in my profile'}</summary>
  <form id="pF">
  <label>Name (as in the club)<input id="pN" required maxlength="60" value="${esc(p.name)}" list="sqNames" autocomplete="off"></label><datalist id="sqNames">${sqOpts}</datalist>
@@ -877,6 +902,22 @@ function renderProfile(){
  <label>Device<input id="pD" maxlength="60" value="${esc(p.device)}" placeholder="e.g. iPhone 13, iQOO Neo 9"></label>
  <label>Facebook profile link (optional)<input id="pFb" maxlength="200" value="${esc(p.fb)}" placeholder="https://facebook.com/…"></label>
  <label>About you (optional)<textarea id="pB" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
+ <fieldset class="pfx"><legend>Playing profile</legend>
+ <label class="ptgl"><input type="checkbox" id="pAvl"${p.avail?' checked':''}> I'm available for club matches</label>
+ <label>When can you usually play? (optional)<input id="pAt" maxlength="80" value="${esc(p.availTimes||'')}" placeholder="e.g. Every night after 9 pm"></label>
+ <div class="pg2"><label>Favourite position<select id="pPos"><option value="">–</option>${POS.map(x=>`<option${x===p.pos?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Favourite formation<select id="pFm"><option value="">–</option>${FORMS.map(x=>`<option${x===p.form?' selected':''}>${x}</option>`).join('')}</select></label></div>
+ <label>Team playstyle<select id="pSt"><option value="">–</option>${TSTY.map(x=>`<option${x===p.style?' selected':''}>${x}</option>`).join('')}</select></label>
+ <div class="pg2"><label>Favourite club<input id="pFc" maxlength="40" value="${esc(p.favClub||'')}" placeholder="e.g. Real Madrid"></label>
+ <label>Favourite player<input id="pFp" maxlength="40" value="${esc(p.favPlayer||'')}" placeholder="e.g. Messi"></label></div>
+ <label>Profile colour<select id="pCol">${Object.entries(PCOL).map(([k,[c,l]])=>`<option value="${k}"${k===(p.color||'red')?' selected':''}>${l}</option>`).join('')}</select></label>
+ </fieldset>
+ <fieldset class="pfx"><legend>Social links (optional)</legend>
+ <label>TikTok<input id="pTk" maxlength="200" value="${esc(p.tiktok||'')}" placeholder="https://www.tiktok.com/@…"></label>
+ <label>YouTube<input id="pYt" maxlength="200" value="${esc(p.yt||'')}" placeholder="https://www.youtube.com/@…"></label>
+ <label>Instagram<input id="pIg" maxlength="200" value="${esc(p.ig||'')}" placeholder="https://www.instagram.com/…"></label>
+ </fieldset>
+ ${myClips.length?`<label>Pinned video (shows first on your profile)<select id="pPin"><option value="">None</option>${myClips.map(c=>`<option value="${esc(c.id)}"${c.id===p.pin?' selected':''}>vs ${esc(c.opponent||'–')}${c.tournament?' · '+esc(c.tournament):''}</option>`).join('')}</select></label>`:''}
  <div class="phup"><span class="phl">Your photo (optional)</span><div class="row"><button class="btn sm" type="button" id="pPhB">📷 Upload photo</button><button class="btn sm" type="button" id="pPhX"${p.photo?'':' hidden'}>Remove photo</button></div><input id="pPhF" type="file" accept="image/*" hidden><small style="color:var(--soft)">Pick a clear photo of your face. It's cropped to a square and made small.</small></div>
  <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN&&user.emailVerified?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
  ${user.email===ADMIN&&!user.emailVerified?'<p class="acmsg err">Admin: confirm your email first. We sent a link to '+esc(user.email)+' (check spam). Open it, then tap the button below.</p><div class="row"><button class="btn fill" type="button" id="vChk">I\'ve confirmed my email</button><button class="btn" type="button" id="vRe">Send link again</button></div>':''}
@@ -884,6 +925,8 @@ function renderProfile(){
  <p class="acmsg" id="acMsg" hidden></p>
  <p class="row" style="margin-top:18px"><button class="btn sm" type="button" id="sOut">Log out</button></p>`;
  $('sOut').onclick=()=>F.signOut(A);
+ if($('myLink'))$('myLink').onclick=()=>shareLink(user.uid,p.name,$('myLink'));
+ pVidsWire();
  if(P&&$('myCard')){const ph=(mine&&mine.photo)||P.img||'';
   $('myCard').onclick=()=>window.wcgShare&&wcgShare({name:P.name,img:ph,kicker:P.m.length?'★ '+P.m.length+'× MAN OF THE MATCH':'WCG PLAYER CARD',sub:P.sd.sub,line:P.tags.join(' · '),stats:P.sd.stats},$('myCard'));
   body.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const x=P.m[+b.dataset.mo];window.wcgShare&&wcgShare({name:P.name,img:ph,kicker:'★ MAN OF THE MATCH',sub:x.t,line:x.d+' · '+x.sc,stats:[[x.g,'Goals'],[x.r,'Score'],[x.cs?'Yes':'No','Clean sheet']]},b)})}
@@ -899,10 +942,16 @@ function renderProfile(){
   const fb=$('pFb').value.trim(),ph=phNew;
   if(fb&&!/^https:\/\//.test(fb)){msg('Facebook link must start with https://','err');return}
   if(ph&&!okPh(ph)){msg('Please upload the photo again.','err');return}
-  const d={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
-  try{const ref=F.doc(DB,'players',user.uid);
-   if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}saveContact();
-   await loadMine();render();msg(mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! A WCG admin will approve your profile soon.','ok');loadPublic()
+  const base={name:$('pN').value.trim(),efId:$('pE').value.trim(),platform:$('pPl').value,device:$('pD').value.trim(),fb,bio:$('pB').value.trim(),photo:ph,updatedAt:F.serverTimestamp()};
+  const so={tiktok:$('pTk').value.trim(),yt:$('pYt').value.trim(),ig:$('pIg').value.trim()};
+  for(const [k,l] of [['tiktok','TikTok'],['yt','YouTube'],['ig','Instagram']])if(so[k]&&!/^https:\/\//.test(so[k])){msg(l+' link must start with https://','err');return}
+  const ext={avail:$('pAvl').checked,availTimes:$('pAt').value.trim(),pos:$('pPos').value,form:$('pFm').value,style:$('pSt').value,favClub:$('pFc').value.trim(),favPlayer:$('pFp').value.trim(),color:$('pCol').value,...so,pin:$('pPin')?$('pPin').value:(p.pin||'')};
+  const ref=F.doc(DB,'players',user.uid);
+  const put=async d=>{if(mine){await F.updateDoc(ref,d)}else{await F.setDoc(ref,{...d,status:'pending',createdAt:F.serverTimestamp()})}};
+  let partial=false;
+  try{try{await put({...base,...ext})}catch(x){if(!/permission/i.test(String(x&&(x.code||x.message))))throw x;await put(base);partial=true}
+   saveContact();await loadMine();render();
+   msg(partial?'Saved your main details. The playing profile and social links can be saved after a WCG admin finishes a site update.':mine.status==='approved'?'Saved. Your profile is updated on the website.':'Saved! A WCG admin will approve your profile soon.',partial?'err':'ok');loadPublic()
   }catch(x){msg(errText(x),'err')}};
 }
 async function renderAdmin(){
@@ -913,10 +962,13 @@ async function renderAdmin(){
   const card=p=>`<div class="admc"><div class="mbdet" style="grid-template-columns:44px 1fr">${av(p)}<div><b>${esc(p.name)}</b> <span class="stbadge st-${esc(p.status)}">${esc(p.status).toUpperCase()}</span><br>${esc(p.efId||'–')} · ${esc(p.platform||'')} · ${esc(p.device||'')}${p.fb?`<br><a href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${p.bio?`<br><i>${esc(p.bio)}</i>`:''}</div></div>
    <div class="row">${p.status!=='approved'?`<button class="btn fill sm" data-a="approved" data-id="${esc(p.id)}">Approve</button>`:''}${p.status!=='rejected'?`<button class="btn sm" data-a="rejected" data-id="${esc(p.id)}">${p.status==='approved'?'Hide':'Reject'}</button>`:''}<button class="btn sm" data-a="delete" data-id="${esc(p.id)}">Delete</button>${p.status==='approved'?`<button class="btn fill sm" data-tell="${esc(p.name)}" data-fb="${esc(p.fb||'')}">📣 Tell player</button>`:''}</div></div>`;
   const pend=all.filter(p=>p.status==='pending'),rest=all.filter(p=>p.status!=='pending');
-  body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p><h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
+  const avl=all.filter(p=>p.status==='approved'&&p.avail);
+  const avH=`<details class="admav"${avl.length?' open':''}><summary>🟢 Available for club matches (${avl.length})</summary>${avl.length?`<ul>${avl.map(p=>`<li><b>${esc(p.name)}</b>${p.pos?' · '+esc(p.pos):''}${p.platform?' · '+esc(p.platform):''}${p.availTimes?`<br><small>${esc(p.availTimes)}</small>`:''}</li>`).join('')}</ul><p class="row"><button class="btn sm" type="button" id="avCopy">Copy list</button></p>`:'<p class="mbempty">No players have marked themselves available yet.</p>'}</details>`;
+  body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p>${avH}<h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
    <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
    <div id="admClips"></div><p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
   $('bk').onclick=()=>{view='main';render()};admClips($('admClips'));
+  if($('avCopy'))$('avCopy').onclick=async()=>{const t='Available for club matches:\n'+avl.map(p=>'• '+p.name+(p.pos?' ('+p.pos+')':'')+(p.availTimes?' – '+p.availTimes:'')).join('\n');try{await navigator.clipboard.writeText(t);$('avCopy').textContent='✓ Copied'}catch(e){prompt('Copy the list:',t)}};
   body.querySelectorAll('[data-tell]').forEach(b=>b.onclick=async()=>{const n=b.dataset.tell,fb=b.dataset.fb;
    const t=`Hi ${n}! 🎉 Your WCG player profile is approved and now live on the club website. Check it out in "Registered players": https://wcgefootball.com/#members`;
    if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -935,19 +987,30 @@ function mbAuto(g){if(g._a)return;g._a=1;let hold=0,last=0,acc=0;
   if(!still&&t>hold&&!document.hidden){const half=g.scrollWidth/2;acc+=dt*0.035;const st=Math.floor(acc);if(st){acc-=st;g.scrollLeft+=st}if(half&&g.scrollLeft>=half)g.scrollLeft-=half}
   else{const half=g.scrollWidth/2;if(half&&g.scrollLeft>=half)g.scrollLeft-=half}
   requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+let PUB=[];
+function showPeek(p){if(!p)return;acct.hidden=false;document.body.style.overflow='hidden';view='peek';$('acT').textContent=p.name;
+ let P=null;try{if(window.wcgPlayerBuild)P=window.wcgPlayerBuild(p.name)}catch(e){}
+ const info=[p.efId&&('ID: '+p.efId),p.platform,p.device].filter(Boolean).join(' · ');
+ body.innerHTML=`<div class="pband" style="background:${pcol(p)}"></div><div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name)}</b><br><span class="stbadge st-approved">WCG PLAYER</span>${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
+ ${p.bio?`<p>${esc(p.bio)}</p>`:''}${pExtras(p)}
+ ${P&&P.has?`<div class="myrec"><h3>WCG records</h3>${P.stats}</div>`:''}
+ ${pClipsHTML(p.id,p.pin)}
+ <p class="row" style="margin-top:14px"><button type="button" class="btn sm" id="pkLink">🔗 Share this profile</button></p>`;
+ $('pkLink').onclick=()=>shareLink(p.id,p.name,$('pkLink'));pVidsWire();body.scrollTop=0;acct.scrollTop=0;requestAnimationFrame(()=>{acct.scrollTop=0;body.scrollTop=0})}
+function openHashPlayer(){const m=location.hash.match(/^#player\/([A-Za-z0-9_-]{6,60})$/);if(!m||!PUB.length)return;const p=PUB.find(x=>x.id===m[1]);if(p)showPeek(p)}
+addEventListener('hashchange',openHashPlayer);
 async function loadPublic(){
  const g=$('mbGrid'),em=$('mbEmpty');
  try{const snap=await F.getDocs(F.query(F.collection(DB,'players'),F.where('status','==','approved')));
-  const L=[];snap.forEach(d=>L.push(d.data()));L.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const L=[];snap.forEach(d=>L.push({id:d.id,...d.data()}));L.sort((a,b)=>String(a.name).localeCompare(String(b.name)));PUB=L;
   $('mbSub').textContent=L.length?`${L.length} approved player${L.length>1?'s':''} · tap a player to see their profile`:'Players who signed up and were approved by WCG.';
   em.textContent=L.length?'':'No approved players yet. Be the first: tap "Sign up / Log in".';em.hidden=!!L.length;
   const one=L.map((p,i)=>`<button type="button" class="mbc" data-i="${i}">${av(p)}<b>${esc(p.name)}</b></button>`).join('');
   g.innerHTML=`<div class="mbtrack">${one}</div><div class="mbtrack" aria-hidden="true">${one}</div>`;
   g.querySelectorAll('[aria-hidden] .mbc').forEach(b=>b.tabIndex=-1);
   mbAuto(g);
-  g.querySelectorAll('.mbc').forEach(b=>b.onclick=()=>{const p=L[+b.dataset.i];acct.hidden=false;document.body.style.overflow='hidden';view='peek';$('acT').textContent=p.name;
-   body.innerHTML=`<div class="mbdet">${av(p)}<div><b style="font-size:19px">${esc(p.name)}</b><br><span class="stbadge st-approved">WCG PLAYER</span></div></div>
-   <p><b>eFootball ID:</b> ${esc(p.efId||'–')}<br><b>Platform:</b> ${esc(p.platform||'–')}<br><b>Device:</b> ${esc(p.device||'–')}</p>${p.bio?`<p>${esc(p.bio)}</p>`:''}${p.fb?`<p><a class="btn sm" href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook profile</a></p>`:''}`;});
+  g.querySelectorAll('.mbc').forEach(b=>b.onclick=()=>showPeek(L[+b.dataset.i]));
+  openHashPlayer();
  }catch(e){em.hidden=false;em.textContent='Player sign-ups open on wcgefootball.com.'}
 }
 
@@ -989,7 +1052,7 @@ function L2(t){try{return (document.documentElement.lang==='bn'&&BN[t])||t}catch
   A=auth.getAuth(fa);DB=fs.getFirestore(fa);window.__wcgApp={fa,V,B};pushInit();
   auth.getRedirectResult(A).catch(()=>{});
   auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();if(u&&mine)saveContact();const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
-  loadPublic();loadClips();
+  loadClips().finally(()=>loadPublic());
  }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.';const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}
 })();
 </script>
@@ -1767,6 +1830,16 @@ html[lang=bn] body{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,sans-se
 .myach{display:block;width:100%;max-width:340px;border-radius:12px;margin-top:12px}
 .myedit{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px}.myedit summary{cursor:pointer;font-weight:800;font-size:15px;padding:4px 0}.myedit[open] summary{margin-bottom:10px}
 .myhead #pAv img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block}
+.pband{height:54px;border-radius:14px;margin:-4px 0 -30px}.pband+.mbdet{position:relative;padding:0 6px}.pband+.mbdet>span:first-child img,.pband+.mbdet>img,.pband+.mbdet>.mbi,.pband+.mbdet>span>.mbi{border:3px solid var(--bg,#fff)}
+.pavl{display:inline-block;margin:6px 0;padding:5px 12px;border-radius:999px;background:#dcfce7;color:#14532d;font-weight:700;font-size:13px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchips span{background:var(--card,#f3f3f3);border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:5px 10px;font-weight:700;font-size:13.5px;line-height:1.25}.pchips small{display:block;font-weight:500;font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.psoc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pvids{margin:14px 0}.pvids h4{margin:0 0 8px;font-size:15px}.pvids .vcard{margin-bottom:10px}.ppin{font-size:12px;font-weight:800;color:#d71920;margin:0 0 4px}
+.pfx{border:1px solid var(--line);border-radius:12px;padding:8px 12px 4px;margin:10px 0}.pfx legend{font-weight:800;font-size:14px;padding:0 4px}
+.ptgl{display:flex!important;align-items:center;gap:10px;font-weight:700}.ptgl input{width:22px;height:22px;accent-color:#16a34a}
+.pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.admav{border:1px solid #16a34a;border-radius:12px;padding:8px 12px;margin:0 0 14px}.admav summary{font-weight:800;cursor:pointer}.admav ul{margin:8px 0;padding-left:18px}.admav li{margin:4px 0}
+.pband+.mbdet>div{padding-top:34px}
 </style>
 <div id="langB" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="bn" aria-pressed="false">বাংলা</button></div>
 <script>
