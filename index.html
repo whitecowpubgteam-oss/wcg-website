@@ -449,10 +449,10 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
  <p class="efnote">Short summaries by WCG. Card pictures and full details are on Konami's official eFootball site. Swipe for more →</p>
 </div>
 <script>
-/* EF-DATA: eFootball updates from the official Konami site (konami.com/efootball/en/). Newest first.
+/* EFW-DATA: eFootball updates from the official Konami site (konami.com/efootball/en/). Newest first.
    type: new | event | free | soon | ongoing. Dates as text. Keep 3-6 items; drop items whose "until" date has passed.
    Last checked: 18 Dec 2026 */
-const EF=[
+const EFW=[
  {type:"new",tag:"NEW · Thu 17 Dec",till:"until 14 Jan",title:"Festive Season Campaign",
   pts:["Up to 27 free Chance Deals for “Epic: Festive Season” (7 Epic players, incl. Xavi with the new Surgical Assist skill)","Use them enough times to earn a Selection Contract and pick 1 Epic player","Special login present 1–4 Jan, plus GP Shop deals on Booster, Skill and Position tokens"],
   url:"https://www.konami.com/efootball/en/topic/promotion/campaign/967/"},
@@ -470,7 +470,7 @@ const EF=[
   url:"https://www.konami.com/efootball/en/topic/promotion/campaign/961/"}
 ];
 (()=>{const r=document.getElementById('efRow');if(!r)return;const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- r.innerHTML=EF.map(x=>`<article class="efc ${e(x.type)}"><div class="eft"><span class="tag t-${e(x.type)}">${e(x.tag)}</span>${x.till?`<span class="till">${e(x.till)}</span>`:''}</div><h4>${e(x.title)}</h4><ul>${x.pts.map(p=>`<li>${e(p)}</li>`).join('')}</ul>${/^https:\/\/www\.konami\.com\//.test(x.url)?`<a href="${e(x.url)}" class="efl" target="_blank" rel="noopener">Read on the official eFootball site ↗</a>`:''}</article>`).join('')})();
+ r.innerHTML=EFW.map(x=>`<article class="efc ${e(x.type)}"><div class="eft"><span class="tag t-${e(x.type)}">${e(x.tag)}</span>${x.till?`<span class="till">${e(x.till)}</span>`:''}</div><h4>${e(x.title)}</h4><ul>${x.pts.map(p=>`<li>${e(p)}</li>`).join('')}</ul>${/^https:\/\/www\.konami\.com\//.test(x.url)?`<a href="${e(x.url)}" class="efl" target="_blank" rel="noopener">Read on the official eFootball site ↗</a>`:''}</article>`).join('')})();
 </script>
  <div class="slides" id="slides" tabindex="0" aria-label="Club news slideshow"></div>
  <div class="snav"><button class="ar" id="sPrev" aria-label="Previous">&#8249;</button><button class="ar" id="sNext" aria-label="Next">&#8250;</button><div class="dots" id="dots"></div></div>
