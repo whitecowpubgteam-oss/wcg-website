@@ -790,6 +790,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="stars"><div class="wrap">
  <h2>Stars of November–December</h2>
  <p style="color:var(--soft);margin:0 0 20px">Picked automatically from the club performance sheet, eFCOB, COBEG, GKEC and ECOB. Updates on its own.</p>
+ <div class="tabs" id="stTabs" role="tablist"><button role="tab" aria-selected="true" data-s="wcg">WCG</button><button role="tab" aria-selected="false" data-s="efcob">eFCOB</button><button role="tab" aria-selected="false" data-s="cobeg">COBEG</button><button role="tab" aria-selected="false" data-s="gkec">GKEC</button><button role="tab" aria-selected="false" data-s="ecob">ECOB</button></div>
  <div class="grid3" id="sList"></div>
 </div></section>
 <section id="news"><div class="wrap">
@@ -2099,15 +2100,32 @@ $('rMore').style.display=q||tot<=RL?'none':'';$('rMore').textContent=rAll?'Show 
 $('rList').innerHTML=l.length?l.map(r=>{const[v,u]=big(r);return `<div class="rc${r.rk<=3?' top':''}" role="button" tabindex="0" data-n="${esc(r.n)}" aria-label="${esc(r.n)}: see player details"><span class="rk">${r.rk}</span><span class="pn">${esc(r.n)}${r.nw?'<span class="nw">NEW</span>':''}</span><span class="pt">${esc(String(v))}<small>${u}</small></span><div class="bar"><i style="width:${Math.max(0,r.pts)/max*100}%"></i></div><span class="ln"><span>P ${r.p}</span><span>W ${r.w}</span><span>D ${r.d}</span><span>L ${r.l}</span><span>${r.win}%</span></span></div>`}).join(''):'<p class="vempty">No player with that name.</p>'}
 $('rMore').addEventListener('click',()=>{rAll=!rAll;ranks();if(!rAll)$('rankings').scrollIntoView({block:'start'})});
 $('rQ').addEventListener('input',()=>ranks());
-const starsDraw=()=>{const L=S.slice();
- try{const B=(window.wcgSquadNames?wcgSquadNames():[]).map(n=>wcgPlayerBuild(n)).filter(Boolean),mx=(f)=>{let b=null,bv=-Infinity;B.forEach(d=>{const v=f(d);if(v!=null&&isFinite(v)&&v>bv){bv=v;b=d}});return b};
-  const m=mx(d=>d.mt||null);if(m)L.push([m.name,'Man of the Match king',m.mt+' MOTM awards · eFCOB '+m.mo.ef+' · GKEC '+m.mo.gk+' · ECOB '+m.mo.ec]);
-  const ef=mx(d=>d.ef&&d.ef[0]>=20?d.ef[6]:null);if(ef)L.push([ef.name,'eFCOB star',ef.ef[6]+' points this season · '+ef.ef[2]+' wins from '+ef.ef[0]+' · '+ef.ef[5]]);
-  const gk=mx(d=>d.gk?-d.gk.rk:null);if(gk)L.push([gk.name,'GKEC star','World rank #'+gk.gk.rk+' · '+gk.gk.pts+' points · '+gk.gk.win+'% wins']);
-  const ec=mx(d=>d.ec?d.ec.w+d.ec.win/1e3:null);if(ec)L.push([ec.name,'ECOB star',ec.ec.w+' wins from '+ec.ec.p+' matches · '+ec.ec.win+'% win rate']);
-  const a=mx(d=>d.a?Number(d.a[4]):null);if(a)L.push([a.name,'COBEG legend',a.a[4]+' all-time wins · '+a.a[6]+' goals · all-time rank '+(String(a.a[8]).startsWith('#')?'':'#')+a.a[8]]);
+const starsDraw=()=>{const G={wcg:S.slice(),efcob:[],cobeg:[],gkec:[],ecob:[]},pc=v=>parseFloat(String(v))||0;
+ try{const B=(window.wcgSquadNames?wcgSquadNames():[]).map(n=>wcgPlayerBuild(n)).filter(Boolean),mx=(f)=>{let b=null,bv=-Infinity;B.forEach(d=>{let v=null;try{v=f(d)}catch(x){}if(v!=null&&isFinite(v)&&v>bv){bv=v;b=d}});return b};
+  const m=mx(d=>d.mt||null);if(m)G.wcg.push([m.name,'Man of the Match king',m.mt+' MOTM awards · eFCOB '+m.mo.ef+' · GKEC '+m.mo.gk+' · ECOB '+m.mo.ec]);
+  let x;
+  if(x=mx(d=>d.ef&&d.ef[0]>=20?+d.ef[6]:null))G.efcob.push([x.name,'Most points',x.ef[6]+' points this season · '+x.ef[2]+' wins from '+x.ef[0]]);
+  if(x=mx(d=>d.ef&&d.ef[0]>=20?pc(d.ef[5])+d.ef[0]/1e4:null))G.efcob.push([x.name,'Best win rate',x.ef[5]+' wins from '+x.ef[0]+' matches (20+ played)']);
+  if(x=mx(d=>d.ef?+d.ef[1]:null))G.efcob.push([x.name,'Top scorer',x.ef[1]+' goals in '+x.ef[0]+' matches · '+(x.ef[1]/x.ef[0]).toFixed(1)+' a game']);
+  if(x=mx(d=>d.mo&&d.mo.ef?d.mo.ef+(d.ef?d.ef[0]/1e4:0):null))G.efcob.push([x.name,'Most MOTM',x.mo.ef+' eFCOB Man of the Match awards']);
+  if(x=mx(d=>d.a?+d.a[4]:null))G.cobeg.push([x.name,'Most wins',x.a[4]+' all-time wins from '+x.a[3]+' matches · rank '+x.a[8]]);
+  if(x=mx(d=>d.a?+d.a[6]:null))G.cobeg.push([x.name,'Top scorer',x.a[6]+' all-time goals · '+(x.a[6]/x.a[3]).toFixed(1)+' a game']);
+  if(x=mx(d=>d.a&&d.a[3]>=100?pc(d.a[7])+d.a[3]/1e5:null))G.cobeg.push([x.name,'Best win rate',x.a[7]+' wins from '+x.a[3]+' matches (100+ played)']);
+  if(x=mx(d=>d.a?+d.a[3]:null))G.cobeg.push([x.name,'Most matches',x.a[3]+' COBEG matches played']);
+  if(x=mx(d=>d.gk?-d.gk.rk:null))G.gkec.push([x.name,'Best world rank','#'+x.gk.rk+' in the world · '+x.gk.pts+' points']);
+  if(x=mx(d=>d.gk&&d.gk.p>=15?d.gk.win+d.gk.p/1e4:null))G.gkec.push([x.name,'Best win rate',x.gk.win+'% wins from '+x.gk.p+' matches (15+ played)']);
+  if(x=mx(d=>d.gk&&d.gk.motm?d.gk.motm-d.gk.rk/1e5:null))G.gkec.push([x.name,'Most MOTM',x.gk.motm+' GKEC Man of the Match crowns']);
+  if(x=mx(d=>d.gk?d.gk.gd:null))G.gkec.push([x.name,'Best goal difference',(x.gk.gd>0?'+':'')+x.gk.gd+' goal difference · '+x.gk.w+'-'+x.gk.d+'-'+x.gk.l]);
+  if(x=mx(d=>d.ec?d.ec.w+d.ec.win/1e3:null))G.ecob.push([x.name,'Most wins',x.ec.w+' wins from '+x.ec.p+' matches']);
+  if(x=mx(d=>d.ec&&d.ec.p>=10?d.ec.win+d.ec.p/1e4:null))G.ecob.push([x.name,'Best win rate',x.ec.win+'% wins from '+x.ec.p+' matches (10+ played)']);
+  if(x=mx(d=>d.ec&&d.ec.motm?d.ec.motm+d.ec.w/1e3:null))G.ecob.push([x.name,'Most MOTM',x.ec.motm+' ECOB Man of the Match awards']);
+  if(x=mx(d=>d.ec?d.ec.p:null))G.ecob.push([x.name,'Most matches',x.ec.p+' ECOB matches played']);
  }catch(err){}
- $('sList').innerHTML=L.map(([n,a,d])=>{const ph=window.wcgPhoto?window.wcgPhoto(n):'';return `<div class="star" role="button" tabindex="0" data-n="${esc(n)}" aria-label="${esc(n)}: see player details"><div class="av">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:esc(n[0])}</div><span class="award">${esc(a)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="more">See stats →</span></div>`}).join('')};
+ const card=([n,a,d])=>{const ph=window.wcgPhoto?window.wcgPhoto(n):'';return `<div class="star" role="button" tabindex="0" data-n="${esc(n)}" aria-label="${esc(n)}: see player details"><div class="av">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:esc(n[0])}</div><span class="award">${esc(a)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="more">See stats →</span></div>`};
+ const tb=$('stTabs'),cur=(tb.querySelector('[aria-selected=true]')||tb.querySelector('button')).dataset.s;
+ tb.querySelectorAll('button').forEach(b=>{b.hidden=!G[b.dataset.s].length});
+ const show=k=>{tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));$('sList').innerHTML=G[k].map(card).join('')};
+ tb.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)};show(cur)};
 starsDraw();setTimeout(starsDraw,50);
 ['rList','sList'].forEach(id=>{const el=$(id);const go=e=>{const c=e.target.closest('[data-n]');if(c&&window.wcgOpenPlayer)window.wcgOpenPlayer(c.dataset.n,c)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
 function efArt(x){const t=(x.title+' '+x.pts.join(' ')).toLowerCase(),ty=x.type;
