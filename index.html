@@ -763,7 +763,7 @@ sl.addEventListener('scroll',()=>{const w=cs[0].getBoundingClientRect().width+pa
 document.getElementById('ldPrev').onclick=()=>{go(i-1);hold=Date.now()};document.getElementById('ldNext').onclick=()=>{go(i+1);hold=Date.now()};
 draw();addEventListener('resize',()=>{draw();go(Math.min(i,pages()-1))});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce)setInterval(()=>{if(document.hidden||Date.now()-hold<6000)return;const r=sl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(i+1)},2200);
+if(!reduce)setInterval(()=>{if(document.hidden||Date.now()-hold<4000)return;const r=sl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(i+1)},1600);
 })();</script>
 </div></section>
 <section id="about"><div class="wrap about">
