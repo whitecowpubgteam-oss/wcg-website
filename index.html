@@ -220,6 +220,140 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 })();
 </script>
 
+<script>
+(function(){
+ const W=1080,H=1350,GOLD='#ffcf3d',RED='#d71920',INK='#1b1d21';
+ const load=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+ const BC='"Barlow Condensed",Impact,Arial Narrow,sans-serif',IN='Inter,Arial,sans-serif';
+ function F(g,w,s,fam){g.font=w+' '+s+'px '+fam}
+ function fit(g,t,max,size,w,fam,min){let s=size;F(g,w,s,fam);while(g.measureText(t).width>max&&s>(min||20)){s-=2;F(g,w,s,fam)}return s}
+ function rr(g,x,y,w,h,r,fill){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()}
+ function T(g,t,x,y,font,color,align){g.font=font;g.fillStyle=color;g.textAlign=align||'left';g.fillText(String(t),x,y);g.textAlign='left'}
+ function photo(g,ph,cx,cy,R,ring,ringW,name,bgc){
+  g.save();g.beginPath();g.arc(cx,cy,R+ringW,0,7);g.fillStyle=ring;g.fill();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
+  if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height),w=ph.width*s,h=ph.height*s;g.imageSmoothingQuality='high';g.drawImage(ph,cx-w/2,cy-h/2,w,h)}
+  else{g.fillStyle=bgc||'#30343a';g.fillRect(cx-R,cy-R,2*R,2*R);T(g,name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(),cx,cy+R*0.36,'800 '+Math.round(R*0.95)+'px '+BC,'#fff','center')}
+  g.restore()}
+ function lines(g,step,col){g.strokeStyle=col;g.lineWidth=3;for(let i=-H;i<W;i+=step){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke()}}
+ const sg=v=>(v>0?'+':'')+v;
+ function data(d){const r=d.r,a=d.a,ef=d.ef,m=d.m||[];const secs=[];
+  if(r)secs.push(['Club performance sheet',[['#'+r.rk,'Club rank'],[r.pts.toFixed(1),'Points'],[r.p,'Played'],[r.w+'-'+r.d+'-'+r.l,'W-D-L'],[r.gf,'Goals'],[sg(r.gd),'Goal diff'],[r.win+'%','Win rate'],[(r.gf/r.p).toFixed(1),'Goals/game']]]);
+  if(ef)secs.push(['eFCOB 2025/26',[[ef[0],'Played'],[ef[2]+'-'+ef[3]+'-'+ef[4],'W-D-L'],[ef[1],'Goals'],[ef[5],'Win rate'],[ef[6],'Points'],[(ef[1]/ef[0]).toFixed(1),'Goals/game']]]);
+  if(a)secs.push(['COBEG all-time',[[a[3],'Played'],[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate'],[a[8],'All-time rank'],[a[1],'Milestone']]]);
+  return {r,a,ef,m,secs}}
+
+ /* ---------- 1. FULL STATS ---------- */
+ async function full(d,ph,lg){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{r,a,ef,m,secs}=data(d);
+  g.fillStyle='#17191d';g.fillRect(0,0,W,H);lines(g,56,'rgba(255,255,255,.028)');
+  g.fillStyle=RED;g.fillRect(0,0,W,14);g.fillRect(0,H-14,W,14);
+  if(lg)g.drawImage(lg,56,46,64,64);T(g,'WCG eFootball Club',134,92,'800 30px '+IN,'#fff');
+  F(g,'800',24,IN);const kw=g.measureText('FULL PLAYER CARD').width;rr(g,W-60-kw-40,52,kw+40,50,25,'rgba(255,207,61,.15)');T(g,'FULL PLAYER CARD',W-60-kw-20,86,'800 24px '+IN,GOLD);
+  photo(g,ph,185,272,118,RED,9,d.name);
+  const ns=fit(g,d.name,660,86,'800',BC,48);T(g,d.name,350,232,'800 '+ns+'px '+BC,'#fff');
+  const bd=[r&&'Club sheet',ef&&'eFCOB',a&&'COBEG',m.length&&('★ '+m.length+' MOTM'),...(d.tags||[])].filter(Boolean);
+  let bx=350,by=258;F(g,'700',21,IN);
+  for(const b of bd){const w=g.measureText(b).width+28;if(bx+w>W-50){bx=350;by+=44}rr(g,bx,by,w,36,18,'#2a2e35');T(g,b,bx+14,by+25,'700 21px '+IN,GOLD);bx+=w+8}
+  if(r){let x=350;const y=by+108;[[ '#'+r.rk,'Club rank'],[r.win+'%','Win rate']].forEach(([v,l])=>{T(g,v,x,y,'800 74px '+BC,GOLD);F(g,'800',74,BC);x+=g.measureText(v).width+12;T(g,l,x,y,'500 22px '+IN,'#aab0ba');F(g,'500',22,IN);x+=g.measureText(l).width+36})}
+  // sections
+  const blocks=secs.map(([t,ts])=>({t,ts,cols:ts.length===8?4:6}));
+  const extra=[];if(r&&(blocks.length<2||(blocks.length<3&&!m.length)))extra.push('bd');if(m.length)extra.push('motm');
+  let top=430,bottom=H-110;
+  const rowsOf=b=>Math.ceil(b.ts.length/b.cols);
+  const need=th=>blocks.reduce((s,b)=>s+64+rowsOf(b)*(th+10)+14,0)+(extra.includes('bd')?250:0)+(extra.includes('motm')?70+Math.min(3,m.length)*40:0)+(blocks.length+extra.length-1)*18;
+  let th=132;while(need(th)>bottom-top&&th>84)th-=4;
+  let y=top+(blocks.length||extra.length?Math.max(0,Math.min(60,(bottom-top-need(th))/2)):0);
+  if(!blocks.length&&!m.length){rr(g,60,y+40,W-120,220,22,'#20232a');T(g,'Stats coming soon',W/2,y+140,'800 54px '+BC,GOLD,'center');T(g,'Play club matches to fill your card.',W/2,y+196,'500 28px '+IN,'#d3d6db','center')}
+  for(const b of blocks){const h=64+rowsOf(b)*(th+10)+14;rr(g,60,y,W-120,h,22,'#20232a');
+   T(g,b.t.toUpperCase(),84,y+44,'800 22px '+IN,GOLD);
+   const tw=(W-120-48-(b.cols-1)*10)/b.cols;
+   b.ts.forEach(([v,l],i)=>{const cx=84+(i%b.cols)*(tw+10),cy=y+62+Math.floor(i/b.cols)*(th+10);rr(g,cx,cy,tw,th,14,'#2b2f37');
+    const vs=fit(g,String(v),tw-14,Math.min(b.cols===6?40:48,th*0.42),'800',IN,20);T(g,v,cx+tw/2,cy+th*0.56,'800 '+vs+'px '+IN,'#fff','center');
+    const ls=fit(g,l,tw-12,Math.min(20,th*0.2),'500',IN,13);T(g,l,cx+tw/2,cy+th-th*0.16,'500 '+ls+'px '+IN,'#aab0ba','center')});
+   y+=h+18}
+  if(extra.includes('bd')){const h=232;rr(g,60,y,W-120,h,22,'#20232a');T(g,'RESULTS BREAKDOWN',84,y+44,'800 22px '+IN,GOLD);
+   const bw=W-168,x0=84;let x=x0;[[r.w,'#16a34a','W'],[r.d,'#6b7280','D'],[r.l,RED,'L']].forEach(([v,col,k],i)=>{const w=bw*v/r.p;if(w<=0)return;
+    g.save();g.beginPath();g.roundRect(x0,y+64,bw,62,14);g.clip();g.fillStyle=col;g.fillRect(x,y+64,w,62);g.restore();
+    if(w>60)T(g,v+' '+k,x+w/2,y+104,'800 24px '+IN,'#fff','center');x+=w});
+   const mx=Math.max(r.gf,r.ga);[[ 'Goals scored',r.gf,GOLD],['Goals conceded',r.ga,'#8f96a1']].forEach(([l,v,col],i)=>{const yy=y+160+i*44;T(g,l,84,yy+8,'500 22px '+IN,'#d3d6db');
+    rr(g,300,yy-10,W-470,20,10,'#2b2f37');rr(g,300,yy-10,(W-470)*v/mx,20,10,col);T(g,v,W-84,yy+10,'800 28px '+IN,'#fff','right')});
+   y+=h+18}
+  if(extra.includes('motm')){const k=Math.min(3,m.length),h=70+k*40;rr(g,60,y,W-120,h,22,'#20232a');T(g,'MAN OF THE MATCH'+(m.length>3?' ('+m.length+')':''),84,y+44,'800 22px '+IN,GOLD);
+   m.slice(0,3).forEach((x,i)=>{const t='★ '+x.d+' · '+x.sc+' · '+x.g+' goals';const s=fit(g,t,W-180,24,'600',IN,16);T(g,t,84,y+86+i*40,'600 '+s+'px '+IN,'#e6e8eb')});y+=h+18}
+  T(g,'wcgefootball.com',W/2,H-50,'800 32px '+IN,'#fff','center');
+  return c}
+
+ /* ---------- 2. GOLD CARD ---------- */
+ async function gold(d,ph,lg){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{r,a,ef,m}=data(d);
+  g.fillStyle='#0f1012';g.fillRect(0,0,W,H);const rg=g.createRadialGradient(540,560,40,540,560,720);rg.addColorStop(0,'rgba(140,16,22,.75)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+  const P=[[540,40],[960,105],[960,1165],[540,1310],[120,1165],[120,105]];
+  const sh=()=>{g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()};
+  g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.shadowOffsetY=18;sh();g.fillStyle='#b5851a';g.fill();g.restore();
+  const lgd=g.createLinearGradient(120,40,960,1310);[[0,'#fbe8a6'],[.33,'#dcaa2e'],[.6,'#b5851a'],[1,'#f3d47a']].forEach(([o,cl])=>lgd.addColorStop(o,cl));
+  sh();g.fillStyle=lgd;g.fill();g.save();sh();g.clip();g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=2;for(let i=-H;i<W;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke()}g.restore();
+  g.lineWidth=6;g.strokeStyle='#7a5a0c';sh();g.stroke();
+  const D='#3a2a03';
+  T(g,r?'#'+r.rk:'WCG',285,300,'800 150px '+BC,D,'center');T(g,r?'CLUB RANK':'PLAYER',285,340,'800 24px '+IN,D,'center');
+  if(lg)g.drawImage(lg,240,370,90,90);
+  photo(g,ph,700,300,190,'#7a5a0c',9,d.name,'#7a5a0c');
+  const nm=d.name.toUpperCase(),ns=fit(g,nm,720,84,'800',BC,44);T(g,nm,540,620,'800 '+ns+'px '+BC,D,'center');
+  g.fillStyle='#7a5a0c';g.fillRect(200,648,680,4);
+  const six=r?[['#'+r.rk,'RNK'],[r.win+'%','WIN'],[r.gf,'GOL'],[r.p,'PLD'],[sg(r.gd),'GD'],[Math.round(r.pts),'PTS']]:[];
+  six.forEach(([v,k],i)=>{const cx=290+(i%3)*250,y=740+Math.floor(i/3)*92;F(g,'800',72,BC);const vw=g.measureText(String(v)).width;F(g,'800',28,IN);const kw=g.measureText(k).width;const x=cx-(vw+12+kw)/2;
+   T(g,v,x,y,'800 72px '+BC,D);T(g,k,x+vw+12,y,'800 28px '+IN,D)});
+  const comp=[ef&&['eFCOB',ef[0]+' P · '+ef[1]+' G · '+ef[5]],a&&['COBEG',a[4]+' W · '+a[6]+' G · '+a[8]],m.length&&['MOTM','★ × '+m.length],r&&['W-D-L',r.w+'-'+r.d+'-'+r.l]].filter(Boolean).slice(0,3);
+  if(!r&&!comp.length){T(g,'Stats coming soon',540,780,'800 64px '+BC,D,'center');T(g,'Play club matches to fill your card.',540,830,'600 28px '+IN,D,'center')}
+  let y=880;comp.forEach(([k,v])=>{g.fillStyle='rgba(122,90,12,.55)';g.fillRect(240,y,600,3);T(g,k,250,y+46,'900 28px '+IN,D);T(g,v,830,y+46,'600 28px '+IN,D,'right');y+=66});
+  g.fillStyle='rgba(122,90,12,.55)';g.fillRect(240,y,600,3);
+  T(g,'WCG eFootball Club · wcgefootball.com',540,Math.max(y+64,1110),'800 24px '+IN,D,'center');
+  return c}
+
+ /* ---------- 3. RED POSTER ---------- */
+ async function poster(d,ph,lg){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{r,a,ef,m}=data(d);
+  g.fillStyle=RED;g.fillRect(0,0,W,H);g.beginPath();g.moveTo(0,0);g.lineTo(930,0);g.lineTo(560,H);g.lineTo(0,H);g.closePath();g.fillStyle=INK;g.fill();
+  if(lg)g.drawImage(lg,60,46,64,64);T(g,'WCG eFootball Club',138,92,'800 30px '+IN,'#fff');
+  photo(g,ph,220,330,150,'#fff',10,d.name,'#30343a');
+  T(g,r?'#'+r.rk:'WCG',430,400,'800 240px '+BC,GOLD);T(g,r?'CLUB RANK':'PLAYER',436,446,'800 26px '+IN,'#fff');
+  const nm=d.name.toUpperCase(),ns=fit(g,nm,W-120,120,'800',BC,60);T(g,nm,60,600,'800 '+ns+'px '+BC,'#fff');
+  const nums=[];if(r)nums.push([r.p,'Played'],[r.w,'Wins'],[r.gf,'Goals']);if(ef)nums.push([ef[1],'eFCOB goals']);if(a)nums.push([a[4],'COBEG wins']);if(m.length)nums.push([m.length+'★','MOTM']);
+  if(r&&nums.length<6)nums.push([sg(r.gd),'Goal diff'],[Math.round(r.pts),'Points']);
+  if(!nums.length){T(g,'Stats coming soon',60,720,'800 80px '+BC,GOLD);T(g,'Play club matches to fill your card.',60,776,'600 30px '+IN,'#fff')}
+  const tw=(W-120-28)/3;nums.slice(0,6).forEach(([v,l],i)=>{const x=60+(i%3)*(tw+14),y=640+Math.floor(i/3)*150;
+   g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.roundRect(x,y,tw,134,18);g.fill();g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=2;g.stroke();
+   T(g,v,x+20,y+78,'800 70px '+BC,'#fff');T(g,l,x+20,y+114,'700 22px '+IN,'rgba(255,255,255,.9)')});
+  const bars=[];if(r)bars.push(['Win rate',r.win,r.win+'%'],['Goals per game',Math.min(100,r.gf/r.p/5*100),(r.gf/r.p).toFixed(1)]);
+  if(ef)bars.push(['eFCOB win rate',parseFloat(ef[5]),ef[5]]);if(a)bars.push(['COBEG win rate',parseFloat(a[7]),a[7]]);
+  let y=Math.ceil(Math.min(6,nums.length)/3)*150+640+40;
+  bars.forEach(([l,p,v])=>{T(g,l,60,y+10,'700 24px '+IN,'#fff');rr(g,320,y-8,W-520,20,10,'rgba(255,255,255,.16)');rr(g,320,y-8,(W-520)*Math.max(0,Math.min(100,p))/100,20,10,GOLD);T(g,v,W-60,y+12,'800 30px '+IN,'#fff','right');y+=58});
+  T(g,'wcgefootball.com',60,H-56,'800 34px '+IN,'#fff');
+  return c}
+
+ const STY={full:['Full stats',full],gold:['Gold card',gold],poster:['Red poster',poster]};
+ window.wcgCardCanvas=async function(d,style,img){
+  try{await Promise.all(['800 80px "Barlow Condensed"','800 30px Inter','600 20px Inter','500 20px Inter','700 20px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+  const [ph,lg]=await Promise.all([load(img!==undefined?img:d.img),load('wmark.png')]);
+  return STY[style][1](d,ph,lg)};
+ window.wcgFullCard=async function(d,img,btn){
+  let p=document.getElementById('shPrev');if(!p){p=document.createElement('div');p.id='shPrev';p.setAttribute('role','dialog');document.body.appendChild(p)}
+  p.setAttribute('aria-label','Download your player card');
+  p.innerHTML='<div class="cstyles" role="tablist" aria-label="Card style">'+Object.entries(STY).map(([k,[l]])=>'<button type="button" role="tab" data-s="'+k+'">'+l+'</button>').join('')+'</div><img alt="Player card for '+String(d.name).replace(/"/g,'')+'"><div class="row"><button class="sh" type="button" hidden>Share</button><a class="go" download>Download image</a><button class="x" type="button">Close</button></div><p>Pick a style, then Share or Download. The site link is on the image.</p>';
+  p.hidden=false;const im=p.querySelector('img'),dl=p.querySelector('.go'),sb=p.querySelector('.sh');let cur=null,tok=0;
+  const close=()=>{p.hidden=true};p.querySelector('.x').onclick=close;p.onclick=e=>{if(e.target===p)close()};
+  async function show(s){const my=++tok;p.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));im.style.opacity=.4;dl.textContent='Making image…';
+   try{const c=await wcgCardCanvas(d,s,img);if(my!==tok)return;const url=c.toDataURL('image/png');im.src=url;im.style.opacity=1;
+    const file=('WCG '+d.name+' '+s).replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')+'.png';dl.href=url;dl.setAttribute('download',file);dl.textContent='Download image';
+    c.toBlob(b=>{if(my!==tok||!b)return;const f=new File([b],file,{type:'image/png'});cur=f;
+     const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));sb.hidden=!can;sb.onclick=async()=>{try{await navigator.share({files:[cur],text:d.name+' · WCG eFootball Club\nhttps://wcgefootball.com'})}catch(e){}}},'image/png')}
+   catch(e){dl.textContent='Could not make the image'}}
+  p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));
+  show('full')};
+})();
+</script>
+<style>
+#shPrev .cstyles{display:flex;gap:6px;background:rgba(255,255,255,.1);padding:5px;border-radius:999px}#shPrev .cstyles button{background:transparent;color:#fff;padding:8px 14px}#shPrev .cstyles button[aria-selected="true"]{background:#ffcf3d;color:#1b1d21}#shPrev img{transition:opacity .2s}
+</style>
 <section id="top"><div class="wrap">
  <div class="feat hero-in">
   <a class="flead" href="#anniversary"><img src="news-anniversary.jpg" alt="WCG anniversary celebration poster with fireworks and gold coins"><div class="fcap"><span class="kick">Anniversary</span><h1>WCG eFootball Club gives 70,000+ coins to players this December</h1><span class="dt">1 – 31 December 2026</span></div></a>
@@ -928,7 +1062,7 @@ function renderProfile(){
  if($('myLink'))$('myLink').onclick=()=>shareLink(user.uid,p.name,$('myLink'));
  pVidsWire();
  if(P&&$('myCard')){const ph=(mine&&mine.photo)||P.img||'';
-  $('myCard').onclick=()=>window.wcgShare&&wcgShare({name:P.name,img:ph,kicker:P.m.length?'★ '+P.m.length+'× MAN OF THE MATCH':'WCG PLAYER CARD',sub:P.sd.sub,line:P.tags.join(' · '),stats:P.sd.stats},$('myCard'));
+  $('myCard').onclick=()=>window.wcgFullCard&&wcgFullCard(P,ph,$('myCard'));
   body.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const x=P.m[+b.dataset.mo];window.wcgShare&&wcgShare({name:P.name,img:ph,kicker:'★ MAN OF THE MATCH',sub:x.t,line:x.d+' · '+x.sc,stats:[[x.g,'Goals'],[x.r,'Score'],[x.cs?'Yes':'No','Clean sheet']]},b)})}
  if($('toAdm'))$('toAdm').onclick=()=>{view='admin';render()};
  if($('vChk'))$('vChk').onclick=async()=>{try{await user.reload();user=A.currentUser;await user.getIdToken(true);if(user.emailVerified)render();else msg('Not confirmed yet. Open the link in the email first.','err')}catch(x){msg(errText(x),'err')}};
@@ -1635,13 +1769,13 @@ function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=fin
  const has=!!(r||a||ef||m.length);
  const sd=ef?{sub:'eFCOB 2025/26 season',stats:[[ef[0],'Played'],[ef[1],'Goals'],[ef[5],'Win rate']]}:r?{sub:'Club performance sheet',stats:[['#'+r.rk,'Club rank'],[r.gf,'Goals'],[r.win+'%','Win rate']]}:a?{sub:'COBEG all-time',stats:[[a[4],'Wins'],[a[6],'Goals'],[a[7],'Win rate']]}:{sub:'WCG eFootball Club player',stats:[]};
  let aimg=null;try{if(typeof AIMG!=='undefined'&&AIMG[n]!=null)aimg='a/'+AIMG[n]+'.jpg'}catch(e){}
- return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg};}
+ return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg,r,a,ef,c};}
 function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;const img=d.img,tags=d.tags,m=d.m;
  if(!d.has)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
- h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Share this player card</button></p>';
+ h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Get player card · 3 styles</button></p>';
  document.getElementById('pcBody').innerHTML=h;
  {const sd=d.sd;
-  const sb=document.getElementById('pcShare');sb.onclick=()=>wcgShare({name:n,img:img||'',kicker:m.length?'★ '+m.length+'× MAN OF THE MATCH':'WCG PLAYER CARD',sub:sd.sub,line:tags.join(' · '),stats:sd.stats},sb)}
+  const sb=document.getElementById('pcShare');sb.onclick=()=>wcgFullCard(d,img||'',sb)}
  dlg.hidden=false;document.body.classList.add('rlock');dlg.querySelector('.pcx').focus()}
 $('sqList').addEventListener('click',e=>{const b=e.target.closest('button.pl');if(b)open(b.dataset.n,b)});
 const R2SQ={};SQ.forEach(n=>{const r=findR(n);if(r&&!R2SQ[r.n])R2SQ[r.n]=n});
