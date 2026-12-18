@@ -381,7 +381,6 @@ pl:[
 ["Tanvir Ahmed Tanin","T",435,155,50,24,12,4,8,-5,0,"CF",""],
 ["NH Rony","C",487,143,42.9,21,9,4,8,6,1,"CF","GKEC-PL-04205"],
 ["Montasir Masud Sajal","T",712,109,35,20,7,0,13,-19,0,"CF",""],
-["Mahmudul Islam","T",775,100,72.7,11,8,2,1,15,1,"CF",""],
 ["Fahim","C",845,94,52.9,17,9,0,8,-2,0,"CF","GKEC-PL-00509"],
 ["Muhammad Sabid","T",886,90,46.7,15,7,3,5,9,0,"CF",""],
 ["Abdullah Al Rafi","T",1111,74,66.7,9,6,0,3,1,1,"CF",""],
@@ -429,7 +428,7 @@ fx:[
 
 (function(){
 const kk=x=>{const y=String(x).toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');return y||String(x).trim()};
-const AL={"mdtamzidhossen":"MD TAMZID HASAN","redoanalazizrafy":"Redoan Al Aziz","ওয়াসিফ সাবাব":"Oasif SABAB","wasifsabab":"Oasif SABAB"};
+const AL={"mdtamzidhossen":"MD TAMZID HASAN","redoanalazizrafy":"Redoan Al Aziz","ওয়াসিফ সাবাব":"Oasif SABAB","wasifsabab":"Oasif SABAB","tanvirahmed":"Tanvir Ahmed Tanin"};
 const TM={C:"WCG eFootball Club",T:"WCG Titans"};
 const I={};GK.pl.forEach(a=>{I[kk(a[0])]={n:a[0],team:TM[a[1]],rk:a[2],pts:a[3],win:a[4],p:a[5],w:a[6],d:a[7],l:a[8],gd:a[9],motm:a[10],pos:a[11],id:a[12]}});
 window.gkOf=n=>{if(!n)return null;const q=kk(n);return I[q]||(AL[q]&&I[kk(AL[q])])||null};
@@ -450,7 +449,7 @@ function draw(){
  const res=GK.res.map(r=>{const wh=W(r[1]),us=wh?r[2]:r[3],th=wh?r[3]:r[2],cl=us>th?'w':us<th?'l':'d';return '<div class="mrow '+cl+'"><div class="a"><b>'+e(r[1])+'</b></div><div class="m">'+r[2]+'-'+r[3]+'</div><div><b>'+e(r[4])+'</b></div><small>'+dt(r[0])+(r[5]?' · '+e(r[5]):'')+' · WCG '+(cl==='w'?'win':cl==='l'?'loss':'draw')+'</small></div>'}).join('');
  const up=GK.fx.map(f=>'<div class="mrow d"><div class="a"><b>'+e(f[1])+'</b></div><div class="m">vs</div><div><b>'+e(f[2])+'</b></div><small>'+dt(f[0])+' · '+e(f[3])+'</small></div>').join('');
  fx.innerHTML='<h3 style="font-size:22px;margin:0 0 8px;color:#fff">Upcoming fixtures</h3><div class="mlist">'+up+'</div><h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3><div class="mlist">'+res+'</div>';
- document.querySelectorAll('.gkUpd').forEach(x=>x.textContent=GK.upd);
+ document.querySelectorAll('.gkUpd').forEach(x=>x.textContent=GK.upd);{const n=document.getElementById('gkCnt');if(n)n.textContent=GK.pl.length}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
@@ -600,7 +599,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 17 December 2026.</p>
 </div>
 <div id="rkPGk" hidden>
-<p class="ttsrc" style="margin:0 0 8px">GKEC club power standings · 2 WCG teams · 41 players</p>
+<p class="ttsrc" style="margin:0 0 8px">GKEC club power standings · 2 WCG teams · <span id="gkCnt">40</span> players</p>
 <div id="rkGkBody"></div>
 <h3 style="font-size:16px;margin:12px 0 6px;color:#fff">WCG players in the GKEC world ranking</h3>
 <ol class="gkl" id="gkPl"></ol>
