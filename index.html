@@ -63,6 +63,19 @@ input:focus,select:focus,textarea:focus{border-color:#d71920;box-shadow:0 0 0 3p
 .mbrun .mbc{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:10px 6px;text-align:center;flex:none}
 .mbrun .mbc img,.mbrun .mbc .mbi{width:52px;height:52px;font-size:15px}
 .mbrun .mbc b{font-size:12px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:30px}
+.vcard .vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#111;cursor:pointer;overflow:hidden}
+.vcard .vplay img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .vfb{background:linear-gradient(135deg,#1877f2,#0b3d91)}.vfbl{position:absolute;left:14px;top:8px;font:900 40px/1 Arial,sans-serif;color:#fff;opacity:.9}
+.vpi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(215,25,32,.92);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vfr{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.vcard .vvs{margin:2px 0 0;font-weight:700}.vcard .vsub{margin:2px 0 8px;color:var(--soft);font-size:13px}
+.vext{font-size:13px;font-weight:700;color:var(--red,#d71920)}
+.vnote{margin:10px 0 0;font-weight:600}.vhint{font-size:13.5px;color:var(--soft);margin:0}
+#vF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#vF[hidden]{display:none}#vF .full{grid-column:1/-1}#vF label{display:grid;gap:4px;font-weight:600;font-size:14px}
+#vF input,#vF select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1b1d21;min-width:0}
+@media(max-width:560px){#vF{grid-template-columns:1fr}}
+#vMore[hidden],#vNote[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -390,20 +403,19 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
  <h2>Gameplay videos from WCG players</h2>
  <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips posted by club players, newest first.</p>
  <div class="vgrid" id="vList"><p class="vempty" id="vEmpty">Loading videos…</p></div>
- <button class="btn fill" type="button" id="vToggle" hidden aria-expanded="false" aria-controls="vForm" style="margin-top:12px">+ Post your gameplay</button>
- <form id="vForm" novalidate hidden>
-  <h3 class="full" style="font-size:24px;margin:0">Post your gameplay</h3>
-  <label>Your name<input id="vName" autocomplete="name" maxlength="60"><span class="verr" data-for="vName"></span></label>
+ <button class="btn" type="button" id="vMore" hidden style="margin-top:12px">Show more videos</button>
+ <div style="margin-top:14px"><button class="btn fill" type="button" id="vPost">+ Post your gameplay</button></div>
+ <p class="vnote" id="vNote" hidden></p>
+ <form id="vF" novalidate hidden>
+  <h3 class="full" style="font-size:22px;margin:0">Post your gameplay</h3>
+  <p class="full vhint">Upload your video to <b>YouTube</b> or post it <b>publicly</b> on <b>Facebook</b>, then paste the link here. YouTube links always play on the site. Facebook videos play only if the post is set to Public (videos posted inside a private group can't play here, but a "Watch on Facebook" button is shown).</p>
+  <label class="full">Video link<input id="vUrl" inputmode="url" maxlength="400" placeholder="https://youtu.be/… or https://www.facebook.com/…"><span class="verr" data-for="vUrl"></span></label>
   <label>Game<select id="vGame"><option>eFootball Mobile</option><option>eFootball Console</option><option>eFootball PC</option></select></label>
-  <label>Community name<input id="vComm" placeholder="COBEG" maxlength="60"><span class="verr" data-for="vComm"></span></label>
-  <label>Tournament name<input id="vTour" placeholder="CR7 Legacy Cup" maxlength="80"><span class="verr" data-for="vTour"></span></label>
-  <label class="full">Opponent's name<input id="vOpp" placeholder="Black Knight FC" maxlength="80"><span class="verr" data-for="vOpp"></span></label>
-  <label class="full">Upload a file<input id="vFile" type="file" accept="video/mp4,video/webm,video/quicktime"><span style="font-weight:400;font-size:13px;color:var(--soft)">MP4 or WebM, up to 32 MB.</span><span class="verr" data-for="vFile"></span></label>
-  <div class="full"><button class="btn fill" type="submit" id="vSend">Post my video</button> <span id="vMsg" role="status"></span></div>
+  <label>Community<input id="vComm" placeholder="eFCOB" maxlength="60"><span class="verr" data-for="vComm"></span></label>
+  <label>Tournament<input id="vTour" placeholder="Prestigious League" maxlength="80"><span class="verr" data-for="vTour"></span></label>
+  <label>Opponent<input id="vOpp" placeholder="Gamify BD" maxlength="80"><span class="verr" data-for="vOpp"></span></label>
+  <div class="full"><button class="btn fill" type="submit" id="vSend">Send for approval</button> <span id="vMsg" role="status"></span></div>
  </form>
- <div id="vAsk" class="vempty" style="margin-top:24px;text-align:left" hidden>
-  <b style="color:var(--ink)">Want your match here?</b> Posting is open to club admins. Send your clip to an admin in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a> with your name, game, community, tournament and opponent, and it will appear here.
- </div>
 </div></section>
 <section id="stars"><div class="wrap">
  <h2>Stars of November–December</h2>
@@ -683,6 +695,58 @@ const errText=e=>{const c=(e&&e.code)||'';return({
  'auth/operation-not-allowed':'This sign-in method is not switched on yet.','permission-denied':'Not allowed. Please log in again.','auth/too-many-requests':'Too many tries. Wait a minute and try again.'
 })[c]||('Something went wrong: '+(e&&e.message||e))};
 
+
+/* ---- Gameplay videos (links to YouTube / Facebook, approved by admin) ---- */
+const parseClip=u=>{u=String(u||'').trim();let x;try{x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u)}catch(e){return null}
+ const h=x.hostname.replace(/^(www|m|web|mbasic)\./,'');let id='';
+ if(h==='youtu.be')id=x.pathname.slice(1,12);
+ else if(h==='youtube.com'||h==='music.youtube.com'){id=x.searchParams.get('v')||((x.pathname.match(/^\/(shorts|live|embed)\/([A-Za-z0-9_-]{11})/)||[])[2])||''}
+ if(/^[A-Za-z0-9_-]{11}$/.test(id))return{kind:'yt',vid:id,url:'https://www.youtube.com/watch?v='+id};
+ if(h==='facebook.com'||h==='fb.watch')return{kind:'fb',vid:'',url:'https://'+(h==='fb.watch'?'fb.watch':'www.facebook.com')+x.pathname+(x.search||'')};
+ return null};
+let CL=[],clShown=6;
+const clipCard=c=>{const yt=c.kind==='yt'&&/^[A-Za-z0-9_-]{11}$/.test(c.vid),link=yt?'https://www.youtube.com/watch?v='+c.vid:String(c.url||'');
+ if(!/^https:\/\/(www\.youtube\.com|www\.facebook\.com|fb\.watch)\//.test(link))return '';
+ return `<article class="vcard"><button type="button" class="vplay${yt?'':' vfb'}" data-k="${yt?'yt':'fb'}" data-v="${esc(yt?c.vid:link)}" aria-label="Play video">${yt?`<img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy">`:'<span class="vfbl">f</span>'}<span class="vpi">▶</span></button>
+ <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p><a class="vext" href="${esc(link)}" target="_blank" rel="noopener">Watch on ${yt?'YouTube':'Facebook'} ↗</a></div></article>`};
+function drawClips(){const g=$('vList');if(!g)return;
+ if(!CL.length){g.innerHTML='<p class="vempty" id="vEmpty">No videos yet. Be the first: tap "Post your gameplay".</p>';$('vMore').hidden=true;return}
+ g.innerHTML=CL.slice(0,clShown).map(clipCard).join('');$('vMore').hidden=CL.length<=clShown}
+document.addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;const v=b.dataset.v,f=document.createElement('iframe');
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='vfr';f.title='Gameplay video';
+ f.src=b.dataset.k==='yt'?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&playsinline=1&rel=0`:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v)}&show_text=false&autoplay=true`;
+ b.replaceWith(f)});
+async function loadClips(){try{const snap=await F.getDocs(F.query(F.collection(DB,'clips'),F.where('status','==','approved')));
+  const L=[];snap.forEach(d=>L.push({id:d.id,...d.data()}));const t=x=>(x.at&&x.at.seconds)||0;L.sort((a,b)=>t(b)-t(a));CL=L;drawClips()}
+ catch(e){const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}}
+{const vm=$('vMore');if(vm)vm.onclick=()=>{clShown+=6;drawClips()};
+ const note=t=>{const n=$('vNote');n.textContent=t;n.hidden=!t};
+ $('vPost').onclick=()=>{const f=$('vF');note('');
+  if(!A){note('Posting is loading… try again in a moment.');return}
+  if(!user){note('Log in first. After your player profile is approved you can post videos.');open();return}
+  if(!mine){note('Create your player profile first (tap My profile). After WCG approves it, you can post videos.');open();return}
+  if(mine.status!=='approved'){note('Your player profile is waiting for approval. Once WCG approves it, you can post videos.');return}
+  f.hidden=!f.hidden;if(!f.hidden)$('vUrl').focus()};
+ const vf=$('vF'),err=(i,t)=>{vf.querySelector(`.verr[data-for="${i}"]`).textContent=t};
+ ['vUrl','vComm','vTour','vOpp'].forEach(i=>$(i).addEventListener('input',()=>err(i,'')));
+ vf.onsubmit=async e=>{e.preventDefault();const m=$('vMsg');m.textContent='';let ok=true;
+  const c=parseClip($('vUrl').value);if(!c){err('vUrl','Paste a YouTube or Facebook video link');ok=false}
+  for(const i of ['vComm','vTour','vOpp'])if(!$(i).value.trim()){err(i,'Fill this in');ok=false}
+  if(!ok)return;const btn=$('vSend');btn.disabled=true;m.textContent='Sending…';
+  try{await F.addDoc(F.collection(DB,'clips'),{uid:user.uid,player:String(mine.name||'').slice(0,80),url:c.url,kind:c.kind,vid:c.vid,game:$('vGame').value,community:$('vComm').value.trim(),tournament:$('vTour').value.trim(),opponent:$('vOpp').value.trim(),status:'pending',at:F.serverTimestamp()});
+   vf.reset();vf.hidden=true;note('✅ Sent! Your video will appear here after a WCG admin approves it.')}
+  catch(e){m.textContent=e&&e.code==='permission-denied'?'Not allowed. Your profile must be approved first.':'Could not send. Try again.'}
+  finally{btn.disabled=false}}}
+async function admClips(box){if(!box)return;box.innerHTML='<p class="acmsg">Loading videos…</p>';
+ try{const snap=await F.getDocs(F.collection(DB,'clips'));const all=[];snap.forEach(d=>all.push({id:d.id,...d.data()}));const t=x=>(x.at&&x.at.seconds)||0;all.sort((a,b)=>t(b)-t(a));
+  const row=c=>`<div class="admc"><b>${esc(c.player||'?')}</b> vs ${esc(c.opponent||'–')} <span class="stbadge st-${esc(c.status)}">${esc(c.status||'').toUpperCase()}</span><br><small>${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</small><br><a href="${esc(c.url)}" target="_blank" rel="noopener">Open video ↗</a>
+   <div class="row">${c.status!=='approved'?`<button class="btn fill sm" data-ca="approve" data-id="${esc(c.id)}">Approve</button>`:''}<button class="btn sm" data-ca="delete" data-id="${esc(c.id)}">Delete</button></div></div>`;
+  const pend=all.filter(c=>c.status!=='approved'),live=all.filter(c=>c.status==='approved');
+  box.innerHTML=`<h3>Gameplay videos waiting (${pend.length})</h3><div class="adm">${pend.map(row).join('')||'<p class="mbempty">No new videos.</p>'}</div><h3>Videos on the site (${live.length})</h3><div class="adm">${live.map(row).join('')||'<p class="mbempty">None yet.</p>'}</div>`;
+  box.querySelectorAll('[data-ca]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id;
+   if(b.dataset.ca==='delete'&&!confirm('Delete this video from the site?'))return;
+   try{if(b.dataset.ca==='delete')await F.deleteDoc(F.doc(DB,'clips',id));else await F.updateDoc(F.doc(DB,'clips',id),{status:'approved'});await admClips(box);loadClips()}catch(e){alert(errText(e))}})}
+ catch(e){box.innerHTML='<p class="acmsg err">Videos: '+esc(errText(e))+' (publish the new Firestore rules)</p>'}}
 function render(){
  if(!A){body.innerHTML='<p class="acmsg">Accounts are loading… If this stays, open <a href="https://wcgefootball.com/#members">wcgefootball.com</a> to sign up.</p>';return}
  if(!user){renderLogin();return}
@@ -764,8 +828,8 @@ async function renderAdmin(){
   const pend=all.filter(p=>p.status==='pending'),rest=all.filter(p=>p.status!=='pending');
   body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p><h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
    <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
-   <p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
-  $('bk').onclick=()=>{view='main';render()};
+   <div id="admClips"></div><p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
+  $('bk').onclick=()=>{view='main';render()};admClips($('admClips'));
   body.querySelectorAll('[data-tell]').forEach(b=>b.onclick=async()=>{const n=b.dataset.tell,fb=b.dataset.fb;
    const t=`Hi ${n}! 🎉 Your WCG player profile is approved and now live on the club website. Check it out in "Registered players": https://wcgefootball.com/#members`;
    if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -808,8 +872,8 @@ async function loadPublic(){
   A=auth.getAuth(fa);DB=fs.getFirestore(fa);
   auth.getRedirectResult(A).catch(()=>{});
   auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();if(u&&mine)saveContact();const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
-  loadPublic();
- }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.'}
+  loadPublic();loadClips();
+ }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.';const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}
 })();
 </script>
 
@@ -1485,31 +1549,6 @@ cbList();$('cbMore').addEventListener('click',()=>{cbAll=!cbAll;cbList()});
 document.querySelector('.rkt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.rkt button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.r).hidden=x!==b})});
 document.querySelector('.plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.plat button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b})});
 
-(async()=>{
- const list=$('vList'),empty=$('vEmpty'),form=$('vForm'),ask=$('vAsk'),msg=$('vMsg');
- {const tg=$('vToggle');new MutationObserver(()=>{if(!form.hidden&&!form.dataset.open){form.hidden=true;form.dataset.can='1';tg.hidden=false}}).observe(form,{attributes:true,attributeFilter:['hidden']});tg.onclick=()=>{const o=form.dataset.open!=='1';form.dataset.open=o?'1':'';form.hidden=!o;tg.setAttribute('aria-expanded',o);tg.textContent=o?'× Close form':'+ Post your gameplay'};}
- const C=window.claude;let db=null,assets=null;
- try{if(C&&C.use){[db,assets]=await Promise.all([C.use('db'),C.use('assets')])}}catch(e){}
- if(assets&&db){form.hidden=false}else{ask.hidden=false}
- if(!db){empty.textContent='Videos show here for visitors signed in to Claude. Open the WCG Facebook group to watch club clips.';return}
- const coll=db.collection('videos');let canDel=!!assets;
- const t=setTimeout(()=>{if(empty.isConnected)empty.textContent="Videos can't be reached right now. Try again later."},10000);
- const card=(id,d)=>{const aid=typeof d.assetId==='string'&&/^[A-Za-z0-9_-]+$/.test(d.assetId)?d.assetId:'';const el=document.createElement('article');el.className='vcard';el.dataset.id=id;
-  el.innerHTML=(aid?`<video controls preload="metadata" playsinline src="/_blob/${aid}"></video>`:'')+`<div class="vb"><h3></h3><dl class="vmeta"><dt>Game</dt><dd data-k="game"></dd><dt>Community</dt><dd data-k="community"></dd><dt>Tournament</dt><dd data-k="tournament"></dd><dt>Opponent</dt><dd data-k="opponent"></dd></dl></div>`;
-  el.querySelector('h3').textContent=String(d.player||'WCG player');el.querySelectorAll('dd').forEach(x=>x.textContent=String(d[x.dataset.k]||'–'));
-  if(canDel){const b=document.createElement('button');b.type='button';b.className='btn vdel';b.textContent='Remove video';let armed=false;b.onclick=async()=>{if(!armed){armed=true;b.textContent='Tap again to remove';setTimeout(()=>{armed=false;b.textContent='Remove video'},4000);return}b.disabled=true;try{await coll.doc(id).delete();if(aid)try{await assets.delete(aid)}catch(e){}}catch(e){b.disabled=false;b.textContent="Couldn't remove. Try again."}};el.querySelector('.vb').append(b)}
-  return el};
- coll.orderBy('at','desc').limit(60).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);const seen=new Map([...list.querySelectorAll('.vcard')].map(e=>[e.dataset.id,e]));const out=s.docs.filter(x=>x.exists).map(x=>seen.get(x.id)||card(x.id,x.data()));list.replaceChildren(...out);if(!out.length){empty.textContent='No videos yet. Be the first to share a match.';list.append(empty)}},e=>{clearTimeout(t);empty.textContent="Videos can't be loaded right now.";if(!empty.isConnected)list.append(empty)});
- const F=['vName','vComm','vTour','vOpp','vFile'],errOf=i=>form.querySelector(`.verr[data-for="${i}"]`);
- F.forEach(i=>$(i).addEventListener('input',()=>{errOf(i).textContent=''}));
- form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';let ok=true;
-  for(const i of F.slice(0,4)){if(!$(i).value.trim()){errOf(i).textContent='Fill this in first';ok=false}}
-  const f=$('vFile').files[0];if(!f){errOf('vFile').textContent='Choose a video file';ok=false}else if(!/^video\//.test(f.type)){errOf('vFile').textContent='This file is not a video';ok=false}else if(f.size>32*1024*1024){errOf('vFile').textContent='This video is over 32 MB. Trim it and try again.';ok=false}
-  if(!ok)return;const btn=$('vSend');btn.disabled=true;msg.textContent='Uploading… keep this page open.';
-  try{const a=await assets.upload(f);await coll.doc().set({player:$('vName').value.trim(),game:$('vGame').value,community:$('vComm').value.trim(),tournament:$('vTour').value.trim(),opponent:$('vOpp').value.trim(),assetId:a.id,at:Date.now()});form.reset();msg.textContent='Posted. Your video is now in the list.'}
-  catch(err){msg.textContent=err&&err.code==='quota_exceeded'?'Storage is full. Remove an old video first.':(err&&err.message&&err.code==='unsupported_type'?err.message:"Couldn't post the video. Try again.")}
-  finally{btn.disabled=false}});
-})();
 {const nx=UP.find(u=>u[2]&&new Date(u[2]).getTime()+2*3600e3>Date.now()),r=RS[0],c=CB[0];
 $('strip').innerHTML=(nx?`<a href="#matches"><small>Next match · eFCOB</small><b>${esc(nx[3])} vs ${esc(nx[4])}</b> <span class="dt">${esc(fmtK(nx[2]))}</span></a>`:'')+`<a href="#matches"><small>Last result · eFCOB</small><b>${esc(r[2])} <span class="sc">${scs(r)}</span> ${esc(r[5])}</b></a><a href="#matches"><small>Last result · COBEG</small><b>${esc(c[2])} <span class="sc">${c[3]}–${c[4]}</span> ${esc(c[5])}</b></a>`;}
 show($('slides'),$('dots'),$('sPrev'),$('sNext'),N.length,3500);
