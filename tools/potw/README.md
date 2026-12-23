@@ -1,0 +1,11 @@
+# Weekly "Players of the Week" poster
+
+Runs every Monday (Asia/Dhaka) after the live-update task has refreshed all community stats.
+
+1. `python3 tools/potw/week.py snap YYYY-MM-DD` — saves every player's current stats (club performance sheet, eFCOB, GKEC, ECOB, EFOB, total MOTM) to `snapshots/YYYY-MM-DD.json`.
+2. `python3 tools/potw/week.py pick snapshots/<last week>.json snapshots/<today>.json "<Mon> – <Sun> <Mon YYYY>" <STYLE> potw/<YYYY-MM-DD>.jpg`
+   picks up to 12 players by real gains that week: 3 per win, 1 per draw, 5 per MOTM, 0.5 per goal.
+   The club sheet and the community stats are never added together (the bigger counts). Writes `last-spec.json`.
+   No gains anywhere = no poster that week.
+3. `python3 tools/potw/make_potw.py tools/potw/last-spec.json` — renders the poster (1–12 players). Styles: A Night grid, B Podium, C Matchday white, D Pitch. The chosen style is in `config.json`.
+4. `python3 tools/potw/publish.py potw/<YYYY-MM-DD>.jpg "<week>" tools/potw/last-spec.json` — first slide of the hero carousel (#fCar, between `<!--POTW-SLIDE-->` markers) + first News item (keeps the latest 4 POTW news items).

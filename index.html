@@ -594,6 +594,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="top"><div class="wrap">
  <div class="feat hero-in">
   <div class="flead fcar" id="fCar">
+<!--POTW-SLIDE--><!--/POTW-SLIDE-->
    <a class="fsl on" href="#stars" data-poster="news-stars-novdec.jpg?v=5"><img fetchpriority="high" decoding="async" src="news-stars-novdec.jpg?v=5" alt="Stars of November–December 2026 poster: FaHim, Shojib Hossain, Abdullah Al Rafi and Md. Raju" style="object-position:50% 54%"><div class="fcap"><span class="kick">Stars of the season</span><h1>Our Stars of Nov–Dec</h1><span class="dt">Tap to see the full poster</span></div></a>
    <a class="fsl" href="#anniversary"><img loading="lazy" decoding="async" src="news-anniversary.jpg" alt="WCG anniversary celebration poster with fireworks and gold coins"><div class="fcap"><span class="kick">Anniversary</span><h1>WCG eFootball Club gives 70,000+ coins to players this December</h1><span class="dt">1 – 31 December 2026</span></div></a>
    <div class="fdots" aria-hidden="true"><i class="on"></i><i></i></div>
@@ -619,11 +620,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .plb a{background:#ffcf3d;color:#1b1d21}.plb button{background:#fff;color:#1b1d21}
 </style>
 <script>
-(function(){const c=document.getElementById('fCar');if(!c)return;const sl=[...c.querySelectorAll('.fsl')],d=[...c.querySelectorAll('.fdots i')];let i=0,t;
+(function(){const c=document.getElementById('fCar');if(!c)return;const sl=[...c.querySelectorAll('.fsl')],fd=c.querySelector('.fdots');if(fd)fd.innerHTML=sl.map((_,j)=>'<i'+(j?'':' class="on"')+'></i>').join('');sl.forEach((x,j)=>x.classList.toggle('on',!j));const d=[...c.querySelectorAll('.fdots i')];let i=0,t;
  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle('on',j===i));d.forEach((x,j)=>x.classList.toggle('on',j===i))};
  const go=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show(i+1),5000)};go();
  let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));go();c._sw=1;setTimeout(()=>c._sw=0,300)}x0=null},{passive:true});
- sl.forEach(a=>a.addEventListener('click',e=>{if(c._sw){e.preventDefault();return}const p=a.dataset.poster;if(!p)return;e.preventDefault();const o=document.createElement('div');o.className='plb';o.innerHTML='<div><img src="'+p+'" alt="'+a.querySelector('img').alt.replace(/"/g,'&quot;')+'"><div class="row"><a href="#stars">See the stars</a><button type="button">Close</button></div></div>';o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON'||ev.target.tagName==='A')o.remove()};document.body.append(o)}));
+ sl.forEach(a=>a.addEventListener('click',e=>{if(c._sw){e.preventDefault();return}const p=a.dataset.poster;if(!p)return;e.preventDefault();const o=document.createElement('div');o.className='plb';o.innerHTML='<div><img src="'+p+'" alt="'+a.querySelector('img').alt.replace(/"/g,'&quot;')+'"><div class="row"><a href="'+(a.getAttribute('href')||'#news')+'">'+(a.dataset.more||'See the stars')+'</a><button type="button">Close</button></div></div>';o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON'||ev.target.tagName==='A')o.remove()};document.body.append(o)}));
 })();
 </script>
  <div class="club4" aria-label="Club stats"><div><b>69</b><span>Club members</span></div><div><b>#11</b><span>eFCOB club ranking</span></div><div><b>766</b><span>eFCOB wins</span></div><div><b>2022</b><span>Founded</span></div></div>
