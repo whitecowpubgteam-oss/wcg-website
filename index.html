@@ -927,7 +927,7 @@ window.MC=[
 .stpc img{width:72%;border-radius:8px;box-shadow:0 0 0 2px #ffd23f}
 .stpc .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 6px}
 .stpc small{color:#9fb0c8}.stconf{font-size:40px}
-.stx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:16px;cursor:pointer}
+.stpx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:16px;cursor:pointer}
 </style>
 <section id="rankings"><div class="wrap">
  <div class="sqhead">
@@ -1355,8 +1355,8 @@ function starAlert(){if(!user||!mine||mine.status!=='approved'||!window.wcgStarO
  starDot(!lsg(dl));if(lsg(sn))return;lss(sn,'1');
  const fn='WCG-Star-of-the-month-'+String(mine.name).replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  const o=document.createElement('div');o.className='stpop';o.setAttribute('role','dialog');o.setAttribute('aria-label','You are a Star of the Month');
- o.innerHTML='<div class="stpc"><button type="button" class="stx" aria-label="Close">✕</button><div class="stconf">🎉</div><h3>You\'re a Star of the Month!</h3><p><b>'+esc(x[1])+'</b> · '+esc(x[2])+'</p><img src="'+esc(img)+'" alt="Your Star of the Month poster"><div class="row"><a class="btn fill" href="'+esc(img)+'" download="'+fn+'" data-dl>⬇ Download my poster</a><button type="button" class="btn" data-prof>Open my profile</button></div><small>Share it on Facebook and tag WCG eFootball Club!</small></div>';
- const close=()=>o.remove();o.onclick=e=>{if(e.target===o||e.target.closest('.stx'))close();if(e.target.closest('[data-dl]')){lss(dl,'1');starDot(false);setTimeout(close,400)}if(e.target.closest('[data-prof]')){close();open()}};
+ o.innerHTML='<div class="stpc"><button type="button" class="stpx" aria-label="Close">✕</button><div class="stconf">🎉</div><h3>You\'re a Star of the Month!</h3><p><b>'+esc(x[1])+'</b> · '+esc(x[2])+'</p><img src="'+esc(img)+'" alt="Your Star of the Month poster"><div class="row"><a class="btn fill" href="'+esc(img)+'" download="'+fn+'" data-dl>⬇ Download my poster</a><button type="button" class="btn" data-prof>Open my profile</button></div><small>Share it on Facebook and tag WCG eFootball Club!</small></div>';
+ const close=()=>o.remove();o.onclick=e=>{if(e.target===o||e.target.closest('.stpx'))close();if(e.target.closest('[data-dl]')){lss(dl,'1');starDot(false);setTimeout(close,400)}if(e.target.closest('[data-prof]')){close();open()}};
  document.body.append(o)}
 
 let A,DB,F={},user=null,mine=null,view='main';
