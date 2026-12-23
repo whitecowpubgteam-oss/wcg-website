@@ -15,3 +15,10 @@ Match Centre scorecards (mc/*.jpg, COBEG/PESBD) show every WCG player's result a
 write `extra-<YYYY-MM-DD>.json` (one item per player per match: {"n": site name, "w","d","l","g","motm","src"}) and pass it as the
 last argument to `week.py pick`. Names must be the site squad names (check with wcgSqName); e.g. "Tanvir Ahmed Tanin" = "Tanvir Ahmed".
 Use `"srcs"` in the spec for the badge text when not all communities are covered.
+
+## Individual cards (from 21 Dec 2026)
+`publish.py` also runs `make_card.py <spec>`: one 1080x1350 "Player of the Week" card per player on the poster
+(Pitch-night style: points, played, W–D–L, goals, MOTM, matches) in `potw/cards/<YYYY-MM-DD>/<key>.jpg`, and puts them at the
+top of `window.POTWP` in index.html (newest 8 weeks). The player pop-up and the member's own profile show them with a Download button.
+Photos: cut-out from `tools/potw/cut/<key>.png` or `tools/stars/cut/<key>.webp` if one exists (made by hand), else the site photo in a round frame.
+Commit `potw/cards` with the poster.

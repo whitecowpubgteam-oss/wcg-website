@@ -1,6 +1,7 @@
 """Put a new Players of the Week poster on the site: first slide of the hero carousel (#fCar) + first item in News (N).
 Usage (repo root): python3 tools/potw/publish.py potw/2026-12-28.jpg "22 – 28 Dec 2026" tools/potw/last-spec.json
-Replaces the previous POTW slide; keeps at most 4 POTW items in News."""
+Replaces the previous POTW slide; keeps at most 4 POTW items in News.
+Also runs make_card.py: one Player of the Week card per player (potw/cards/<date>/), listed in window.POTWP for profiles."""
 import json,sys,re,html
 img,week,specf=sys.argv[1:4];P=json.load(open(specf))['players']
 s=open('index.html',encoding='utf-8').read()
@@ -18,3 +19,7 @@ if len(pot)>=4:N.remove(pot[-1])
 N.insert(0,item)
 s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
 open('index.html','w',encoding='utf-8').write(s);print('published',img)
+# Individual Player of the Week card for every player on the poster (profile pop-up + profile page, with Download)
+import subprocess,os
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'make_card.py'),specf],check=True)
+subprocess.run(['git','add','potw/cards','index.html'],check=False)
