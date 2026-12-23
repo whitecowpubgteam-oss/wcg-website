@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wcgefootball.app",
+      "sha256_cert_fingerprints": [
+        "6A:49:63:19:AA:F2:41:01:F3:AC:17:38:9D:B0:CC:4E:33:B1:BA:C4:C8:77:44:C8:58:D9:8D:69:FA:4F:40:78"
+      ]
+    }
+  }
+]
