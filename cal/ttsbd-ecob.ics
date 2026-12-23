@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WCG eFootball Club//Match calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:WCG matches · TTSBD\, ECOB
+X-WR-TIMEZONE:Asia/Dhaka
+X-WR-CALDESC:WCG eFootball Club fixtures from wcgefootball.com
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:7b59023dc2b917cfcb83@wcgefootball.com
+DTSTAMP:20261223T153132Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:Chandpur Warrior fc vs WCG (ECOB)
+DESCRIPTION:2nd Anniversary Cup\nCommunity: ECOB\nKick-off time not announ
+ ced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chandpur Warrior fc vs WCG (ECOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

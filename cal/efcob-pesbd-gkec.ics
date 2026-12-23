@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WCG eFootball Club//Match calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:WCG matches · eFCOB\, PESBD\, GKEC
+X-WR-TIMEZONE:Asia/Dhaka
+X-WR-CALDESC:WCG eFootball Club fixtures from wcgefootball.com
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:79dd03a1537763a2a2f2@wcgefootball.com
+DTSTAMP:20261223T153132Z
+DTSTART:20270130T120000Z
+DURATION:PT1H
+SUMMARY:WCG vs Mafia Pes Club (eFCOB)
+DESCRIPTION:NextGen Super League · Round 1 · Matchday 4 · Group B\nComm
+ unity: eFCOB\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Mafia Pes Club (eFCOB)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e6b0910c4a510350b9de@wcgefootball.com
+DTSTAMP:20261223T153132Z
+DTSTART:20270201T120000Z
+DURATION:PT1H
+SUMMARY:WCG vs Universal (eFCOB)
+DESCRIPTION:NextGen Super League · Round 1 · Matchday 5 · Group B\nComm
+ unity: eFCOB\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Universal (eFCOB)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

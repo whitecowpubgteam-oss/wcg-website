@@ -566,6 +566,15 @@ fx:[
 ["2027-01-16","East Bengal eFootball Club","WCG eFootball Club","EFPL premier league · eFOB 51",""]
 ]};
 /*EB-END*/
+/*FXM-START*/ /* extra fixtures for communities without their own block: [community, "2026-12-27T21:30:00+06:00" (with time) or "2026-12-27" (date only) or "", home, away, competition] */
+window.FXM={upd:"23 December 2026",fx:[
+["COBEG","2026-12-23","WCG","Red Aliens Cf","Redoan Sarder Birthday Special Cup · Matchday 1"],
+["COBEG","2026-12-24","WCG","Real Dominion Fc","Redoan Sarder Birthday Special Cup · Matchday 2"],
+["COBEG","2026-12-25","WCG","Dhaka Elite Squad","eFootball League Division 1 · Round 14"],
+["COBEG","2026-12-25","WCG Academy","Warriors Of Pboc Academy","eFootball League Division 11 · Round 14"],
+["COBEG","2026-12-26","WCG Academy","Brothers Of Destruction Academy","Synthwave Strikers · Round of 16"],
+["COBEG","2026-12-29","WCG","Sylhet Rolling Thunder","eFootball League Division 1 · Round 13"]
+]};/*FXM-END*/
 (function(){
 const kk=x=>{const y=String(x).toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');return y||String(x).trim()};
 const I={};EB.pl.forEach(a=>{I[kk(a[0])]={n:a[0],rk:a[1],p:a[2],w:a[3],d:a[4],l:a[5],motm:a[6],gf:a[7],ga:a[8],gd:a[7]-a[8],s7:a[9],pts:a[10],win:a[2]?Math.round(a[3]/a[2]*1000)/10:0}});
@@ -654,6 +663,64 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 <section id="matches"><div class="wrap">
  <h2>Fixtures and results</h2>
+<div id="allFx" aria-labelledby="afT">
+<style>
+#allFx{margin:0 0 26px}
+.afh{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.afh h3{margin:0;font-size:22px;color:#fff}.afh p{margin:2px 0 0;font-size:13px;color:#aab0ba}
+.afl{display:grid;gap:6px}
+.afr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;background:#16191e;border:1px solid #2e333b;border-radius:12px;padding:9px 12px}
+.afr.lv{border-color:#d71920;background:#2a1013}.afr.td{border-color:#d4a017}
+.afd{text-align:center;line-height:1.05;color:#d3d6db}.afd b{display:block;font:800 22px "Barlow Condensed",sans-serif;color:#fff}.afd small{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.afm b{display:block;color:#fff;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.afm small{display:block;color:#aab0ba;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.afc{font-size:11px;font-weight:700;letter-spacing:.05em;border:1px solid #3a4049;border-radius:999px;padding:3px 8px;color:#d3d6db;white-space:nowrap}
+.aflv{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;background:#d71920;border-radius:4px;padding:2px 5px;margin-right:6px;vertical-align:2px;animation:afp 1.4s infinite}
+.aftd{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#1a1300;background:#ffcf3d;border-radius:4px;padding:2px 5px;margin-right:6px;vertical-align:2px}
+@keyframes afp{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.aflv{animation:none}}
+#afMore{margin-top:10px;color:#fff}
+.afrem{margin-top:14px;background:linear-gradient(135deg,#2a1013,#16191e 60%);border:1px solid #5a1c20;border-radius:16px;padding:14px}
+.afrem h4{margin:0;font-size:18px;color:#fff}.afrem>p{margin:3px 0 10px;font-size:13px;color:#cfd3da}
+.afch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.afch button{font:600 13px Inter,sans-serif;border:1px solid #3a4049;background:#16191e;color:#d3d6db;border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.afch button[aria-pressed=true]{background:#d71920;border-color:#d71920;color:#fff}
+.afbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.afbt a{text-align:center;color:#fff!important;font-size:14px}
+.afnote{font-size:12px;color:#aab0ba;margin:8px 0 0}.afnote b{color:#fff}
+#afMsg{font-size:12px;color:#86efac;margin:6px 0 0;min-height:16px}
+.afadm{margin-top:12px;border:1px dashed #5a1c20;border-radius:12px;padding:10px;color:#d3d6db}
+.afadm summary{cursor:pointer;font-weight:700;color:#fff}
+.afadm form{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.afadm input,.afadm select{font:14px Inter,sans-serif;padding:7px 9px;border-radius:8px;border:1px solid #3a4049;background:#0f1115;color:#fff;min-height:36px;width:100%;box-sizing:border-box}
+.afadm .full{grid-column:1/-1}.afadm li{font-size:12px;margin:4px 0}.afadm li button{margin-left:6px;font-size:11px}
+@media(max-width:700px){.afr{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:8px 10px}.afc{font-size:10px;padding:2px 6px}.afd b{font-size:19px}.afm b{font-size:14px}.afbt{grid-template-columns:1fr}}
+.fvb{display:block;margin-top:8px;font:700 13px Inter,sans-serif;background:#d71920;color:#fff;border:0;border-radius:999px;padding:7px 14px;min-height:34px;cursor:pointer}
+.fvo{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.fvp{background:#16191e;color:#e8eaee;border:1px solid #2e333b;border-radius:18px;width:min(100%,460px);max-height:90vh;overflow:auto;padding:16px;position:relative}
+.fvp h3{margin:4px 30px 4px 0;font-size:18px;color:#fff}.fvk{font-size:11px;letter-spacing:.08em;color:#ffcf3d;font-weight:800}
+.fvs{font-size:13px;color:#aab0ba;margin:0 0 10px}.fvs b{color:#fff}
+.fvx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid #3a4049;background:#0f1115;color:#fff;font-size:16px;cursor:pointer}
+.fvl{display:grid;gap:6px}
+.fvi{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:8px;align-items:center;text-align:left;font:600 14px Inter,sans-serif;color:#fff;border:1px solid #2e333b;border-radius:10px;padding:9px 10px;min-height:44px;cursor:pointer;background:linear-gradient(90deg,rgba(215,25,32,.35) var(--pc),#0f1115 var(--pc))}
+.fvi:disabled{cursor:default;opacity:1}.fvi.me{border-color:#ffcf3d}.fvi:not(:disabled):hover{border-color:#d71920}
+.fvn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fvn em{font-style:normal;font-size:10px;color:#1a1300;background:#ffcf3d;border-radius:4px;padding:1px 4px;margin-left:4px}
+.fvr{font:800 14px "Barlow Condensed",sans-serif;padding:2px 6px;border-radius:6px}.fvr.w{background:#14532d}.fvr.l{background:#7f1d1d}.fvr.d{background:#57460b}
+.fvc{text-align:right;font-weight:800;color:#ffcf3d}
+.fvm{font-size:13px;color:#86efac;min-height:18px;margin:10px 0 0}
+.pcfan{display:inline-block;margin:6px 0 0;font-size:12px;font-weight:700;color:#1a1300;background:#ffcf3d;border-radius:999px;padding:3px 10px}
+</style>
+ <div class="afh"><div><h3 id="afT">All WCG matches</h3><p>Every community in one list: eFCOB, COBEG, PESBD, TTSBD, GKEC, ECOB and EFOB. Bangladesh time.</p></div></div>
+ <div class="afl" id="afList"></div>
+ <button class="btn" type="button" id="afMore" hidden></button>
+ <div class="afrem" id="afRem">
+  <h4>🔔 Never miss a WCG match</h4>
+  <p>Pick your communities and add the matches to your phone calendar. New fixtures and time changes appear by themselves, with an alert 1 hour before kick-off.</p>
+  <div class="afch" id="afCh" role="group" aria-label="Communities"></div>
+  <div class="afbt"><a class="btn fill" id="afIos" href="#">📅 iPhone / iPad</a><a class="btn" id="afAnd" href="#" target="_blank" rel="noopener">📅 Android / Google Calendar</a></div>
+  <p id="afMsg" aria-live="polite"></p>
+  <p class="afnote"><b>iPhone:</b> tap Subscribe, and switch off "Remove Alerts" if you see it. <b>Android:</b> tap Add in Google Calendar, then in its settings give "WCG matches" a 1-hour notification. Matches without a kick-off time show as all-day with an alert at 10 am.</p>
+  <p class="afnote" style="margin-top:4px"><a href="#" id="afDl" style="color:#d3d6db">Download the calendar file</a> for other apps.</p>
+ </div>
+ <div id="afAdm"></div>
+</div>
  <div class="tabs plat" role="tablist" aria-label="Platform">
   <button role="tab" aria-selected="true" data-p="pEf">eFCOB</button><button role="tab" aria-selected="false" data-p="pCb">COBEG</button><button role="tab" aria-selected="false" data-p="pTt">TTSBD</button><button role="tab" aria-selected="false" data-p="pGk">GKEC</button><button role="tab" aria-selected="false" data-p="pEc">ECOB</button><button role="tab" aria-selected="false" data-p="pEb">EFOB</button>
  </div>
@@ -742,14 +809,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="mcnav"><button type="button" id="mcP" aria-label="Previous card">‹</button><div class="mcdots" id="mcD"></div><button type="button" id="mcN" aria-label="Next card">›</button></div></div>
 </div></section>
 <script>
-/*MC-START*/ /* match cards, newest first: [image, kind score|motm, community, title, detail, result w|l|d] */
+/*MC-START*/ /* match cards, newest first: [image, kind score|motm, community, title, detail, result w|l|d, WCG players for the fans' vote [[name, WCG goals, opponent goals, 1 if official MOTM]], ISO match date] */
 window.MC=[
-["mc/nextgen-r15-elmadridista.jpg","score","COBEG","WCG Academy 7–3 El Madridista Chittagong Academy","NextGen Cup · Round 15 · 23 Dec 2026","w"],
-["mc/cr7-md8-unmaad.jpg","score","COBEG","WCG 8–2 Unmaad efc","CR7 Legacy Cup by EOB · Matchday 8 · MOTM Rifat Hossain","w"],
-["mc/synthwave-r32-stringy.jpg","score","COBEG","Stringy Strikers Academy 4–6 WCG Academy","Synthwave Strikers · Round of 32 · 22 Dec 2026","w"],
-["mc/pesbd-dff-2112.jpg","score","PESBD","WCG 10–2 Dhaka Ferocious Fasties","PESBD Premier League · 21 Dec 2026","w"],
+["mc/nextgen-r15-elmadridista.jpg","score","COBEG","WCG Academy 7–3 El Madridista Chittagong Academy","NextGen Cup · Round 15 · 23 Dec 2026","w",[["Mir Raiyan Zaman",2,1],["KHAN ARIF",3,1],["Nazmul Nayem",2,1],["Md Tamzid Hossen",4,1],["Tasriq Alam",2,2],["Montasir Masud Sajal",4,1],["Rakin Ahmed Zyan",4,1],["Muhammad Limon",0,1],["Tahsinul Islam",2,3],["Nizamul Islam Ramim",0,1],["Alamin Hossain",3,3],["Ruhul Amin",6,3,1]],"2026-12-23"],
+["mc/cr7-md8-unmaad.jpg","score","COBEG","WCG 8–2 Unmaad efc","CR7 Legacy Cup by EOB · Matchday 8 · MOTM Rifat Hossain","w",[["Al Vèè",2,1],["Rifat Hossain",4,0,1],["Nh Rony",6,3],["Antu",2,2],["Md. Nipu Sheikh",1,5],["Dewan Mehetesham",5,2],["Md Zihadul Islam Sohel",2,0],["S M Taj Ahmed",2,0],["Muhammad Sabid",2,2],["Protham Sarker",3,4],["Redoan Al Aziz Rafy",1,0],["Abdullah Al Rafi",3,1]],"2026-12-22"],
+["mc/synthwave-r32-stringy.jpg","score","COBEG","Stringy Strikers Academy 4–6 WCG Academy","Synthwave Strikers · Round of 32 · 22 Dec 2026","w",[["Tasriq Alam",3,4],["Tahsinul Islam",2,2],["Muhammad Limon",4,1,1],["Mir Raiyan Zaman",2,0],["Ruhul Amin",3,3],["Montasir Masud Sajal",4,3],["Nizamul Islam Ramim",2,1],["Md Tamzid Hossen",3,1],["Mahdin Hasan Ifte",1,2],["KHAN ARIF",6,4],["Rakin Ahmed Zyan",2,3],["Nazmul Nayem",3,4]],"2026-12-22"],
+["mc/pesbd-dff-2112.jpg","score","PESBD","WCG 10–2 Dhaka Ferocious Fasties","PESBD Premier League · 21 Dec 2026","w",[["Al Vèè",1,0],["Rifat Hossain",3,1],["Inzamul hassan",1,0],["Al Easin",1,0],["NH Rony",4,1],["Dewan Mehetesham",3,1],["S M Taj Ahmed",5,0,1],["Muhammad Limon",0,1],["ওয়াসিফ সাবাব",3,2],["Protham Sarker",3,1],["Muhammad Sabid",3,4],["Tanvir Ahmed Tanin",1,0]],"2026-12-21"],
 ["mc/motm-taj-pesbd.jpg","motm","PESBD","S M Taj Ahmed · Match MVP","Won 5–0 vs Dhaka Ferocious Fasties · PESBD Premier League · 21 Dec 2026",""],
-["mc/cr7-md7-gladiator.jpg","score","COBEG","Gladiator Gang Fc 2–9 WCG","CR7 Legacy Cup by EOB · Matchday 7 · 21 Dec 2026","w"]
+["mc/cr7-md7-gladiator.jpg","score","COBEG","Gladiator Gang Fc 2–9 WCG","CR7 Legacy Cup by EOB · Matchday 7 · 21 Dec 2026","w",[["Protham Sarker",1,0],["ওয়াসিফ সাবাব",3,1],["Mahim Hossain",1,5],["Syham Muhammad Ragib",0,3],["Antu",6,2,1],["Al Vèè",3,0],["Redoan Al Aziz Rafy",2,1],["Md Wahidur Zzaman",4,1],["Muhammad Sabid",5,4],["Shojib Hossain",1,1],["Mahadi Hassan Leon",3,2],["Dewan Mehetesham",4,2]],"2026-12-21"]
 ];/*MC-END*/
 (function(){const tr=document.getElementById('mcTr');if(!tr)return;
  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1707,7 +1774,7 @@ function L2(t){try{return (document.documentElement.lang==='bn'&&BN[t])||t}catch
   const fa=app.initializeApp({apiKey:"AIzaSyBvPQeo3vxTwKzwWMmqmVHBVKjoOgNoATo",authDomain:"wcg-efootball.firebaseapp.com",projectId:"wcg-efootball",storageBucket:"wcg-efootball.firebasestorage.app",messagingSenderId:"398906752016",appId:"1:398906752016:web:e0633388ccf76907175e95"});
   A=auth.getAuth(fa);DB=fs.getFirestore(fa);window.__wcgApp={fa,V,B};pushInit();
   auth.getRedirectResult(A).catch(()=>{});
-  auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();if(u)saveContact();try{starAlert()}catch(e){};const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
+  auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();try{window.wcgMe={user:u,mine};dispatchEvent(new CustomEvent('wcg-me'))}catch(e){};if(u)saveContact();try{starAlert()}catch(e){};const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render()});
   loadClips().finally(()=>loadPublic());
  }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.';const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}
 })();
@@ -2456,7 +2523,7 @@ dl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...d
 sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(si+1);if(e.key==='ArrowLeft')go(si-1)});
 sl.addEventListener('pointerenter',()=>hold=true);sl.addEventListener('pointerleave',()=>hold=false);sl.addEventListener('touchstart',()=>{hold=true;setTimeout(()=>hold=false,10000)},{passive:true});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(si+1)},ms)}
-const CP=[["Al Vèè","Captain",["COBEG","PESBD"],"lead/alvee.jpg?v=2",0],["Nazmul Nayem","Captain",["eFCOB","GKEC"],"lead/nazmul.jpg?v=2",0],["Antu","Captain",["TTSBD"],"lead/antu.jpg?v=2",0],["Nizamul Islam Ramim","Academy captain",["COBEG","PESBD","TTSBD"],"lead/ramim.jpg?v=2",0],["Muhammad Sabid","Captain",["ECOB"],"lead/sabid.jpg?v=2",0],["Mahbubur Rahman","Captain and manager",["EFOB"],"lead/mahbubur.jpg?v=2",0]];
+const CP=[["Al Vèè","Captain",["COBEG","PESBD"],"lead/alvee.jpg?v=2",0],["Nazmul Nayem","Captain",["eFCOB","GKEC"],"lead/nazmul.jpg?v=2",0],["Antu","Captain",["TTSBD"],"lead/antu.jpg?v=2",0],["Nizamul Islam Ramim","Academy captain",["COBEG","PESBD","TTSBD"],"lead/ramim.jpg?v=2",0],["Muhammad Sabid","Captain",["ECOB"],"lead/sabid.jpg?v=2",0],["Mahbubur Rahman","Captain and manager",["EFOB"],"lead/mahbubur.jpg?v=2",0]];window.CP_ALL=CP;
 $('cSl').innerHTML=CP.map(([n,r,cs,src,small],i)=>`<article class="slide" aria-label="Slide ${i+1} of ${CP.length}">${small?`<div><img loading="lazy" decoding="async" class="av" src="${src}" alt="${esc(n)}"></div>`:`<img class="ph" src="${src}" alt="${esc(n)}" loading="lazy">`}<div><span class="tag">WCG captain</span><h3>${esc(n)}</h3><p class="role">${esc(r)}</p><p style="margin:0">Leads WCG in:</p><div class="comms">${cs.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div></article>`).join('');
 show($('cSl'),$('cDots'),$('cPrev'),$('cNext'),CP.length,3500);
 show($('aSl'),$('aDots'),$('aPrev'),$('aNext'),AC.length,3500);
@@ -2467,14 +2534,15 @@ const resSlides=RS.slice(0,8).map(r=>{const o=outc(r);return `<article class="sl
 const MS=[liveSlide,...upSlides,...resSlides].filter(Boolean);
 $('mSl').innerHTML=MS.join('');show($('mSl'),$('mDots'),$('mPrev'),$('mNext'),MS.length,3500);
 if(nxt){const k=new Date(nxt[2]).getTime();const tk=()=>{const s=Math.floor((k-Date.now())/1000);if(s<=0){$('lvTag').textContent='● LIVE NOW';$('lvTag').classList.add('live');$('lvCd').innerHTML='<p class="comp">Match in progress. Check eFCOB for the score.</p>';return}const d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;$('lvCd').innerHTML=[[d,'Days'],[hh,'Hours'],[mm,'Mins'],[ss,'Secs']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};tk();setInterval(tk,1000)}
-const CB=[["CR7 Legacy Cup","Matchday 6 · 14 Dec 2026","WCG",7,4,"Black Knight FC"],["NEXTGEN Cup","Round 12","Efootball Rangers BD Youth",5,4,"WCG Academy"],["CR7 Legacy Cup","Matchday 3","WCG",5,7,"Universal Unity FC"],["Legends Cup S2","Group 8 · Round 15","WCG Main",3,6,"Saints Of The Pitch"],["NEXTGEN Cup","Round 13","River Bolesswar EFC",3,9,"WCG Academy"],["CR7 Legacy Cup","Matchday 1","WCG",3,7,"Narayanganj PES Club"],["Hexagon Heros","Matchday 5","Pythagoras FC A",2,4,"WCG D"],["Hexagon Heros","Matchday 5","WCG B",1,4,"Visca Brothers"],["NEXTGEN Cup","Round 11","WCG Academy",10,1,"Golden Dawn EFC Academy"],["CR7 Legacy Cup","Matchday 2","Dark Horse BD",7,2,"WCG"],["Clashers Chaos Cup","Round of 16","PES Superstarz",7,2,"WCG Main"],["Synthwave Strikers","Round of 64","Mohammedan EFC Academy",4,7,"WCG Academy"]];window.CB_ALL=CB;window.RS_ALL=RS;
+const CB=[["Hexagon Heros","Matchday 6 · 22 Dec 2026","WCG B",6,0,"Crown Legacy"],["Hexagon Heros","Matchday 6 · 22 Dec 2026","WCG D",4,2,"Thrill Seekers"],["CR7 Legacy Cup","Matchday 8 · 22 Dec 2026","WCG",8,2,"Unmaad efc"],["NEXTGEN Cup","Round 15 · 23 Dec 2026","WCG Academy",7,3,"El Madridista Chittagong"],["Synthwave Strikers","Round of 32 · 22 Dec 2026","WCG Academy",6,4,"Stringy Strikers"],["CR7 Legacy Cup","Matchday 7 · 21 Dec 2026","WCG",9,2,"Gladiator Gang Fc"],["CR7 Legacy Cup","Matchday 4 · 19 Dec 2026","WCG",7,3,"Kopites Peser Efc"],["NEXTGEN Cup","Round 14 · 19 Dec 2026","WCG Academy",8,3,"Goal Diggers Fc"],["CR7 Legacy Cup","Matchday 6 · 14 Dec 2026","WCG",7,4,"Black Knight FC"],["NEXTGEN Cup","Round 12","Efootball Rangers BD Youth",5,4,"WCG Academy"],["CR7 Legacy Cup","Matchday 3","WCG",5,7,"Universal Unity FC"],["Legends Cup S2","Group 8 · Round 15","WCG Main",3,6,"Saints Of The Pitch"],["NEXTGEN Cup","Round 13","River Bolesswar EFC",3,9,"WCG Academy"],["CR7 Legacy Cup","Matchday 1","WCG",3,7,"Narayanganj PES Club"],["Hexagon Heros","Matchday 5","Pythagoras FC A",2,4,"WCG D"],["Hexagon Heros","Matchday 5","WCG B",1,4,"Visca Brothers"],["NEXTGEN Cup","Round 11","WCG Academy",10,1,"Golden Dawn EFC Academy"],["CR7 Legacy Cup","Matchday 2","Dark Horse BD",7,2,"WCG"],["Clashers Chaos Cup","Round of 16","PES Superstarz",7,2,"WCG Main"],["Synthwave Strikers","Round of 64","Mohammedan EFC Academy",4,7,"WCG Academy"]];window.CB_ALL=CB;window.RS_ALL=RS;window.UP_ALL=UP;
 const isW=t=>/^WCG/.test(t);const cbO=r=>{const w=isW(r[2])?r[3]:r[4],o=isW(r[2])?r[4]:r[3];return w>o?'w':w<o?'l':'d'};
 const CBP=[["Most match wins",[["Md. Raju",315],["Rakin Ahmed Zyan",206],["Al Vèè",200]]],["Most goals",[["Md. Raju",1282],["Shojib Hossain",929],["Nazmul Nayem",924]]],["Most clean sheets",[["Md. Raju",140],["Md Yousuf Howlader",117],["Md Zihadul Islam Sohel",116]]],["Most hat-tricks",[["Md. Raju",208],["Nazmul Nayem",169],["Md Wahidur Zzaman",167]]]];
+const cbTd=new Date(Date.now()+6*3600e3).toISOString().slice(0,10),cbUpL=((window.FXM||{}).fx||[]).filter(f=>f[0]==='COBEG'&&f[1]&&f[1].slice(0,10)>=cbTd).sort((x,y)=>x[1]<y[1]?-1:1),cbNx=cbUpL[0];
 const cbW=CB.filter(r=>cbO(r)==='w').length,cbL=CB.filter(r=>cbO(r)==='l').length;
-$('cbTop').innerHTML=`<div class="hi"><b>Apex</b><span>COBEG tier · Dhaka</span></div><div><b>${cbW}–${cbL}</b><span>Wins–losses in last ${CB.length} games</span></div><div><b>1</b><span>Match live on COBEG</span></div><div><b>Dec 2021</b><span>Founded on COBEG</span></div>`+CBP.map(([t,l])=>`<div class="perf"><span>${esc(t)}</span><ol>${l.map(([n,v])=>`<li><b style="display:inline;font:600 14px Inter,sans-serif">${esc(n)}</b> · ${v.toLocaleString()}</li>`).join('')}</ol></div>`).join('');
-const cbLive=`<article class="slide"><div><span class="tag live">● LIVE ON COBEG</span><p class="comp" style="margin-top:12px">Legends Cup S2 · Group 8 · Round 7</p><div class="tm"><b>WCG Main</b><span class="vs">vs</span><b>Royal Blancos</b></div><p class="comp">Scheduled 12 Nov 2026 · result still pending on COBEG</p><a class="btn" style="color:#fff;margin-top:10px" href="https://cobegbd.com/match/94630">See the live score</a></div></article>`;
+$('cbTop').innerHTML=`<div class="hi"><b>Apex</b><span>COBEG tier · Dhaka</span></div><div><b>${cbW}–${cbL}</b><span>Wins–losses in last ${CB.length} games</span></div><div><b>${cbUpL.length}</b><span>Upcoming on COBEG</span></div><div><b>Dec 2021</b><span>Founded on COBEG</span></div>`+CBP.map(([t,l])=>`<div class="perf"><span>${esc(t)}</span><ol>${l.map(([n,v])=>`<li><b style="display:inline;font:600 14px Inter,sans-serif">${esc(n)}</b> · ${v.toLocaleString()}</li>`).join('')}</ol></div>`).join('');
+const cbLive=cbNx?`<article class="slide"><div><span class="tag${cbNx[1].slice(0,10)===cbTd?' live':''}">${cbNx[1].slice(0,10)===cbTd?'● MATCH DAY ON COBEG':'Next on COBEG'}</span><p class="comp" style="margin-top:12px">${esc(cbNx[4])}</p><div class="tm"><b>${esc(cbNx[2])}</b><span class="vs">vs</span><b>${esc(cbNx[3])}</b></div><p class="comp">${esc(new Date(cbNx[1].slice(0,10)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}${cbNx[1].length>10?' · '+esc(fmtK(cbNx[1])):' · time not set yet'}</p><a class="btn" style="color:#fff;margin-top:10px" href="https://cobegbd.com/club/1163?tab=fixtures">See it on COBEG</a></div></article>`:'';
 const C2=[cbLive,...CB.slice(0,8).map(r=>{const o=cbO(r);return `<article class="slide"><div><span class="res" style="background:${OUT[o][1]}">WCG ${OUT[o][0].toLowerCase()}</span><p class="comp" style="margin-top:12px">${esc(r[0])} · ${esc(r[1])} · Full time</p><div class="tm"><b>${esc(r[2])}</b><span class="sc">${scs(r)}</span><b>${esc(r[5])}</b></div></div></article>`})];
-$('cSl2').innerHTML=C2.join('');show($('cSl2'),$('c2Dots'),$('c2Prev'),$('c2Next'),C2.length,3500);
+$('cSl2').innerHTML=C2.filter(Boolean).join('');show($('cSl2'),$('c2Dots'),$('c2Prev'),$('c2Next'),C2.filter(Boolean).length,3500);
 const td=new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka',day:'numeric',month:'numeric',year:'numeric'});
 $('cbDays').innerHTML=[15,16,17,18,20,23,24,26,27,28,30,31].map(d=>`<span class="${td===d+'/12/2026'?'today':''}">${d}</span>`).join('');
 let cbAll=false;function cbList(){const n=cbAll?CB.length:(innerWidth<700?4:6);$('cbMore').textContent=cbAll?'Show fewer':`Show all ${CB.length} results`;$('cbList').innerHTML=CB.slice(0,n).map(r=>{const o=cbO(r);return `<div class="mrow ${o}"><div class="a"><b>${esc(r[2])}</b></div><div class="m">${scs(r)}</div><div><b>${esc(r[5])}</b></div><small>${esc(r[0])} · ${esc(r[1])} · WCG ${OUT[o][0].toLowerCase()}</small></div>`}).join('')}
@@ -2673,5 +2741,102 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst
 if(ios&&!st)setTimeout(show,12000);
 if(st)document.documentElement.classList.add('is-app');
 })();</script>
+<script>
+/*WCG-FX-AND-VOTE*/
+(function(){
+const $=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COMMS=['eFCOB','COBEG','PESBD','TTSBD','GKEC','ECOB','EFOB'];
+const SLUG={eFCOB:'efcob',COBEG:'cobeg',PESBD:'pesbd',TTSBD:'ttsbd',GKEC:'gkec',ECOB:'ecob',EFOB:'efob'};
+const BD=6*3600e3,dDay=ms=>new Date(ms+BD).toISOString().slice(0,10),today=()=>dDay(Date.now());
+const short=t=>String(t||'').replace(/^WCG eFootball Club$/i,'WCG').replace(/^Wcg Efootball Club$/i,'WCG').replace(/ eFootball Club$/,'');
+let EXTRA=[];
+/* every WCG fixture from every community, normalised */
+function raw(){const L=[],add=(c,t,h,a,comp,src)=>{if(!h||!a)return;L.push({c,t:String(t||''),h:short(h),a:short(a),comp:String(comp||''),src:src||''})};
+ try{(window.UP_ALL||[]).forEach(u=>add('eFCOB',u[2],u[3],u[4],u[0]+(u[1]?' · '+u[1]:'')))}catch(x){}
+ ((window.GK||{}).fx||[]).forEach(f=>{if(!/result to come/i.test(f[3]))add('GKEC',f[0],f[1],f[2],f[3])});
+ ((window.EC||{}).fx||[]).forEach(f=>add('ECOB',f[0],f[1],f[2],f[3]));
+ ((window.EB||{}).fx||[]).forEach(f=>{if(!f[4])add('EFOB',f[0],f[1],f[2],f[3])});
+ ((window.FXM||{}).fx||[]).forEach(f=>add(f[0],f[1],f[2],f[3],f[4]));
+ EXTRA.forEach(f=>add(f.c,f.t,f.h,f.a,f.comp,'admin'));
+ const seen=new Set(),out=[];
+ L.forEach(x=>{const d=x.t.slice(0,10),opp=(/^WCG/i.test(x.h)?x.a:x.h).toLowerCase().replace(/[^a-z0-9]/g,'');x.key=(SLUG[x.c]||x.c)+'-'+(d||'tba')+'-'+opp;if(seen.has(x.key))return;seen.add(x.key);
+  x.timed=/T\d\d:\d\d/.test(x.t);x.ms=x.timed?Date.parse(x.t):(d?Date.parse(d+'T00:00:00+06:00'):null);x.day=d;out.push(x)});
+ return out}
+window.wcgFixtures=(opt)=>{const now=Date.now(),td=today();return raw().filter(x=>x.timed?x.ms+2*3600e3>now:(x.day?x.day>=td:!!(opt&&opt.tba))).map(x=>{x.live=x.timed&&now>=x.ms&&now<x.ms+2*3600e3;x.today=x.day===td;return x}).sort((a,b)=>(a.ms??9e15)-(b.ms??9e15)||(a.timed?-1:1))};
+const fmtD=x=>{const d=new Date((x.day||'2000-01-01')+'T12:00:00+06:00');return {n:d.toLocaleDateString('en-GB',{day:'numeric',timeZone:'Asia/Dhaka'}),m:d.toLocaleDateString('en-GB',{month:'short',timeZone:'Asia/Dhaka'})}};
+const tm=x=>x.timed?new Date(x.ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit'}):'';
+let all=false;
+function drawList(){const L=wcgFixtures(),list=$('afList');if(!list)return;
+ const n=all?L.length:(innerWidth<700?5:8);
+ list.innerHTML=L.length?L.slice(0,n).map(x=>{const d=fmtD(x),wd=new Date(x.day+'T12:00:00+06:00').toLocaleDateString('en-GB',{weekday:'short',timeZone:'Asia/Dhaka'});
+  const badge=x.live?'<span class="aflv">LIVE</span>':x.today?'<span class="aftd">TODAY</span>':'';
+  return '<div class="afr'+(x.live?' lv':x.today?' td':'')+'"><div class="afd"><small>'+e(wd)+'</small><b>'+e(d.n)+'</b><small>'+e(d.m)+'</small></div><div class="afm"><b>'+badge+e(x.h)+' vs '+e(x.a)+'</b><small>'+e(x.comp)+' · '+(x.timed?e(tm(x))+' BD time':'time not set yet')+'</small></div><span class="afc">'+e(x.c)+'</span></div>'}).join(''):'<p style="color:#aab0ba">No WCG fixtures announced right now.</p>';
+ const m=$('afMore');m.hidden=L.length<=n&&!all;m.textContent=all?'Show fewer':'Show all '+L.length+' matches'}
+/* live ticker: put live / today matches first */
+function tick(){const tk=$('stk');if(!tk||tk.dataset.af)return;tk.dataset.af=1;
+ const L=wcgFixtures().filter(x=>x.live||x.today).slice(0,4);
+ tk.insertAdjacentHTML('afterbegin',L.map(x=>'<a href="#allFx"><small>'+(x.live?'● LIVE NOW · ':'Match day · ')+e(x.c)+'</small><b>'+e(x.h)+' vs '+e(x.a)+' <span class="dt">'+(x.timed?e(tm(x)):'today')+'</span></b></a>').join(''))}
+/* calendar reminder */
+let pick=new Set(['ALL']),auto=false;
+const file=()=>{const L=COMMS.filter(c=>pick.has(c));return (pick.has('ALL')||!L.length||L.length===COMMS.length)?'all':L.map(c=>SLUG[c]).join('-')};
+function drawRem(){const ch=$('afCh');if(!ch)return;
+ ch.innerHTML=['ALL',...COMMS].map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+pick.has(c)+'">'+(c==='ALL'?'All WCG matches':c)+'</button>').join('');
+ const f=file(),u='wcgefootball.com/cal/'+f+'.ics';
+ $('afIos').href='webcal://'+u;$('afAnd').href='https://calendar.google.com/calendar/render?cid='+encodeURIComponent('webcal://'+u);$('afDl').href='cal/'+f+'.ics';
+ $('afMsg').textContent=auto?'Ticked from your stats on the site. Change it any time.':''}
+function mineComms(name){const s=new Set();if(!name)return s;
+ try{const d=window.wcgPlayerBuild(name);if(d.ef)s.add('eFCOB');if(d.a)s.add('COBEG');if(d.gk)s.add('GKEC');if(d.ec)s.add('ECOB');if(d.eb)s.add('EFOB')}catch(x){}
+ try{const q=window.wcgSqName(name),k=t=>String(t).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g,'');(window.MC||[]).forEach(m=>(m[6]||[]).forEach(p=>{if(k(window.wcgSqName(p[0]))===k(q))s.add(m[2])}))}catch(x){}
+ try{(window.CP_ALL||[]).forEach(c=>{if(window.wcgSqName(c[0])===window.wcgSqName(name))(c[2]||[]).forEach(x=>s.add(x))})}catch(x){}
+ return s}
+addEventListener('wcg-me',()=>{const m=window.wcgMe||{};admin(m.user);if(auto||!m.mine||!m.mine.name)return;const s=mineComms(m.mine.name);if(s.size){pick=s;auto=true;drawRem()}});
+/* fixtures added by the admin (Firestore) */
+let FB=null;
+async function fb(){if(FB)return FB;for(let i=0;i<60&&!window.__wcgApp;i++)await new Promise(r=>setTimeout(r,250));const W=window.__wcgApp;if(!W)throw new Error('no firebase');
+ const [au,fs]=await Promise.all([import(W.B+'firebase-auth.js'),import(W.B+'firebase-firestore.js')]);FB={au,fs,A:au.getAuth(W.fa),DB:fs.getFirestore(W.fa)};return FB}
+async function loadExtra(){try{const {fs,DB}=await fb();const q=await fs.getDocs(fs.collection(DB,'fixtures'));EXTRA=[];q.forEach(d=>EXTRA.push({id:d.id,...d.data()}));drawList();window.__wcgFxExtra=EXTRA}catch(x){}}
+function admin(u){const box=$('afAdm');if(!box)return;if(!u||u.email!=='whitecowpubgteam@gmail.com'||!u.emailVerified){box.innerHTML='';return}
+ box.innerHTML='<details class="afadm"><summary>Admin: add a fixture (COBEG, PESBD, TTSBD or any community)</summary><form id="afF"><select name="c">'+COMMS.map(c=>'<option>'+c+'</option>').join('')+'</select><input name="d" type="date" required aria-label="Date"><input name="t" type="time" aria-label="Kick-off time (BD time, optional)"><input name="h" value="WCG" required aria-label="Our team"><input name="a" required placeholder="Opponent" aria-label="Opponent"><input name="comp" placeholder="Tournament · round" aria-label="Competition"><button class="btn fill full" type="submit">Add fixture</button></form><p class="afnote" id="afFm"></p><ul id="afFl"></ul></details>';
+ const lst=()=>{$('afFl').innerHTML=EXTRA.map(x=>'<li>'+e(x.c)+' · '+e(x.t)+' · '+e(x.h)+' vs '+e(x.a)+'<button type="button" class="btn sm" data-id="'+e(x.id)+'">Delete</button></li>').join('')};lst();
+ $('afFl').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;try{const {fs,DB}=await fb();await fs.deleteDoc(fs.doc(DB,'fixtures',b.dataset.id));await loadExtra();lst()}catch(x){$('afFm').textContent='Could not delete: '+x.message}};
+ $('afF').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),d=f.get('d'),t=f.get('t');const doc={c:f.get('c'),t:t?d+'T'+t+':00+06:00':d,h:String(f.get('h')).trim().slice(0,60),a:String(f.get('a')).trim().slice(0,60),comp:String(f.get('comp')||'').trim().slice(0,80)};
+  try{const {fs,DB}=await fb();await fs.addDoc(fs.collection(DB,'fixtures'),{...doc,at:fs.serverTimestamp()});$('afFm').textContent='Added. It shows on the site now and goes into the calendars at the next update.';ev.target.reset();ev.target.h.value='WCG';await loadExtra();lst()}catch(x){$('afFm').textContent='Could not save ('+x.message+'). Check the Firestore rules are published.'}}}
+/* fans' vote for Man of the Match */
+const VOTES={};let VLOADED=false;
+const mKey=m=>String(m[0]).replace(/^mc\//,'').replace(/\.\w+$/,'');
+const closeAt=m=>Date.parse(m[7]+'T23:59:00+06:00')+3*864e5;
+async function loadVotes(){try{const {fs,DB}=await fb();const q=await fs.getDocs(fs.collection(DB,'fanvotes'));Object.keys(VOTES).forEach(k=>delete VOTES[k]);q.forEach(d=>{const v=d.data();(VOTES[v.m]=VOTES[v.m]||[]).push(v)});VLOADED=true;mcTags()}catch(x){}}
+function tally(m){const c={};(VOTES[mKey(m)]||[]).forEach(v=>c[v.p]=(c[v.p]||0)+1);const tot=Object.values(c).reduce((a,b)=>a+b,0);return {c,tot}}
+function winner(m){const {c,tot}=tally(m);if(!tot)return null;const best=Object.entries(c).sort((a,b)=>b[1]-a[1]);return best[0][1]===(best[1]||[0,0])[1]?{tie:best.filter(x=>x[1]===best[0][1]).map(x=>x[0]),tot}:{n:best[0][0],v:best[0][1],tot}}
+window.wcgFansMotm=n=>{let k=0;const q=window.wcgSqName?window.wcgSqName(n):n;(window.MC||[]).forEach(m=>{if(!m[6]||Date.now()<closeAt(m))return;const w=winner(m);if(w&&w.n&&(window.wcgSqName?window.wcgSqName(w.n):w.n)===q)k++});return k};
+function mcTags(){document.querySelectorAll('#mcTr .mcs').forEach(fig=>{const img=fig.querySelector('img');if(!img)return;const m=(window.MC||[]).find(x=>img.getAttribute('src')===x[0]);if(!m||!m[6]||!m[7])return;
+  let b=fig.querySelector('.fvb');if(!b){b=document.createElement('button');b.type='button';b.className='fvb';fig.querySelector('figcaption').append(b);b.onclick=()=>openVote(m)}
+  const open=Date.now()<closeAt(m),w=winner(m),t=tally(m).tot;
+  b.textContent=open?'🗳 Fans\' MOTM vote'+(t?' · '+t+' vote'+(t>1?'s':''):''):w&&w.n?'🏅 Fans\' MOTM: '+w.n:w&&w.tie?'🏅 Fans\' MOTM: tie':'Fans\' vote closed'})}
+function openVote(m){const o=document.createElement('div');o.className='fvo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Fans\' Man of the Match vote');
+ const draw=async(msg)=>{const {c,tot}=tally(m),open=Date.now()<closeAt(m),me=(window.wcgMe||{}).user,mine=me&&(VOTES[mKey(m)]||[]).find(v=>v.u===me.uid);
+  const ps=[...m[6]].sort((a,b)=>(c[b[0]]||0)-(c[a[0]]||0)||(b[1]-b[2])-(a[1]-a[2]));
+  const end=new Date(closeAt(m)).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  o.innerHTML='<div class="fvp"><button type="button" class="fvx" aria-label="Close">✕</button><small class="fvk">FANS\' MAN OF THE MATCH · '+e(m[2])+'</small><h3>'+e(m[3])+'</h3><p class="fvs">'+(open?(mine?'You voted for <b>'+e(mine.p)+'</b>. ':'')+'Voting closes '+e(end)+' BD time. One vote per member.':'Voting closed · '+tot+' vote'+(tot===1?'':'s'))+'</p><div class="fvl">'+ps.map(p=>{const v=c[p[0]]||0,pc=tot?Math.round(v/tot*100):0,res=p[1]>p[2]?'w':p[1]<p[2]?'l':'d';
+   return '<button type="button" class="fvi'+(mine&&mine.p===p[0]?' me':'')+'" data-p="'+e(p[0])+'"'+(open&&!mine?'':' disabled')+' style="--pc:'+pc+'%"><span class="fvn">'+e(p[0])+(p[3]?' <em>official MOTM</em>':'')+'</span><span class="fvr '+res+'">'+p[1]+'–'+p[2]+'</span><span class="fvc">'+(tot?pc+'%':'')+'</span></button>'}).join('')+'</div><p class="fvm" aria-live="polite">'+(msg||'')+'</p>'+(open&&!me?'<button type="button" class="btn fill fvlog">Log in to vote</button>':'')+'</div>';
+  o.querySelector('.fvx').onclick=()=>o.remove();const lg=o.querySelector('.fvlog');if(lg)lg.onclick=()=>{o.remove();const a=$('acctBtn');if(a)a.click()}};
+ o.onclick=async ev=>{if(ev.target===o){o.remove();return}const b=ev.target.closest('.fvi');if(!b||b.disabled)return;const me=(window.wcgMe||{}).user;
+  if(!me){draw('Log in first. Only WCG members can vote.');return}
+  try{const {fs,DB}=await fb();const pr=await fs.getDoc(fs.doc(DB,'players',me.uid));if(!pr.exists()||pr.data().status!=='approved'){draw('Only approved WCG members can vote. Finish your profile and wait for approval.');return}
+   const p=b.dataset.p;await fs.setDoc(fs.doc(DB,'fanvotes',mKey(m)+'_'+me.uid),{m:mKey(m),u:me.uid,p,at:fs.serverTimestamp()});(VOTES[mKey(m)]=VOTES[mKey(m)]||[]).push({m:mKey(m),u:me.uid,p});mcTags();draw('Thanks! Your vote for '+e(p)+' is in.')}
+  catch(x){draw(/permission/i.test(x.message)?'You have already voted in this match.':'Could not save your vote. Please try again.')}};
+ document.body.append(o);draw();o.querySelector('.fvx').focus();addEventListener('keydown',function k(ev){if(ev.key==='Escape'){o.remove();removeEventListener('keydown',k)}})}
+/* Fans' MOTM line in the player pop-up */
+function popupHook(){const body=$('pcBody');if(!body)return;new MutationObserver(()=>{if(body.querySelector('.pcfan'))return;const n=($('pcN')||{}).textContent;if(!n||!VLOADED)return;const k=window.wcgFansMotm(n);if(!k)return;const d=document.createElement('p');d.className='pcfan';d.textContent='🏅 Fans\' Man of the Match ×'+k;const h=body.querySelector('.pct');(h||body).append(d)}).observe(body,{childList:true})}
+function init(){if(!$('afList'))return;drawList();tick();drawRem();
+ $('afMore').onclick=()=>{all=!all;drawList()};
+ $('afCh').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const c=b.dataset.c;auto=false;if(c==='ALL')pick=new Set(['ALL']);else{pick.delete('ALL');pick.has(c)?pick.delete(c):pick.add(c);if(!pick.size)pick.add('ALL')}drawRem()};
+ setInterval(drawList,60000);loadExtra();loadVotes();popupHook();
+ const tr=$('mcTr');if(tr)new MutationObserver(mcTags).observe(tr,{childList:true});mcTags();
+ const m=window.wcgMe;if(m&&m.user)dispatchEvent(new CustomEvent('wcg-me'))}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
+})();
+</script>
 </body>
 </html>
