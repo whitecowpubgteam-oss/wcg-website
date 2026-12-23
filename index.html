@@ -128,20 +128,33 @@ a.vplay{text-decoration:none}.vfbt{position:absolute;left:0;right:0;bottom:14px;
 }
 </style>
 <script>window.WCG_LEFT=["mahmudulislam","mahmudulislamneel","shofiqulislam"];window.wcgLeft=n=>WCG_LEFT.includes(String(n||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,""));</script>
-<style>/* home slider: whole poster visible, caption bar below */
+<style>/* home slider: whole poster visible inside the original box size */
 #fCar .fsl{overflow:hidden;background:#0d0d0f}
 #fCar .fsl::after{display:none}
-#fCar .fsl .fbg{position:absolute;left:0;right:0;top:0;height:calc(100% - 92px);background-size:cover;background-position:center;filter:blur(18px) brightness(.45);transform:scale(1.15)}
-#fCar .fsl img{top:0;bottom:auto;height:calc(100% - 92px);object-fit:contain!important;object-position:50% 50%!important;transform:none!important}
-#fCar .fsl .fcap{top:auto;height:92px;background:#121214;border-top:3px solid #d71920;padding:10px 16px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-#fCar .fsl .fcap h1{font-size:21px!important;margin:5px 0 2px!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fCar .fsl .fcap .dt{font-size:12px}
-#fCar .fdots{top:auto;bottom:14px;right:14px}
-@media(max-width:820px){#fCar{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;height:calc(100vw * 1.25 + 92px)!important;min-height:0!important}#top{overflow-x:clip}}
-@media(min-width:821px){#fCar{min-height:560px!important}}
+#fCar .fsl .fbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px) brightness(.4);transform:scale(1.2)}
+#fCar .fsl img{object-fit:contain!important;transform:none!important}
+#fCar .fsl.tall img{left:auto;right:0;top:0;bottom:0;height:100%;width:auto;max-width:72%}
+#fCar .fsl.tall .fcap{top:0;bottom:0;padding:14px 12px 34px 16px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:none}
+#fCar .fsl.tall .fcap h1{font-size:20px!important;line-height:1.1;margin:8px 0 4px!important}
+#fCar .fsl.tall .fcap .dt{font-size:12px}
+#fCar .fsl.wide img{top:0;left:0;width:100%;height:calc(100% - 40px);object-position:50% 50%!important}
+#fCar .fsl.wide .fcap{top:auto;height:40px;padding:0 110px 0 14px!important;display:flex;align-items:center;gap:8px;background:#121214;border-top:2px solid #d71920}
+#fCar .fsl.wide .fcap .kick,#fCar .fsl.wide .fcap .dt{display:none}
+#fCar .fsl.wide .fcap h1{font-size:17px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fCar .fdots{top:auto;bottom:14px;left:16px;right:auto}
+#fCar.wideOn .fdots{bottom:16px;left:auto;right:14px}
+@media(max-width:820px){#fCar{width:100vw;margin-left:calc(50% - 50vw);border-radius:0}#top{overflow-x:clip}}
 </style>
-<script>(function(){function f(){document.querySelectorAll('#fCar .fsl').forEach(a=>{if(a.querySelector('.fbg'))return;const im=a.querySelector('img');if(!im)return;const d=document.createElement('div');d.className='fbg';d.style.backgroundImage='url("'+im.getAttribute('src')+'")';a.insertBefore(d,im)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f)})();</script>
+<script>(function(){
+function fit(a){const im=a.querySelector('img');if(!im||!im.naturalWidth)return;const box=a.getBoundingClientRect(),r=im.naturalWidth/im.naturalHeight;
+ const tall=box.height*r<=box.width*0.72;a.classList.toggle('tall',tall);a.classList.toggle('wide',!tall);
+ const c=a.querySelector('.fcap');if(c)c.style.right=tall?Math.min(box.height*r,box.width*0.72)+'px':'0'}
+function upd(){const c=document.getElementById('fCar');if(!c)return;const on=c.querySelector('.fsl.on');c.classList.toggle('wideOn',!!(on&&on.classList.contains('wide')))}
+function f(){const c=document.getElementById('fCar');if(!c)return;c.querySelectorAll('.fsl').forEach(a=>{const im=a.querySelector('img');if(!im)return;
+ if(!a.querySelector('.fbg')){const d=document.createElement('div');d.className='fbg';d.style.backgroundImage='url("'+im.getAttribute('src')+'")';a.insertBefore(d,im)}
+ if(im.complete)fit(a);else im.addEventListener('load',()=>{fit(a);upd()},{once:true});im.loading='eager'});upd();
+ if(!c._mo){c._mo=new MutationObserver(upd);c._mo.observe(c,{subtree:true,attributes:true,attributeFilter:['class']})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',()=>document.querySelectorAll('#fCar .fsl').forEach(fit))})();</script>
 </head>
 <body>
 
