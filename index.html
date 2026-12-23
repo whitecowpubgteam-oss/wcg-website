@@ -939,11 +939,29 @@ window.MC=[
   <div class="full"><button class="btn fill" type="submit" id="vSend">Send for approval</button> <span id="vMsg" role="status"></span></div>
  </form>
 </div></section>
+<style>
+#stars{padding:20px 0!important}
+#stars h2{margin:0 0 2px}
+#stars>.wrap>p{margin:0 0 8px!important;font-size:13px}
+#stTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;margin:0 0 8px}
+#stTabs::-webkit-scrollbar{display:none}
+#stTabs button{white-space:nowrap;padding:5px 11px;font-size:12px}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:6px}
+.st2{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--deep);color:#fff;border-radius:12px;padding:7px 10px 7px 8px;cursor:pointer}
+.sav{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #ffcf3d}
+.sav img{width:100%;height:100%;object-fit:cover}.sav i{font:800 16px "Barlow Condensed",sans-serif;color:#1b1d21;font-style:normal}
+.stx{display:grid;min-width:0}
+.saw{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffcf3d}
+.stx b{font:800 16px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stx small{font-size:11px;color:#e6d0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgo{color:#ffcf3d;font-size:20px;font-weight:800}
+@media(max-width:700px){#stars>.wrap>p{display:none}}
+</style>
 <section id="stars"><div class="wrap">
  <h2>Stars of November–December</h2>
  <p style="color:var(--soft);margin:0 0 20px">Picked automatically from the club performance sheet, eFCOB, COBEG, GKEC, ECOB and EFOB. Updates on its own.</p>
  <div class="tabs" id="stTabs" role="tablist"><button role="tab" aria-selected="true" data-s="wcg">WCG</button><button role="tab" aria-selected="false" data-s="efcob">eFCOB</button><button role="tab" aria-selected="false" data-s="cobeg">COBEG</button><button role="tab" aria-selected="false" data-s="gkec">GKEC</button><button role="tab" aria-selected="false" data-s="ecob">ECOB</button><button role="tab" aria-selected="false" data-s="efob">EFOB</button></div>
- <div class="grid3" id="sList"></div>
+ <div class="stl" id="sList"></div>
 </div></section>
 <section id="news"><div class="wrap">
  <h2>News</h2>
@@ -2259,7 +2277,7 @@ const S=(()=>{const q=R.filter(r=>r.p>=20),mx=(a,f)=>a.length?a.reduce((x,y)=>f(
  const t=mx(R,r=>r.pts);if(t)o.push([t.n,'Top of the rankings',t.pts.toFixed(2)+' points · '+t.w+' wins from '+t.p+' matches']);
  const w=mx(q,r=>r.win+r.gd/1e4);if(w)o.push([w.n,'Best win rate',w.win+'% wins from '+w.p+' matches · '+(w.gd>0?'+':'')+w.gd+' goal difference']);
  const g=mx(R,r=>r.gf);if(g)o.push([g.n,'Top scorer',g.gf+' goals in '+g.p+' matches · '+(g.gf/g.p).toFixed(1)+' a game']);
- const d=mx(q,r=>-r.ga/r.p);if(d)o.push([d.n,'Best defence','Concedes '+(d.ga/d.p).toFixed(1)+' goals a match, fewest of anyone with 20+ games']);
+ const d=mx(q,r=>-r.ga/r.p);if(d)o.push([d.n,'Best defence','Only '+(d.ga/d.p).toFixed(1)+' goals conceded a match (20+ games)']);
  return o})();
 const N=[["news-anniversary.jpg","Anniversary celebration poster: 50,000 coins up for grabs, December 1st to 31st","1 – 31 December 2026","Event live","WCG Anniversary Celebration","We're celebrating for the whole of December. Join in, play and win exclusive rewards."],["news-rewards.jpg","Anniversary rewards poster: 1,500, 2,000 and 3,000 coin categories, 70,000+ coins total","December 2026","Rewards","70,000+ eFootball coins to share","Three ways to earn: reach Division 1 (1,500 coins), post a funny meme (2,000 coins) or post a video (3,000 coins). No competition, just take part to claim. 40+ players have already joined, and distribution is coming soon."]];
 
@@ -2275,6 +2293,7 @@ $('rMore').addEventListener('click',()=>{rAll=!rAll;ranks();if(!rAll)$('rankings
 $('rQ').addEventListener('input',()=>ranks());
 const starsDraw=()=>{const G={wcg:S.slice(),efcob:[],cobeg:[],gkec:[],ecob:[],efob:[]},pc=v=>parseFloat(String(v))||0;
  try{const B=(window.wcgSquadNames?wcgSquadNames():[]).map(n=>wcgPlayerBuild(n)).filter(Boolean),mx=(f)=>{let b=null,bv=-Infinity;B.forEach(d=>{let v=null;try{v=f(d)}catch(x){}if(v!=null&&isFinite(v)&&v>bv){bv=v;b=d}});return b};
+  try{const cs=(typeof CBP!=='undefined'?CBP:[]).find(x=>/clean sheet/i.test(x[0]));if(cs&&cs[1][0]){const [n,v]=cs[1][0],nx=cs[1].slice(1).map(z=>z[0]+' '+z[1]).join(', ');const it=[n,'Most clean sheets',v+' clean sheets · all-time on COBEG'];G.wcg.push(it);G.cobeg.push(it)}}catch(e){}
   const m=mx(d=>d.mt||null);if(m)G.wcg.push([m.name,'Man of the Match king',m.mt+' MOTM awards · eFCOB '+m.mo.ef+' · GKEC '+m.mo.gk+' · ECOB '+m.mo.ec+' · EFOB '+m.mo.eb]);
   let x;
   if(x=mx(d=>d.ef&&d.ef[0]>=20?+d.ef[6]:null))G.efcob.push([x.name,'Most points',x.ef[6]+' points this season · '+x.ef[2]+' wins from '+x.ef[0]]);
@@ -2298,7 +2317,7 @@ const starsDraw=()=>{const G={wcg:S.slice(),efcob:[],cobeg:[],gkec:[],ecob:[],ef
   if(x=mx(d=>d.eb?d.eb.gf:null))G.efob.push([x.name,'Top scorer',x.eb.gf+' goals in '+x.eb.p+' matches']);
   if(x=mx(d=>d.eb&&d.eb.motm?d.eb.motm+d.eb.pts/1e5:null))G.efob.push([x.name,'Most MOTM',x.eb.motm+' EFOB Man of the Match awards']);
  }catch(err){}
- const card=([n,a,d])=>{const ph=window.wcgPhoto?window.wcgPhoto(n):'';return `<div class="star" role="button" tabindex="0" data-n="${esc(n)}" aria-label="${esc(n)}: see player details"><div class="av">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:esc(n[0])}</div><span class="award">${esc(a)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="more">See stats →</span></div>`};
+ const card=([n,a,d])=>{const ph=window.wcgPhoto?window.wcgPhoto(n):'';return `<div class="st2" role="button" tabindex="0" data-n="${esc(n)}" aria-label="${esc(n)}, ${esc(a)}: see player details"><span class="sav">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(n[0])}</i>`}</span><span class="stx"><span class="saw">${esc(a)}</span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="sgo">›</span></div>`};
  const tb=$('stTabs'),cur=(tb.querySelector('[aria-selected=true]')||tb.querySelector('button')).dataset.s;
  tb.querySelectorAll('button').forEach(b=>{b.hidden=!G[b.dataset.s].length});
  const show=k=>{tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));$('sList').innerHTML=G[k].map(card).join('')};
