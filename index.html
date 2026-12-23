@@ -155,6 +155,20 @@ function f(){const c=document.getElementById('fCar');if(!c)return;c.querySelecto
  if(im.complete)fit(a);else im.addEventListener('load',()=>{fit(a);upd()},{once:true});im.loading='eager'});upd();
  if(!c._mo){c._mo=new MutationObserver(upd);c._mo.observe(c,{subtree:true,attributes:true,attributeFilter:['class']})}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',()=>document.querySelectorAll('#fCar .fsl').forEach(fit))})();</script>
+<style>/* MOTM: wide, compact card */
+.moc{position:relative}
+.mocs{background:#ffcf3d;color:#1b1d21;border-radius:4px;padding:1px 5px;font-size:9.5px;letter-spacing:.04em}
+.moc .moshare{position:absolute!important;top:10px;right:10px;margin:0!important;width:36px;height:36px;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;display:grid;place-items:center}
+.moc .moshare svg{width:17px!important;height:17px!important;margin:0!important}
+.moc h3{padding-right:44px}
+.mostat{flex-wrap:nowrap!important}.mostat span{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){
+#moSl{width:100vw;margin-left:calc(50% - 50vw);border-radius:0!important}#motm{overflow-x:clip}
+#moSl .moc{border-radius:0!important;border-left:0!important;border-right:0!important;grid-template-columns:96px minmax(0,1fr)!important;gap:14px!important;padding:14px 16px!important}
+#moSl .moph{width:96px!important;height:96px!important}
+#moSl .moph img,#moSl .mi0{width:96px!important;height:96px!important}
+.moc p.m{margin-bottom:6px!important}}
+</style>
 </head>
 <body>
 
@@ -2066,7 +2080,7 @@ window.MO_LIST=MO;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl=document.getElementById('moSl'),dots=document.getElementById('moDots');
 document.getElementById('moSum').innerHTML='<span><b>'+MO.length+'</b> MOTM awards</span><span><b>'+MO.reduce((a,m)=>a+m.g,0)+'</b> goals</span><span><b>'+MO.filter(m=>m.cs).length+'</b> clean sheets</span>';
-sl.innerHTML=MO.map((m,i)=>'<article class="moc" aria-label="'+(i+1)+' of '+MO.length+'"><div class="moph">'+(m.img?'<img src="'+e(m.img)+'" alt="'+e(m.n)+'" loading="lazy">':'<div class="mi0">'+e(m.n.split(' ').map(w=>w[0]).slice(0,2).join(''))+'</div>')+'<span class="mobadge">★ MOTM</span></div><div><div class="t">'+e(m.d)+' · eFCOB</div><h3>'+e(m.n)+'</h3><p class="m">'+e(m.t)+'<br>'+e(m.sc)+'</p><div class="mostat"><span><b>'+m.g+'</b>Goals</span><span><b>'+e(m.r)+'</b>vs '+e(m.v)+'</span><span><b class="st">'+'★'.repeat(m.rt)+'☆'.repeat(5-m.rt)+'</b>'+m.rt+'/5 rating'+(m.cs?' · clean sheet':'')+'</span></div><button type="button" class="shbtn moshare" data-i="'+i+'">'+(window.WCG_SHARE_ICON||'')+'Share</button></div></article>').join('');
+sl.innerHTML=MO.map((m,i)=>'<article class="moc" aria-label="'+(i+1)+' of '+MO.length+'"><div class="moph">'+(m.img?'<img src="'+e(m.img)+'" alt="'+e(m.n)+'" loading="lazy">':'<div class="mi0">'+e(m.n.split(' ').map(w=>w[0]).slice(0,2).join(''))+'</div>')+'<span class="mobadge">★ MOTM</span></div><div><div class="t">'+e(m.d)+' · eFCOB'+(m.cs?' · <span class="mocs">Clean sheet</span>':'')+'</div><h3>'+e(m.n)+'</h3><p class="m">'+e(m.t)+'<br>'+e(m.sc)+'</p><div class="mostat"><span><b>'+m.g+'</b>Goals</span><span><b>'+e(m.r)+'</b>vs '+e(m.v)+'</span><span><b class="st">'+'★'.repeat(m.rt)+'☆'.repeat(5-m.rt)+'</b>'+m.rt+'/5 rating</span></div><button type="button" class="shbtn moshare" data-i="'+i+'">'+(window.WCG_SHARE_ICON||'')+'Share</button></div></article>').join('');
  sl.addEventListener('click',ev=>{const b=ev.target.closest('.moshare');if(!b)return;ev.stopPropagation();const m=MO[+b.dataset.i];wcgShare({name:m.n,img:m.img,kicker:'★ MAN OF THE MATCH',sub:m.t+' · '+m.d,line:m.sc,stats:[[m.g,'Goals'],[m.r,'vs '+m.v.split(' ')[0]],[m.rt+'/5','Rating']]},b)});
 dots.innerHTML=MO.map((m,i)=>'<button type="button" aria-label="Show '+e(m.n)+'"></button>').join('');
 let cur=0,tm=null;
