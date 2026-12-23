@@ -1,0 +1,158 @@
+{
+ "week": "15 – 21 Dec 2026",
+ "style": "D",
+ "out": "potw/2026-12-21.jpg",
+ "players": [
+  {
+   "n": "Antu",
+   "ph": "lead/antu.jpg?v=2",
+   "pts": 11,
+   "line": "1W · 6 goals · 1 MOTM",
+   "played": 1,
+   "w": 1,
+   "g": 6,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7"
+   ]
+  },
+  {
+   "n": "S M Taj Ahmed",
+   "ph": "p/09.webp",
+   "pts": 10.5,
+   "line": "1W · 5 goals · 1 MOTM",
+   "played": 1,
+   "w": 1,
+   "g": 5,
+   "src": [
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Dewan Mehetesham",
+   "ph": "p/18.webp",
+   "pts": 9.5,
+   "line": "2W · 7 goals",
+   "played": 2,
+   "w": 2,
+   "g": 7,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7",
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "ওয়াসিফ সাবাব",
+   "ph": "p/57.webp",
+   "pts": 9,
+   "line": "2W · 6 goals",
+   "played": 2,
+   "w": 2,
+   "g": 6,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7",
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Al Vèè",
+   "ph": "lead/alvee.jpg?v=2",
+   "pts": 8,
+   "line": "2W · 4 goals",
+   "played": 2,
+   "w": 2,
+   "g": 4,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7",
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Protham Sarker",
+   "ph": "p/40.webp",
+   "pts": 8,
+   "line": "2W · 4 goals",
+   "played": 2,
+   "w": 2,
+   "g": 4,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7",
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Muhammad Sabid",
+   "ph": "lead/sabid.jpg?v=2",
+   "pts": 7,
+   "line": "1W · 1L · 8 goals",
+   "played": 2,
+   "w": 1,
+   "g": 8,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7",
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Md Wahidur Zzaman",
+   "ph": "p/08.webp",
+   "pts": 5,
+   "line": "1W · 4 goals",
+   "played": 1,
+   "w": 1,
+   "g": 4,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7"
+   ]
+  },
+  {
+   "n": "NH Rony",
+   "ph": "p/36.webp",
+   "pts": 5,
+   "line": "1W · 4 goals",
+   "played": 1,
+   "w": 1,
+   "g": 4,
+   "src": [
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Mahadi Hassan Leon",
+   "ph": "p/22.webp",
+   "pts": 4.5,
+   "line": "1W · 3 goals",
+   "played": 1,
+   "w": 1,
+   "g": 3,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7"
+   ]
+  },
+  {
+   "n": "Rifat Hossain",
+   "ph": "",
+   "pts": 4.5,
+   "line": "1W · 3 goals",
+   "played": 1,
+   "w": 1,
+   "g": 3,
+   "src": [
+    "PESBD Premier League"
+   ]
+  },
+  {
+   "n": "Redoan Al Aziz Rafy",
+   "ph": "p/43.webp",
+   "pts": 4,
+   "line": "1W · 2 goals",
+   "played": 1,
+   "w": 1,
+   "g": 2,
+   "src": [
+    "COBEG CR7 Legacy Cup MD7"
+   ]
+  }
+ ],
+ "foot": "From the CR7 Legacy Cup (COBEG) and PESBD Premier League scorecards, 21 Dec · 3 per win · 1 per draw · 5 per MOTM · 0.5 per goal",
+ "srcs": "COBEG · PESBD"
+}

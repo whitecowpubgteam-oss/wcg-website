@@ -9,3 +9,9 @@ Runs every Monday (Asia/Dhaka) after the live-update task has refreshed all comm
    No gains anywhere = no poster that week.
 3. `python3 tools/potw/make_potw.py tools/potw/last-spec.json` — renders the poster (1–12 players). Styles: A Night grid, B Podium, C Matchday white, D Pitch. The chosen style is in `config.json`.
 4. `python3 tools/potw/publish.py potw/<YYYY-MM-DD>.jpg "<week>" tools/potw/last-spec.json` — first slide of the hero carousel (#fCar, between `<!--POTW-SLIDE-->` markers) + first News item (keeps the latest 4 POTW news items).
+
+## Scorecards (extra source)
+Match Centre scorecards (mc/*.jpg, COBEG/PESBD) show every WCG player's result and goals per match. For the week's scorecards,
+write `extra-<YYYY-MM-DD>.json` (one item per player per match: {"n": site name, "w","d","l","g","motm","src"}) and pass it as the
+last argument to `week.py pick`. Names must be the site squad names (check with wcgSqName); e.g. "Tanvir Ahmed Tanin" = "Tanvir Ahmed".
+Use `"srcs"` in the spec for the badge text when not all communities are covered.
