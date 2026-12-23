@@ -1,0 +1,1938 @@
+{
+"Shojib Hossain": {
+"photo": "p/50.webp",
+"mt": 13,
+"mo": {
+"ef": 4,
+"gk": 3,
+"ec": 4,
+"eb": 2
+},
+"ef": [
+71,
+144,
+48,
+10,
+13,
+"67.6%",
+459
+],
+"a": null,
+"gk": {
+"rk": 33,
+"pts": 423,
+"p": 55,
+"w": 34,
+"d": 9,
+"l": 12,
+"gd": 45,
+"motm": 3
+},
+"ec": {
+"p": 31,
+"w": 16,
+"motm": 4
+},
+"eb": {
+"rk": 105,
+"p": 76,
+"w": 42,
+"d": 10,
+"l": 24,
+"gf": 151,
+"ga": 107,
+"pts": 834,
+"motm": 2
+}
+},
+"Antu": {
+"photo": "lead/antu.jpg?v=2",
+"mt": 8,
+"mo": {
+"ef": 2,
+"gk": 1,
+"ec": 2,
+"eb": 3
+},
+"ef": [
+54,
+79,
+35,
+6,
+13,
+"64.8%",
+289
+],
+"a": [
+"Antu",
+"150 wins",
+"Jhenaidah",
+319,
+150,
+51,
+680,
+"55%",
+"#863"
+],
+"gk": {
+"rk": 87,
+"pts": 320,
+"p": 41,
+"w": 24,
+"d": 8,
+"l": 9,
+"gd": 24,
+"motm": 1
+},
+"ec": {
+"p": 30,
+"w": 20,
+"motm": 2
+},
+"eb": {
+"rk": 223,
+"p": 64,
+"w": 32,
+"d": 10,
+"l": 22,
+"gf": 146,
+"ga": 102,
+"pts": 656,
+"motm": 3
+}
+},
+"Md. Raju": {
+"photo": "p/31.webp",
+"mt": 7,
+"mo": {
+"ef": 1,
+"gk": 2,
+"ec": 2,
+"eb": 2
+},
+"ef": [
+67,
+83,
+44,
+8,
+15,
+"65.7%",
+333
+],
+"a": [
+"Md. Raju",
+"300+ wins",
+"Narayanganj",
+583,
+303,
+104,
+1231,
+"52%",
+"#151"
+],
+"gk": {
+"rk": 81,
+"pts": 329,
+"p": 50,
+"w": 19,
+"d": 12,
+"l": 19,
+"gd": 11,
+"motm": 2
+},
+"ec": {
+"p": 39,
+"w": 19,
+"motm": 2
+},
+"eb": {
+"rk": 65,
+"p": 81,
+"w": 44,
+"d": 15,
+"l": 22,
+"gf": 170,
+"ga": 127,
+"pts": 934,
+"motm": 2
+}
+},
+"Md Yousuf Howlader": {
+"photo": "p/29.webp",
+"mt": 10,
+"mo": {
+"ef": 1,
+"gk": 6,
+"ec": 1,
+"eb": 2
+},
+"ef": [
+37,
+41,
+27,
+2,
+8,
+"73%",
+218
+],
+"a": [
+"Md Yousuf Howlader",
+"200 wins",
+"Dhaka",
+369,
+200,
+73,
+751,
+"64%",
+"#503"
+],
+"gk": {
+"rk": 72,
+"pts": 343,
+"p": 42,
+"w": 22,
+"d": 11,
+"l": 9,
+"gd": 26,
+"motm": 6
+},
+"ec": {
+"p": 27,
+"w": 15,
+"motm": 1
+},
+"eb": {
+"rk": 399,
+"p": 41,
+"w": 22,
+"d": 9,
+"l": 10,
+"gf": 79,
+"ga": 39,
+"pts": 504,
+"motm": 2
+}
+},
+"Al Vèè": {
+"photo": "lead/alvee.jpg?v=2",
+"mt": 8,
+"mo": {
+"ef": 4,
+"gk": 0,
+"ec": 1,
+"eb": 3
+},
+"ef": [
+54,
+76,
+33,
+4,
+17,
+"61.1%",
+189
+],
+"a": [
+"Al Vèè",
+"200 wins",
+"Gazipur",
+412,
+200,
+84,
+815,
+"59%",
+"#469"
+],
+"gk": {
+"rk": 161,
+"pts": 254,
+"p": 39,
+"w": 18,
+"d": 8,
+"l": 13,
+"gd": 18,
+"motm": 0
+},
+"ec": {
+"p": 32,
+"w": 11,
+"motm": 1
+},
+"eb": {
+"rk": 240,
+"p": 52,
+"w": 32,
+"d": 5,
+"l": 15,
+"gf": 123,
+"ga": 71,
+"pts": 636,
+"motm": 3
+}
+},
+"Fazle Rabby": {
+"photo": "p/05.webp",
+"mt": 3,
+"mo": {
+"ef": 1,
+"gk": 0,
+"ec": 1,
+"eb": 1
+},
+"ef": [
+63,
+97,
+46,
+2,
+15,
+"73%",
+330
+],
+"a": null,
+"gk": {
+"rk": 332,
+"pts": 183,
+"p": 30,
+"w": 12,
+"d": 7,
+"l": 11,
+"gd": 7,
+"motm": 0
+},
+"ec": {
+"p": 34,
+"w": 19,
+"motm": 1
+},
+"eb": {
+"rk": 362,
+"p": 55,
+"w": 28,
+"d": 7,
+"l": 20,
+"gf": 97,
+"ga": 72,
+"pts": 537,
+"motm": 1
+}
+},
+"Protham Sarker": {
+"photo": "p/40.webp",
+"mt": 6,
+"mo": {
+"ef": 2,
+"gk": 0,
+"ec": 2,
+"eb": 2
+},
+"ef": [
+54,
+99,
+39,
+8,
+7,
+"72.2%",
+345
+],
+"a": null,
+"gk": null,
+"ec": {
+"p": 27,
+"w": 18,
+"motm": 2
+},
+"eb": {
+"rk": 309,
+"p": 49,
+"w": 25,
+"d": 12,
+"l": 12,
+"gf": 107,
+"ga": 78,
+"pts": 574,
+"motm": 2
+}
+},
+"Nazmul Nayem": {
+"photo": "lead/nazmul.jpg?v=2",
+"mt": 5,
+"mo": {
+"ef": 2,
+"gk": 0,
+"ec": 0,
+"eb": 3
+},
+"ef": null,
+"a": [
+"Nazmul Nayem",
+"150 wins",
+"Barisal",
+300,
+150,
+40,
+709,
+"50%",
+"#516"
+],
+"gk": {
+"rk": 1170,
+"pts": 70,
+"p": 13,
+"w": 5,
+"d": 3,
+"l": 5,
+"gd": -4,
+"motm": 0
+},
+"ec": null,
+"eb": {
+"rk": 741,
+"p": 32,
+"w": 16,
+"d": 5,
+"l": 11,
+"gf": 64,
+"ga": 60,
+"pts": 336,
+"motm": 3
+}
+},
+"Fa Him": {
+"photo": "p/fahim.webp",
+"mt": 3,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 1,
+"eb": 2
+},
+"ef": null,
+"a": [
+"Fa Him",
+"150 wins",
+"Bangladesh",
+300,
+150,
+36,
+647,
+"56%",
+"#923"
+],
+"gk": {
+"rk": 845,
+"pts": 94,
+"p": 17,
+"w": 9,
+"d": 0,
+"l": 8,
+"gd": -2,
+"motm": 0
+},
+"ec": {
+"p": 30,
+"w": 16,
+"motm": 1
+},
+"eb": {
+"rk": 682,
+"p": 45,
+"w": 15,
+"d": 13,
+"l": 17,
+"gf": 93,
+"ga": 79,
+"pts": 359,
+"motm": 2
+}
+},
+"Md Wahidur Zzaman": {
+"photo": "p/08.webp",
+"mt": 9,
+"mo": {
+"ef": 3,
+"gk": 3,
+"ec": 3,
+"eb": 0
+},
+"ef": [
+58,
+101,
+39,
+5,
+14,
+"67.2%",
+275
+],
+"a": null,
+"gk": {
+"rk": 136,
+"pts": 269,
+"p": 36,
+"w": 20,
+"d": 2,
+"l": 14,
+"gd": 30,
+"motm": 3
+},
+"ec": {
+"p": 24,
+"w": 15,
+"motm": 3
+},
+"eb": {
+"rk": 474,
+"p": 49,
+"w": 22,
+"d": 10,
+"l": 17,
+"gf": 107,
+"ga": 92,
+"pts": 455,
+"motm": 0
+}
+},
+"S M Taj Ahmed": {
+"photo": "p/09.webp",
+"mt": 9,
+"mo": {
+"ef": 0,
+"gk": 3,
+"ec": 1,
+"eb": 5
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 89,
+"pts": 318,
+"p": 46,
+"w": 23,
+"d": 8,
+"l": 15,
+"gd": 29,
+"motm": 3
+},
+"ec": {
+"p": 32,
+"w": 22,
+"motm": 1
+},
+"eb": {
+"rk": 142,
+"p": 59,
+"w": 36,
+"d": 7,
+"l": 16,
+"gf": 153,
+"ga": 81,
+"pts": 760,
+"motm": 5
+}
+},
+"Md Nipu Sheikh": {
+"photo": "p/27.webp",
+"mt": 5,
+"mo": {
+"ef": 0,
+"gk": 4,
+"ec": 1,
+"eb": 0
+},
+"ef": [
+33,
+42,
+25,
+3,
+5,
+"75.8%",
+158
+],
+"a": null,
+"gk": {
+"rk": 77,
+"pts": 338,
+"p": 41,
+"w": 24,
+"d": 9,
+"l": 8,
+"gd": 36,
+"motm": 4
+},
+"ec": {
+"p": 22,
+"w": 15,
+"motm": 1
+},
+"eb": null
+},
+"Mahbubur Rahmn": {
+"photo": "lead/mahbubur.jpg?v=2",
+"mt": 4,
+"mo": {
+"ef": 1,
+"gk": 0,
+"ec": 0,
+"eb": 3
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 226,
+"pts": 225,
+"p": 33,
+"w": 15,
+"d": 7,
+"l": 11,
+"gd": 8,
+"motm": 0
+},
+"ec": {
+"p": 38,
+"w": 14,
+"motm": 0
+},
+"eb": {
+"rk": 54,
+"p": 93,
+"w": 44,
+"d": 21,
+"l": 28,
+"gf": 190,
+"ga": 157,
+"pts": 971,
+"motm": 3
+}
+},
+"Abdullah AL Rafi": {
+"photo": "p/04.webp",
+"mt": 2,
+"mo": {
+"ef": 0,
+"gk": 1,
+"ec": 0,
+"eb": 1
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1111,
+"pts": 74,
+"p": 9,
+"w": 6,
+"d": 0,
+"l": 3,
+"gd": 1,
+"motm": 1
+},
+"ec": null,
+"eb": {
+"rk": 1403,
+"p": 11,
+"w": 9,
+"d": 1,
+"l": 1,
+"gf": 34,
+"ga": 22,
+"pts": 192,
+"motm": 1
+}
+},
+"Nizamul Islam Ramim": {
+"photo": "lead/ramim.jpg?v=2",
+"mt": 2,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 2
+},
+"ef": null,
+"a": [
+"Nizamul Islam Ramim",
+"100 wins",
+"Dhaka",
+184,
+100,
+16,
+362,
+"54%",
+"#1157"
+],
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 1019,
+"p": 22,
+"w": 12,
+"d": 4,
+"l": 6,
+"gf": 42,
+"ga": 26,
+"pts": 264,
+"motm": 2
+}
+},
+"Rakin Ahmed Zyan": {
+"photo": "lead/rakin.jpg?v=2",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 1
+},
+"ef": null,
+"a": [
+"Rakin Ahmed Zyan",
+"201 wins",
+"Dhaka",
+361,
+201,
+44,
+871,
+"62%",
+"#363"
+],
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 1855,
+"p": 12,
+"w": 7,
+"d": 1,
+"l": 4,
+"gf": 25,
+"ga": 19,
+"pts": 137,
+"motm": 1
+}
+},
+"Tasriq Alam": {
+"photo": "p/53.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": [
+"Tasriq Alam",
+"100 wins",
+"Jhenaidah",
+188,
+100,
+31,
+439,
+"61%",
+"#1021"
+],
+"gk": {
+"rk": 385,
+"pts": 169,
+"p": 28,
+"w": 10,
+"d": 5,
+"l": 13,
+"gd": -15,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"NH Rony": {
+"photo": "p/36.webp",
+"mt": 8,
+"mo": {
+"ef": 0,
+"gk": 1,
+"ec": 1,
+"eb": 6
+},
+"ef": [
+27,
+18,
+23,
+0,
+4,
+"85.2%",
+54
+],
+"a": null,
+"gk": {
+"rk": 487,
+"pts": 143,
+"p": 21,
+"w": 9,
+"d": 4,
+"l": 8,
+"gd": 6,
+"motm": 1
+},
+"ec": {
+"p": 30,
+"w": 17,
+"motm": 1
+},
+"eb": {
+"rk": 98,
+"p": 58,
+"w": 36,
+"d": 13,
+"l": 9,
+"gf": 123,
+"ga": 66,
+"pts": 847,
+"motm": 6
+}
+},
+"Md Zihadul Islam Sohel": {
+"photo": "p/30.webp",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 1,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1420,
+"pts": 57,
+"p": 8,
+"w": 4,
+"d": 0,
+"l": 4,
+"gd": 2,
+"motm": 1
+},
+"ec": {
+"p": 7,
+"w": 3,
+"motm": 0
+},
+"eb": {
+"rk": 2907,
+"p": 4,
+"w": 3,
+"d": 1,
+"l": 0,
+"gf": 10,
+"ga": 4,
+"pts": 70,
+"motm": 0
+}
+},
+"Md Ferdous Hossen": {
+"photo": "p/26.webp",
+"mt": 3,
+"mo": {
+"ef": 1,
+"gk": 0,
+"ec": 1,
+"eb": 1
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 368,
+"pts": 173,
+"p": 28,
+"w": 11,
+"d": 4,
+"l": 13,
+"gd": -11,
+"motm": 0
+},
+"ec": {
+"p": 11,
+"w": 5,
+"motm": 1
+},
+"eb": {
+"rk": 1090,
+"p": 26,
+"w": 13,
+"d": 3,
+"l": 10,
+"gf": 47,
+"ga": 45,
+"pts": 247,
+"motm": 1
+}
+},
+"Montasir Masud Sajal": {
+"photo": "p/03.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 712,
+"pts": 109,
+"p": 20,
+"w": 7,
+"d": 0,
+"l": 13,
+"gd": -19,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Muhammad Sabid": {
+"photo": "lead/sabid.jpg?v=2",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 1,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 886,
+"pts": 90,
+"p": 15,
+"w": 7,
+"d": 3,
+"l": 5,
+"gd": 9,
+"motm": 0
+},
+"ec": {
+"p": 14,
+"w": 9,
+"motm": 1
+},
+"eb": null
+},
+"Khan Arif": {
+"photo": "p/06.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 3450,
+"p": 5,
+"w": 3,
+"d": 0,
+"l": 2,
+"gf": 11,
+"ga": 6,
+"pts": 50,
+"motm": 0
+}
+},
+"Touhidul Islam Roudra": {
+"photo": "p/54.webp",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 1,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1261,
+"pts": 65,
+"p": 9,
+"w": 5,
+"d": 1,
+"l": 3,
+"gd": 2,
+"motm": 0
+},
+"ec": {
+"p": 1,
+"w": 1,
+"motm": 1
+},
+"eb": null
+},
+"Md Rahat Khan": {
+"photo": "p/02.webp",
+"mt": 2,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 2
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 960,
+"p": 22,
+"w": 10,
+"d": 8,
+"l": 4,
+"gf": 40,
+"ga": 26,
+"pts": 274,
+"motm": 2
+}
+},
+"Muhammad Limon": {
+"photo": "p/33.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Ruhul Amin": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 3545,
+"pts": 13,
+"p": 3,
+"w": 1,
+"d": 0,
+"l": 2,
+"gd": -5,
+"motm": 0
+},
+"ec": null,
+"eb": {
+"rk": 13917,
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 0,
+"ga": 1,
+"pts": -5,
+"motm": 0
+}
+},
+"Tanvir Ahmed": {
+"photo": "lead/tanin.jpg?v=2",
+"mt": 3,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 1,
+"eb": 2
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 435,
+"pts": 155,
+"p": 24,
+"w": 12,
+"d": 4,
+"l": 8,
+"gd": -5,
+"motm": 0
+},
+"ec": {
+"p": 7,
+"w": 2,
+"motm": 1
+},
+"eb": {
+"rk": 569,
+"p": 32,
+"w": 19,
+"d": 5,
+"l": 8,
+"gf": 65,
+"ga": 56,
+"pts": 409,
+"motm": 2
+}
+},
+"Mahim Hossain": {
+"photo": "p/24.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": {
+"p": 2,
+"w": 0,
+"motm": 0
+},
+"eb": {
+"rk": 2523,
+"p": 7,
+"w": 5,
+"d": 0,
+"l": 2,
+"gf": 15,
+"ga": 14,
+"pts": 90,
+"motm": 0
+}
+},
+"Dewan Mehetesham": {
+"photo": "p/18.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1314,
+"pts": 62,
+"p": 8,
+"w": 5,
+"d": 1,
+"l": 2,
+"gd": 7,
+"motm": 0
+},
+"ec": null,
+"eb": {
+"rk": 13743,
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gf": 3,
+"ga": 4,
+"pts": -5,
+"motm": 0
+}
+},
+"Redoan Al Aziz Rafy": {
+"photo": "p/43.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1843,
+"pts": 42,
+"p": 6,
+"w": 3,
+"d": 1,
+"l": 2,
+"gd": 1,
+"motm": 0
+},
+"ec": {
+"p": 9,
+"w": 3,
+"motm": 0
+},
+"eb": {
+"rk": 2810,
+"p": 9,
+"w": 3,
+"d": 3,
+"l": 3,
+"gf": 16,
+"ga": 14,
+"pts": 75,
+"motm": 0
+}
+},
+"Tahsinul Islam": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 4469,
+"pts": 3,
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gd": -1,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Mahdin Hasan Ifte": {
+"photo": "p/23.webp",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 1,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1687,
+"pts": 47,
+"p": 11,
+"w": 3,
+"d": 1,
+"l": 7,
+"gd": 0,
+"motm": 1
+},
+"ec": null,
+"eb": null
+},
+"Rifat Chowdhury": {
+"photo": "p/45.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Inzamul Hassan": {
+"photo": "p/20.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 2177,
+"pts": 33,
+"p": 4,
+"w": 3,
+"d": 0,
+"l": 1,
+"gd": 2,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Shahadat Sikdar": {
+"photo": "p/48.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1761,
+"pts": 45,
+"p": 8,
+"w": 3,
+"d": 0,
+"l": 5,
+"gd": -12,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Syham Muhammad Ragib": {
+"photo": "p/52.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": {
+"p": 3,
+"w": 2,
+"motm": 0
+},
+"eb": null
+},
+"Ruhul Talukder": {
+"photo": "p/47.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 2826,
+"pts": 21,
+"p": 7,
+"w": 0,
+"d": 0,
+"l": 7,
+"gd": -12,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Mahadi Hassan Leon": {
+"photo": "p/22.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Raiyan Zaman": {
+"photo": "p/41.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1135,
+"pts": 72,
+"p": 9,
+"w": 6,
+"d": 1,
+"l": 2,
+"gd": 6,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Nit Romeo": {
+"photo": "p/37.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1712,
+"pts": 46,
+"p": 6,
+"w": 4,
+"d": 0,
+"l": 2,
+"gd": 6,
+"motm": 0
+},
+"ec": null,
+"eb": {
+"rk": 5446,
+"p": 4,
+"w": 1,
+"d": 0,
+"l": 3,
+"gf": 6,
+"ga": 13,
+"pts": 5,
+"motm": 0
+}
+},
+"Arafat Ahmed": {
+"photo": "p/16.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 3173,
+"pts": 16,
+"p": 3,
+"w": 1,
+"d": 0,
+"l": 2,
+"gd": -1,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Rifat Hossain": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": {
+"p": 17,
+"w": 10,
+"motm": 0
+},
+"eb": null
+},
+"Md Abir Hasan": {
+"photo": "p/25.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 3321,
+"pts": 15,
+"p": 4,
+"w": 0,
+"d": 1,
+"l": 3,
+"gd": -8,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Redwanul Islam": {
+"photo": "p/44.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 3054,
+"p": 6,
+"w": 2,
+"d": 3,
+"l": 1,
+"gf": 15,
+"ga": 13,
+"pts": 65,
+"motm": 0
+}
+},
+"Md Tamzid Hossen": {
+"photo": "p/28.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 1663,
+"pts": 48,
+"p": 8,
+"w": 3,
+"d": 1,
+"l": 4,
+"gd": 3,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Shikto Malvin": {
+"photo": "p/49.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"ওয়াসিফ সাবাব": {
+"photo": "p/57.webp",
+"mt": 1,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 1
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 2778,
+"pts": 22,
+"p": 5,
+"w": 1,
+"d": 0,
+"l": 4,
+"gd": -6,
+"motm": 0
+},
+"ec": {
+"p": 1,
+"w": 0,
+"motm": 0
+},
+"eb": {
+"rk": 1922,
+"p": 10,
+"w": 7,
+"d": 0,
+"l": 3,
+"gf": 15,
+"ga": 24,
+"pts": 132,
+"motm": 1
+}
+},
+"Showroar Islam Shajib": {
+"photo": "p/51.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 2985,
+"pts": 19,
+"p": 4,
+"w": 1,
+"d": 0,
+"l": 3,
+"gd": -3,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Sanin Saadat": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 4780,
+"pts": 3,
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gd": -2,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"আসিফ আহমেদ": {
+"photo": "p/56.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 2710,
+"pts": 23,
+"p": 3,
+"w": 2,
+"d": 0,
+"l": 1,
+"gd": 0,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Alamin Hossain": {
+"photo": "p/14.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Abdullah Al Sakib": {
+"photo": "p/11.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Noor Alam Sajid": {
+"photo": "p/39.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 3055,
+"pts": 18,
+"p": 3,
+"w": 0,
+"d": 3,
+"l": 0,
+"gd": 0,
+"motm": 0
+},
+"ec": {
+"p": 1,
+"w": 0,
+"motm": 0
+},
+"eb": null
+},
+"Yasir Hamid": {
+"photo": "p/10.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": {
+"rk": 3392,
+"p": 8,
+"w": 2,
+"d": 3,
+"l": 3,
+"gf": 6,
+"ga": 14,
+"pts": 55,
+"motm": 0
+}
+},
+"Romel Is Romeo": {
+"photo": "lead/romel.jpg?v=2",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": {
+"rk": 4542,
+"pts": 3,
+"p": 1,
+"w": 0,
+"d": 0,
+"l": 1,
+"gd": -1,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
+"Rifat Islam": {
+"photo": "p/46.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Bandhan Das": {
+"photo": "lead/bandhan.jpg?v=2",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"RiFaT UL IsLaM RiDoY": {
+"photo": "lead/ridoy.jpg?v=2",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"MD Omor": {
+"photo": "lead/omor.jpg?v=2",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Al Easin": {
+"photo": "p/12.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Chowdhury Jibon Minhaz": {
+"photo": "p/17.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Fahim Moon M": {
+"photo": "p/19.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Jahidul Hossain Dihan": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"M. M. Hasan": {
+"photo": "p/21.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Mohammad Minhaj": {
+"photo": "p/32.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Twfik Rahman": {
+"photo": "p/55.webp",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+},
+"Yasin Mahmud": {
+"photo": "",
+"mt": 0,
+"mo": {
+"ef": 0,
+"gk": 0,
+"ec": 0,
+"eb": 0
+},
+"ef": null,
+"a": null,
+"gk": null,
+"ec": null,
+"eb": null
+}
+}
