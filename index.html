@@ -862,6 +862,26 @@ window.MC=[
   </div>
  </div>
 </div></section>
+<style>
+#rankings{padding:20px 0!important}
+#rankings .sqhead{gap:8px!important;margin-bottom:8px!important;align-items:end}
+#rankings h2{margin:0}
+#rankings .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;margin:0 0 8px}
+#rankings .tabs::-webkit-scrollbar{display:none}
+#rankings .tabs button{white-space:nowrap;padding:5px 11px;font-size:12px}
+#rList.rgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:5px}
+.rr{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 9px 5px 6px;cursor:pointer}
+.rr .rk{font:800 17px/1 "Barlow Condensed",sans-serif;text-align:center}
+.rr.top{border-color:#d71920}.rr.top .rk{color:#d71920}
+.rph{width:36px;height:36px;border-radius:50%;overflow:hidden;background:#1b1d21;display:grid;place-items:center}
+.rph img{width:100%;height:100%;object-fit:cover}.rph i{font:800 13px "Barlow Condensed",sans-serif;color:#fff;font-style:normal}
+.rr.top .rph{box-shadow:0 0 0 2px #d71920}
+.rnm{display:grid;min-width:0}.rnm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rnm small{font-size:10.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr .nw{color:#d71920;font-size:10px;font-weight:700;margin-left:4px}
+.rv{font:800 17px/1 "Barlow Condensed",sans-serif;text-align:right}.rv small{display:block;font:500 9.5px Inter,sans-serif;color:var(--soft);margin-top:1px}
+#rMore{margin-top:8px!important;padding:7px 14px;font-size:13px}
+@media(max-width:700px){#rankings .sqhead p{display:none}#rankings .sqhead label{font-size:0!important;gap:0!important}#rankings #rQ{padding:7px 12px;font-size:14px}#rankings .note{display:none}}
+</style>
 <section id="rankings"><div class="wrap">
  <div class="sqhead">
   <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
@@ -2250,7 +2270,7 @@ let rAll=false;
 function ranks(k=rk){rk=k;const q=($('rQ').value||'').trim().toLowerCase();let l=R.slice();if(k==='win')l=l.filter(r=>r.p>=20).sort((a,b)=>b.win-a.win||b.p-a.p);else if(k!=='pts')l.sort((a,b)=>b[k]-a[k]);l=l.filter(r=>r.n.toLowerCase().includes(q));const tot=l.length,RL=innerWidth<700?6:12,cut=!q&&!rAll&&tot>RL;if(cut)l=l.slice(0,RL);const max=Math.max(...R.map(r=>r.pts));const sg=v=>v>0?'+'+v:v;
 const big={pts:r=>[r.pts.toFixed(2),'points'],win:r=>[r.win+'%','win rate'],gd:r=>[sg(r.gd),'goal diff'],gf:r=>[r.gf,'goals']}[k];
 $('rMore').style.display=q||tot<=RL?'none':'';$('rMore').textContent=rAll?'Show fewer':`Show all ${tot} players`;
-$('rList').innerHTML=l.length?l.map(r=>{const[v,u]=big(r);return `<div class="rc${r.rk<=3?' top':''}" role="button" tabindex="0" data-n="${esc(r.n)}" aria-label="${esc(r.n)}: see player details"><span class="rk">${r.rk}</span><span class="pn">${esc(r.n)}${r.nw?'<span class="nw">NEW</span>':''}</span><span class="pt">${esc(String(v))}<small>${u}</small></span><div class="bar"><i style="width:${Math.max(0,r.pts)/max*100}%"></i></div><span class="ln"><span>P ${r.p}</span><span>W ${r.w}</span><span>D ${r.d}</span><span>L ${r.l}</span><span>${r.win}%</span></span></div>`}).join(''):'<p class="vempty">No player with that name.</p>'}
+$('rList').innerHTML=l.length?l.map(r=>{const[v,u]=big(r);return (()=>{let ph='';try{ph=window.wcgPhoto?wcgPhoto(r.n):''}catch(e){}const ini=String(r.n).trim().split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();return `<div class="rr${r.rk<=3?' top':''}" role="button" tabindex="0" data-n="${esc(r.n)}" aria-label="${esc(r.n)}: see player details"><span class="rk">${r.rk}</span><span class="rph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(ini)}</i>`}</span><span class="rnm"><b>${esc(r.n)}${r.nw?'<span class="nw">NEW</span>':''}</b><small>P ${r.p} · W ${r.w} · D ${r.d} · L ${r.l} · ${r.win}%</small></span><span class="rv">${esc(String(v))}<small>${u}</small></span></div>`})()}).join(''):'<p class="vempty">No player with that name.</p>'}
 $('rMore').addEventListener('click',()=>{rAll=!rAll;ranks();if(!rAll)$('rankings').scrollIntoView({block:'start'})});
 $('rQ').addEventListener('input',()=>ranks());
 const starsDraw=()=>{const G={wcg:S.slice(),efcob:[],cobeg:[],gkec:[],ecob:[],efob:[]},pc=v=>parseFloat(String(v))||0;
