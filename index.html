@@ -8,8 +8,8 @@
 <meta name="description" content="WCG eFootball Club (WhiteCow Gaming) from Dhaka, Bangladesh: live fixtures, results, Man of the Match, player cards and club rankings on eFCOB, COBEG, TTSBD, GKEC, ECOB and EFOB. Join WCG or sign up as a player.">
 <link rel="canonical" href="https://wcgefootball.com/">
 <meta name="theme-color" content="#1b1d21">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WCG">
 <meta property="og:type" content="website">
@@ -2126,6 +2126,7 @@ footer a{color:#d3d6db;text-decoration:none}footer a:hover{color:#fff}
   <div><h3>Club</h3><ul><li><a href="#about">About</a></li><li><a href="#leaders">Leadership</a></li><li><a href="#squad">Squad</a></li><li><a href="#matches">Matches</a></li><li><a href="#rankings">Rankings</a></li><li><a href="#join">Join</a></li><li><a href="#register">Register your club</a></li></ul></div>
   <div><h3>Events</h3><ul><li><a href="#anniversary">Anniversary rewards</a></li><li><a href="#stars">Stars</a></li><li><a href="#news">News</a></li><li><a href="news/results-december-2026.html">December results</a></li><li><a href="news/player-milestones-2026.html">Player milestones</a></li></ul></div>
  </div>
+ <button type="button" class="btn fill wapp-btn" data-install style="margin:4px 0 18px">📲 Install the WCG app</button>
  <div class="copy">© 2026 WCG eFootball Club. eFootball is a trademark of KONAMI; this is an unofficial fan club.</div>
 </div></footer>
 
@@ -2629,6 +2630,40 @@ if(red||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('wrin');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
 const chk=()=>{document.querySelectorAll('.wrv:not(.wrin)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.95&&(r.height>0||r.width>0)){el.classList.add('wrin');io.unobserve(el)}})};let ct=0;const late=()=>{clearTimeout(ct);ct=setTimeout(chk,140)};addEventListener('scroll',late,{passive:true});addEventListener('resize',late);addEventListener('click',late,true);addEventListener('hashchange',late);
 document.querySelectorAll('section:not(#top)').forEach(sec=>{const w=sec.querySelector(':scope>.wrap')||sec;[...w.children].slice(0,8).forEach((el,i)=>{if(el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.hidden||!el.getClientRects().length)return;if(el.getBoundingClientRect().top<innerHeight*.92){if(el.querySelector('h2')||el.tagName==='H2')el.classList.add('wrv','wrin');return}el.classList.add('wrv');el.style.setProperty('--d',Math.min(i,4)*0.07+'s');io.observe(el)})});
+})();</script>
+<style id="wapp">
+#wappBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:950;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px;border-radius:18px;background:#141518;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .45s var(--ease-enter,cubic-bezier(.22,1,.36,1));max-width:520px;margin:0 auto}
+#wappBar.on{transform:none}
+#wappBar img{width:52px;height:52px;border-radius:13px;flex:none}
+#wappBar b{display:block;font:800 19px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.2px}
+#wappBar span{font-size:12.5px;color:#b9bdc4}
+#wappBar .go{margin-left:auto;flex:none;border:0;border-radius:999px;background:#d7192a;color:#fff;font:700 14px Inter,sans-serif;padding:11px 16px;cursor:pointer}
+#wappBar .x{flex:none;border:0;background:none;color:#8d9199;font-size:20px;padding:4px 6px;cursor:pointer}
+#wappIos{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#wappIos>div{background:#fff;color:#1b1d21;border-radius:22px 22px 0 0;padding:22px 22px 30px;max-width:520px;width:100%}
+#wappIos h3{margin:0 0 10px;font-size:26px}#wappIos ol{margin:0 0 16px;padding-left:22px;line-height:1.9}
+#wappIos .sh{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#eef0f3;vertical-align:middle}
+@media (display-mode:standalone){.wapp-btn,#wappBar{display:none!important}}
+</style>
+<div id="wappBar" role="dialog" aria-label="Install the WCG app" hidden><img src="icon-192.png?v=2" alt=""><div><b>WCG app</b><span>Matches, stars and alerts in one tap</span></div><button class="go" type="button" data-install>Install</button><button class="x" type="button" aria-label="Not now">✕</button></div>
+<script>(()=>{
+const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let dp=null;const bar=document.getElementById('wappBar');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.getRegistration('/').then(r=>{if(!r)navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(()=>{})}).catch(()=>{}));
+const show=()=>{if(st)return;const t=+ls('wappNo')||0;if(Date.now()-t<14*864e5)return;bar.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('on')))};
+const hide=()=>{bar.classList.remove('on');setTimeout(()=>bar.hidden=true,500)};
+bar.querySelector('.x').onclick=()=>{ls('wappNo',Date.now());hide()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setTimeout(show,8000)});
+addEventListener('appinstalled',()=>{hide();ls('wappNo',Date.now()+3e11)});
+const iosHelp=()=>{const o=document.createElement('div');o.id='wappIos';o.innerHTML='<div><h3>Add WCG to your Home Screen</h3><ol><li>Open this site in <b>Safari</b></li><li>Tap the Share button <span class="sh">⬆</span> at the bottom</li><li>Scroll and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. The WCG icon is now on your phone</li></ol><button class="btn fill" type="button">Got it</button></div>';o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.append(o)};
+const other=()=>{const o=document.createElement('div');o.id='wappIos';o.innerHTML='<div><h3>Install the WCG app</h3><ol><li>Open wcgefootball.com in <b>Chrome</b></li><li>Tap the menu <b>⋮</b> at the top right</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li></ol><button class="btn fill" type="button">Got it</button></div>';o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.append(o)};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-install]');if(!b)return;e.preventDefault();
+ if(dp){dp.prompt();const r=await dp.userChoice.catch(()=>({}));dp=null;hide();if(r&&r.outcome==='dismissed')ls('wappNo',Date.now());return}
+ hide();ios?iosHelp():other()});
+if(ios&&!st)setTimeout(show,12000);
+if(st)document.documentElement.classList.add('is-app');
 })();</script>
 </body>
 </html>

@@ -1,13 +1,24 @@
 {
+ "id": "/",
  "name": "WCG eFootball Club",
  "short_name": "WCG",
+ "description": "WCG eFootball Club: fixtures, results, Match Centre, rankings, stars and news.",
  "start_url": "/?src=app",
  "scope": "/",
  "display": "standalone",
- "background_color": "#1b1d21",
+ "orientation": "portrait",
+ "background_color": "#141518",
  "theme_color": "#1b1d21",
+ "categories": ["sports", "games"],
  "icons": [
-  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+  {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Matches", "url": "/?src=app#matches", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
+  {"name": "Match Centre", "url": "/?src=app#mcards", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
+  {"name": "Player rankings", "url": "/?src=app#rankings", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]}
  ]
 }
