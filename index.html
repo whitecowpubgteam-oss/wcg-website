@@ -185,6 +185,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #pcSl .pcc{flex-basis:100%!important;border-radius:0!important;border-left:0!important;border-right:0!important;height:132px}
 #pcSl .pcc img,#pcSl .pcc .pcci{width:126px!important}}
 </style>
+<style>/* Achievements slider: full width, shorter on phones */
+@media(max-width:820px){
+#aSl{width:100vw;margin-left:calc(50% - 50vw);border-radius:0!important}#progress{overflow-x:clip}
+#aSl.ach .slide{border-radius:0!important;padding:12px 16px!important;grid-template-columns:32% minmax(0,1fr)!important;gap:14px!important}
+#aSl.ach .slide img{max-height:190px!important;border-radius:10px}
+#aSl.ach .slide .tag{font-size:9.5px!important}
+#aSl.ach .slide h3{font-size:15px!important;margin:3px 0 0!important}
+#aSl.ach .slide .big{font-size:22px!important;margin:0 0 4px!important}
+#aSl.ach .slide .st{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:4px 0!important}
+#aSl.ach .slide .st div{padding:3px 2px!important;border-radius:7px!important}
+#aSl.ach .slide .st b{font-size:13px!important;line-height:1.05!important}
+#aSl.ach .slide .st small{font-size:8.5px!important;display:block;line-height:1.15!important}#aSl.ach .slide .st div{line-height:1.1!important}
+#aSl.ach .slide p{font-size:10.5px!important;margin:2px 0 0!important}}
+</style>
 </head>
 <body>
 
