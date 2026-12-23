@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     ex = {}
     for r in rows[:N]:
         ex[r[0]] = pg.evaluate('''n=>{const b=wcgPlayerBuild(n)||{};const nk=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const q=nk(wcgSqName(n));const S=new Set();
-          const hs=((b.stats||'').match(/<h4>[^<]+<\/h4>/g)||[]).join(' ');
+          const hs=((b.stats||'').match(/<h4>[^<]+<\\/h4>/g)||[]).join(' ');
           if(/eFCOB/.test(hs))S.add('eFCOB');if(/COBEG/.test(hs)||b.a)S.add('COBEG');if(/GKEC/.test(hs)||b.gk)S.add('GKEC');if(/>ECOB/.test(hs)||b.ec)S.add('ECOB');if(/EFOB/.test(hs)||b.eb)S.add('EFOB');
           (window.MC||[]).forEach(m=>{if((m[6]||[]).some(p=>nk(wcgSqName(p[0]))===q||nk(p[0])===q))S.add(m[2])});
           (window.CP_ALL||[]).forEach(c=>{if(nk(wcgSqName(c[0]))===q)(c[2]||[]).forEach(x=>S.add(x))});
@@ -91,7 +91,7 @@ with sync_playwright() as pw:
         open(tmp, 'w').write(card(r, k + 1, ex[r[0]])); cp.goto('file://' + tmp); cp.wait_for_timeout(500); cp.screenshot(path=png)
         f = key(r[0]) + '.jpg'
         Image.open(png).convert('RGB').save(os.path.join(out, f), quality=93, progressive=True, subsampling=0)
-        L.append([r[0], per, k + 1, total, float(r[1]), f'rank/{slug}/{f}']); print('card', k + 1, r[0])
+        L.append([r[0], per, k + 1, total, float(r[1]), f'rank/{slug}/{f}?v={int(__import__("time").time())}']); print('card', k + 1, r[0])
     b.close()
 for f in (tmp, png):
     try: os.remove(f)

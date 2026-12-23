@@ -72,7 +72,7 @@ elif STY == 'C':  # equal grid
     body += f'<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:700 18px I;color:#dde">🎉 Congratulations! Download your Club Rank card on your profile at <b style="color:#fff">wcgefootball.com</b></div>'
 else:  # D line-up + scoreboard
     body = ('<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#fff,#dfe0e3 70%)"></div>'
-            f'<div style="position:absolute;left:0;right:0;top:330px;height:250px;background:{MAR}"></div><img src="emblem.png" style="position:absolute;left:330px;top:250px;height:420px;opacity:.12">'
+            f'<div style="position:absolute;left:0;right:0;top:330px;height:640px;background:linear-gradient(180deg,{MAR},#4a0609)"></div><img src="emblem.png" style="position:absolute;left:300px;top:300px;height:480px;opacity:.12">'
             f'<div style="position:absolute;top:36px;left:0;right:0;text-align:center">{brand.format(c="#111")}<div style="font:800 100px/.92 B;color:#111;margin-top:10px">WCG <span style="color:{RED}">CLUB RANK</span></div>'
             f'<div style="display:inline-block;margin-top:10px;background:#111;color:#fff;font:800 28px/1 B;letter-spacing:4px;padding:9px 24px;border-radius:99px;border:3px solid {RED}">TOP 8 · {H.escape(PER)}</div></div>')
     import numpy as np
@@ -89,7 +89,7 @@ else:  # D line-up + scoreboard
     front = {0: True, 1: False, 2: False, 3: True, 4: True, 5: False, 6: False, 7: True}
     for slot, k in enumerate(ranks):
         x = 67.5 + 135 * slot; fr = front[k]
-        hw = 128 if k == 0 else (118 if fr else 112); ty = 455 if fr else 342
+        hw = 150 if k == 0 else (140 if fr else 132); ty = 540 if fr else 345
         h = head(T[k][0]); z = 20 if fr else 10
         if h:
             c, Ww, Hh, t, w, cx = h; sc = hw / w * {'fazlerabby': 0.82, 'prothamsarker': 0.92}.get(key(T[k][0]), 1)
@@ -102,12 +102,12 @@ else:  # D line-up + scoreboard
                  f'font:800 {28 if k==0 else 23}px B;color:#fff;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.45);z-index:{z + 1}">#{k+1}</div>')
     sb = ''
     for k, r in enumerate(T):
-        sb += (f'<div style="display:flex;align-items:center;gap:14px;height:86px;background:{"#1d1608" if k==0 else "#18181c"};border-left:6px solid {GOLD if k==0 else RED};border-radius:8px;padding:0 16px">'
-               f'<span style="font:800 40px/1 B;color:{GOLD if k==0 else RED};width:58px">#{k+1}</span><span style="flex:1;min-width:0"><b style="display:block;font:800 {min(32, int(290 / (0.5 * max(len(r[0]), 1))))}px/1.05 B;color:#fff;white-space:nowrap">{nm(r)}</b>'
-               f'<span style="display:block;font:600 13px I;color:#aab;margin-top:4px">{r[3]} played · {r[4]} wins · {r[7]} goals</span></span><span style="text-align:right"><b style="display:block;font:800 34px/1 B;color:#fff">{pts(r)}</b><span style="font:700 11px I;letter-spacing:2px;color:#aab">POINTS</span></span></div>')
-    body += ('<div style="position:absolute;left:0;right:0;top:770px;bottom:0;background:#0d0d0f;clip-path:polygon(0 30px,100% 0,100% 100%,0 100%);z-index:40;box-shadow:0 -10px 30px rgba(0,0,0,.5)"></div>'
-             f'<div style="position:absolute;left:44px;right:44px;top:830px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;z-index:41">{sb}</div>'
-             f'<div style="position:absolute;left:0;right:0;top:1236px;text-align:center;font:700 18px I;color:#dde;z-index:41">🎉 Congratulations! Download your Club Rank card at <b style="color:#fff">wcgefootball.com</b></div>')
+        sb += (f'<div style="display:flex;align-items:center;gap:10px;height:58px;background:{"#1d1608" if k==0 else "#18181c"};border-left:5px solid {GOLD if k==0 else RED};border-radius:7px;padding:0 12px">'
+               f'<span style="font:800 30px/1 B;color:{GOLD if k==0 else RED};width:44px">#{k+1}</span><span style="flex:1;min-width:0"><b style="display:block;font:800 {min(25, int(250 / (0.5 * max(len(r[0]), 1))))}px/1.05 B;color:#fff;white-space:nowrap">{nm(r)}</b>'
+               f'<span style="display:block;font:600 11px I;color:#aab;margin-top:2px">{r[3]} played · {r[4]} wins · {r[7]} goals</span></span><span style="font:800 28px/1 B;color:#fff">{pts(r)}<small style="font:700 10px I;letter-spacing:1.5px;color:#aab;margin-left:4px">PTS</small></span></div>')
+    body += ('<div style="position:absolute;left:0;right:0;top:950px;bottom:0;background:#0d0d0f;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);z-index:40;box-shadow:0 -10px 30px rgba(0,0,0,.5)"></div>'
+             f'<div style="position:absolute;left:44px;right:44px;top:982px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;z-index:41">{sb}</div>'
+             f'<div style="position:absolute;left:0;right:0;top:1256px;text-align:center;font:700 17px I;color:#dde;z-index:41">🎉 Congratulations! Download your Club Rank card at <b style="color:#fff">wcgefootball.com</b></div>')
 doc = f'<!doctype html><html><head><meta charset="utf-8"><base href="file://{D}/"><style>{CSS}</style></head><body>{body}{foot}</body></html>'
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(R, 'rank', slug, f'poster-{STY.lower()}.jpg')
 sc = int(sys.argv[3]) if len(sys.argv) > 3 else 2
