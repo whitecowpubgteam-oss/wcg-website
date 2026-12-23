@@ -7,3 +7,8 @@ Monthly (Romel sends the new PPD around the 30th):
 2. Serve the repo on :8765 and run `python3 tools/rank/make_rank.py 8`.
 3. Commit `index.html rank/`.
 Photos: cut-outs in tools/potw/cut or tools/stars/cut by player key; else the site photo in a round frame.
+
+## Top 8 group poster (Facebook + news)
+After make_rank.py: `python3 tools/rank/poster_alt.py D rank/<slug>/poster.jpg 2` (line-up + table design, approved Dec 2026).
+Then save a 1080x1350 copy as news-rank-<period>.jpg, add a home-slider slide (after the Stars slide) and a news item
+(before the latest POTW news item), like news-rank-novdec.jpg.
