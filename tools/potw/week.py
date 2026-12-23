@@ -33,6 +33,11 @@ def snap(date):
             f=lambda i:float(r[i]) if i<len(r) and r[i] not in ('',None) else 0
             o['pp']={'p':int(f(3)),'w':int(f(4)),'d':int(f(5)),'gf':int(f(7)),'pts':f(1)}
         b.close()
+    # players who left the club never appear (same list as window.WCG_LEFT in index.html)
+    import unicodedata
+    LEFT={'mahmudulislam','mahmudulislamneel','shofiqulislam'}
+    nk=lambda n:re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower())
+    data={k:v for k,v in data.items() if nk(k) not in LEFT}
     os.makedirs(os.path.join(D,'snapshots'),exist_ok=True)
     f=os.path.join(D,'snapshots',date+'.json');json.dump(data,open(f,'w'),ensure_ascii=False,indent=0);print(len(data),'players ->',f)
 def parts(d):

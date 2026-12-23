@@ -127,6 +127,7 @@ a.vplay{text-decoration:none}.vfbt{position:absolute;left:0;right:0;bottom:14px;
  .pgrid h3{font-size:18px!important;margin:16px 0 10px!important}
 }
 </style>
+<script>window.WCG_LEFT=["mahmudulislam","mahmudulislamneel","shofiqulislam"];window.wcgLeft=n=>WCG_LEFT.includes(String(n||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,""));</script>
 </head>
 <body>
 
@@ -2010,7 +2011,6 @@ const MO=[
  {id:"efcob:ym1zsvwne71gr8xkhyevb7vu",n:"Protham Sarker",img:"p/40.webp?v=3",d:"22 Nov 2026",t:"Prestigious League · Match 423",sc:"Goal Blasters Dynasty 8–23 WCG",g:7,r:"7–2",v:"Ratul Islam Ontor",rt:5,cs:false},
  {id:"efcob:mqb22tjr4glm6qosopcc6597",n:"Antu",img:"lead/antu.jpg?v=2",d:"17 Nov 2026",t:"Battle Championship 2026 · Match 223",sc:"WCG 18–15 Red Aliens C.F",g:5,r:"5–0",v:"Mizanur Rahman Nabil",rt:3,cs:true},
  {id:"efcob:nrd1z19x1j5un8jpz1ka81zj",n:"Fazle Rabby",img:"p/05.webp?v=2",d:"9 Nov 2026",t:"NextGen Super League · Match 122",sc:"WCG 20–11 Red Aliens C.F",g:5,r:"5–0",v:"Nahid Hasan",rt:3,cs:true},
- {id:"efcob:pdgtcj8mqbe2jglebsamfsxf",n:"Shofiqul Islam",img:"",d:"7 Nov 2026",t:"Helpline Fantasy League S2 · Match 723",sc:"WCG 25–7 Comrades FC",g:8,r:"8–0",v:"Nafizur Rahman Nishan",rt:3,cs:true},
  {id:"efcob:sfaquk6hqry0l3y50z2ddod7",n:"Md. Yousuf Howlader",img:"p/29.webp?v=2",d:"25 Oct 2026",t:"Battle of Help Zone · Match 276",sc:"Phoenix Future Force 10–22 WCG",g:4,r:"4–0",v:"AB Rouf",rt:3,cs:true},
  {id:"efcob:a4nfylec0f0pivcoygndpu17",n:"Md Ferdous Hossen",img:"p/26.webp",d:"30 Sep 2026",t:"GBD Premier League S2 · Match 536",sc:"MADMAX eFC 2–29 WCG",g:2,r:"2–0",v:"Jakaria Ahmed",rt:5,cs:true},
  {id:"efcob:an3xo358940c6eur4q7w9epc",n:"Shojib Hossain",img:"p/50.webp?v=2",d:"27 Sep 2026",t:"Prestigious League · Match 203",sc:"Nexera FC 12–21 WCG",g:5,r:"5–0",v:"Mahfuzur Rahman Rakib",rt:3,cs:true},
@@ -2023,6 +2023,7 @@ const MO=[
  {id:"efcob:iwwntkfua6gtgvni2ah9kisl",n:"MD Abdur Rauf",img:"",d:"23 Aug 2026",t:"GBD Premier League S2 · Match 303",sc:"WCG 17–11 The Enigmatic Elite",g:3,r:"3–2",v:"Tasfim Islam Taz",rt:3,cs:false},
  {id:"efcob:oe6b1cc0j1ha29ru3nuvuy3r",n:"Nazmul Nayem",img:"lead/nazmul.jpg?v=2",d:"22 Aug 2026",t:"Helpline Fantasy League S2 · Match 322",sc:"Capital Kings 6–27 WCG",g:9,r:"9–1",v:"Tajul Islam Pranto",rt:3,cs:false}
 ];
+for(let i=MO.length-1;i>=0;i--)if(window.wcgLeft&&wcgLeft(MO[i].n))MO.splice(i,1);
 window.MO_LIST=MO;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl=document.getElementById('moSl'),dots=document.getElementById('moDots');
@@ -2356,7 +2357,6 @@ Shikto Malvin|15.33|46|12|5|1|6|23|25
 Md Tamzid Hossain|14.93|40|15|4|4|7|28|37
 Redwanul Islam|14.20|37|15|4|3|8|35|39
 Md Abir Hasan|13.55|45|11|4|2|5|21|21
-Mahmudul Islam Neel|13.08|38|13|4|2|7|27|32
 Rifat Hossain|9.00|60|5|3|0|2|12|10
 Sanin Saadat|8.88|26|17|2|5|10|23|49
 Alamin Hossain|7.00|67|3|2|0|1|13|9|1
@@ -2367,7 +2367,7 @@ Nit Romeo|5.11|28|9|1|3|5|14|17
 Yasir Hamid|-0.63|13|8|0|2|6|7|22
 Md Asadujjaman Asif|-2.00|0|1|0|0|1|5|6|1
 Rifat Islam|-2.00|0|2|0|0|2|0|2`;
-const R=RAW.split('\n').map(x=>{const a=x.split('|'),[pts,win,p,w,d,lo,gf,ga]=a.slice(1,9).map(Number);return{n:a[0],pts,win,p,w,d,l:lo,gf,ga,gd:gf-ga,nw:a[9]==='1'}});
+const R=RAW.split('\n').filter(x=>!wcgLeft(x.split('|')[0])).map(x=>{const a=x.split('|'),[pts,win,p,w,d,lo,gf,ga]=a.slice(1,9).map(Number);return{n:a[0],pts,win,p,w,d,l:lo,gf,ga,gd:gf-ga,nw:a[9]==='1'}});
 R.forEach((r,i)=>{r.rk=i&&r.pts===R[i-1].pts?R[i-1].rk:i+1});
 const ADM=new Set(["Bandhan Das","RiFaT UL IsLaM RiDoY","Mahbubur Rahmn","Al Vèè","Romel Is Romeo"]);
 const SQ=["Bandhan Das","RiFaT UL IsLaM RiDoY","Mahbubur Rahmn","Al Vèè","Romel Is Romeo","MD Omor","Md Rahat Khan","Montasir Masud Sajal","Abdullah AL Rafi","Fazle Rabby","Khan Arif","Md Wahidur Zzaman","Ruhul Amin","S M Taj Ahmed","Yasir Hamid","Abdullah Al Sakib","Al Easin","Alamin Hossain","Antu","Arafat Ahmed","Chowdhury Jibon Minhaz","Dewan Mehetesham","Fa Him","Fahim Moon M","Inzamul Hassan","Jahidul Hossain Dihan","M. M. Hasan","Mahadi Hassan Leon","Mahdin Hasan Ifte","Mahim Hossain","Md Abir Hasan","Md Ferdous Hossen","Md Nipu Sheikh","Md Tamzid Hossen","Md Yousuf Howlader","Md Zihadul Islam Sohel","Md. Raju","Mohammad Minhaj","Muhammad Limon","Muhammad Sabid","Nazmul Nayem","NH Rony","Nit Romeo","Nizamul Islam Ramim","Noor Alam Sajid","Protham Sarker","Raiyan Zaman","Rakin Ahmed Zyan","Redoan Al Aziz Rafy","Redwanul Islam","Rifat Chowdhury","Rifat Hossain","Rifat Islam","Ruhul Talukder","Sanin Saadat","Shahadat Sikdar","Shikto Malvin","Shojib Hossain","Showroar Islam Shajib","Syham Muhammad Ragib","Tahsinul Islam","Tasriq Alam","Touhidul Islam Roudra","Twfik Rahman","Tanvir Ahmed","Yasin Mahmud","আসিফ আহমেদ","ওয়াসিফ সাবাব","Robius Sami","Md Asadujjaman Asif"];
@@ -2440,7 +2440,7 @@ window.wcgPotwOf=n=>{const q=window.wcgSqName(n);return (window.POTWP||[]).filte
 window.wcgPotwHtml=(n,mine)=>{const L=window.wcgPotwOf(n).slice(0,4);if(!L.length)return '';const fn=x=>'WCG-Player-of-the-Week-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar ppotw"><h4>🏅 '+(mine?'My ':'')+'Player of the Week card'+(L.length>1?'s':'')+'</h4><div class="pstl">'+L.map(x=>'<figure><a href="'+x[5]+'" target="_blank" rel="noopener"><img src="'+x[5]+'" alt="Player of the Week card, '+x[1]+'" loading="lazy"></a><figcaption><b>'+x[1]+'</b> · Rank #'+x[2]+' · '+x[3]+' pts<br><span style="opacity:.8;font-size:12px">'+x[4]+'</span><br><a class="btn sm fill" href="'+x[5]+'" download="'+fn(x)+'">⬇ Download card</a></figcaption></figure>').join('')+'</div></div>'};
 /*RANKP-START*/ /* WCG Club Rank cards (top of the PPD), current period only: [ppd name, period, rank, of, points, image] */
-window.RANKP=[["FaHim", "November to December 2026", 1, 59, 165.73, "rank/november-to-december-2026/fahim.jpg?v=3"], ["Abdullah AL Rafi", "November to December 2026", 2, 59, 152.21, "rank/november-to-december-2026/abdullahalrafi.jpg?v=3"], ["NazMul", "November to December 2026", 3, 59, 150.18, "rank/november-to-december-2026/nazmul.jpg?v=3"], ["Protham Sarker", "November to December 2026", 4, 59, 147.65, "rank/november-to-december-2026/prothamsarker.jpg?v=3"], ["Shojib Hossain", "November to December 2026", 5, 59, 147.44, "rank/november-to-december-2026/shojibhossain.jpg?v=3"], ["Antu", "November to December 2026", 6, 59, 145.55, "rank/november-to-december-2026/antu.jpg?v=3"], ["Fazle Rabby", "November to December 2026", 7, 59, 143.37, "rank/november-to-december-2026/fazlerabby.jpg?v=3"], ["Alvee", "November to December 2026", 8, 59, 133.73, "rank/november-to-december-2026/alvee.jpg?v=3"]];/*RANKP-END*/
+window.RANKP=[["FaHim", "November to December 2026", 1, 58, 165.73, "rank/november-to-december-2026/fahim.jpg?v=4"], ["Abdullah AL Rafi", "November to December 2026", 2, 58, 152.21, "rank/november-to-december-2026/abdullahalrafi.jpg?v=4"], ["NazMul", "November to December 2026", 3, 58, 150.18, "rank/november-to-december-2026/nazmul.jpg?v=4"], ["Protham Sarker", "November to December 2026", 4, 58, 147.65, "rank/november-to-december-2026/prothamsarker.jpg?v=4"], ["Shojib Hossain", "November to December 2026", 5, 58, 147.44, "rank/november-to-december-2026/shojibhossain.jpg?v=4"], ["Antu", "November to December 2026", 6, 58, 145.55, "rank/november-to-december-2026/antu.jpg?v=4"], ["Fazle Rabby", "November to December 2026", 7, 58, 143.37, "rank/november-to-december-2026/fazlerabby.jpg?v=4"], ["Alvee", "November to December 2026", 8, 58, 133.73, "rank/november-to-december-2026/alvee.jpg?v=4"]];/*RANKP-END*/
 window.wcgRankOf=n=>{const q=k(window.wcgSqName(n));return (window.RANKP||[]).filter(x=>k(window.wcgSqName(x[0]))===q||k(x[0])===q)};
 window.wcgRankHtml=(n,mine)=>{const L=window.wcgRankOf(n).slice(0,1);if(!L.length)return '';const x=L[0];const fn='WCG-Club-Rank-'+x[2]+'-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar prank"><h4>🏆 '+(mine?'My ':'')+'WCG Club Rank card</h4><div class="pstl"><figure><a href="'+x[5]+'" target="_blank" rel="noopener"><img src="'+x[5]+'" alt="WCG Club Rank card, #'+x[2]+'" loading="lazy"></a><figcaption><b>#'+x[2]+' of '+x[3]+'</b> · '+(+x[4]).toFixed(2)+' rank points<br><span style="opacity:.8;font-size:12px">Player Performance Database 3.0 · '+x[1]+'</span><br><a class="btn sm fill" href="'+x[5]+'" download="'+fn+'">⬇ Download card</a></figcaption></figure></div></div>'};
