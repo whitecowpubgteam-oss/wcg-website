@@ -909,6 +909,15 @@ window.MC=[
 #rMore{margin-top:8px!important;padding:7px 14px;font-size:13px}
 @media(max-width:700px){#rankings .sqhead p{display:none}#rankings .sqhead label{font-size:0!important;gap:0!important}#rankings #rQ{padding:7px 12px;font-size:14px}#rankings .note{display:none}}
 </style>
+<style>
+.pstar{margin:16px 0 0;padding:12px;border-radius:12px;background:linear-gradient(135deg,#0b1422,#1a2740);color:#fff}
+.pstar h4{margin:0 0 8px;color:#ffd23f;font-size:15px}
+.pstl{display:grid;gap:10px}
+.pstar figure{margin:0;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.pstar img{width:96px;border-radius:6px;display:block;box-shadow:0 0 0 2px #ffd23f}
+.pstar figcaption{font-size:13px;color:#dfe6f2;line-height:1.5}.pstar figcaption b{color:#fff}
+.pstar .btn{margin-top:6px;display:inline-block}
+</style>
 <section id="rankings"><div class="wrap">
  <div class="sqhead">
   <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
@@ -1464,6 +1473,7 @@ function renderProfile(){
   +'<h4>Downloads</h4><div class="mydl"><button type="button" class="shbtn" id="myCard">⬇ My player card</button>'
   +(P.aimg?'<a class="btn sm" href="'+esc(P.aimg)+'" download="WCG-all-time-stats.jpg" target="_blank" rel="noopener">⬇ My all-time stats card</a>':'')
   +P.m.map((x,i)=>'<button type="button" class="btn sm" data-mo="'+i+'">⬇ MOTM card · '+esc(x.d)+'</button>').join('')+'</div>'
+  +(window.wcgStarHtml?window.wcgStarHtml(mine.name,1):'')
   +(P.aimg?'<img class="myach" src="'+esc(P.aimg)+'" alt="My all-time stats card" loading="lazy">':'')+'</div>';}
  else if(mine&&st==='approved')rec='<div class="myrec"><h3>My WCG records</h3><p class="mysoft">We couldn\'t find club stats for <b>'+esc(mine.name)+'</b>. If you play for WCG, open <b>Edit my profile</b>, set your name exactly as it is in the club (start typing to pick from the list) and tap Save.</p></div>';
  const sqOpts=(window.wcgSquadNames?window.wcgSquadNames():[]).map(n=>'<option value="'+esc(n)+'">').join('');
@@ -2249,6 +2259,7 @@ function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=fin
  return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg,r,a,ef,c,gk,ec,eb,mo,mt};}
 function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;const img=d.img,tags=d.tags,m=d.m;
  if(!d.has)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
+ h+=window.wcgStarHtml?window.wcgStarHtml(n):'';
  h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Get player card · 3 styles</button></p>';
  document.getElementById('pcBody').innerHTML=h;
  {const sd=d.sd;
@@ -2259,6 +2270,16 @@ const R2SQ={};SQ.forEach(n=>{const r=findR(n);if(r&&!R2SQ[r.n])R2SQ[r.n]=n});
 const RAL={"Mir Raiyan Zaman":"Raiyan Zaman","Noor Al Sajid":"Noor Alam Sajid","Md Tamzid Hossain":"Md Tamzid Hossen","Wasif Sabab":"ওয়াসিফ সাবাব","Asif Ahmed":"আসিফ আহমেদ"};
 window.wcgSqName=n=>R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)&&k(q)===k(n)))||(SQ.includes(n)?n:0)||n;
 window.wcgPhoto=n=>{const q=window.wcgSqName(n);let c=null;try{c=capOf(q)}catch(e){}return (c&&c[3])||PH[q]||''};
+/*STARP-START*/ /* individual Star of the month posters, newest first: [squad name, period, award, image] */
+window.STARP=[
+["Fa Him","Nov–Dec 2026","No.1 ranked · Top scorer","stars/2026-11-12/fahim.jpg"],
+["Shojib Hossain","Nov–Dec 2026","Man of the Match king","stars/2026-11-12/shojibhossain.jpg"],
+["Abdullah AL Rafi","Nov–Dec 2026","Best win rate","stars/2026-11-12/abdullahalrafi.jpg"],
+["Md. Raju","Nov–Dec 2026","Most clean sheets","stars/2026-11-12/mdraju.jpg"]
+];/*STARP-END*/
+window.wcgStarOf=n=>{const q=window.wcgSqName(n);return (window.STARP||[]).filter(x=>k(x[0])===k(q))};
+window.wcgStarHtml=(n,mine)=>{const L=window.wcgStarOf(n);if(!L.length)return '';const fn=x=>'WCG-Star-of-the-month-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
+ return '<div class="pstar"><h4>⭐ '+(mine?'My ':'')+'Star of the Month poster'+(L.length>1?'s':'')+'</h4><div class="pstl">'+L.map(x=>'<figure><a href="'+x[3]+'" target="_blank" rel="noopener"><img src="'+x[3]+'" alt="Star of the Month poster, '+x[1]+'" loading="lazy"></a><figcaption><b>'+x[1]+'</b> · '+x[2]+'<br><a class="btn sm fill" href="'+x[3]+'" download="'+fn(x)+'">⬇ Download poster</a></figcaption></figure>').join('')+'</div></div>'};
 window.wcgOpenPlayer=(n,btn)=>open(window.wcgSqName(n),btn,n);
 window.wcgPlayerBuild=n=>build(window.wcgSqName(n),n);window.wcgSquadNames=()=>SQ.slice();
 setTimeout(()=>{
