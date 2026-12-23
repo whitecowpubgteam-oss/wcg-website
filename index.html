@@ -97,6 +97,36 @@ a.vplay{text-decoration:none}.vfbt{position:absolute;left:0;right:0;bottom:14px;
 .efl{font-size:13px;font-weight:700;color:#ffcf3d;text-decoration:none}.efnote{margin:6px 2px 0;font-size:11.5px;color:#8f96a1}
 @media(min-width:760px){.efc{flex-basis:31%;max-width:none}}
 </style>
+<style id="compact">
+.afrem summary{list-style:none;cursor:pointer;position:relative;padding-right:34px}.afrem summary::-webkit-details-marker{display:none}
+.afrem summary:after{content:"▾";position:absolute;right:4px;top:2px;font-size:20px;color:#fff;transition:transform .2s}.afrem[open] summary:after{transform:rotate(180deg)}
+.afsub{display:block;font-size:13px;color:#cfd3da;margin-top:2px}.afrem[open] .afsub{display:none}.afrem[open] summary{margin-bottom:6px}
+@media(max-width:700px){
+ #allFx{margin-bottom:18px}.afh h3{font-size:19px}.afh p{font-size:12px}
+ .afl{gap:5px}.afr{padding:6px 9px;border-radius:10px;grid-template-columns:38px minmax(0,1fr) auto}
+ .afd b{font-size:17px}.afd small{font-size:9px}.afm b{font-size:13px}.afm small{font-size:11px}.aflv,.aftd{font-size:9px;padding:1px 4px}
+ #afMore{margin-top:8px;font-size:13px;padding:7px 14px;min-height:36px}
+ .afrem{padding:10px 12px;border-radius:12px;margin-top:10px}.afrem h4{font-size:16px}.afrem>p{font-size:12px}
+ .afch button{font-size:12px;padding:4px 10px;min-height:32px}.afbt a{font-size:13px;padding:9px 12px}.afnote{font-size:11px}
+ .afadm{padding:8px;font-size:13px}.afadm summary{font-size:13px}
+ .side{gap:8px!important}.side .si{gap:12px!important;padding:0!important;grid-template-columns:84px minmax(0,1fr)!important;align-items:center!important}
+ .side .si .ph{width:84px!important;height:84px!important;flex:none!important;aspect-ratio:auto!important}
+ .side .si h2{font-size:16px!important;line-height:1.2!important;margin:2px 0!important}.side .si .kick{font-size:10px!important;padding:2px 6px!important}.side .si .dt{font-size:12px!important}
+ .club4{margin-top:14px!important}.club4 b{font-size:22px!important}.club4 span{font-size:11px!important}
+ .shead{margin-top:16px!important}.shead h2{font-size:20px!important}
+ .mrow4 .mcard b{font-size:12px!important}.mrow4 .mcard .kt{font-size:10px!important}
+ #progress h2{font-size:22px}
+ .ach .slide{gap:10px!important;padding:10px!important;grid-template-columns:38% minmax(0,1fr)!important;align-items:center!important}.ach .slide img{width:100%!important;max-width:100%!important;height:auto!important}
+ .ach .slide .tag{font-size:10px!important;padding:2px 7px!important}.ach .slide h3{font-size:16px!important;margin:4px 0 0!important}
+ .ach .slide .big{font-size:24px!important;line-height:1.1!important;margin:2px 0 6px!important}
+ .ach .slide .st{gap:4px!important}.ach .slide .st div{padding:4px 2px!important;border-radius:8px!important}.ach .slide .st b{font-size:14px!important}.ach .slide .st small{font-size:9px!important}
+ .ach .slide p{font-size:11px!important;margin:4px 0 0!important}
+ #aSl{margin-top:12px!important}
+ .mile .mi h3{font-size:15px!important}.mile .mi time{font-size:11px!important}.mile .mi p{font-size:12px!important;margin:2px 0!important}
+ .mile .road{padding:6px 10px!important;margin-top:4px!important}.mile .mi p,.mile .mi .who{display:none!important}.mile .mi:not(:first-child) .road{display:none!important}.mile .mi:nth-child(n+5){display:none!important}#progress>.wrap>p{font-size:13px!important}.mile .road .t{font-size:11px!important}
+ .pgrid h3{font-size:18px!important;margin:16px 0 10px!important}
+}
+</style>
 </head>
 <body>
 
@@ -711,15 +741,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="afh"><div><h3 id="afT">All WCG matches</h3><p>Every community in one list: eFCOB, COBEG, PESBD, TTSBD, GKEC, ECOB and EFOB. Bangladesh time.</p></div></div>
  <div class="afl" id="afList"></div>
  <button class="btn" type="button" id="afMore" hidden></button>
- <div class="afrem" id="afRem">
-  <h4>🔔 Never miss a WCG match</h4>
+ <details class="afrem" id="afRem">
+  <summary><h4>🔔 Never miss a WCG match</h4><span class="afsub">Get every match in your phone calendar · tap to set up</span></summary>
   <p>Pick your communities and add the matches to your phone calendar. New fixtures and time changes appear by themselves, with an alert 1 hour before kick-off.</p>
   <div class="afch" id="afCh" role="group" aria-label="Communities"></div>
   <div class="afbt"><a class="btn fill" id="afIos" href="#">📅 iPhone / iPad</a><a class="btn" id="afAnd" href="#" target="_blank" rel="noopener">📅 Android / Google Calendar</a></div>
   <p id="afMsg" aria-live="polite"></p>
   <p class="afnote"><b>iPhone:</b> tap Subscribe, and switch off "Remove Alerts" if you see it. <b>Android:</b> tap Add in Google Calendar, then in its settings give "WCG matches" a 1-hour notification. Matches without a kick-off time show as all-day with an alert at 10 am.</p>
   <p class="afnote" style="margin-top:4px"><a href="#" id="afDl" style="color:#d3d6db">Download the calendar file</a> for other apps.</p>
- </div>
+ </details>
  <div id="afAdm"></div>
 </div>
  <div class="tabs plat" role="tablist" aria-label="Platform">
@@ -2769,7 +2799,7 @@ const fmtD=x=>{const d=new Date((x.day||'2000-01-01')+'T12:00:00+06:00');return 
 const tm=x=>x.timed?new Date(x.ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit'}):'';
 let all=false;
 function drawList(){const L=wcgFixtures(),list=$('afList');if(!list)return;
- const n=all?L.length:(innerWidth<700?5:8);
+ const n=all?L.length:(innerWidth<700?4:8);
  list.innerHTML=L.length?L.slice(0,n).map(x=>{const d=fmtD(x),wd=new Date(x.day+'T12:00:00+06:00').toLocaleDateString('en-GB',{weekday:'short',timeZone:'Asia/Dhaka'});
   const badge=x.live?'<span class="aflv">LIVE</span>':x.today?'<span class="aftd">TODAY</span>':'';
   return '<div class="afr'+(x.live?' lv':x.today?' td':'')+'"><div class="afd"><small>'+e(wd)+'</small><b>'+e(d.n)+'</b><small>'+e(d.m)+'</small></div><div class="afm"><b>'+badge+e(x.h)+' vs '+e(x.a)+'</b><small>'+e(x.comp)+' · '+(x.timed?e(tm(x))+' BD time':'time not set yet')+'</small></div><span class="afc">'+e(x.c)+'</span></div>'}).join(''):'<p style="color:#aab0ba">No WCG fixtures announced right now.</p>';
