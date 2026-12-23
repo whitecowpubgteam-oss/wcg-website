@@ -1339,7 +1339,7 @@ async function shareLink(id,name,btn){const u=profUrl(id),t=name+' on WCG eFootb
 const av=(p)=>p.photo&&okPh(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
 /* EmailJS: fill these three in to turn on automatic approval emails */
-const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o',starTemplate:''};
+const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o',starTemplate:'template_58lczjf'};
 const saveContact=async()=>{if(!user||!user.email)return;const r=F.doc(DB,'contacts',user.uid);try{await F.setDoc(r,{email:user.email,name:String(user.displayName||'').slice(0,60),at:F.serverTimestamp()})}catch(e){try{await F.setDoc(r,{email:user.email})}catch(_){}}};
 const mailApproved=async(id,name)=>{if(!EJ.service||!EJ.template||!EJ.key)return 'off';
  try{const c=await F.getDoc(F.doc(DB,'contacts',id));const to=c.exists()&&c.data().email;if(!to)return 'noemail';
