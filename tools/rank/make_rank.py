@@ -44,14 +44,14 @@ def card(r, rank, ex):
                + '</div>')
     st = [(P, 'Played'), (W, 'Wins'), (Dr, 'Draws'), (L, 'Losses'), (win + '%', 'Win rate'), (GF, 'Goals for'), (GA, 'Goals against'), (gds, 'Goal diff')]
     grid = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">' + ''.join(
-        f'<div style="background:#1b1b1f;border-top:5px solid {RED};border-radius:10px;padding:14px 8px;text-align:center"><div style="font:800 54px/1 B;color:#fff">{v}</div>'
-        f'<div style="font:700 14px I;letter-spacing:2.5px;text-transform:uppercase;color:#aab;margin-top:6px">{l}</div></div>' for v, l in st) + '</div>'
-    chips = ''.join(f'<span style="border:2px solid {RED};color:#fff;border-radius:99px;padding:5px 12px;font:700 15px I;letter-spacing:2px">{x}</span>' for x in ex.get('comms', [])[:5])
+        f'<div style="background:#1b1b1f;border-top:5px solid {RED};border-radius:10px;padding:10px 8px;text-align:center"><div style="font:800 48px/1 B;color:#fff">{v}</div>'
+        f'<div style="font:700 13px I;letter-spacing:2.5px;text-transform:uppercase;color:#aab;margin-top:5px">{l}</div></div>' for v, l in st) + '</div>'
+    chips = ''.join(f'<span style="border:2px solid {RED};color:#fff;border-radius:99px;padding:4px 12px;font:700 15px I;letter-spacing:1.5px">{x}</span>' for x in ex.get('comms', []))
     extra = []
     if ex.get('motm'): extra.append(f"{ex['motm']} MOTM")
     if ex.get('pos'): extra.append(ex['pos'])
     gpm = f"{int(GF) / max(int(P), 1):.2f} goals per match"; extra.append(gpm)
-    fs = int(min(96, 560 / (0.47 * max(len(n), 1))))
+    fs = int(min(104, 900 / (0.47 * max(len(n), 1))))
     h = f'''<!doctype html><html><head><meta charset="utf-8"><base href="file://{D}/"><style>{FONTS}</style></head><body>
 <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 35%,#fff,#e4e5e8 70%)"></div>
 <div style="position:absolute;left:0;right:0;top:470px;height:190px;background:{MAR}"></div>
@@ -62,9 +62,10 @@ def card(r, rank, ex):
 <div style="position:absolute;left:70px;top:395px;width:260px;height:260px;border-radius:50%;background:#111;border:16px solid {RED};box-shadow:0 0 0 6px #fff,0 18px 40px rgba(0,0,0,.35);display:grid;place-items:center;text-align:center"><div><div style="font:800 150px/0.8 B;color:#fff">#{rank}</div><div style="font:700 16px I;letter-spacing:3px;color:{SIL};margin-top:10px">OF {total} PLAYERS</div></div></div>
 <div style="position:absolute;left:70px;top:690px"><div style="font:800 76px/1 B;color:{RED}">{float(pts):.2f}</div><div style="font:800 18px I;letter-spacing:5px;color:#111">RANK POINTS</div><div style="font:600 17px I;color:#444;margin-top:8px">{H.escape(' · '.join(extra))}</div></div>
 <div style="position:absolute;left:0;right:0;top:860px;bottom:0;background:#0d0d0f;clip-path:polygon(0 40px,100% 0,100% 100%,0 100%)"></div>
-<div style="position:absolute;left:70px;top:{905 + (96 - fs) // 2}px;font:800 {fs}px/1 B,sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap">{H.escape(n)}</div>
-<div style="position:absolute;right:70px;top:935px;display:flex;gap:8px">{chips}</div>
-<div style="position:absolute;left:70px;right:70px;top:1020px">{grid}</div>
+<div style="position:absolute;left:70px;top:{893 + (104 - fs) // 2}px;font:800 {fs}px/1 B,sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap">{H.escape(n)}</div>
+
+<div style="position:absolute;left:70px;right:70px;top:1000px">{grid}</div>
+<div style="position:absolute;left:70px;right:70px;top:1228px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap"><span style="font:700 15px I;letter-spacing:3px;color:#99a;margin-right:6px">PLAYS IN</span>{chips}</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:{MAR};display:flex;justify-content:space-between;align-items:center;padding:0 70px;font:700 18px I;letter-spacing:3px;color:#fff"><span>PLAYER PERFORMANCE DATABASE 3.0 · {H.escape(PER)}</span><span>wcgefootball.com</span></div>
 </body></html>'''
     return h
@@ -77,8 +78,13 @@ with sync_playwright() as pw:
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(2500)
     ex = {}
     for r in rows[:N]:
-        ex[r[0]] = pg.evaluate('''n=>{const b=wcgPlayerBuild(n)||{};const c=[];if(b.a)c.push('eFCOB');if(b.gk)c.push('GKEC');if(b.ec)c.push('ECOB');if(b.eb)c.push('EFOB');
-          return {name:window.wcgSqName?wcgSqName(n):n,comms:c,motm:+b.mt||0,pos:(b.gk&&b.gk.pos)||'',img:(window.wcgPhoto&&wcgPhoto(n))||''}}''', r[0])
+        ex[r[0]] = pg.evaluate('''n=>{const b=wcgPlayerBuild(n)||{};const nk=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const q=nk(wcgSqName(n));const S=new Set();
+          const hs=((b.stats||'').match(/<h4>[^<]+<\/h4>/g)||[]).join(' ');
+          if(/eFCOB/.test(hs))S.add('eFCOB');if(/COBEG/.test(hs)||b.a)S.add('COBEG');if(/GKEC/.test(hs)||b.gk)S.add('GKEC');if(/>ECOB/.test(hs)||b.ec)S.add('ECOB');if(/EFOB/.test(hs)||b.eb)S.add('EFOB');
+          (window.MC||[]).forEach(m=>{if((m[6]||[]).some(p=>nk(wcgSqName(p[0]))===q||nk(p[0])===q))S.add(m[2])});
+          (window.CP_ALL||[]).forEach(c=>{if(nk(wcgSqName(c[0]))===q)(c[2]||[]).forEach(x=>S.add(x))});
+          const O=['eFCOB','COBEG','GKEC','ECOB','EFOB','PESBD','TTSBD','eKickHub'];
+          return {name:wcgSqName(n),comms:O.filter(x=>S.has(x)),motm:+b.mt||0,pos:(b.gk&&b.gk.pos)||'',img:(window.wcgPhoto&&wcgPhoto(n))||''}}''', r[0])
     cp = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
     tmp = os.path.join(D, '_card.html'); png = os.path.join(D, '_card.png')
     for k, r in enumerate(rows[:N]):
