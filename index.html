@@ -1020,6 +1020,7 @@ window.MC=[
 .pstar{margin:16px 0 0;padding:12px;border-radius:12px;background:linear-gradient(135deg,#0b1422,#1a2740);color:#fff}
 .pstar h4{margin:0 0 8px;color:#ffd23f;font-size:15px}
 .pstl{display:grid;gap:10px}
+.prank{background:linear-gradient(135deg,#1a0406,#5c0a0e)!important}.prank h4{color:#fff!important}.pstar.prank .pstl img,.prank img{border-color:#e11b22!important;box-shadow:0 0 0 2px #e11b22!important}
 .ppotw{background:linear-gradient(135deg,#06140f,#0f3226)!important}.ppotw h4{color:#3ee6c4!important}.ppotw img{border-color:#3ee6c4!important}
 .pstar figure{margin:0;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
 .pstar img{width:96px;border-radius:6px;display:block;box-shadow:0 0 0 2px #ffd23f}
@@ -1605,7 +1606,7 @@ function renderProfile(){
   +'<h4>Downloads</h4><div class="mydl"><button type="button" class="shbtn" id="myCard">⬇ My player card</button>'
   +(P.aimg?'<a class="btn sm" href="'+esc(P.aimg)+'" download="WCG-all-time-stats.jpg" target="_blank" rel="noopener">⬇ My all-time stats card</a>':'')
   +P.m.map((x,i)=>'<button type="button" class="btn sm" data-mo="'+i+'">⬇ MOTM card · '+esc(x.d)+'</button>').join('')+'</div>'
-  +(window.wcgStarHtml?window.wcgStarHtml(mine.name,1):'')+(window.wcgPotwHtml?window.wcgPotwHtml(mine.name,1):'')
+  +(window.wcgStarHtml?window.wcgStarHtml(mine.name,1):'')+(window.wcgRankHtml?window.wcgRankHtml(mine.name,1):'')+(window.wcgPotwHtml?window.wcgPotwHtml(mine.name,1):'')
   +(P.aimg?'<img class="myach" src="'+esc(P.aimg)+'" alt="My all-time stats card" loading="lazy">':'')+'</div>';}
  else if(mine&&st==='approved')rec='<div class="myrec"><h3>My WCG records</h3><p class="mysoft">We couldn\'t find club stats for <b>'+esc(mine.name)+'</b>. If you play for WCG, open <b>Edit my profile</b>, set your name exactly as it is in the club (start typing to pick from the list) and tap Save.</p></div>';
  const sqOpts=(window.wcgSquadNames?window.wcgSquadNames():[]).map(n=>'<option value="'+esc(n)+'">').join('');
@@ -2414,7 +2415,7 @@ function build(n,orig){const r=findR(n)||(orig?R.find(x=>x.n===orig):null),a=fin
  return {name:n,head,stats:h,has,inSquad:SQ.includes(n),img:img||'',tags,m,sd,aimg,r,a,ef,c,gk,ec,eb,mo,mt};}
 function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;const img=d.img,tags=d.tags,m=d.m;
  if(!d.has)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
- h+=window.wcgStarHtml?window.wcgStarHtml(n):'';h+=window.wcgPotwHtml?window.wcgPotwHtml(n):'';
+ h+=window.wcgStarHtml?window.wcgStarHtml(n):'';h+=window.wcgRankHtml?window.wcgRankHtml(n):'';h+=window.wcgPotwHtml?window.wcgPotwHtml(n):'';
  h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Get player card · 3 styles</button></p>';
  document.getElementById('pcBody').innerHTML=h;
  {const sd=d.sd;
@@ -2437,6 +2438,11 @@ window.POTWP=[["Antu", "15 – 21 Dec 2026", 1, 11, "1P · 1W 0D 0L · 6 goals �
 window.wcgPotwOf=n=>{const q=window.wcgSqName(n);return (window.POTWP||[]).filter(x=>k(x[0])===k(q))};
 window.wcgPotwHtml=(n,mine)=>{const L=window.wcgPotwOf(n).slice(0,4);if(!L.length)return '';const fn=x=>'WCG-Player-of-the-Week-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar ppotw"><h4>🏅 '+(mine?'My ':'')+'Player of the Week card'+(L.length>1?'s':'')+'</h4><div class="pstl">'+L.map(x=>'<figure><a href="'+x[5]+'" target="_blank" rel="noopener"><img src="'+x[5]+'" alt="Player of the Week card, '+x[1]+'" loading="lazy"></a><figcaption><b>'+x[1]+'</b> · Rank #'+x[2]+' · '+x[3]+' pts<br><span style="opacity:.8;font-size:12px">'+x[4]+'</span><br><a class="btn sm fill" href="'+x[5]+'" download="'+fn(x)+'">⬇ Download card</a></figcaption></figure>').join('')+'</div></div>'};
+/*RANKP-START*/ /* WCG Club Rank cards (top of the PPD), current period only: [ppd name, period, rank, of, points, image] */
+window.RANKP=[["FaHim", "November to December 2026", 1, 59, 165.73, "rank/november-to-december-2026/fahim.jpg"], ["Abdullah AL Rafi", "November to December 2026", 2, 59, 152.21, "rank/november-to-december-2026/abdullahalrafi.jpg"], ["NazMul", "November to December 2026", 3, 59, 150.18, "rank/november-to-december-2026/nazmul.jpg"], ["Protham Sarker", "November to December 2026", 4, 59, 147.65, "rank/november-to-december-2026/prothamsarker.jpg"], ["Shojib Hossain", "November to December 2026", 5, 59, 147.44, "rank/november-to-december-2026/shojibhossain.jpg"], ["Antu", "November to December 2026", 6, 59, 145.55, "rank/november-to-december-2026/antu.jpg"], ["Fazle Rabby", "November to December 2026", 7, 59, 143.37, "rank/november-to-december-2026/fazlerabby.jpg"], ["Alvee", "November to December 2026", 8, 59, 133.73, "rank/november-to-december-2026/alvee.jpg"]];/*RANKP-END*/
+window.wcgRankOf=n=>{const q=k(window.wcgSqName(n));return (window.RANKP||[]).filter(x=>k(window.wcgSqName(x[0]))===q||k(x[0])===q)};
+window.wcgRankHtml=(n,mine)=>{const L=window.wcgRankOf(n).slice(0,1);if(!L.length)return '';const x=L[0];const fn='WCG-Club-Rank-'+x[2]+'-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
+ return '<div class="pstar prank"><h4>🏆 '+(mine?'My ':'')+'WCG Club Rank card</h4><div class="pstl"><figure><a href="'+x[5]+'" target="_blank" rel="noopener"><img src="'+x[5]+'" alt="WCG Club Rank card, #'+x[2]+'" loading="lazy"></a><figcaption><b>#'+x[2]+' of '+x[3]+'</b> · '+(+x[4]).toFixed(2)+' rank points<br><span style="opacity:.8;font-size:12px">Player Performance Database 3.0 · '+x[1]+'</span><br><a class="btn sm fill" href="'+x[5]+'" download="'+fn+'">⬇ Download card</a></figcaption></figure></div></div>'};
 window.wcgStarOf=n=>{const q=window.wcgSqName(n);return (window.STARP||[]).filter(x=>k(x[0])===k(q))};
 window.wcgStarHtml=(n,mine)=>{const L=window.wcgStarOf(n);if(!L.length)return '';const fn=x=>'WCG-Star-of-the-month-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar"><h4>⭐ '+(mine?'My ':'')+'Star of the Month poster'+(L.length>1?'s':'')+'</h4><div class="pstl">'+L.map(x=>'<figure><a href="'+x[3]+'" target="_blank" rel="noopener"><img src="'+x[3]+'" alt="Star of the Month poster, '+x[1]+'" loading="lazy"></a><figcaption><b>'+x[1]+'</b> · '+x[2]+'<br><a class="btn sm fill" href="'+x[3]+'" download="'+fn(x)+'">⬇ Download poster</a></figcaption></figure>').join('')+'</div></div>'};

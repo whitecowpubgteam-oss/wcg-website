@@ -1,0 +1,9 @@
+# WCG Club Rank cards
+Top 8 of the club's Player Performance Database (PPD 3.0), design A "Crest", one card per player in `rank/<period>/<key>.jpg`,
+listed in `window.RANKP` (current period only) and shown in the player pop-up + own profile with a Download button.
+
+Monthly (Romel sends the new PPD around the 30th):
+1. Replace the RAW block in index.html (`name|points|win%|P|W|D|L|GF|GA`) and the period text "Player Performance Database 3.0 · <period>".
+2. Serve the repo on :8765 and run `python3 tools/rank/make_rank.py 8`.
+3. Commit `index.html rank/`.
+Photos: cut-outs in tools/potw/cut or tools/stars/cut by player key; else the site photo in a round frame.
