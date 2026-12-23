@@ -41,7 +41,7 @@ body:before{{content:'';position:absolute;inset:0;background:repeating-linear-gr
 .c.top{{border:3px solid #f2b632}}.rk{{position:absolute;right:10px;top:10px;z-index:2;font:400 20px A;background:#d71920;padding:2px 9px;border-radius:7px}}.top .rk{{background:#f2b632;color:#1b1d21}}
 .pt{{position:absolute;left:10px;top:6px;z-index:2;font:400 40px/1 A;color:#f2b632;text-shadow:0 2px 8px rgba(0,0,0,.6)}}.pt small{{display:block;font:700 11px Inter;letter-spacing:2px;color:#fff}}
 .nm{{position:absolute;left:8px;right:8px;bottom:10px;z-index:2;font:800 16px/1.15 Inter;text-align:center}}.nm em{{display:block;font:600 11.5px Inter;font-style:normal;color:#f2b632;margin-top:3px}}
-.ft{{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;font:600 16px Inter;color:#c9ccd2}}.ft b{{color:#fff}}
+.ft{{position:absolute;left:56px;right:56px;gap:28px;white-space:nowrap;bottom:30px;display:flex;justify-content:space-between;font:600 16px Inter;color:#c9ccd2}}.ft b{{color:#fff}}
 </style></head><body><div class="hd"><img src="{emb}"><div><div class="k">WCG eFOOTBALL CLUB</div><h1>Players of the week</h1></div><div class="wk"><b>{E(spec["week"].upper())}</b><span>eFCOB · COBEG · TTSBD · GKEC · ECOB · EFOB</span></div></div>
 <div class="g">{grid_cards()}</div><div class="ft"><span><b>wcgefootball.com</b> · WCG eFOOTBALL CLUB</span><span>{E(spec.get("foot","Points: 3 per win · 1 per draw · 5 per MOTM · 0.5 per goal"))}</span></div></body></html>'''
 elif st=='B':
@@ -85,7 +85,7 @@ h1{{font:400 60px/.95 A;white-space:nowrap}}.k{{font:700 16px Inter;letter-spaci
 .rk{{position:absolute;left:0;top:0;z-index:2;font:400 20px A;background:#1b1d21;color:#fff;padding:4px 10px}}.top .rk{{background:#d71920}}
 .pt{{position:absolute;right:8px;top:6px;z-index:2;font:400 38px/1 A;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);text-align:right}}.pt small{{display:block;font:700 10px Inter;letter-spacing:2px}}
 .nm{{position:absolute;left:10px;right:10px;bottom:12px;z-index:2;font:800 15px/1.15 Inter;color:#fff}}.nm em{{display:block;font:600 11px Inter;font-style:normal;color:#ffb3b5;margin-top:3px}}
-.ft{{position:absolute;left:56px;right:56px;bottom:28px;display:flex;justify-content:space-between;font:700 15px Inter;color:#6b7078}}.ft b{{color:#d71920}}
+.ft{{position:absolute;left:56px;right:56px;gap:28px;white-space:nowrap;bottom:28px;display:flex;justify-content:space-between;font:700 15px Inter;color:#6b7078}}.ft b{{color:#d71920}}
 </style></head><body><div class="band"></div><div class="band2"></div><div class="hd"><img src="{emb}"><div><div class="k">WCG eFOOTBALL CLUB</div><h1>PLAYERS OF THE WEEK</h1></div></div>
 <div class="wk"><b>{E(spec["week"].upper())}</b><span>{E(spec.get("srcs","ALL COMMUNITIES"))}</span></div><div class="g">{grid_cards()}</div>
 <div class="ft"><span><b>wcgefootball.com</b></span><span>{E(spec.get("foot","Points: 3 per win · 1 per draw · 5 per MOTM · 0.5 per goal"))}</span></div></body></html>'''
@@ -103,7 +103,7 @@ body:before{{content:'';position:absolute;inset:0;background:radial-gradient(800
 .c:after{{content:'';position:absolute;inset:4px;border-radius:12px 12px 36px 36px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 50%,rgba(0,0,0,.95))}}
 .rk{{position:absolute;right:12px;top:10px;z-index:2;font:400 18px A;color:#ffd24a}}.pt{{position:absolute;left:12px;top:8px;z-index:2;font:400 42px/1 A;color:#fff}}.pt small{{display:block;font:700 10px Inter;letter-spacing:2px;color:#ffd24a}}
 .nm{{position:absolute;left:10px;right:10px;bottom:18px;z-index:2;font:800 15px/1.15 Inter;text-align:center}}.nm em{{display:block;font:600 11px Inter;font-style:normal;color:#ffd24a;margin-top:3px}}
-.ft{{position:absolute;left:56px;right:56px;bottom:40px;display:flex;justify-content:space-between;font:700 15px Inter;color:rgba(255,255,255,.8)}}
+.ft{{position:absolute;left:56px;right:56px;gap:28px;white-space:nowrap;bottom:40px;display:flex;justify-content:space-between;font:700 15px Inter;color:rgba(255,255,255,.8)}}
 </style></head><body><div class="lines"></div><div class="hd"><img src="{emb}"><div><div class="k">WCG eFOOTBALL CLUB</div><h1>PLAYERS OF THE WEEK</h1></div><div class="wk"><b>{E(spec["week"].upper())}</b><span>{E(spec.get("srcs","ALL COMMUNITIES"))}</span></div></div>
 <div class="g">{grid_cards()}</div><div class="ft"><span>wcgefootball.com</span><span>{E(spec.get("foot","Points: 3 per win · 1 per draw · 5 per MOTM · 0.5 per goal"))}</span></div></body></html>'''
 tmp=os.path.join(R,'tools/potw/_render.html');open(tmp,'w').write(body)
