@@ -57,7 +57,7 @@ def one(S,pg):
     tmp=os.path.join(D,'_single.html');open(tmp,'w').write(doc)
     pg.goto('file://'+tmp);pg.wait_for_timeout(900);shot=os.path.join(D,'_single.png');pg.screenshot(path=shot)
     out=os.path.join(R,S['out']);os.makedirs(os.path.dirname(out),exist_ok=True)
-    Image.open(shot).convert('RGB').save(out,quality=88);os.remove(tmp);os.remove(shot);print('saved',S['out'])
+    Image.open(shot).convert('RGB').save(out,quality=93,progressive=True,subsampling=0);os.remove(tmp);os.remove(shot);print('saved',S['out'])
 L=json.load(open(sys.argv[1]))
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)

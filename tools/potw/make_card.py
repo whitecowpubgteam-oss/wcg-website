@@ -1,4 +1,4 @@
-"""Individual 'Player of the Week' cards (Pitch-night style, 1080x1350) for every player on a weekly poster.
+"""Individual 'Player of the Week' cards (Pitch-night style, 2160x2700 HD) for every player on a weekly poster.
 Usage (repo root): python3 tools/potw/make_card.py tools/potw/last-spec.json [--no-index]
 - Reads the spec written by week.py pick (players in poster order, rank = position).
 - Photo: tools/potw/cut/<key>.png or tools/stars/cut/<key>.webp (cut-out, big layout); otherwise the player's
@@ -88,7 +88,7 @@ with sync_playwright() as pw:
         open(tmp, 'w').write(h); pg.goto('file://' + tmp); pg.wait_for_timeout(500)
         png = os.path.join(D, '_card.png'); pg.screenshot(path=png)
         from PIL import Image
-        Image.open(png).convert('RGB').resize((1080, 1350), Image.LANCZOS).save(os.path.join(outdir, k + '.jpg'), quality=88)
+        Image.open(png).convert('RGB').save(os.path.join(outdir, k + '.jpg'), quality=93, progressive=True, subsampling=0)
         played, w, d, l, goals, mo = nums(p)
         rows.append([p['n'], week, i + 1, p['pts'], f'{played}P · {w}W {d}D {l}L · {goals} goals' + (f' · {mo} MOTM' if mo else ''), f'potw/cards/{date}/{k}.jpg'])
         print('card', i + 1, p['n'], k)

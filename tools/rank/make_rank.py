@@ -1,4 +1,4 @@
-"""WCG Club Rank cards (design A 'Crest', 1080x1350) for the top N of the Player Performance Database (PPD).
+"""WCG Club Rank cards (design A 'Crest', 2160x2700 HD) for the top N of the Player Performance Database (PPD).
 Usage (repo root, local server on :8765 serving the repo): python3 tools/rank/make_rank.py [N=8] ["NOV – DEC 2026"]
 - Reads RAW (name|points|win%|P|W|D|L|GF|GA) from index.html; rank = order by points.
 - Extra per player from the live page (wcgPlayerBuild): communities played, total MOTM, GKEC position.
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     for k, r in enumerate(rows[:N]):
         open(tmp, 'w').write(card(r, k + 1, ex[r[0]])); cp.goto('file://' + tmp); cp.wait_for_timeout(500); cp.screenshot(path=png)
         f = key(r[0]) + '.jpg'
-        Image.open(png).convert('RGB').resize((1080, 1350), Image.LANCZOS).save(os.path.join(out, f), quality=88)
+        Image.open(png).convert('RGB').save(os.path.join(out, f), quality=93, progressive=True, subsampling=0)
         L.append([r[0], per, k + 1, total, float(r[1]), f'rank/{slug}/{f}']); print('card', k + 1, r[0])
     b.close()
 for f in (tmp, png):
