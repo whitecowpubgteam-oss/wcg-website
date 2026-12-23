@@ -1447,7 +1447,7 @@ async function shareLink(id,name,btn){const u=profUrl(id),t=name+' on WCG eFootb
 const av=(p)=>p.photo&&okPh(p.photo)?`<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="mbi">${ini(p.name)}</span>`;
 const ADMIN='whitecowpubgteam@gmail.com';
 /* EmailJS: fill these three in to turn on automatic approval emails */
-const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o',starTemplate:'template_58lczjf',potwTemplate:''};
+const EJ={service:'service_zjcmoza',template:'template_dapio9f',key:'vGgUUgfImuDLai13o',starTemplate:'template_58lczjf',potwTemplate:'template_58lczjf'};
 const saveContact=async()=>{if(!user||!user.email)return;const r=F.doc(DB,'contacts',user.uid);try{await F.setDoc(r,{email:user.email,name:String(user.displayName||'').slice(0,60),at:F.serverTimestamp()})}catch(e){try{await F.setDoc(r,{email:user.email})}catch(_){}}};
 const mailApproved=async(id,name)=>{if(!EJ.service||!EJ.template||!EJ.key)return 'off';
  try{const c=await F.getDoc(F.doc(DB,'contacts',id));const to=c.exists()&&c.data().email;if(!to)return 'noemail';
@@ -1712,14 +1712,14 @@ async function renderAdmin(){
     if(!EJ.potwTemplate){alert('The Player of the Week email template is not set up yet. Create it in EmailJS and send the template ID to Claude to switch this on.');return}
     b.disabled=true;let ok=0,bad=0;
     for(const r of pReady){b.textContent='Sending '+(ok+bad+1)+'/'+pReady.length;
-     try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.potwTemplate,user_id:EJ.key,template_params:{to_email:r.em,email:r.em,player_name:r.p.name,name:r.p.name,week:r.x[1],rank:'#'+r.x[2],points:String(r.x[3]),stats:r.x[4],card_link:'https://wcgefootball.com/'+r.x[5].split('?')[0],site_link:'https://wcgefootball.com/#members'}})});
+     try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.potwTemplate,user_id:EJ.key,template_params:{to_email:r.em,email:r.em,player_name:r.p.name,name:r.p.name,week:r.x[1],rank:'#'+r.x[2],points:String(r.x[3]),stats:r.x[4],card_link:'https://wcgefootball.com/'+r.x[5].split('?')[0],poster_link:'https://wcgefootball.com/'+r.x[5].split('?')[0],period:r.x[1],award:'Player of the Week #'+r.x[2],email_title:'🏅 You are WCG Player of the Week #'+r.x[2]+' · '+r.x[1],email_body:'Congratulations! You made the WCG Players of the Week for '+r.x[1]+': rank #'+r.x[2]+' with '+r.x[3]+' points ('+r.x[4]+'). Your personal Player of the Week card is ready.',site_link:'https://wcgefootball.com/#members'}})});
       if(res.ok){ok++;lss('wcgPotwMail:'+r.x[5]+':'+r.p.id,'1')}else bad++}catch(e){bad++}}
     await renderAdmin();msg('Emailed '+ok+' player'+(ok===1?'':'s')+(bad?', '+bad+' failed':'')+'.',bad?'err':'ok')};
   if($('stMail'))$('stMail').onclick=async()=>{const b=$('stMail');
    if(!EJ.starTemplate){alert('The Star email template is not set up yet. Create it in EmailJS and send the template ID to Claude to switch this on.');return}
    b.disabled=true;let ok=0,bad=0;
    for(const r of sReady){b.textContent='Sending… '+(ok+bad+1)+'/'+sReady.length;
-    try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.starTemplate,user_id:EJ.key,template_params:{to_email:r.em,email:r.em,player_name:r.p.name,name:r.p.name,period:r.x[1],award:r.x[2],poster_link:'https://wcgefootball.com/'+r.x[3].split('?')[0],site_link:'https://wcgefootball.com/#members'}})});
+    try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.starTemplate,user_id:EJ.key,template_params:{to_email:r.em,email:r.em,player_name:r.p.name,name:r.p.name,period:r.x[1],award:r.x[2],email_title:'⭐ You are WCG Star of the Month · '+r.x[1],email_body:'Congratulations! You are one of the WCG Stars of the Month for '+r.x[1]+' ('+r.x[2]+'). Your personal Star of the Month poster is ready.',poster_link:'https://wcgefootball.com/'+r.x[3].split('?')[0],site_link:'https://wcgefootball.com/#members'}})});
      if(res.ok){ok++;lss('wcgStarMail:'+r.x[3]+':'+r.p.id,'1')}else bad++}catch(e){bad++}}
    await renderAdmin();msg('Emailed '+ok+' star'+(ok===1?'':'s')+(bad?', '+bad+' failed':'')+'.',bad?'err':'ok')};
   body.querySelectorAll('[data-rem]').forEach(b=>b.onclick=async()=>{const n=b.dataset.rem||'there',em=b.dataset.em;
