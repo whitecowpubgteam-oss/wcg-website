@@ -371,7 +371,7 @@ section:not(#top)>.wrap>h2,section:not(#top)>.wrap>div>div>h2,#about h2{border-l
 </style>
 <script>
 /*GK-START*/
-window.GK={upd:"19 December 2026",
+window.GK={upd:"23 December 2026",
 club:[
  {t:"WCG eFootball Club",id:"GKEC-CL-00115",rk:46,of:240,pts:374,win:68.8,p:16,w:11,d:1,l:4,gf:374,ga:188,sq:22,cap:"Md. Raju"},
  {t:"WCG Titans",id:"",rk:81,of:240,pts:161,win:55.6,p:9,w:5,d:0,l:4,gd:15,sq:18,cap:""}
@@ -432,6 +432,7 @@ res:[
 ],
 /* fixtures: [date or "" for TBA, home, away, round / tournament] */
 fx:[
+["","WCG eFootball Club","Rising Star's efootball club","GKEC Clubs Clash · Round 5 (Leg 1)"],
 ["","WCG eFootball Club","Phoenix Future Force","GKEC Clubs Clash · Round 4 (Leg 1)"],
 ["2026-12-17","WCG eFootball Club","NARCOS ATHLETICO EFC","Round 2 (Leg 1) · result to come"],
 ["2026-12-13","WCG eFootball Club","The Potterheads Team","Round 3 (Leg 1) · result to come"]
@@ -478,7 +479,7 @@ window.EFM={upd:"18 December 2026",pl:[
 const I={};EFM.pl.forEach(a=>{I[kk(a[0])]=a[1]});
 window.efmOf=n=>{if(!n)return null;const v=I[kk(n)];return v==null?null:v};})();
 /*EC-START*/
-window.EC={upd:"18 December 2026",
+window.EC={upd:"23 December 2026",
 club:[
  {t:"WCG eFootball Club",id:19,rk:7,of:75,pts:405,p:57,w:39,d:3,l:15,sq:28},
  {t:"WCG Titans",id:224,rk:39,of:75,pts:60,p:8,w:6,d:0,l:2,sq:0}
@@ -494,7 +495,7 @@ pl:[
 ["Inzamul Hassan",0,0,0],["Redwanul islam",0,0,0]
 ],
 /* results, newest first: [date, home, home goals, away goals, away, competition] */
-res:[
+res:[ ["2026-12-21","WCG eFootball Club",5,6,"GAME CHANGER FC","ECOB Elite Cup · Round of 32"],
 ["2026-12-11","ANCESTORS OF NARAYANGANJ 2.0",3,7,"WCG eFootball Club","2nd Anniversary Cup"],
 ["2026-12-06","Dark Giants of Pes",6,5,"WCG eFootball Club","2nd Anniversary Cup"],
 ["2026-11-26","WCG eFootball Club",3,8,"NINETEENS SQUAD OF PES","2nd Anniversary Cup"],
@@ -503,13 +504,9 @@ res:[
 ["2026-11-16","NINETEENS SQUAD OF PES",6,4,"WCG eFootball Club","ePro Kickoff Cup · Semi-final"],
 ["2026-11-10","My Club Legend JR",3,8,"WCG eFootball Club","2nd Anniversary Cup"],
 ["2026-10-17","WCG eFootball Club",5,5,"NexUs","2nd Anniversary Cup"],
-["2026-10-13","WCG eFootball Club",0,12,"AL ETTIHAD PREDATORS CLUB","2nd Anniversary Cup"],
-["2026-10-12","WCG eFootball Club",7,3,"Gang of Efootball Brothers","ePro Kickoff Cup · Round of 20"]
-],
+["2026-10-13","WCG eFootball Club",0,12,"AL ETTIHAD PREDATORS CLUB","2nd Anniversary Cup"] ],
 /* fixtures: [ISO date or "", home, away, competition] */
-fx:[
-["2026-12-21","WCG eFootball Club","GAME CHANGER FC","ECOB Elite Cup · Round of 32"]
-]};
+fx:[ ["2026-12-23","Chandpur Warrior fc","WCG eFootball Club","2nd Anniversary Cup"] ]};
 /*EC-END*/
 
 (function(){
@@ -537,28 +534,26 @@ function draw(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
 /*EB-START*/
-window.EB={upd:"18 December 2026",
+window.EB={upd:"23 December 2026",
 club:[{t:"WCG eFootball Club",rk:8,of:491,pts:2048,p:116,w:84,d:11,l:21,gf:2338,ga:1180,sq:32}],
 /* [EFOB name, overall player rank, M, W, D, L, MOTM, GF, GA, 7+ goal games, Pts] — efob.net/player-rankings?search=WCG */
 pl:[
-["Mahbubur Rahmn",54,93,44,21,28,3,190,157,0,971],["Md. Raju",64,81,44,15,22,2,170,127,0,934],["NH Rony",97,58,36,13,9,6,123,66,0,847],
-["Shojib Hossain",104,76,42,10,24,2,151,107,0,834],["S M Taj Ahmed",140,59,36,7,16,5,153,81,3,760],["Antu",222,64,32,10,22,3,146,102,1,656],
-["Al Vèè",237,52,32,5,15,3,123,71,0,636],["Protham Sarker",309,49,25,12,12,2,107,78,0,574],["Fazle Rabby",359,55,28,7,20,1,97,72,0,537],
-["Md Yousuf Howlader",400,41,22,9,10,2,79,39,2,504],["Md Wahidurzzman",472,49,22,10,17,0,107,92,0,455],["Tanvir Ahmed",568,32,19,5,8,2,65,56,1,409],
-["Fa him",680,45,15,13,17,2,93,79,0,359],["Nazmul Nayem",736,32,16,5,11,3,64,60,0,336],["Md Rahat Khan",956,22,10,8,4,2,40,26,0,274],
-["Nizamul Islam Ramim",1017,22,12,4,6,2,42,26,0,264],["Md Ferdous Hossen",1088,26,13,3,10,1,47,45,0,247],["Abdullah Al Rafi",1397,11,9,1,1,1,34,22,0,192],
-["Rakin Ahmed Zyan",1852,12,7,1,4,1,25,19,0,137],["ওয়াসিফ সাবাব",1917,10,7,0,3,1,15,24,0,132],["Mahim Hossain",2519,7,5,0,2,0,15,14,0,90],
-["Redoan Al Aziz Rafy",2801,9,3,3,3,0,16,14,0,75],["Md Zihadul Islam Sohel",2899,4,3,1,0,0,10,4,0,70],["Redwanul Islam",3040,6,2,3,1,0,15,13,0,65],
-["Yasir Hamid",3389,8,2,3,3,0,6,14,0,55],["Khan Arif",3450,5,3,0,2,0,11,6,0,50],["Nit Romeo",5438,4,1,0,3,0,6,13,0,5],
-["Dewan Mehetesham",13727,1,0,0,1,0,3,4,0,-5],["Ruhul Amin",13900,1,0,0,1,0,0,1,0,-5],
-["Noor Alam Sajid",9027,0,0,0,0,0,0,0,0,0],["Inzamul hassan",9171,0,0,0,0,0,0,0,0,0],["Muhammad Sabid",13351,0,0,0,0,0,0,0,0,0]
+["Mahbubur Rahmn",54,93,44,21,28,3,190,157,0,971],["Md. Raju",65,81,44,15,22,2,170,127,0,934],["NH Rony",98,58,36,13,9,6,123,66,0,847],
+["Shojib Hossain",105,76,42,10,24,2,151,107,0,834],["S M Taj Ahmed",142,59,36,7,16,5,153,81,3,760],["Antu",223,64,32,10,22,3,146,102,1,656],
+["Al Vèè",240,52,32,5,15,3,123,71,0,636],["Protham Sarker",309,49,25,12,12,2,107,78,0,574],["Fazle Rabby",362,55,28,7,20,1,97,72,0,537],
+["Md Yousuf Howlader",399,41,22,9,10,2,79,39,2,504],["Md Wahidurzzman",474,49,22,10,17,0,107,92,0,455],["Tanvir Ahmed",569,32,19,5,8,2,65,56,1,409],
+["Fa him",682,45,15,13,17,2,93,79,0,359],["Nazmul Nayem",741,32,16,5,11,3,64,60,0,336],["Md Rahat Khan",960,22,10,8,4,2,40,26,0,274],
+["Nizamul Islam Ramim",1019,22,12,4,6,2,42,26,0,264],["Md Ferdous Hossen",1090,26,13,3,10,1,47,45,0,247],["Abdullah Al Rafi",1403,11,9,1,1,1,34,22,0,192],
+["Rakin Ahmed Zyan",1855,12,7,1,4,1,25,19,0,137],["ওয়াসিফ সাবাব",1922,10,7,0,3,1,15,24,0,132],["Mahim Hossain",2523,7,5,0,2,0,15,14,0,90],
+["Redoan Al Aziz Rafy",2810,9,3,3,3,0,16,14,0,75],["Md Zihadul Islam Sohel",2907,4,3,1,0,0,10,4,0,70],["Redwanul Islam",3054,6,2,3,1,0,15,13,0,65],
+["Yasir Hamid",3392,8,2,3,3,0,6,14,0,55],["Khan Arif",3450,5,3,0,2,0,11,6,0,50],["Nit Romeo",5446,4,1,0,3,0,6,13,0,5],
+["Dewan Mehetesham",13743,1,0,0,1,0,3,4,0,-5],["Ruhul Amin",13917,1,0,0,1,0,0,1,0,-5],
+["Noor Alam Sajid",9051,0,0,0,0,0,0,0,0,0],["Inzamul hassan",9195,0,0,0,0,0,0,0,0,0],["Muhammad Sabid",13371,0,0,0,0,0,0,0,0,0]
 ],
 /* results, newest first: [ISO date, home, home goals, away goals, away, competition] — none listed yet */
 res:[],
 /* fixtures: [ISO date, home, away, competition, note] — efob.net/match_schedule?search=WCG */
 fx:[
-["2026-12-19","PES SUPERSTARZ","WCG eFootball Club","EFPL premier league · eFOB 28",""],
-["2026-12-22","Sylhet Thunder United","WCG eFootball Club","EFPL premier league · eFOB 28","Walkover to Sylhet Thunder United"],
 ["2026-12-24","WCG eFootball Club","Reign Of CHAOS eFC","EFPL premier league · eFOB 03",""],
 ["2026-12-29","Chattogram Trojans","WCG eFootball Club","EFPL premier league · eFOB 50",""],
 ["2026-12-31","Gen-Z Gamers","WCG eFootball Club","EFPL premier league · eFOB 25",""],
@@ -1995,9 +1990,9 @@ section{padding:22px 0!important}h2{font-size:22px!important}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // upcoming: [competition, detail, kickoff ISO (GMT+6) or "", home, away]
-const UP=[["Prestigious League","Round 1 · Matchday 11","2026-12-18T18:00:00+06:00","Gamify BD","WCG"],["Helpline Fantasy League (S2)","Round 2 · Matchday 3 · Group C","2026-12-30T18:00:00+06:00","WCG","Silent Killers"],["NextGen Super League","Round 1 · Matchday 4 · Group B","2027-01-30T18:00:00+06:00","WCG","Mafia Pes Club"],["NextGen Super League","Round 1 · Matchday 5 · Group B","2027-02-01T18:00:00+06:00","WCG","Universal eFootball Club"],["Prestigious League","Matchday 12","","Dhaka Phoenix FC","WCG"],["Prestigious League","Matchday 13","","Universal eFootball Club","WCG"],["Prestigious League","Matchday 14","","Goal 4 Revenge","WCG"],["Prestigious League","Matchday 15","","Midnight Miracles","WCG"],["Prestigious League","Matchday 16","","Saints Of The Pitch","WCG"],["Prestigious League","Matchday 17","","Ultras","WCG"],["Prestigious League","Matchday 18","","Visca Brothers","WCG"],["NextGen Super League","Matchday 6 · Group B","","WCG","The Enigmatic Elite"],["NextGen Super League","Matchday 7 · Group B","","Ancestors Of Narayanganj","WCG"],["NextGen Super League","Matchday 8 · Group B","","Gen-Z Gamers","WCG"],["Battle Championship 2026","Matchday 6 · Group C","","WCG","Gang of eFootball Brothers"],["Battle Championship 2026","Matchday 7 · Group C","","WCG","The Enigmatic Elite"],["Battle Championship 2026","Matchday 8 · Group C","","WCG","Undefeated Warriors of PES"],["Phoenix Force Elite League","Round 2 · Matchday 1 · Group D","","WCG","Rangpur Riot Starters"],["Phoenix Force Elite League","Round 2 · Matchday 2 · Group D","","WCG","Saints Of The Pitch"],["Phoenix Force Elite League","Round 2 · Matchday 3 · Group D","","WCG","Stringy Strikers"],["Battle of Help Zone","Matchday 13 · Group C","","WCG","Anonymous FC"]];
+const UP=[["NextGen Super League","Round 1 · Matchday 4 · Group B","2027-01-30T18:00:00+06:00","WCG","Mafia Pes Club"],["NextGen Super League","Round 1 · Matchday 5 · Group B","2027-02-01T18:00:00+06:00","WCG","Universal eFootball Club"],["Prestigious League","Matchday 13","","Universal eFootball Club","WCG"],["Prestigious League","Matchday 14","","Goal 4 Revenge","WCG"],["Prestigious League","Matchday 15","","Midnight Miracles","WCG"],["Prestigious League","Matchday 16","","Saints Of The Pitch","WCG"],["Prestigious League","Matchday 17","","Ultras","WCG"],["Prestigious League","Matchday 18","","Visca Brothers","WCG"],["NextGen Super League","Matchday 6 · Group B","","WCG","The Enigmatic Elite"],["NextGen Super League","Matchday 7 · Group B","","Ancestors Of Narayanganj","WCG"],["NextGen Super League","Matchday 8 · Group B","","Gen-Z Gamers","WCG"],["Battle Championship 2026","Matchday 6 · Group C","","WCG","Gang of eFootball Brothers"],["Battle Championship 2026","Matchday 7 · Group C","","WCG","The Enigmatic Elite"],["Battle Championship 2026","Matchday 8 · Group C","","WCG","Undefeated Warriors of PES"],["Phoenix Force Elite League","Round 2 · Matchday 1 · Group D","","WCG","Rangpur Riot Starters"],["Phoenix Force Elite League","Round 2 · Matchday 2 · Group D","","WCG","Saints Of The Pitch"],["Phoenix Force Elite League","Round 2 · Matchday 3 · Group D","","WCG","Stringy Strikers"],["Battle of Help Zone","Matchday 13 · Group C","","WCG","Anonymous FC"]];
 // results: [competition, date, home, homeScore, awayScore, away]
-const RS=[["Battle of Help Zone","17 Dec 2026","WCG","W/O","","Aether Athletic"],["Battle Championship 2026","12 Dec 2026","WCG",16,16,"Obsidian eFootball Club"],["Prestigious League","22 Nov 2026","Goal Blasters Dynasty",8,23,"WCG"],["NextGen Super League","21 Nov 2026","WCG",13,19,"Dream Weavers FC"],["Helpline Fantasy League (S2)","20 Nov 2026","WCG",10,19,"NexUs"],["Battle Championship 2026","17 Nov 2026","WCG",18,15,"Red Aliens C.F"],["Prestigious League","14 Nov 2026","Strike Back FC",18,12,"WCG"],["Battle of Help Zone","13 Nov 2026","Gladiator Gang FC",14,14,"WCG"],["NextGen Super League","9 Nov 2026","WCG",20,11,"Red Aliens C.F"],["Battle Championship 2026","8 Nov 2026","Mighty Monarchs",23,8,"WCG"],["Helpline Fantasy League (S2)","7 Nov 2026","WCG",25,7,"Comrades FC"],["Battle of Help Zone","2 Nov 2026","Capital Kings eFootball Club",17,14,"WCG"],["Prestigious League","1 Nov 2026","My Club Legend",28,4,"WCG"],["NextGen Super League","29 Oct 2026","WCG",11,20,"Visca Brothers"],["Battle of Help Zone","25 Oct 2026","Phoenix Future Force",10,22,"WCG"]];
+const RS=[["Helpline Fantasy League (S2)","21 Dec 2026","WCG",8,23,"Silent Killers"],["Prestigious League","20 Dec 2026","Dhaka Phoenix FC","","W/O","WCG"],["Prestigious League","18 Dec 2026","Gamify BD",7,25,"WCG"],["Battle of Help Zone","17 Dec 2026","WCG","W/O","","Aether Athletic"],["Battle Championship 2026","12 Dec 2026","WCG",16,16,"Obsidian eFootball Club"],["Prestigious League","22 Nov 2026","Goal Blasters Dynasty",8,23,"WCG"],["NextGen Super League","21 Nov 2026","WCG",13,19,"Dream Weavers FC"],["Helpline Fantasy League (S2)","20 Nov 2026","WCG",10,19,"NexUs"],["Battle Championship 2026","17 Nov 2026","WCG",18,15,"Red Aliens C.F"],["Prestigious League","14 Nov 2026","Strike Back FC",18,12,"WCG"],["Battle of Help Zone","13 Nov 2026","Gladiator Gang FC",14,14,"WCG"],["NextGen Super League","9 Nov 2026","WCG",20,11,"Red Aliens C.F"],["Battle Championship 2026","8 Nov 2026","Mighty Monarchs",23,8,"WCG"],["Helpline Fantasy League (S2)","7 Nov 2026","WCG",25,7,"Comrades FC"],["Battle of Help Zone","2 Nov 2026","Capital Kings eFootball Club",17,14,"WCG"],["Prestigious League","1 Nov 2026","My Club Legend",28,4,"WCG"],["NextGen Super League","29 Oct 2026","WCG",11,20,"Visca Brothers"],["Battle of Help Zone","25 Oct 2026","Phoenix Future Force",10,22,"WCG"]];
 const outc=r=>{if(isWO(r))return (r[3]==='W/O')===(r[2]==='WCG')?'w':'l';const w=r[2]==='WCG'?r[3]:r[4],o=r[2]==='WCG'?r[4]:r[3];return w>o?'w':w<o?'l':'d'};
 const OUT={w:['Win','#1f9d55'],l:['Loss','var(--red)'],d:['Draw','#6b7280']};
 const fmtK=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' BD time';
