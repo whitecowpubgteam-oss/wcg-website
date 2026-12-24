@@ -35,3 +35,12 @@ Public read: .../documents/fanvotes?pageSize=300 (fields m, u, p).
 - news/results-<month>-<year>.html: refresh results, next matches, Bangla text and dateModified when something changed.
 - Refresh the "checked <date>" lines (eFCOB and COBEG) when those sources were read.
 - After any change run `python3 tools/health.py` with the repo served on :8765: no JS errors, broken images, dead links, missing cards.
+
+## eFCOB season stats for EVERY squad player (24 Dec 2026)
+- index.html `const EF` = {key: [played, goals, wins, draws, losses, "win%", points]}, eFCOB 2025/26; key = squad name, lowercase, letters and digits only.
+- Refresh all players when WCG has played a new eFCOB match: open https://www.efcob.com/compare-players?players=<id>,<id> in the cloud browser
+  (two players a page; wait for "Appearances"). Ids are in tools/cal/efcob-players.json (Antu and Protham: find them with the search box there and add them).
+- eFCOB names can differ: "Sabid Sultan" = Muhammad Sabid, "Dewan Mehetesham Dewan" = Dewan Mehetesham, "Md Rifat Hossain" = Rifat Hossain.
+- Compare the squad list on the club page (Squad tab) with that file, so a new player is never missed. Skip players with 0 matches.
+- A player added to EF for the first time also needs the same numbers as `ef` in the latest tools/potw and tools/stars snapshots,
+  or the next weekly/monthly awards count the whole season as that week's gain.
