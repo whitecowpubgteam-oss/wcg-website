@@ -1505,6 +1505,7 @@ if(!reduce)setInterval(()=>{if(document.hidden||Date.now()-hold<4000)return;cons
 .acmsg.ok{background:#12301f;color:#9ff0bf}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1b1d21;font-weight:700;font-size:15px;cursor:pointer}
 .acor{text-align:center;color:var(--soft);font-size:13px;margin:14px 0}
+.wrep{display:inline-block;font-size:13px;font-weight:600;color:inherit;opacity:.75;text-decoration:underline;padding:6px 0}
 .linkb{background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
 .stbadge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em}
 .st-pending{background:#4a3b0a;color:#ffd666}.st-approved{background:#12301f;color:#7ee2a8}.st-rejected{background:#3a1416;color:#ff9b9b}
@@ -1603,15 +1604,16 @@ const parseClip=u=>{u=String(u||'').trim();let x;try{x=new URL(/^https?:\/\//i.t
  return null};
 let CL=[],clShown=6;
 const CLD='https://res.cloudinary.com/oy2qsxrj/video/upload/';
+window.wcgReport=(what,ref)=>'<a class="wrep" href="mailto:whitecowpubgteam@gmail.com?subject='+encodeURIComponent('Report: '+what)+'&body='+encodeURIComponent('I want to report this on the WCG website or app: '+what+(ref?' ('+ref+')':'')+'\n\nWhat is wrong:\n').replace(/'/g,'%27')+'">⚑ Report</a>';
 const clipCard=c=>{if(c.kind==='cl'){const id=String(c.vid||''),u=String(c.url||'');if(!/^[A-Za-z0-9_\-\/]+$/.test(id)||!u.startsWith(CLD))return '';
   return `<article class="vcard"><div class="vmed"><video class="vcl" controls muted playsinline loop preload="none" poster="${CLD}so_1,w_720,c_limit,q_auto,f_jpg/${id}.jpg" src="${CLD}q_auto,w_720,c_limit/${id}.mp4" data-raw="${esc(u)}"></video></div>
-  <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p></div></article>`}
+  <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p>${wcgReport('video by '+(c.player||'WCG player'),c.id)}</div></article>`}
  const yt=c.kind==='yt'&&/^[A-Za-z0-9_-]{11}$/.test(c.vid),link=yt?'https://www.youtube.com/watch?v='+c.vid:String(c.url||'');
  if(!/^https:\/\/(www\.youtube\.com|www\.facebook\.com|fb\.watch)\//.test(link))return '';
  const media=yt?`<button type="button" class="vplay" data-k="yt" data-v="${esc(c.vid)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy"><span class="vpi">▶</span></button>`
   :`<a class="vplay vfb" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Watch on Facebook"><span class="vfbl">f</span><span class="vpi">▶</span><span class="vfbt">Tap to watch on Facebook</span></a>`;
  return `<article class="vcard"><div class="vmed">${media}</div>
- <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p><a class="vext" href="${esc(link)}" target="_blank" rel="noopener">Watch on ${yt?'YouTube':'Facebook'} ↗</a></div></article>`};
+ <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p><a class="vext" href="${esc(link)}" target="_blank" rel="noopener">Watch on ${yt?'YouTube':'Facebook'} ↗</a> ${wcgReport('video by '+(c.player||'WCG player'),c.id)}</div></article>`};
 function drawClips(){const g=$('vList');if(!g)return;
  if(!CL.length){g.innerHTML='<p class="vempty" id="vEmpty">No videos yet. Be the first: tap "Post your gameplay".</p>';$('vMore').hidden=true;return}
  g.innerHTML=CL.slice(0,clShown).map(clipCard).join('');$('vMore').hidden=CL.length<=clShown;if(vIO)g.querySelectorAll('.vmed').forEach(x=>vIO.observe(x));
@@ -2541,6 +2543,7 @@ function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;co
  if(!d.has)h+='<p class="pce">Stats for this player are coming soon. Play in club matches to get on the board!</p>';
  h+=window.wcgStarHtml?window.wcgStarHtml(n):'';h+=window.wcgRankHtml?window.wcgRankHtml(n):'';h+=window.wcgPotwHtml?window.wcgPotwHtml(n):'';
  h+='<p style="margin:16px 0 0"><button type="button" class="shbtn" id="pcShare">'+(window.WCG_SHARE_ICON||'')+'Get player card · 3 styles</button></p>';
+ h+=window.wcgReport?'<p style="margin:12px 0 0">'+window.wcgReport('player profile of '+n)+'</p>':'';
  document.getElementById('pcBody').innerHTML=h;
  {const sd=d.sd;
   const sb=document.getElementById('pcShare');sb.onclick=()=>wcgFullCard(d,img||'',sb)}
