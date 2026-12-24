@@ -22,3 +22,7 @@ Use `"srcs"` in the spec for the badge text when not all communities are covered
 top of `window.POTWP` in index.html (newest 8 weeks). The player pop-up and the member's own profile show them with a Download button.
 Photos: cut-out from `tools/potw/cut/<key>.png` or `tools/stars/cut/<key>.webp` if one exists (made by hand), else the site photo in a round frame.
 Commit `potw/cards` with the poster.
+
+## Home slider length (Romel's request, 24 Dec 2026)
+Keep every slide in the home slider (#fCar); never remove one without his say. When it has 8 or more slides, say so in the
+report to him, list the slides by title, and ask which to take out. publish.py prints "REPORT TO ROMEL" when that is the case.

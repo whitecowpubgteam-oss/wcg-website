@@ -12,3 +12,7 @@ Photos: cut-outs in tools/potw/cut or tools/stars/cut by player key; else the si
 After make_rank.py: `python3 tools/rank/poster_alt.py D rank/<slug>/poster.jpg 2` (line-up + table design, approved Dec 2026).
 Then save a 1080x1350 copy as news-rank-<period>.jpg, add a home-slider slide (after the Stars slide) and a news item
 (before the latest POTW news item), like news-rank-novdec.jpg.
+
+## Home slider length (Romel's request, 24 Dec 2026)
+Keep every slide in the home slider (#fCar); never remove one without his say. When it has 8 or more slides, say so in the
+report to him, list the slides by title, and ask which to take out. publish.py prints "REPORT TO ROMEL" when that is the case.

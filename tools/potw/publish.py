@@ -19,6 +19,10 @@ if len(pot)>=4:N.remove(pot[-1])
 N.insert(0,item)
 s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
 open('index.html','w',encoding='utf-8').write(s);print('published',img)
+# Romel asked (24 Dec 2026) to be told when the home slider gets too long; he decides what to remove. Never remove slides yourself.
+_c=s[s.find('id="fCar"'):];_c=_c[:_c.find('</section>')];_t=re.findall(r'<a class="fsl.*?<span class="kick">(.*?)</span><h1>(.*?)</h1>',_c,re.S)
+print('home slider slides:',len(_t))
+if len(_t)>=8:print('REPORT TO ROMEL: the home slider now has',len(_t),'slides and is getting long. Ask him which to remove:',' | '.join(f'{i+1}. {k}: {h}' for i,(k,h) in enumerate(_t)))
 # Individual Player of the Week card for every player on the poster (profile pop-up + profile page, with Download)
 import subprocess,os
 subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'make_card.py'),specf],check=True)
