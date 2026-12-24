@@ -1165,12 +1165,13 @@ window.MC=[
 </style>
 <section id="rankings"><div class="wrap">
  <div class="sqhead">
-  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p><p style="margin:4px 0 0;color:var(--soft);font-size:13px">🗓 <span>This ranking updates once a month, around the 30th. Match results update every day.</span></p></div>
+  <div><h2>Player rankings</h2><p style="margin:0;color:var(--soft)">Player Performance Database 3.0 · November to December 2026</p></div>
   <label style="display:grid;gap:6px;font-weight:600;font-size:15px">Find a player<input id="rQ" type="search" placeholder="Type a name"></label>
  </div>
  <div class="tabs" role="tablist" data-group="r">
   <button role="tab" aria-selected="true" data-k="pts">Rank points</button><button role="tab" aria-selected="false" data-k="win">Win %</button><button role="tab" aria-selected="false" data-k="gd">Goal difference</button><button role="tab" aria-selected="false" data-k="gf">Goals scored</button>
  </div>
+ <p class="rkupd" style="display:block!important;margin:0 0 10px;color:var(--soft);font-size:13px">🗓 <span>This ranking updates once a month, around the 30th. Match results update every day.</span></p>
  <div class="rgrid" id="rList"></div>
  <button class="btn" type="button" id="rMore" style="margin-top:14px"></button>
  <p class="note" style="margin-top:12px;font-size:13px;color:var(--soft)">P played · W won · D drawn · L lost · GD goal difference. Sorting by win % counts players with 20+ matches.</p>
