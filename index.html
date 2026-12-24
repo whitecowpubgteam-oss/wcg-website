@@ -3296,8 +3296,8 @@ function showApp(){wy=scrollY;H.classList.remove('aweb');H.classList.add('aui');
 function web(){try{history.pushState({app:1,t:S.tab,d:D.length,web:1},'')}catch(x){}showWeb()}
 function showWebAt(id){web();const d=$(id);if(d)setTimeout(()=>scrollTo({top:d.getBoundingClientRect().top+scrollY-70}),80)}
 back.onclick=()=>{const s=history.state;if(s&&s.web)history.back();else{showApp();try{history.replaceState(st(),'',location.pathname+location.search)}catch(x){}}};
-function chat(){window.wcgChatWant=1;const t0=Date.now();page('Live chat','<div class="wr"><p class="nt" id="chMsg">Opening the chat…</p></div>');
- (function w(){const T=window.Tawk_API;if(T&&T.maximize&&T.showWidget){T.onChatMinimized=()=>{try{if(H.classList.contains('aui'))T.hideWidget()}catch(x){}const m=$('chMsg');if(m&&D.length)history.back()};try{T.showWidget();T.maximize();const m=$('chMsg');if(m)m.textContent='Chat with a WCG admin. Close it to come back.'}catch(x){}return}
+function chat(){window.wcgChatWant=1;const t0=Date.now();page('Live chat','<div class="wr"><p class="nt" id="chMsg">Opening the chat…</p></div>');const top=D[D.length-1],c0=top.close;top.close=()=>{c0();tk('minimize');tk('hideWidget')};
+ (function w(){const T=window.Tawk_API;if(!$('chMsg')){if(T&&T.hideWidget){if(H.classList.contains('aui'))T.hideWidget()}else if(Date.now()-t0<30000)setTimeout(w,300);return}if(T&&T.maximize&&T.showWidget){T.onChatMinimized=()=>{try{if(H.classList.contains('aui'))T.hideWidget()}catch(x){}const m=$('chMsg');if(m&&D.length)history.back()};try{T.showWidget();T.maximize();const m=$('chMsg');if(m)m.textContent='Chat with a WCG admin. Close it to come back.'}catch(x){}return}
   if(Date.now()-t0>15000){const m=$('chMsg');if(m)m.textContent='The chat could not open. Check your internet and try again.';return}setTimeout(w,300)})()}
 const closeAll=f=>{const n=D.length;if(!n)return f();busyBack=true;history.go(-n);setTimeout(()=>{busyBack=false;f()},140)};
 function act(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
