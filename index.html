@@ -254,12 +254,12 @@ var o=document.createElement('div');o.id='wsp';o.setAttribute('aria-hidden','tru
 document.body.appendChild(o);
 var fin=function(){if(!window.wcgSplashOn)return;o.remove();window.wcgSplashEnd()};
 o.addEventListener('animationstart',function(e){if(e.target===o&&e.animationName==='wspOut')document.querySelector('meta[name=theme-color]').content='#1b1d21'});
-o.addEventListener('animationend',function(e){if(e.target===o&&e.animationName==='wspOut')fin()});setTimeout(fin,2600);
+o.addEventListener('animationend',function(e){if(e.target===o&&e.animationName==='wspOut')fin()});setTimeout(fin,3000);
 /* moving app pictures behind the logo: kept on the phone after the first opening; plain red if they are not ready in time. New pictures: change files in /splash and raise V */
 var V='wcg-splash-1',T=Date.now(),ord=[[1,2,3,0],[4,0,5,2],[3,5,1,4]];
 (window.caches?caches.open(V):Promise.resolve(null)).then(function(c){if(window.caches)caches.keys().then(function(k){k.forEach(function(n){if(/^wcg-splash-/.test(n)&&n!==V)caches.delete(n)})});
 return Promise.all([0,1,2,3,4,5].map(function(n){var u='splash/s'+n+'.webp?'+V;return (c?c.match(u):Promise.resolve()).then(function(r){if(r)return r;return fetch(u).then(function(r){if(!r.ok)throw 0;if(c)c.put(u,r.clone());return r})}).then(function(r){return r.blob()}).then(function(b){var im=new Image;im.src=URL.createObjectURL(b);return im.decode().then(function(){return im.src})})}))}).then(function(S){
-if(Date.now()-T>600||!window.wcgSplashOn)return;var g=o.querySelector('.bgp');g.innerHTML=ord.map(function(c,j){return '<div class="'+(j===1?'d':'u')+'">'+c.map(function(n){return '<img alt="" src="'+S[n]+'">'}).join('')+'</div>'}).join('');requestAnimationFrame(function(){o.classList.add('ok')})}).catch(function(){})}catch(e){}})();</script>
+if(Date.now()-T>950||!window.wcgSplashOn)return;var g=o.querySelector('.bgp');g.innerHTML=ord.map(function(c,j){return '<div class="'+(j===1?'d':'u')+'">'+c.map(function(n){return '<img alt="" src="'+S[n]+'">'}).join('')+'</div>'}).join('');requestAnimationFrame(function(){o.style.animationDelay=Math.max(1.4,(Date.now()-T)/1000+1.05).toFixed(2)+'s';o.classList.add('ok')})}).catch(function(){})}catch(e){}})();</script>
 
 <style>
 body{background:#fbfaf7}
