@@ -3194,7 +3194,7 @@ function home(){let h='';const hr=+new Date().toLocaleString('en-GB',{hour:'nume
  const L=fx(),x=L.find(y=>y.live)||L[0];
  if(x){const td=L.filter(y=>y.today||y.live).length,d=new Date((x.day||day())+'T12:00:00+06:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:TZ});
   h+='<div class="hero"><div class="k"><u>'+(x.live?'LIVE NOW':x.today?'MATCH DAY':'NEXT MATCH')+'</u><span>'+e(x.c)+'</span></div><h2>'+e(x.h)+' vs '+e(x.a)+'</h2><p>'+e([x.today?'Today':d,tm(x),x.comp].filter(Boolean).join(' · '))+'</p><div class="bt">'+(x.day?'<a href="'+e(cal(x))+'" target="_blank" rel="noopener">Remind me</a>':'')+B('tab:matches','',td>1?'All '+td+' matches today':'All matches')+'</div></div>'}
- if(!me||!me.ok){if(known||!me)h+=loginCard()}
+ if(!me||!me.ok){if(known||get('wcgIn')!=='1')h+=loginCard()}
  else{const d=build(me.name),r=d.r,st=r?[['#'+r.rk,'Club rank'],[r.p,'Played'],[r.w,'Wins'],[r.win+'%','Win rate']]:(d.sd&&d.sd.stats||[]);
   h+=st.length?'<div class="cd"><div class="hd"><b>My season</b>'+B('player:'+me.name,'','See all ›')+'</div><div class="st">'+st.map(([v,l])=>'<div><b>'+e(v)+'</b><small>'+e(l)+'</small></div>').join('')+'</div></div>'
    :'<div class="cd"><div class="hd" style="margin:0 0 4px"><b>My season</b></div><p class="nt" style="text-align:left">Your stats will show here after your club matches.</p></div>';
@@ -3256,7 +3256,9 @@ const A=document.createElement('div');A.id='wapp';A.innerHTML='<div class="sc"><
 const back=document.createElement('button');back.id='wback';back.type='button';back.textContent='‹ Back to app';
 document.body.append(A,back);
 const sc=A.firstChild,box=sc.firstChild;
+let lastH='';
 function draw(keep){const y=sc.scrollTop;let h;try{h=V[S.tab]()}catch(x){console.error('app screen',x);h=head('WCG')+'<div class="wr"><p class="nt">This page could not load.</p>'+B('web','btn2 r','Open the website')+'</div>'}
+ if(keep&&h===lastH)return;lastH=h;
  const xs=[...box.querySelectorAll('.seg')].map(s=>s.scrollLeft);box.innerHTML=h;box.querySelectorAll('.seg').forEach((s,i)=>s.scrollLeft=keep?xs[i]||0:0);sc.scrollTop=keep?y:0;
  A.querySelectorAll('.tab .aw').forEach(b=>{const on=b.dataset.a==='tab:'+S.tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});sput('wcgAppTab',S.tab)}
 
@@ -3287,7 +3289,7 @@ const newsP=i=>{const x=news()[i];if(x)page('News','<div class="wr"><div class="
 const bell=()=>{const N=unread();let h='<div class="wr">';const td=fx().filter(x=>x.today||x.live);if(td.length)h+='<div class="dy">MATCHES TODAY</div>'+td.map(mRow).join('');
  const c=myCards();if(c.length)h+='<div class="dy">MY CARDS</div>'+B('aw:card','cd nw','<img src="'+e(c[0].i)+'" alt=""><span class="d"><span class="kk">'+(N.includes(c[0].i.split('?')[0])?'New card':'Your card')+'</span><b>'+e(c[0].t)+'</b><small>'+e(c[0].s)+'</small></span>');
  const O=openVotes();if(O.length)h+='<div class="dy">VOTE</div>'+B('votes','cd gt','<span class="ic">'+ic('vote')+'</span><span class="d"><b>'+O.length+' MOTM vote'+(O.length>1?'s':'')+' open</b><small>Pick the best player</small></span><span class="ar">›</span>');
- h+='<div class="dy">LATEST NEWS</div>'+news().slice(0,3).map(nRow).join('')+'</div>';page('What\'s new',h);put('wcgAppSeen',JSON.stringify(fresh()));box.querySelectorAll('.ib i').forEach(i=>i.remove())};
+ h+='<div class="dy">LATEST NEWS</div>'+news().slice(0,3).map(nRow).join('')+'</div>';page('What\'s new',h);put('wcgAppSeen',JSON.stringify(fresh()));lastH='';box.querySelectorAll('.ib i').forEach(i=>i.remove())};
 let wy=0;const tk=f=>{try{const T=window.Tawk_API;if(T&&T[f])T[f]()}catch(x){}};
 function showWeb(){H.classList.remove('aui');H.classList.add('aweb');sput('wcgAppWeb','1');scrollTo(0,wy);dispatchEvent(new Event('resize'));tk('showWidget')}
 function showApp(){wy=scrollY;H.classList.remove('aweb');H.classList.add('aui');sput('wcgAppWeb','');tk('hideWidget');draw(1)}
