@@ -9,7 +9,8 @@
 <link rel="canonical" href="https://wcgefootball.com/">
 <meta name="theme-color" content="#1b1d21">
 <script>/* WCG app opening, step 1: red from the first moment, same red as the app's own start screen (step 2 is after <body>) */
-(function(){try{if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone||/[?&]src=app\b/.test(location.search)))return;window.wcgInApp=1;
+(function(){try{var u=/[?&]src=app\b/.test(location.search),S=sessionStorage,M=m=>matchMedia('(display-mode: '+m+')').matches,ap=M('standalone')||u&&(M('fullscreen')||M('minimal-ui'))||navigator.standalone||/^android-app:\/\/com\.wcgefootball\.app/.test(document.referrer)||S.getItem('wcgIsApp')||/[?&]apptest\b/.test(location.search)||location.hostname==='localhost'&&u;
+if(!ap){if(u)history.replaceState(null,'',location.pathname+location.hash);return}S.setItem('wcgIsApp','1');window.wcgInApp=1; /* a normal browser tab always shows the website, even if the address still ends in ?src=app */
 window.WCG_APP_UI=1; /* 1 = the app's own look, 0 = back to the old look (the website inside the app) */
 if(window.WCG_APP_UI)document.documentElement.classList.add(sessionStorage.getItem('wcgAppWeb')==='1'?'aweb':'aui');
 if(sessionStorage.getItem('wcgSplash'))return;sessionStorage.setItem('wcgSplash','1');window.wcgSplashOn=1;
