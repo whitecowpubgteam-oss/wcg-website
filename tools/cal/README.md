@@ -26,3 +26,12 @@ from the scorecard image: `[[name, WCG goals, opponent goals, 1 if official MOTM
 and field 7, the ISO match date. Voting is open until 3 days after that date (23:59 BD time).
 Votes: Firestore collection `fanvotes`, doc id `<card file name>_<uid>`, one per approved member.
 Public read: .../documents/fanvotes?pageSize=300 (fields m, u, p).
+
+## Every live update also does this (Romel, 24 Dec 2026: keep the site up to date and free of errors, don't wait for him)
+- eFCOB club numbers sit in SEVERAL places. Change them all together: the hero `.club4`, the hero side card ("N matches · N wins"),
+  `#rkEf` (matches, wins/draws, points, market value + "Updated" date), the About paragraph (English and its copy in the BN
+  dictionary) and the Bangla text. Read them from the eFCOB club page, "Ranking" tab.
+- eFCOB walkovers go in RS as [comp, date, home, "W/O" on the winner's side, "" on the other, away].
+- news/results-<month>-<year>.html: refresh results, next matches, Bangla text and dateModified when something changed.
+- Refresh the "checked <date>" lines (eFCOB and COBEG) when those sources were read.
+- After any change run `python3 tools/health.py` with the repo served on :8765: no JS errors, broken images, dead links, missing cards.
