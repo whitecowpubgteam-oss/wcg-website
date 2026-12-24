@@ -11,3 +11,7 @@
 Refresh (weekly, in the Players of the Week task): scrape the pages in players.json (see update.py docstring),
 save the results as JSON, run `python3 tools/cobeg/update.py <scraped.json> <YYYY-MM-DD>`, commit index.html.
 Public stats only: never copy UIDs, devices or emails.
+
+## Win clubs (24 Dec 2026)
+`#wclub` in Players achievements lists every player at 50/100/150/200+ wins straight from CBALL, so players who passed a mark before
+automatic tracking began (like Muhammad Sabid) are shown too. It updates itself; nothing to edit by hand.
