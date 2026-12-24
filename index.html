@@ -820,7 +820,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  sl.forEach(a=>a.addEventListener('click',e=>{if(c._sw){e.preventDefault();return}const p=a.dataset.poster;if(!p)return;e.preventDefault();const o=document.createElement('div');o.className='plb';o.innerHTML='<div><img src="'+p+'" alt="'+a.querySelector('img').alt.replace(/"/g,'&quot;')+'"><div class="row"><a href="'+(a.getAttribute('href')||'#news')+'">'+(a.dataset.more||'See the stars')+'</a><button type="button">Close</button></div></div>';o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON'||ev.target.tagName==='A')o.remove()};document.body.append(o)}));
 })();
 </script>
- <div class="club4" aria-label="Club stats"><div><b>69</b><span>Club members</span></div><div><b>#11</b><span>eFCOB club ranking</span></div><div><b>767</b><span>eFCOB wins</span></div><div><b>2022</b><span>Founded</span></div></div>
+ <div class="club4" aria-label="Club stats"><div><b id="clubN">70</b><span>Club members</span></div><div><b>#11</b><span>eFCOB club ranking</span></div><div><b>767</b><span>eFCOB wins</span></div><div><b>2022</b><span>Founded</span></div></div>
  <div class="shead"><h2>Latest milestones</h2><a href="#progress">View all →</a></div>
  <div class="mrow4">
   <a class="mcard" href="#progress"><span class="ph"><img src="a/4.jpg" alt="Rakin Ahmed Zyan stats card" loading="lazy"></span><span class="kt">Achievement</span><b>Rakin Ahmed Zyan reaches 201 wins</b></a>
@@ -2610,7 +2610,7 @@ window.wcgStarOf=n=>{const q=window.wcgSqName(n);return (window.STARP||[]).filte
 window.wcgStarHtml=(n,mine)=>{const L=window.wcgStarOf(n);if(!L.length)return '';const fn=x=>'WCG-Star-of-the-month-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar"><h4>⭐ '+(mine?'My ':'')+'Star of the Month poster'+(L.length>1?'s':'')+'</h4><div class="pstl">'+L.map(x=>'<figure><a href="'+x[3]+'" target="_blank" rel="noopener"><img src="'+x[3]+'" alt="Star of the Month poster, '+x[1]+'" loading="lazy"></a><figcaption><b>'+x[1]+'</b> · '+x[2]+'<br><a class="btn sm fill" href="'+x[3]+'" download="'+fn(x)+'">⬇ Download poster</a></figcaption></figure>').join('')+'</div></div>'};
 window.wcgOpenPlayer=(n,btn)=>open(window.wcgSqName(n),btn,n);
-window.wcgPlayerBuild=n=>build(window.wcgSqName(n),n);window.wcgSquadNames=()=>SQ.slice();
+window.wcgPlayerBuild=n=>build(window.wcgSqName(n),n);window.wcgSquadNames=()=>SQ.slice();{const c=$('clubN');if(c)c.textContent=SQ.length} /* same number as the squad list */
 setTimeout(()=>{
 const score=n=>{const r=findR(n),e=EF[k(n)],a=findA(n),g=window.gkOf&&gkOf(n);return (r?r.pts:0)+(e?e[6]/3:0)+(a?a[4]/3:0)+(g?g.pts/3:0)+((window.ecOf&&ecOf(n))?ecOf(n).w:0)+((window.ebOf&&ebOf(n))?ebOf(n).w:0)+motm(n).length*20};
 const has=n=>!!(findR(n)||EF[k(n)]||findA(n)||(window.gkOf&&gkOf(n))||(window.ecOf&&ecOf(n))||(window.ebOf&&ebOf(n))||motm(n).length);
@@ -3083,6 +3083,20 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+<style id="readable">/* phone: tiny labels made easier to read (24 Dec 2026). Only font sizes, no layout or colours */
+@media(max-width:820px){
+.strip .lv,#top .kick,#top .club4 span,#top .kt{font-size:11.5px!important}
+#matches .afd small{font-size:11.5px!important}#matches .afc,#matches .aftd{font-size:10.5px!important}#matches .afm small,#matches .mrow small,#matches .wrap>p,#matches p a,.ttsrc,.ttsrc a{font-size:12px!important}
+#anniversary .anni span{font-size:12px!important}
+#mcards figcaption .tg,#mcards figcaption .r{font-size:10.5px!important}#mcards figcaption>b{font-size:11.5px!important}#mcards figcaption>span:not(.tg){font-size:11.5px!important}#mcards .mcf button{font-size:12.5px!important}
+#progress .tag,#progress time,#progress .road span,#progress .pwv,#progress .pw1{font-size:11.5px!important}#progress .slide small,#progress .pwr small,#progress .pwn b{font-size:11px!important}#progress .awc em small{font-size:8.5px!important}#progress .slide p{font-size:12px!important}
+#rankings .rnm small{font-size:12px!important}#rankings .rv small{font-size:11px!important}
+#motm .mobadge{font-size:10px!important}#motm .t,#motm .mostat span,#motm .mocs{font-size:11.5px!important}#motm .mosum span,#motm .mosrc,#motm .mosrc *{font-size:12px!important}
+#pcards .pcmo{font-size:10px!important}#pcards .pcin small,#pcards .pccs span{font-size:11.5px!important}#pcards p,#pcards p span{font-size:12.5px!important}
+#squad .pl b{font-size:12px!important}#squad .sqst{font-size:10px!important}#squad .pl small{font-size:11px!important}
+#stars .saw{font-size:11.5px!important}#stars .stx small{font-size:12px!important;white-space:normal!important}
+#leaders .ldr{font-size:11.5px!important}#about li span{font-size:11.5px!important}
+}</style>
 <!--WCG-APP-UI-START: the app's own look (24 Dec 2026). Only runs inside the app. To switch it off and go back to the old look, set WCG_APP_UI=0 in the first script of this page.-->
 <style id="wappCss">
 html.aui{overflow:hidden;background:#0e0f12}html.aui body{overflow:hidden!important;background:#0e0f12}
