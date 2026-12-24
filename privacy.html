@@ -35,6 +35,7 @@ a{color:var(--red)}footer{margin:48px 0 0;padding:22px 0 34px;border-top:1px sol
 <tr><td>Player profile details you type in, such as display name, eFootball game ID, team strength, device, favourite player or club, availability and social media links</td><td>Only if you create or edit a player profile</td><td>To show your profile on the club site after admin approval, and to organise matches</td></tr>
 <tr><td>Club registration details, such as club name, captain name, a contact (WhatsApp or Facebook) and players' game IDs</td><td>Only if you submit a club registration</td><td>To process the registration</td></tr>
 <tr><td>Videos you upload</td><td>Only if you upload one</td><td>To show it in the club's video section</td></tr>
+<tr><td>Your vote for Man of the Match</td><td>Only if you sign in and vote</td><td>To count the fan vote</td></tr>
 <tr><td>A notification token for your device</td><td>Only if you turn on news alerts</td><td>To send you club news alerts</td></tr>
 <tr><td>Settings stored on your own device, such as language, theme and whether you dismissed a pop-up</td><td>When you use the site</td><td>To remember your choices; this stays on your device</td></tr>
 </table>
@@ -44,7 +45,7 @@ a{color:var(--red)}footer{margin:48px 0 0;padding:22px 0 34px;border-top:1px sol
 <ul>
 <li><b>Google Firebase</b> (Authentication, Firestore database, Cloud Messaging) stores accounts, profiles and notification tokens.</li>
 <li><b>Cloudinary</b> stores uploaded videos.</li>
-<li><b>tawk.to</b> runs the live chat bubble. If you start a chat, what you type, the name you give and basic technical data (such as your browser and approximate location) are stored by tawk.to so the club admin can read and answer it. If you are signed in, your profile name is shared with the chat so we know who you are.</li>
+<li><b>tawk.to</b> runs the live chat bubble. The bubble loads with the site, so tawk.to receives basic technical data such as your browser, a visitor ID and your approximate location (from your IP address). If you start a chat, what you type and the name you give are also stored by tawk.to so the club admin can read and answer it. If you are signed in, your profile name is shared with the chat so we know who you are.</li>
 <li><b>EmailJS</b> is used when the club admin sends you an email, for example to tell you that you are a Star of the Month.</li>
 <li><b>Google Fonts</b> and <b>GitHub Pages</b> deliver the site's fonts and pages. Like any website host, they may log basic technical data such as your IP address.</li>
 </ul>
