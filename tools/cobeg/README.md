@@ -16,4 +16,4 @@ Public stats only: never copy UIDs, devices or emails.
 `#wclub` in Players achievements lists every player at 50/100/150/200+ wins straight from CBALL, so players who passed a mark before
 automatic tracking began (like Muhammad Sabid) are shown too. It updates itself; nothing to edit by hand.
 
-The top slideshow (#aSl) shows the 9 COBEG card pictures (AC/AIMG) plus an automatic WCG card for every other player with 100+ wins in CBALL.
+The top slideshow (#aSl) shows an automatic WCG card for every player with 100+ wins in CBALL, most wins first, auto-sliding every 3.5 s.
