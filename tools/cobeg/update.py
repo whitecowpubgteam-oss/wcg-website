@@ -37,7 +37,7 @@ for d in data:
     row = [n, d.get('loc') or (byname.get(n) or [0, ''])[1], int(P_), int(W), int(G), (X.rstrip('0').rstrip('.') if '.' in X else X) + '%', '#' + str(d.get('rk') or '')]
     o = byname.get(n)
     if o:
-        for t in range(100, 2001, 50):
+        for t in range(50, 2001, 50):
             if o[3] < t <= row[3] and not any(m[0] == n and m[1] == t for m in ms):
                 ms.append([n, t, day, row[2], row[3], row[4], row[6]]); print('MILESTONE', n, t)
     new.append(row)

@@ -6,7 +6,7 @@
 - The page then shows, in Players' achievements → Milestones:
   - new milestones from CBMS (e.g. "Shojib Hossain reaches 200 wins"),
   - live "Road to N wins" bars from CBALL on each player's latest milestone,
-  - "Next up on COBEG": the 3 players closest (10 wins or fewer) to their next 50-win milestone.
+  - "Next up on COBEG": the 3 players closest (10 wins or fewer) to their next 50-win milestone (50, 100, 150, ...).
 
 Refresh (weekly, in the Players of the Week task): scrape the pages in players.json (see update.py docstring),
 save the results as JSON, run `python3 tools/cobeg/update.py <scraped.json> <YYYY-MM-DD>`, commit index.html.

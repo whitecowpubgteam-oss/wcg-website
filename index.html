@@ -3036,7 +3036,7 @@ setTimeout(check,4000);setInterval(check,300000);document.addEventListener('visi
 (function(){const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const k=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z\u0980-\u09ff]/g,'');
 const sq=n=>{try{return window.wcgSqName?wcgSqName(n):n}catch(_){return n}};
-const nx=w=>Math.max(100,(Math.floor(w/50)+1)*50);
+const nx=w=>(Math.floor(w/50)+1)*50;
 const road=(w,t)=>'<div class="road"><div class="t"><span>Road to '+t+' wins</span><span>'+w+' / '+t+'</span></div><div class="bar"><i style="width:'+Math.min(100,Math.round(w/t*100))+'%"></i></div></div>';
 const ph=n=>{try{return window.wcgPhoto?wcgPhoto(n):''}catch(_){return ''}};
 const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -3049,7 +3049,7 @@ function run(){const C=window.CBALL,mile=document.querySelector('#progress .mile
  const add=(window.CBMS||[]).filter(m=>!have.some(t=>t.includes(k(sq(m[0])))&&t.includes(String(m[1])))).map(m=>{const n=sq(m[0]),r=find(m[0]),w=r?r[3]:m[4],p=ph(n);
   return '<div class="mi" data-auto="1"><time>'+e(dt(m[2]))+'</time><h3>'+e(n)+' reaches <b>'+m[1]+' wins</b></h3><p>'+m[3]+' matches, '+m[4]+' wins and '+m[5]+' goals on COBEG, all-time rank '+e(m[6])+'. Congratulations, '+e(n.split(' ')[0])+'!</p>'+(p?'<div class="who"><div><img loading="lazy" src="'+e(p)+'" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover">'+e(n)+'</div></div>':'')+road(w,nx(w))+'</div>'});
  /* 3. almost there: the closest players to their next win milestone (10 or fewer wins to go) */
- const near=C.filter(r=>r[3]>=50&&nx(r[3])-r[3]<=10).sort((a,b)=>(nx(a[3])-a[3])-(nx(b[3])-b[3])).slice(0,3).map(r=>{const n=sq(r[0]),t=nx(r[3]),g=t-r[3],p=ph(n);
+ const near=C.filter(r=>r[3]>=40&&nx(r[3])-r[3]<=10).sort((a,b)=>(nx(a[3])-a[3])-(nx(b[3])-b[3])).slice(0,3).map(r=>{const n=sq(r[0]),t=nx(r[3]),g=t-r[3],p=ph(n);
   return '<div class="mi" data-auto="near"><time>Next up on COBEG</time><h3>'+e(n)+' is <b>'+g+' win'+(g>1?'s':'')+'</b> from '+t+'</h3><p>'+r[2]+' matches and '+r[3]+' wins on COBEG so far. One more push!</p>'+(p?'<div class="who"><div><img loading="lazy" src="'+e(p)+'" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover">'+e(n)+'</div></div>':'')+road(r[3],t)+'</div>'});
  mile.insertAdjacentHTML('afterbegin',add.join(''));
  const items=[...mile.querySelectorAll(':scope>.mi')];const at=Math.min(items.length,1+add.length);
