@@ -1762,6 +1762,7 @@ function renderProfile(){
  acct.classList.toggle('pt-dark',p.theme==='dark');acct.classList.toggle('pt-gold',p.theme==='gold');
  const pbr=isAp&&P&&P.r?`<span class="pbr">#${P.r.rk}<small>CLUB RANK · ${P.r.win}% WIN</small></span>`:'';
  body.innerHTML=`<div class="pband" style="background:${pcol(p)}">${pbr}</div><div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&st==='approved'&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img loading="lazy" decoding="async" src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')} · only you see this</small><br>${badge}${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
+ ${user.email===ADMIN&&user.emailVerified?'<div class="admgo"><b>Club admin</b><small>Only you see this</small><div class="row"><a class="btn fill" href="/control/">WCG Control</a><button class="btn" type="button" id="toAdm">Approve players</button></div></div>':''}
  <p class="acmsg">${note}</p>
  ${mine?pExtras(p):''}
  ${isAp?`<p class="row" style="margin:6px 0 4px"><button type="button" class="btn sm" id="myLink">🔗 Share my profile link</button></p>`:''}
@@ -1793,7 +1794,7 @@ function renderProfile(){
  </fieldset>
  ${myClips.length?`<label>Pinned video (shows first on your profile)<select id="pPin"><option value="">None</option>${myClips.map(c=>`<option value="${esc(c.id)}"${c.id===p.pin?' selected':''}>vs ${esc(c.opponent||'–')}${c.tournament?' · '+esc(c.tournament):''}</option>`).join('')}</select></label>`:''}
  <div class="phup"><span class="phl">Your photo (optional)</span><div class="row"><button class="btn sm" type="button" id="pPhB">📷 Upload photo</button><button class="btn sm" type="button" id="pPhX"${p.photo?'':' hidden'}>Remove photo</button></div><input id="pPhF" type="file" accept="image/*" hidden><small style="color:var(--soft)">Pick a clear photo of your face. It's cropped to a square and made small.</small></div>
- <div class="row"><button class="btn fill" type="submit">Save</button>${user.email===ADMIN&&user.emailVerified?'<button class="btn" type="button" id="toAdm">Admin: approve players</button>':''}</div>
+ <div class="row"><button class="btn fill" type="submit">Save</button></div>
  ${user.email===ADMIN&&!user.emailVerified?'<p class="acmsg err">Admin: confirm your email first. We sent a link to '+esc(user.email)+' (check spam). Open it, then tap the button below.</p><div class="row"><button class="btn fill" type="button" id="vChk">I\'ve confirmed my email</button><button class="btn" type="button" id="vRe">Send link again</button></div>':''}
  </form></details>
  <p class="acmsg" id="acMsg" hidden></p>
@@ -1854,7 +1855,7 @@ async function renderAdmin(){
   const pend=all.filter(p=>p.status==='pending'),rest=all.filter(p=>p.status!=='pending');
   const avl=all.filter(p=>p.status==='approved'&&p.avail);
   const avH=`<details class="admav"${avl.length?' open':''}><summary>🟢 Available for club matches (${avl.length})</summary>${avl.length?`<ul>${avl.map(p=>`<li><b>${esc(p.name)}</b>${p.pos?' · '+esc(p.pos):''}${p.platform?' · '+esc(p.platform):''}${p.availTimes?`<br><small>${esc(p.availTimes)}</small>`:''}</li>`).join('')}</ul><p class="row"><button class="btn sm" type="button" id="avCopy">Copy list</button></p>`:'<p class="mbempty">No players have marked themselves available yet.</p>'}</details>`;
-  body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p>${starH}${potwH}${rankH}${avH}<h3>Waiting for approval (${pend.length})</h3><div class="adm">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>
+  body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p><h3 style="margin-top:0">Waiting for approval (${pend.length})</h3><div class="adm" style="margin-bottom:18px">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>${starH}${potwH}${rankH}${avH}
    ${nopH}
    <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
    <div id="admClips"></div><p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
@@ -3114,6 +3115,7 @@ footer .soc a[href*="facebook.com"]{order:-1}footer .wapp-btn{width:100%;margin:
 #abMore{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;border:1.5px solid #1b1d21;border-radius:999px;background:none;color:#1b1d21;font:700 14.5px Inter,sans-serif;cursor:pointer}#abMore i{font-style:normal;transition:transform .2s}#abMore[aria-expanded=true] i{transform:rotate(180deg)}#about:not(.ab-s) #abMore{order:9}
 }</style>
 <script>(function(){const s=document.getElementById('about'),b=document.getElementById('abMore');if(!s||!b)return;const t=b.firstElementChild,set=o=>{s.classList.toggle('ab-s',!o);b.setAttribute('aria-expanded',o);t.textContent=o?'Read less':'Read more'};set(false);b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';set(o);if(!o)scrollTo({top:s.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}})();</script>
+<style id="admgo">.admgo{border:1px solid rgba(215,25,32,.45);border-radius:12px;padding:12px 14px;margin:12px 0}.admgo small{display:block;color:var(--soft);margin:2px 0 8px}.admgo .row{margin:0;display:flex;flex-wrap:wrap;gap:8px}.admgo .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}</style>
 <style id="joinone">/* Join WCG + Register your club in one section (24 Dec 2026) */
 #register{background:none}
 .jn2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0}
