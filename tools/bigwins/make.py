@@ -2,7 +2,7 @@
 Usage (repo root, local server on port 8765):
   python3 tools/bigwins/make.py 2026-12-25 2026-12-31 bigwins/2027-01-01.jpg [--publish] [--style B]
 Rules: goal difference first, then goals scored, then newest; one (best) win per player; only wins by 2 or more.
-Fewer than 3 such players = no poster. Style D (line-up) when players 2-5 all have a cut-out in FACE, else style B (tiles)."""
+Fewer than 3 such players = no poster. Style E (all five standing, winner in the middle in front and biggest; Romel's choice 25 Dec 2026) when all five have a cut-out in FACE; style D (winner in a bar) when only players 2-5 all have a cut-out in FACE, else style B (tiles)."""
 import sys,os,re,json,html,datetime as dt,unicodedata
 from playwright.sync_api import sync_playwright
 a1,a2,out=sys.argv[1:4];D=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(os.path.join(D,'..','..'));U='http://localhost:8765/'
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     L=sorted(best.values(),key=lambda w:w['k'],reverse=True);P=L[:5]
     for i,w in enumerate(L[:9]):print(i+1,w['n'],f"{w['g']}–{w['o']}",'v',w['opp'],w['w'],'cut' if cut(w['n']) else 'NO CUT-OUT')
     if len(P)<3:print('NO POSTER: fewer than 3 players with a win by 2 or more');sys.exit()
-    style='D' if len(P)==5 and all(cut(p['n']) for p in P[1:]) else 'B'
+    style='E' if len(P)==5 and all(cut(p['n']) for p in P) else 'D' if len(P)==5 and all(cut(p['n']) for p in P[1:]) else 'B'
     if '--style' in sys.argv:style=sys.argv[sys.argv.index('--style')+1]
     size=g.evaluate("async L=>Object.fromEntries(await Promise.all(L.map(u=>new Promise(r=>{const i=new Image;i.onload=()=>r([u,i.height/i.width]);i.onerror=()=>r([u,1.5]);i.src='tools/'+u}))))",list(FACE))
     def body(n,cx,top,head,floor=None,z=1):
@@ -54,7 +54,27 @@ with sync_playwright() as pw:
     FIT="document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})"
     foot='<div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font:700 22px I;z-index:9999"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'
     t0=P[0];big=f"{t0['g']}–{t0['o']}"
-    if style=='D':
+    if style=='E':
+        # places: 2nd and 3rd inside, 4th and 5th outside, winner in the middle
+        CX=[540,276,804,112,968];HD=[285,222,222,208,208];TP=[212,318,318,548,548];Z=[60,20,20,40,40];FL=[1090,900,900,1090,1090]
+        def fig(i,p):
+            f=cut(p['n']);x,t,c=FACE[f];s=HD[i]/(c-t);y=max(TP[i]-t*s,FL[i]-300*s*size[f])
+            return f'<img src="{U}tools/{f}" style="position:absolute;width:{300*s:.0f}px;left:{CX[i]-x*s:.0f}px;top:{y:.0f}px;z-index:{Z[i]};filter:drop-shadow(0 0 {22 if i==0 else 12}px rgba(40,0,4,.55))">'
+        im=''.join(fig(i,p) for i,p in enumerate(P))
+        BX=[(380,964,320,312),(208,1066,164,210),(708,1066,164,210),(36,1066,164,210),(880,1066,164,210)]
+        cap=''
+        for i,p in enumerate(P):
+            x,y,ww,hh=BX[i];big1=i==0
+            cap+=(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{ww}px;height:{hh}px;background:{"#141416" if big1 else "#fff"};color:{"#fff" if big1 else "#141416"};border-radius:{24 if big1 else 18}px;text-align:center;z-index:5000;{"box-shadow:0 0 0 6px #fff" if big1 else ""}">'
+              +(f'<div style="position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#D71920;color:#fff;border-radius:99px;padding:6px 20px;font:800 19px I;white-space:nowrap;box-shadow:0 0 0 5px #fff">BIGGEST WIN</div>' if big1 else '')
+              +f'<div class=s style="font-size:{172 if big1 else 92}px;line-height:{1.0 if big1 else 1.05};margin-top:{14 if big1 else 4}px;color:{"#fff" if big1 else "#D71920"}">{p["g"]}–{p["o"]}</div>'
+              +f'<b class=fit data-w={ww-(30 if big1 else 14)} style="display:block;width:{ww-(30 if big1 else 14)}px;margin:0 auto;font-size:{48 if big1 else 30}px">{e(p["n"])}</b>'
+              +f'<p class=fit data-w={ww-14} style="width:{ww-14}px;margin:{8 if big1 else 5}px auto 0;font:600 {20 if big1 else 15}px/1.35 I">beat {e(p["opp"])}</p><p style="font:600 {20 if big1 else 15}px/1.35 I">{e(p["w"])}</p></div>')
+        H=f"""<style>{CSS}body{{background:#D71920;color:#fff}}</style><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#ff6a5e 0,#D71920 46%,#8f0d13 100%)"></div>
+<div class=s style="position:absolute;left:-40px;right:-40px;top:250px;text-align:center;font-size:560px;line-height:.8;color:rgba(255,255,255,.13);letter-spacing:-8px">WINS</div>
+<h1 style="position:absolute;left:44px;top:40px;font-size:150px;line-height:.86;text-transform:uppercase">Big wins</h1><div style="position:absolute;right:166px;top:62px;text-align:right;font:700 25px/1.4 I">This week<br>{full}</div><img src="{logo}" style="position:absolute;right:40px;top:40px;height:116px">
+<div style="position:absolute;inset:0;overflow:hidden">{im}<div style="position:absolute;left:0;right:0;top:880px;bottom:0;background:linear-gradient(transparent,#2a0305 45%);z-index:4000"></div></div>{cap}{foot}"""
+    elif style=='D':
         # winner: cut-out on a red block at the left of the black bar, head a little above the bar; round photo only when there is no cut-out
         hc=cut(t0['n']);hx=290 if hc else 224;hero=''
         if hc:
