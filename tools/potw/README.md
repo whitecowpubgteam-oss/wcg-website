@@ -27,3 +27,6 @@ Commit `potw/cards` with the poster.
 ## Home slider length (Romel's request, 24 Dec 2026)
 Keep every slide in the home slider (#fCar); never remove one without his say. When it has 8 or more slides, say so in the
 report to him, list the slides by title, and ask which to take out. publish.py prints "REPORT TO ROMEL" when that is the case.
+
+## Facebook teaser (every time; Romel, 25 Dec 2026)
+After publishing, also make the teaser and a Facebook text that does NOT give away the names: see `tools/teaser/README.md`.

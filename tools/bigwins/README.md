@@ -18,3 +18,6 @@ Rules: goal difference, then goals scored, then newest; one win per player. Show
 New cut-out photo: save it in `tools/potw/cut/<key>.png` and add its face position to `FACE` in make.py.
 
 The first poster (`bigwins/2026-12-25.jpg`) covers 21 to 24 Dec. The next one is Friday 1 Jan 2027 for 25 to 31 Dec.
+
+## Facebook teaser (every time; Romel, 25 Dec 2026)
+After publishing, also make the teaser and a Facebook text that does NOT give away the names: see `tools/teaser/README.md`.
