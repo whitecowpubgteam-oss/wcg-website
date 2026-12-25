@@ -1,3 +1,4 @@
+import subprocess,sys;subprocess.run([sys.executable,'tools/light.py'],check=True) # light posters + sitemap date
 from playwright.sync_api import sync_playwright
 import re,glob,os,json
 with sync_playwright() as p:
