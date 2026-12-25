@@ -1,6 +1,6 @@
 """WCG Big Wins poster: the five biggest individual wins of the week, from the Match Centre scorecards (window.MC).
 Usage (repo root, local server on port 8765):
-  python3 tools/bigwins/make.py 2026-12-21 2026-12-27 bigwins/2026-12-28.jpg [--publish] [--style B]
+  python3 tools/bigwins/make.py 2026-12-25 2026-12-31 bigwins/2027-01-01.jpg [--publish] [--style B]
 Rules: goal difference first, then goals scored, then newest; one (best) win per player; only wins by 2 or more.
 Fewer than 3 such players = no poster. Style D (line-up) when players 2-5 all have a cut-out in FACE, else style B (tiles)."""
 import sys,os,re,json,html,datetime as dt,unicodedata
@@ -84,4 +84,11 @@ if '--publish' in sys.argv:
     if len(old)>=4:N.remove(old[-1])
     names=[p['n'] for p in P]
     N.insert(1 if N and N[0][3]=='Players of the week' else 0,[out,f"WCG Big Wins poster, {week}: "+', '.join(f"{p['n']} {p['g']}–{p['o']}" for p in P),week,'Big Wins',f'Big Wins: {week}',f"{t0['n']} had the biggest win of the week, {big} against {t0['opp']}. Also on the poster: "+', '.join(f"{p['n']} ({p['g']}–{p['o']})" for p in P[1:])+'.'])
-    s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):];open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(s);print('published in News')
+    s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
+    # home slider (#fCar): one Big Wins slide, always replaced, in front of the Players of the Week slide
+    al=html.escape(N[0][1] if N[0][0]==out else N[1][1]);sl=(f'<!--BIGWINS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{al}" style="object-position:50% 40%">'
+        f'<div class="fcap"><span class="kick">WCG Big Wins</span><h1>{e(t0["n"])} wins <span style="white-space:nowrap">{big}</span></h1><span class="dt">{week} · tap to see the full poster</span></div></a><!--/BIGWINS-SLIDE-->')
+    s,n=re.subn(r'<!--BIGWINS-SLIDE-->.*?<!--/BIGWINS-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
+    if not n:s=s.replace('<!--POTW-SLIDE-->',sl+'\n<!--POTW-SLIDE-->',1)
+    c=s[s.find('id="fCar"'):];c=c[:c.find('</section>')];print('home slider slides:',c.count('class="fsl'),'(tell Romel when it reaches 8)')
+    open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(s);print('published in News and the home slider')
