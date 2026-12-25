@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WCG Control</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101216">
+<link rel="manifest" href="/control/manifest.webmanifest"><link rel="icon" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400..700&display=swap">
+<style>
+/* 1. Colours: change the look here */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#101216);--card:light-dark(#fff,#191c22);--line:light-dark(#dfe0de,#2a2e37);--ink:light-dark(#17181b,#f4f5f7);--soft:light-dark(#5a606b,#a4aab5);--red:#d71920;--redt:light-dark(#b5121a,#ff6b71);--win:light-dark(#1d8048,#23894f);--draw:light-dark(#a3a9b4,#8d94a1);--loss:light-dark(#6a707c,#5d636f);--tag:light-dark(#ecece9,#2a2e37);--gold:#ffcb3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:22px}p{margin:0}small{color:var(--soft);font-size:13px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+/* 2. Layout and side menu */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:10px;align-items:center;margin:0 8px 18px;font:800 23px "Barlow Condensed",Impact,sans-serif}.logo img{width:38px;border-radius:9px}
+nav button{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 13px;border:0;border-radius:10px;background:none;color:var(--soft);font-weight:600;text-align:left}nav button:hover{background:var(--tag)}nav button[aria-current=page]{background:var(--red);color:#fff}
+nav i{font-style:normal;font-size:12.5px;background:var(--tag);color:var(--ink);border-radius:9px;padding:1px 8px}
+main{padding:24px clamp(14px,3vw,32px) 40px;max-width:1280px;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.acts{display:flex;gap:8px}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;font-weight:600;white-space:nowrap}
+/* 3. Cards and rows */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;grid-column:span var(--s,12)}.card>small{display:block;margin:4px 0 12px}.card>h2:only-of-type+.row{margin-top:8px}
+.num{font-size:42px;margin:6px 0 4px}.kpi span{color:var(--soft);font-weight:600}.card.kpi>small{margin:0}
+.row{display:flex;gap:11px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%}.row:first-of-type{border-top:0}.row p{flex:1}.row b{display:block;font-weight:650;overflow-wrap:anywhere}.row .num{font-size:22px;margin:0;white-space:nowrap}
+.tag{font-size:13px;font-weight:650;border-radius:7px;padding:4px 9px;background:var(--tag);white-space:nowrap}.tag.gold{background:var(--gold);color:#17181b}.tag.W{background:var(--win);color:#fff}.tag.L{background:var(--loss);color:#fff}.tag.D{background:var(--draw);color:#17181b}
+.pic{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--tag);display:grid;place-items:center;font-weight:700;font-size:13px}
+/* 4. Filters */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:14px}.find input,.find select{min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 13px;font-size:16px}
+/* 5. Charts */
+.bar{display:grid;grid-template-columns:var(--l,56px) minmax(0,1fr) var(--r,78px);gap:9px;align-items:center;padding:5px 0;font-weight:600}.bar>span:last-child{color:var(--soft);font-weight:500;font-size:13px;text-align:right}.track{display:flex;align-items:center;gap:8px;font-size:14px}.track i{flex:none;height:15px;border-radius:0 4px 4px 0;background:var(--red);width:calc(var(--v)*(100% - 58px));transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*60ms)}
+.stack{display:flex;justify-content:space-around;align-items:flex-end;height:190px;border-bottom:1px solid var(--loss)}.col{width:56px;display:flex;flex-direction:column;gap:2px;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*90ms);background:none;border:0;padding:0}.col u{text-decoration:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13.5px}.col u.D{color:#17181b}.col u:first-child{border-radius:4px 4px 0 0}.col .W{background:var(--win)}.col .D{background:var(--draw)}.col .L{background:var(--loss)}
+.axis,.key{display:flex;justify-content:space-around;margin-top:7px;color:var(--soft);font-size:13px}.axis span{width:80px;text-align:center}.key{justify-content:flex-start;gap:14px;margin-top:12px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tip{margin-top:10px;font-size:13.5px;min-height:20px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-bottom:10px}.days i{height:30px;border-radius:5px;background:var(--tag);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--soft)}.days .on{background:var(--gold);color:#17181b;animation:pop .4s backwards;animation-delay:calc(var(--n)*90ms)}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes rise{from{transform:scaleY(0)}}@keyframes pop{from{transform:scale(0)}}
+/* 6. Loading placeholders and empty states */
+.sk{background:var(--tag);border-radius:8px;position:relative;overflow:hidden}.sk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,light-dark(#fff9,#ffffff14),transparent);animation:shine 1.1s infinite}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.empty{text-align:center;padding:26px 14px}.empty svg{width:52px;height:52px;color:var(--soft);margin-bottom:8px}.empty b{display:block;font-size:17px}.empty p{color:var(--soft);margin:4px auto 14px;max-width:38ch}
+/* 7. To-do ticks */
+.todo input{flex:none;width:24px;height:24px;accent-color:var(--red)}.todo label{display:flex;gap:12px;align-items:center;flex:1;min-height:44px;cursor:pointer}.todo.done b{text-decoration:line-through;color:var(--soft)}
+.foot{margin-top:18px;color:var(--soft);font-size:13px}
+@media(max-width:1000px){.card{grid-column:span var(--m,var(--s,12))}}
+@media(max-width:760px){.app{display:block}h1{font-size:29px}.card{grid-column:span var(--p,12)}.first{order:-1}main{padding-bottom:96px}.num{font-size:36px}
+nav{position:fixed;z-index:5;inset:auto 0 0;height:auto;flex-direction:row;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1px solid var(--line)}.logo{display:none}nav button{flex:1;justify-content:center;padding:0 2px;font-size:13px;color:var(--soft)}nav i{display:none}}
+@media(max-width:760px){.wide .bar{grid-template-columns:112px minmax(0,1fr)}.wide .bar>span:last-child{display:none}.wide .track i{width:calc(var(--v)*(100% - 40px))}}
+.login{max-width:420px;margin:12vh auto 0;text-align:center;padding:0 18px}.login img{width:84px;border-radius:20px}.login h1{margin:14px 0 8px}.login p{color:var(--soft);margin-bottom:18px}.btn.red{background:var(--red);border-color:var(--red);color:#fff}a{color:inherit}a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.err{color:var(--redt)!important;font-weight:600}.note{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}.addn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.addn input{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 13px;font-size:16px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<!-- Private admin page. Nothing private is written in this file: members' data comes from Firestore, which only the admin account may read. -->
+<div class="login" id="login"><img src="/icon-192.png" alt=""><h1>WCG Control</h1><p id="lmsg">Loading…</p><button class="btn red" id="gin" hidden>Log in with Google</button> <button class="btn" id="out" hidden>Use another account</button></div>
+<div class="app" id="app" hidden><nav id="nav" aria-label="Main"></nav><main><header><div><h1 id="title">Home</h1><small id="sub"></small></div><div class="acts"><button class="btn" id="reload">Refresh</button><button class="btn" id="theme">Light</button></div></header><div id="view"></div><p class="foot"><a href="/">Open the website</a> · <a href="#" id="logout">Log out</a></p></main></div>
+<script type="module">
+const ADMIN='whitecowpubgteam@gmail.com',BASE='https://www.gstatic.com/firebasejs/10.12.2/';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('wcgc-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('wcgc-'+k,JSON.stringify(v))}catch{}}};
+const bd=(t=Date.now())=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'}),addDays=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const VIEWS=[['overview','Home'],['matches','Matches'],['players','Players'],['todo','To do'],['app','App'],['feedback','Inbox']],TEST='2026-12-24';
+let TODAY=bd(),DATA=null,LIVE={},RATES=[],WEEKS=[],F={},DB,A,timer,busy=0,last=0;
+const S={view:'overview',com:'All',tab:'next',q:'',sort:'rank',more:false},seen={};
+/* COMPONENTS */
+const card=(size,html,cls='')=>`<section class="card ${cls}" style="--s:${size[0]};--m:${size[1]};--p:${size[2]}">${html}</section>`;
+const kpi=(label,n,note)=>card([3,6,6],`<span>${label}</span><div class="num">${n}</div><small>${note}</small>`,'kpi');
+const row=(a,b,right='',left='')=>`<div class="row">${left}<p><b>${esc(a)}</b><small>${esc(b)}</small></p>${right}</div>`;
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const pic=p=>p[8]?`<img class="pic" src="${esc(p[8])}" alt="" loading="lazy">`:`<span class="pic">${esc(p[0].split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+const bars=(list,l,r)=>`<div style="--l:${l};--r:${r}">`+list.map(([n,v,txt,note],i)=>`<div class="bar"><span>${esc(n)}</span><span class="track"><i style="--v:${v};--n:${i}"></i>${txt}</span><span>${note}</span></div>`).join('')+'</div>';
+const empty=(t,p,btn='')=>`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.500 3h5l1.500-3h5"/></svg><b>${t}</b><p>${p}</p>${btn}</div>`;
+const skeleton=()=>`<div class="grid" aria-hidden="true">${[3,3,3,3].map(()=>card([3,6,6],'<div class="sk" style="height:16px;width:60%"></div><div class="sk" style="height:40px;width:45%;margin:10px 0"></div><div class="sk" style="height:12px;width:70%"></div>')).join('')}${[6,6].map(()=>card([6,12,12],'<div class="sk" style="height:22px;width:45%;margin-bottom:16px"></div>'+'<div class="sk" style="height:34px;margin-top:10px"></div>'.repeat(5))).join('')}</div>`;
+const chips=list=>`<div class="chips" role="group" aria-label="Community">${list.map(c=>`<button data-com="${c}" aria-pressed="${S.com===c}">${c}</button>`).join('')}</div>`;
+/* 1. WEBSITE DATA: read from the website's own page, so it is always the same as the site */
+const mon={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12},iso=t=>{const m=String(t).match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/);return m?`${m[3]}-${String(mon[m[2]]).padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+async function site(){
+ const r=await fetch('/index.html?c='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('website');const h=await r.text(),doc=new DOMParser().parseFromString(h,'text/html');
+ const line=(a,f=0)=>{const i=h.indexOf('\n'+a,f);if(i<0)throw new Error('missing '+a);return h.slice(i+1,h.indexOf('\n',i+1))},blk=k=>{const i=h.indexOf('/*'+k+'-START*/');return i<0?'':h.slice(i,h.indexOf('/*'+k+'-END*/',i))};
+ const raw=h.slice(h.indexOf('\nconst RAW=')+1,h.indexOf('\nconst R=',h.indexOf('\nconst RAW=')));
+ const only=(a,z)=>{const l=line(a);return l.slice(0,l.indexOf(z)+z.length)};
+ const code=['const window={},WCG_LEFT='+h.match(/WCG_LEFT=(\[.*?\])/)[1]+',wcgLeft=n=>WCG_LEFT.includes(String(n||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,""))',raw.trim().replace(/;$/,''),line('const R=RAW'),line('R.forEach((r,i)'),line('const SQ='),line('const PH='),line('const CBALL='),line('const k=x=>String(x).toLowerCase()'),line('const PAL='),line('const AL=',h.indexOf('\nconst RAW=')),line('const findR='),line('const CP='),line('const R2SQ='),line('const RAL='),line('window.wcgSqName='),'const wcgSqName=window.wcgSqName',only('const RS=','];'),only('const UP=','];'),only('const CB=[','];'),blk('GK'),blk('EC'),blk('EB'),blk('FXM'),blk('MC'),blk('CBC'),'return{R,SQ,PH,CBALL,CP,RS,UP,CB,k,sq:wcgSqName,GK:window.GK,EC:window.EC,EB:window.EB,FXM:window.FXM,MC:window.MC,CBC:window.CBCLUB}'].join('\n;');
+ const W=new Function(code)(),club='WCG eFootball Club',sh=t=>String(t).replace(/WCG eFootball Club/gi,'WCG'),us=t=>/^WCG/i.test(t);
+ const U=[],add=(d,c,a,b,t)=>U.push([d||'',c,sh(a),sh(b),t]);W.UP.forEach(x=>add(x[2],'eFCOB',x[3],x[4],x[0]));W.FXM.fx.forEach(x=>add(x[1],x[0],x[2],x[3],x[4]));W.EB.fx.forEach(x=>add(x[0],'EFOB',x[1],x[2],x[3]));W.GK.fx.forEach(x=>add(x[0],'GKEC',x[1],x[2],x[3]));W.EC.fx.forEach(x=>add(x[0],'ECOB',x[1],x[2],x[3]));
+ (LIVE.fixtures||[]).forEach(x=>{if(!U.some(u=>u[1]===x.c&&u[0].slice(0,10)===String(x.t).slice(0,10)&&u[3]===x.a))add(String(x.t),x.c,x.h,x.a,x.comp||'')});
+ const R=[],res=(d,c,a,x,y,b,t)=>{const o=us(a);if(x===''||y===''){const w=o?x==='W/O'||x==='W':y==='W/O'||y==='W';R.push([d,c,sh(o?a:b),sh(o?b:a),w?'W':'L','O',t])}else R.push([d,c,sh(o?a:b),sh(o?b:a),+(o?x:y),+(o?y:x),t])};
+ W.RS.forEach(x=>res(iso(x[1]),'eFCOB',x[2],x[3],x[4],x[5],x[0]));W.CB.forEach(x=>res(iso(x[1]),'COBEG',x[2],x[3],x[4],x[5],x[0]));W.GK.res.forEach(x=>res(x[0],'GKEC',x[1],x[2],x[3],x[4],x[5]));W.EC.res.forEach(x=>res(x[0],'ECOB',x[1],x[2],x[3],x[4],x[5]));W.EB.res.forEach(x=>res(x[0],'EFOB',x[1],x[2],x[3],x[4],x[5]));
+ W.MC.forEach(m=>{if(m[1]!=='score'||['eFCOB','COBEG','GKEC','ECOB','EFOB'].includes(m[2]))return;const x=m[3].match(/^(.*?) (\d+)–(\d+) (.*)$/);if(x)res(m[7]||iso(m[4]),m[2],x[1],x[2],x[3],x[4],m[4].split(' · ')[0])});
+ const by=(a,b)=>(b[0]||'0').localeCompare(a[0]||'0');
+ const rk={},cw={};W.R.forEach(r=>rk[W.sq(r.n)]=r);W.CBALL.forEach(c=>cw[W.sq(c[0])]=c);
+ const P=W.SQ.map(n=>{const r=rk[n],c=cw[n],cp=W.CP.find(x=>W.k(x[0])&&W.k(x[0])===W.k(n)),img=(cp&&cp[3])||W.PH[n]||'';return [n,r?r.rk:0,r?r.p:0,r?r.w:0,r?r.win:0,r?r.gf:0,c?c[3]:0,c?c[2]:0,img?'/'+img:'']});
+ /* club records */
+ const num=t=>parseFloat(String(t).replace(/,/g,'')),ef=doc.querySelector('#rkEf'),tt=doc.querySelector('#rkPTt'),rt=[];
+ const one=(n,w,p,note)=>{if(p>0&&w>=0)rt.push([n,w,p,note])},main=l=>l.find(c=>c.t===club)||l[0];
+ try{const e=[...ef.querySelectorAll('b')].map(b=>b.textContent),of=(ef.textContent.match(/of (\d+) clubs/)||[])[1];one('eFCOB',num(e[2]),num(e[1]),e[0]+(of?' of '+of:''))}catch{}
+ try{const n=[...tt.querySelectorAll('.ttnums b')].map(b=>num(b.textContent));one('TTSBD',n[2],n[1],tt.querySelector('.ttrk b').textContent)}catch{}
+ [['GKEC',W.GK],['ECOB',W.EC],['EFOB',W.EB]].forEach(([n,g])=>{const c=main(g.club);one(n,c.w,c.p,`#${c.rk} of ${c.of}`)});if(W.CBC)one('COBEG',W.CBC.w,W.CBC.p,'#'+W.CBC.rk);
+ RATES=rt.sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
+ DATA={R:R.sort(by),U:U.filter(x=>!x[0]||x[0].slice(0,10)>=TODAY).sort((a,b)=>(a[0]||'9').localeCompare(b[0]||'9')),P,MC:W.MC,sq:W.sq,tt:iso((tt&&tt.textContent.match(/Updated ([^.]+)\./)||[])[1])};
+ /* last weeks, Monday to Sunday; a week is shown only when every community's results for it are still kept on the site */
+ const old=R.filter(x=>x[1]==='COBEG'&&x[0]).map(x=>x[0]).sort()[0]||TODAY,dow=(new Date(TODAY+'T00:00Z').getUTCDay()+6)%7;WEEKS=[];
+ const f=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ for(let i=3;i>=0;i--){const a=addDays(TODAY,-dow-7*i),b=addDays(a,6);if(a>=old||!i)WEEKS.push([i?(a.slice(5,7)===b.slice(5,7)?+a.slice(8)+'–'+f(b):f(a)+' – '+f(b)):'This week',a,b])}
+}
+/* 2. PRIVATE DATA: only the admin account can read these */
+async function live(){const get=async n=>{try{const q=await F.getDocs(F.collection(DB,n)),l=[];q.forEach(d=>l.push({id:d.id,...d.data()}));return l}catch(e){LIVE.err=1;return null}};
+ LIVE={};const [players,contacts,clips,feedback,fanvotes,fixtures]=await Promise.all(['players','contacts','clips','feedback','fanvotes','fixtures'].map(get));Object.assign(LIVE,{players,contacts,clips,feedback:feedback&&feedback.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0)),fanvotes,fixtures})}
+/* HELPERS */
+const day=d=>d?new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'No date yet';
+const res=m=>m[4]==='W'||m[4]==='L'?m[4]:m[4]>m[5]?'W':m[4]<m[5]?'L':'D',score=m=>m[5]==='O'?'Walkover':m[4]+'–'+m[5];
+const results=()=>DATA.R.filter(m=>S.com==='All'||m[1]===S.com),next=()=>DATA.U.filter(m=>S.com==='All'||m[1]===S.com),count=l=>l.reduce((o,m)=>(o[res(m)]++,o),{W:0,D:0,L:0});
+const isT=m=>m[0].slice(0,10)===TODAY,nextRow=m=>row(`${m[2]} vs ${m[3]}`,`${m[1]} · ${m[4]}`,tag(isT(m)?'Today':day(m[0]),isT(m)?'gold':'')),resRow=m=>row(`${m[2]} vs ${m[3]}`,`${m[0]?day(m[0])+' · ':''}${m[1]} · ${m[6]}`,tag(score(m),res(m)));
+const COMS=['All','COBEG','eFCOB','GKEC','ECOB','EFOB','PESBD','TTSBD'],when=x=>x.at&&x.at.seconds?new Date(x.at.seconds*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const KIND={like:'Likes it',problem:'Problem',idea:'Idea'},unread=()=>(LIVE.feedback||[]).filter(f=>!store.get('read',[]).includes(f.id));
+const go2=(t,h)=>`<a class="btn" href="${h}">${t}</a>`,goV=(t,v)=>`<button class="btn" data-go="${v}">${t}</button>`;
+/* what needs the admin: worked out from the live data, so it clears itself when it is done */
+function jobs(){const o=[],ps=LIVE.players||[],pend=ps.filter(p=>p.status==='pending'),s=n=>n===1?'':'s',names=l=>l.slice(0,3).join(', ')+(l.length>3?` and ${l.length-3} more`:'');
+ if(pend.length)o.push([`${pend.length} new player${s(pend.length)} to approve`,names(pend.map(p=>p.name)),go2('Open','/#admin')]);
+ const cl=(LIVE.clips||[]).filter(c=>c.status!=='approved');if(cl.length)o.push([`${cl.length} gameplay video${s(cl.length)} to approve`,names(cl.map(c=>c.player||'Player')),go2('Open','/#admin')]);
+ const un=unread();if(un.length)o.push([`${un.length} new message${s(un.length)}`,names([...new Set(un.map(f=>f.name||'Player'))]),goV('Read','feedback')]);
+ const g={},id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');ps.filter(p=>p.status!=='rejected').forEach(p=>{const n='n'+DATA.sq(p.name||'').toLowerCase().replace(/\s+/g,''),e=id(p.efId);(g[n]=g[n]||new Set).add(p);if(e.length>5)(g['e'+e]=g['e'+e]||new Set).add(p)});
+ const dup=new Map;Object.values(g).filter(x=>x.size>1).forEach(x=>dup.set([...x].map(p=>p.id).sort().join(),[...x]));if(dup.size)o.push([`${dup.size} possible double account${s(dup.size)}`,names([...dup.values()].map(x=>x[0].name)),go2('Check','/#admin')]);
+ const has=new Set(ps.map(p=>p.id)),np=(LIVE.contacts||[]).filter(c=>!has.has(c.id)&&c.email!==ADMIN);if(np.length)o.push([`${np.length} signed up, no profile yet`,names(np.map(c=>c.name||'No name')),go2('Remind','/#admin')]);
+ const nf=DATA.P.filter(p=>!p[8]);if(nf.length)o.push([`${nf.length} player${s(nf.length)} with no photo`,names(nf.map(p=>p[0]))+'. Send photos to Claude.','']);
+ if(DATA.tt&&addDays(DATA.tt,7)<=TODAY)o.push(['TTSBD numbers are old',`Last updated ${day(DATA.tt)}. Send Claude a screenshot.`,'']);
+ return o}
+const votes=()=>DATA.MC.filter(m=>m[1]==='score'&&m[6]&&m[7]&&Date.now()<Date.parse(m[7]+'T23:59:00+06:00')+2592e5).map(m=>{const k=m[0].replace(/^mc\//,'').replace(/\.\w+$/,''),c={};(LIVE.fanvotes||[]).filter(v=>v.m===k).forEach(v=>c[v.p]=(c[v.p]||0)+1);const l=Object.entries(c).sort((a,b)=>b[1]-a[1]),t=l.reduce((a,b)=>a+b[1],0);return [m[3],t?`Leading: ${l[0][0]} (${l[0][1]} of ${t})`:'No votes yet',t]});
+const chart=(r)=>{const w=WEEKS.map(x=>count(r.filter(m=>m[0]>=x[1]&&m[0]<=x[2]))),mx=Math.max(...w.map(x=>x.W+x.D+x.L),1);return `<div class="stack">${w.map((x,i)=>`<button class="col" style="--n:${i}" data-week="${i}" aria-label="${WEEKS[i][0]}: ${x.W} won, ${x.D} draw, ${x.L} lost">${['L','D','W'].map(k=>x[k]?`<u class="${k}" style="height:${x[k]/mx*170}px">${x[k]/mx>.1?x[k]:''}</u>`:'').join('')}</button>`).join('')}</div><div class="axis">${WEEKS.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="key"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--draw)"></i>Draw</span><span><i style="background:var(--loss)"></i>Lost</span></div><p class="tip" id="tip">Tap a bar for details</p>`};
+/* VIEWS */
+const V={
+overview(){const r=results(),tw=WEEKS[WEEKS.length-1],wk=r.filter(m=>m[0]>=WEEKS[0][1]),lw=r.filter(m=>m[0]>=tw[1]),c=count(lw),n=next(),tl=n.filter(isT),o=jobs(),best=RATES.map(x=>[+x[3].match(/\d+/)[0],x[0]]).sort((a,b)=>a[0]-b[0])[0],ap=(LIVE.players||[]).filter(p=>p.status==='approved').length,vt=votes();
+ return chips(COMS)+`<div class="grid">${kpi('Matches today',tl.length,tl.length?'on '+[...new Set(tl.map(m=>m[1]))].join(', '):'nothing today')}${kpi('Won this week',lw.length?`${c.W} of ${lw.length}`:'–',lw.length?`${c.D} draw, ${c.L} lost`:'no results yet')}${kpi('Club members',DATA.P.length,ap+' have a profile')}${kpi('Best club rank','#'+best[0],best[1])}
+ ${card([5,12,12],'<h2>Win rate by community</h2><small>All-time club record, best first</small>'+bars(RATES.map(x=>[x[0],x[1]/x[2],(x[1]/x[2]*100).toFixed(1)+'%',x[3]]),'56px','80px'))}
+ ${card([3,6,12],'<h2>Results by week</h2><small>Monday to Sunday</small>'+(wk.length?chart(r):empty('No results yet','No scores from '+S.com+' in these weeks.')))}
+ ${card([4,6,12],'<h2>Needs you</h2>'+(o.length?o.slice(0,4).map(t=>row(...t)).join('')+(o.length>4?goV(`See all ${o.length}`,'todo'):''):empty('All done','Nothing is waiting for you.')),'first')}
+ ${card([6,12,12],'<h2>Next matches</h2>'+(n.length?n.slice(0,5).map(nextRow).join(''):empty('No matches planned','New ones show here after the next update.')))}${card([6,12,12],'<h2>Latest results</h2>'+(r.length?r.slice(0,5).map(resRow).join(''):empty('No results yet','Try another community.')))}
+ ${vt.length?card([12,12,12],'<h2>Fans\' votes open now</h2>'+vt.map(v=>row(v[0],v[1],tag(v[2]+(v[2]===1?' vote':' votes')))).join('')):''}</div>`},
+matches(){const l=S.tab==='next'?next():results();return `<div class="chips" role="group" aria-label="Show">${[['next','Upcoming'],['res','Results']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join('')}</div>`+chips(COMS)+card([12,12,12],l.length?`<small>${l.length} match${l.length>1?'es':''}</small>`+l.map(S.tab==='next'?nextRow:resRow).join(''):empty(S.tab==='next'?'No matches planned':'No results yet',`Nothing from ${S.com} here right now.`,'<button class="btn" data-com="All">Show all communities</button>'))},
+players(){const top=[...DATA.P].sort((a,b)=>b[6]-a[6]).slice(0,8);return card([12,12,12],'<h2>Most COBEG wins</h2><small>All-time</small>'+'<div class="wide">'+bars(top.map(p=>[p[0],p[6]/top[0][6],p[6],p[7]+' played']),'minmax(96px,170px)','78px')+'</div>')+`<div class="find" style="margin-top:14px"><input id="q" type="search" placeholder="Search ${DATA.P.length} players" aria-label="Search players" value="${esc(S.q)}"><select id="sort" aria-label="Sort players"><option value="rank">Club rank</option><option value="wins">COBEG wins</option><option value="name">Name</option></select></div><div id="plist"></div>`},
+todo(){const o=jobs(),n=store.get('notes',[]);return `<div class="grid">${card([6,12,12],'<h2>Needs you</h2><small>These clear by themselves when they are done</small>'+(o.length?o.map(t=>row(...t)).join(''):empty('All done','Nothing is waiting for you.')))}${card([6,12,12],'<h2>My notes</h2><small>Saved on this phone only</small>'+n.map((x,i)=>`<div class="row todo ${x[1]?'done':''}"><label><input type="checkbox" data-note="${i}" ${x[1]?'checked':''}><p><b>${esc(x[0])}</b></p></label><button class="btn" data-del="${i}">Delete</button></div>`).join('')+'<form class="addn" id="addn"><input id="newn" maxlength="140" placeholder="Write a note" aria-label="New note"><button class="btn red">Add</button></form>')}</div>`},
+app(){const d=Math.floor((Date.parse(TODAY)-Date.parse(TEST))/864e5)+1,on=Math.min(d,14);return `<div class="grid">${card([12,12,12],`<h2>14-day test on Google Play</h2><small>${d>14?'The 14 days are finished.':`Day ${on} of 14.`} Started 24 December.</small><div class="days">`+Array.from({length:14},(_,i)=>`<i class="${i<on?'on':''}" style="--n:${i}">${i+1}</i>`).join('')+'</div>'+row('Testers','12 or more joined on 24 December. Ask Claude for the newest number.')+row('Testers keep the app installed','Until 8 January',tag(d>15?'Finished':'Going on'))+row('Apply for public release','After the 14 days. Tell Claude when you are ready.',tag(d>14?'Ready':'About 7 Jan',d>14?'gold':'')))}</div>`},
+feedback(){const l=LIVE.feedback,rd=store.get('read',[]);if(!l)return card([12,12,12],empty('Could not load messages','Check your internet and tap Refresh.'));return card([12,12,12],l.length?`<small>${l.length} message${l.length>1?'s':''}, ${unread().length} new</small>`+l.map(f=>`<div class="row"><p><b>${esc(f.name||'Player')}</b><small>${esc(KIND[f.kind]||'')} · ${esc(when(f))}</small>${f.text?`<span class="note" style="display:block">${esc(f.text)}</span>`:''}</p>${rd.includes(f.id)?'':tag('New','gold')}</div>`).join('')+(unread().length?'<button class="btn" data-read="1">Mark all as read</button>':''):empty('No messages yet','Players can write to you from the app: More, then Give feedback.'))}};
+const plist=()=>{const q=S.q.trim().toLowerCase(),l=DATA.P.filter(p=>p[0].toLowerCase().includes(q)).sort((a,b)=>S.sort==='name'?a[0].localeCompare(b[0]):S.sort==='wins'?b[6]-a[6]:(a[1]||999)-(b[1]||999)),n=S.more||q?l.length:12;
+ $('plist').innerHTML=card([12,12,12],l.length?`<small>${l.length} player${l.length>1?'s':''}</small>`+l.slice(0,n).map(p=>row(p[0],p[1]?`${p[2]} played · ${p[3]} wins · ${p[4]}% win rate`:'Not in the club ranking yet',S.sort==='wins'?`<span class="num">${p[6]||'–'}</span>`:p[1]?`<span class="num">#${p[1]}</span>`:'',pic(p))).join('')+(l.length>n?`<button class="btn" data-more="1">Show all ${l.length}</button>`:''):empty('No player found',`Nobody matches “${esc(S.q)}”. Check the spelling.`,'<button class="btn" data-clear="1">Clear search</button>'))};
+/* DRAW */
+const nav=()=>{$('nav').innerHTML=`<div class="logo"><img src="/icon-192.png" alt="">WCG Control</div>`+VIEWS.map(([k,t])=>{const n=DATA?{matches:DATA.U.length,players:DATA.P.length,todo:jobs().length,feedback:unread().length}[k]:0;return `<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${t}${n?`<i>${n}</i>`:''}</button>`}).join('')};
+const draw=()=>{if(!DATA)return;nav();$('title').textContent=VIEWS.find(v=>v[0]===S.view)[1];$('view').innerHTML=V[S.view]();if(S.view==='players'){$('sort').value=S.sort;plist()}};
+async function load(quiet){if(busy)return;busy=1;TODAY=bd();$('sub').textContent='Loading…';if(!quiet||!DATA){nav();$('view').innerHTML=skeleton()}
+ try{await live();await site();last=Date.now();$('sub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});draw()}
+ catch(e){console.error(e);$('sub').textContent='';if(DATA)draw();else $('view').innerHTML=card([12,12,12],empty('Could not load','Check your internet and tap Refresh. If it stays, tell Claude.'))}busy=0}
+const go=v=>{S.view=v;S.more=false;if(location.hash!=='#'+v)location.hash=v;scrollTo(0,0);draw()};
+/* EVENTS */
+const isDark=()=>document.documentElement.dataset.theme!=='light',themeText=()=>$('theme').textContent=isDark()?'Light':'Dark';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);else if(d.com){S.com=d.com;draw()}else if(d.tab){S.tab=d.tab;draw()}else if(d.more){S.more=true;plist()}else if(d.clear){S.q=$('q').value='';plist();$('q').focus()}
+ else if(d.week){const x=WEEKS[d.week],c=count(results().filter(m=>m[0]>=x[1]&&m[0]<=x[2]));$('tip').textContent=`${x[0]}: ${c.W} won, ${c.D} draw, ${c.L} lost`}
+ else if(d.read){store.set('read',(LIVE.feedback||[]).map(f=>f.id));draw()}else if(d.del){const n=store.get('notes',[]);n.splice(+d.del,1);store.set('notes',n);draw()}
+ else if(b.id==='reload')load();else if(b.id==='theme'){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);themeText()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='addn')return;e.preventDefault();const t=$('newn').value.trim();if(t){store.set('notes',[...store.get('notes',[]),[t,0]]);draw();$('newn').focus()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;plist()}if(e.target.id==='sort'){S.sort=e.target.value;plist()}if(e.target.dataset.note){const n=store.get('notes',[]);n[+e.target.dataset.note][1]=e.target.checked?1:0;store.set('notes',n);draw()}});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!==S.view)go(v)});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA&&Date.now()-last>3e5&&!/INPUT|SELECT/.test(document.activeElement.tagName))load(1)});
+document.documentElement.dataset.theme=store.get('theme','dark');themeText();if(V[location.hash.slice(1)])S.view=location.hash.slice(1);
+/* 3. LOGIN: same account as the website; the database itself refuses everyone but the admin */
+const gate=(t,g,o,bad)=>{$('app').hidden=true;$('login').hidden=false;$('lmsg').textContent=t;$('lmsg').className=bad?'err':'';$('gin').hidden=!g;$('out').hidden=!o};
+try{const [app,au,fs]=await Promise.all(['app','auth','firestore'].map(x=>import(BASE+'firebase-'+x+'.js')));F={...au,...fs};
+ const fa=app.initializeApp({apiKey:"AIzaSyBvPQeo3vxTwKzwWMmqmVHBVKjoOgNoATo",authDomain:"wcg-efootball.firebaseapp.com",projectId:"wcg-efootball",storageBucket:"wcg-efootball.firebasestorage.app",messagingSenderId:"398906752016",appId:"1:398906752016:web:e0633388ccf76907175e95"});A=F.getAuth(fa);DB=F.getFirestore(fa);
+ $('gin').onclick=async()=>{const p=new F.GoogleAuthProvider();p.setCustomParameters({login_hint:ADMIN});try{await F.signInWithPopup(A,p)}catch(e){gate('The Google window did not finish. Try again, or log in on wcgefootball.com first and then open this page.',1,0,1)}};
+ $('out').onclick=()=>F.signOut(A);$('logout').onclick=e=>{e.preventDefault();F.signOut(A)};
+ F.onAuthStateChanged(A,u=>{if(!u){DATA=null;LIVE={};$('view').innerHTML='';gate('Only for the club admin. Log in with the WCG Gmail.',1,0)}else if(u.email!==ADMIN||!u.emailVerified)gate('This account can\'t open WCG Control. Use the club admin account.',0,1,1);else{$('login').hidden=true;$('app').hidden=false;load()}});
+}catch(e){console.error(e);gate('Could not load. Check your internet and open the page again.',0,0,1)}
+</script></body></html>

@@ -44,3 +44,8 @@ Public read: .../documents/fanvotes?pageSize=300 (fields m, u, p).
 - Compare the squad list on the club page (Squad tab) with that file, so a new player is never missed. Skip players with 0 matches.
 - A player added to EF for the first time also needs the same numbers as `ef` in the latest tools/potw and tools/stars snapshots,
   or the next weekly/monthly awards count the whole season as that week's gain.
+
+## COBEG club record and dates (needed by the private /control/ dashboard)
+Each COBEG scrape: also refresh the numbers in `/*CBC-START*/ ... /*CBC-END*/` (from the page's meta description: all-time club
+rank, matches, W-D-L), and always write the date in a COBEG result's round text ("Matchday 9 · 26 Dec 2026"). If you rename a data
+constant in index.html, read tools/control/README.md and run its test.
