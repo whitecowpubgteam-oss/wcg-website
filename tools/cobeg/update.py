@@ -50,3 +50,8 @@ s = re.sub(r'window\.CBMS=\[.*?\];/\*CBMS-END', lambda m: 'window.CBMS=' + json.
 s = re.sub(r'(/\* COBEG all-time per player \(public stats from cobegbd\.com WCG squad, )[^)]*\)', lambda m: m.group(1) + datetime.date.fromisoformat(day).strftime('%-d %b %Y') + ')', s)
 open(P, 'w').write(s)
 print('CBALL rows:', len(new), '· milestones total:', len(ms))
+
+# new win milestone (50, 100, 150 ...) = new poster on the player's profile (tools/milestone, design K)
+import subprocess,sys as _s
+subprocess.run([_s.executable,'tools/milestone/make.py','--publish'],check=False)
+print('LOOK at any new poster in milestones/ before pushing; put it in News, and in the home slider only for 200+ wins')
