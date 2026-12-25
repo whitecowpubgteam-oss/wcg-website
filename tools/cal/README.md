@@ -28,6 +28,7 @@ Votes: Firestore collection `fanvotes`, doc id `<card file name>_<uid>`, one per
 Public read: .../documents/fanvotes?pageSize=300 (fields m, u, p).
 
 ## Every live update also does this (Romel, 24 Dec 2026: keep the site up to date and free of errors, don't wait for him)
+- MORNING RUN (08:50) ONLY: refresh every player's COBEG stats (CBALL), see tools/cobeg/README.md. Extra budget 5 US cents.
 - eFCOB club numbers sit in SEVERAL places. Change them all together: the hero `.club4`, the hero side card ("N matches · N wins"),
   `#rkEf` (matches, wins/draws, points, market value + "Updated" date), the About paragraph (English and its copy in the BN
   dictionary) and the Bangla text. Read them from the eFCOB club page, "Ranking" tab.

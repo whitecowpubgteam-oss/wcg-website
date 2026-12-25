@@ -8,7 +8,11 @@
   - live "Road to N wins" bars from CBALL on each player's latest milestone,
   - "Next up on COBEG": the 3 players closest (10 wins or fewer) to their next 50-win milestone (50, 100, 150, ...).
 
-Refresh (weekly, in the Players of the Week task): scrape the pages in players.json (see update.py docstring),
+**Refresh EVERY MORNING in the 08:50 live update** (Romel said yes on 25 Dec 2026; about 57 pages, 5 US cents a day, on top of
+the normal live update cost; not in the 20:00 run). If CBALL already has today's or yesterday evening's numbers, the Players of the Week
+task doesn't scrape again. Ready code for the Composio workbench: scrape_workbench.py (all pages in about 35 seconds).
+A missing player keeps the old row. If wins drop or more than 5 pages fail, don't publish those rows.
+How: scrape the pages in players.json (see update.py docstring),
 save the results as JSON, run `python3 tools/cobeg/update.py <scraped.json> <YYYY-MM-DD>`, commit index.html.
 Public stats only: never copy UIDs, devices or emails.
 
