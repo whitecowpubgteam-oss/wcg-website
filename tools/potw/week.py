@@ -35,7 +35,7 @@ def snap(date):
         b.close()
     # players who left the club never appear (same list as window.WCG_LEFT in index.html)
     import unicodedata
-    LEFT={'mahmudulislam','mahmudulislamneel','shofiqulislam'}
+    LEFT={'mahmudulislam','mahmudulislamneel','shofiqulislam','yasinmahmud','jahidulhossaindihan'}
     nk=lambda n:re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower())
     data={k:v for k,v in data.items() if nk(k) not in LEFT}
     os.makedirs(os.path.join(D,'snapshots'),exist_ok=True)

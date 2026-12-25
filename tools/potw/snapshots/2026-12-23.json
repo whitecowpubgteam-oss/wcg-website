@@ -1334,27 +1334,6 @@
    "pts": 52.42
   }
  },
- "Yasin Mahmud": {
-  "photo": "",
-  "mt": 1,
-  "mo": {
-   "ef": 0,
-   "gk": 1,
-   "ec": 0,
-   "eb": 0,
-   "sc": 0
-  },
-  "ef": null,
-  "gk": {
-   "p": 36,
-   "w": 18,
-   "d": 5,
-   "l": 13,
-   "motm": 1
-  },
-  "ec": null,
-  "eb": null
- },
  "Ruhul Amin": {
   "photo": "",
   "mt": 1,
@@ -2259,21 +2238,6 @@
  },
  "Chowdhury Jibon Minhaz": {
   "photo": "p/17.webp",
-  "mt": 0,
-  "mo": {
-   "ef": 0,
-   "gk": 0,
-   "ec": 0,
-   "eb": 0,
-   "sc": 0
-  },
-  "ef": null,
-  "gk": null,
-  "ec": null,
-  "eb": null
- },
- "Jahidul Hossain Dihan": {
-  "photo": "",
   "mt": 0,
   "mo": {
    "ef": 0,
