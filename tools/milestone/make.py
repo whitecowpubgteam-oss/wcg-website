@@ -1,5 +1,5 @@
 """WCG win milestone posters (design K, Romel's choice 25 Dec 2026): one per player, for the highest COBEG milestone he has reached
-(50/100/150/200/250/300...). White, WCG logos behind, stat boxes, medal, "Road to N wins". Numbers come from CBALL in index.html.
+(50/100/150/200/250/300...). White, WCG logos behind, stat boxes, medal, "Road to N wins". One layout for all players. Numbers come from CBALL in index.html.
   python3 tools/milestone/make.py                 all players in players.json whose milestone poster does not exist yet
   python3 tools/milestone/make.py --all           make all again
   python3 tools/milestone/make.py "Md. Raju"      only this player
@@ -60,18 +60,15 @@ def poster(name,P):
     k=min(4,1500/im.width);
     if k>1:a=im.getchannel('A').resize((int(im.width*k),int(im.height*k)),Image.LANCZOS);im=im.convert('RGB').resize(a.size,Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,45,2));im.putalpha(a)
     bio=io.BytesIO();im.save(bio,'PNG');pic='data:image/png;base64,'+base64.b64encode(bio.getvalue()).decode()
-    bust=P.get('bust',False);sd='#a80d16,#f0232c'
+    sd='#a80d16,#f0232c'
     WMK='<div class=a style="inset:0;overflow:hidden">'+''.join(f'<img class=a src="{WM}" style="left:{x*300-165+(y%2)*150}px;top:{y*262-50}px;width:196px;opacity:.68;transform:rotate(-14deg)">' for y in range(-1,5) for x in range(0,6))+'<div class=a style="left:-120px;top:-130px;width:460px;height:430px;background:radial-gradient(closest-side,#fff 58%,transparent)"></div></div>'
     gpg=f'{g/pl:.2f}';wp=float(c[5].strip('%'));wl='Wins' if w==M else 'Wins now'
-    if not bust:
-        ty=P.get('top',214);need=(1098-ty)/H;s=max(278/chin,need);s=P.get('s',s);by=1052
-        px=541-cx*s+P.get('dx',0)
-        boxes=''.join(card(f'left:26px;top:{y}px',126,l,big(v)) for y,l,v in((500,'Matches played',pl),(640,wl,w),(780,'Goals',f'{g:,}'),(920,'Goals per game',gpg)))+card('right:26px;top:500px',206,'Win rate',ring(wp/100,c[5]))+card('right:26px;top:720px',126,'COBEG rank',big(c[6]))+f'<div class=a style="right:46px;top:858px;z-index:6;filter:drop-shadow(0 12px 14px rgba(60,30,0,.3))">{medal(M)}</div>'
-        low=slab('0 700px,0 1080px,300px 1080px',f'linear-gradient(20deg,{sd})')+slab('0 660px,0 683px,318px 1080px,336px 1080px','#16161a')+slab('0 640px,0 646px,349px 1080px,354px 1080px','#D71920')
-    else: # pictures that stop at the chest: the name band sits higher and the boxes go in a row under it
-        by=846;ty=P.get('top',214);s=P.get('s',max(2.15,(by+46-ty)/H));px=540-150*s+P.get('dx',0)
-        W5=192;boxes=''.join(card(f'left:{26+i*209}px;top:1040px',130,l,big(v),W5).replace('font:800 17px','font:800 15.5px') for i,(l,v) in enumerate((('Played',pl),(wl,w),('Goals',f'{g:,}'),('Goals / game',gpg),('COBEG rank',c[6]))))+card('right:26px;top:588px',250,'Win rate','<div style="height:18px"></div>'+ring(wp/100,c[5]))+card('left:26px;top:588px',250,'Milestone',f'<div style="margin:6px 0 0 20px">{medal(M)}</div>')
-        low=slab('0 560px,0 880px,250px 880px',f'linear-gradient(20deg,{sd})')+slab('0 522px,0 545px,268px 880px,286px 880px','#16161a')+slab('0 502px,0 508px,298px 880px,303px 880px','#D71920')
+    # one layout for everybody (Romel, 25 Dec 2026): boxes left and right, player in the middle down to the name band
+    by=1010;ty=214
+    if (by+46-ty)/H*chin>300:ty=262 # picture stops at the chest: start a little lower, so the head doesn't get too big
+    ty=P.get('top',ty);sc=P.get('s',max(278/chin,(by+46-ty)/H));px=541-(cx+150)/2*sc+P.get('dx',0);s=sc
+    boxes=''.join(card(f'left:26px;top:{y}px',126,l,big(v)) for y,l,v in((500,'Matches played',pl),(640,wl,w),(780,'Goals',f'{g:,}'),(920,'Goals per game',gpg)))+card('right:26px;top:500px',196,'Win rate',ring(wp/100,c[5]))+card('right:26px;top:708px',122,'COBEG rank',big(c[6]))+card('right:26px;top:842px',160,'',f'<div style="margin:-23px 0 0 20px;transform:scale(.8)">{medal(M)}</div>')
+    low=slab('0 660px,0 1040px,300px 1040px',f'linear-gradient(20deg,{sd})')+slab('0 620px,0 643px,318px 1040px,336px 1040px','#16161a')+slab('0 600px,0 606px,349px 1040px,354px 1040px','#D71920')
     nm=html.escape(P.get('show',name))
     return M,FONT+f'''<svg class=a width=1080 height=1350 style="left:0;top:0"><defs><pattern id=ln width=26 height=26 patternUnits=userSpaceOnUse patternTransform="rotate(32)"><rect width=1.5 height=26 fill="#16161a" opacity=".055"/></pattern></defs><rect width=1080 height=1350 fill="url(#ln)"/></svg>{WMK}
 {slab('760px 0,1080px 0,1080px 250px','linear-gradient(200deg,#f0232c,#a80d16)')}{slab('716px 0,738px 0,1080px 267px,1080px 284px','#16161a')}{slab('690px 0,697px 0,1080px 299px,1080px 305px','#D71920')}{low}
@@ -83,7 +80,7 @@ def poster(name,P):
 <div class=a style="left:0;right:0;top:{by}px;bottom:0;background:#fff;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);z-index:4"></div>
 <div class=a style="left:0;right:0;top:{by+10}px;height:160px;background:linear-gradient(100deg,#8d0810,#D71920 45%,#f0232c);clip-path:polygon(0 44px,100% 0,100% 116px,0 160px);z-index:5"></div>
 <div class=a style="left:0;right:0;top:{by+17}px;height:146px;z-index:7;transform:rotate(-2.33deg);display:grid;place-items:center"><span class="t fit" style="font-size:{P.get('fs',112)}px;line-height:1.3;letter-spacing:3px;color:#fff;text-shadow:0 6px 10px rgba(60,0,4,.45);transform:skewX(-8deg)">{nm}</span></div>
-<div class=a style="left:250px;right:110px;top:1262px;z-index:7">{road(M,w)}</div><div class="a t" style="left:40px;top:1238px;font-size:27px;line-height:1.15;z-index:7">Road to<br><span style="color:#D71920">{nx} wins</span></div>
+<div class=a style="left:250px;right:110px;top:1246px;z-index:7">{road(M,w)}</div><div class="a t" style="left:40px;top:1220px;font-size:29px;line-height:1.15;z-index:7">Road to<br><span style="color:#D71920">{nx} wins</span></div>
 <div class=a style="left:40px;right:40px;bottom:8px;display:flex;justify-content:space-between;font:700 17px I;color:#7b7f88;z-index:7"><span>WCG eFootball Club</span><span>COBEG stats, {WHEN}</span><span>wcgefootball.com</span></div>'''
 if __name__=='__main__':
     A=[x for x in sys.argv[1:] if not x.startswith('--')];os.makedirs('milestones/s',exist_ok=True);done=[]

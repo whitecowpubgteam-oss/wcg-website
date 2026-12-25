@@ -15,34 +15,31 @@
  },
  "Rakin Ahmed Zyan": {
   "key": "rakinahmedzyan",
-  "cut": "tools/potw/cut/rakinahmedzyan.png",
-  "face": [
-   158,
-   30,
-   202
-  ],
-  "bust": 1
- },
- "Al Vèè": {
-  "key": "alvee",
-  "cut": "tools/potw/cut/alvee.png",
+  "cut": "tools/milestone/cut/rakinahmedzyan.webp",
   "face": [
    155,
    0,
-   175
+   157
+  ]
+ },
+ "Al Vèè": {
+  "key": "alvee",
+  "cut": "tools/milestone/cut/alvee.webp",
+  "face": [
+   160,
+   0,
+   169
   ],
-  "bust": 1,
   "fs": 92
  },
  "Nazmul Nayem": {
   "key": "nazmulnayem",
-  "cut": "tools/potw/cut/nazmul.png",
+  "cut": "tools/milestone/cut/nazmulnayem.webp",
   "face": [
-   148,
+   144,
    0,
    165
-  ],
-  "bust": 1
+  ]
  },
  "Md Yousuf Howlader": {
   "key": "mdyousufhowlader",
@@ -51,8 +48,7 @@
    170,
    0,
    158
-  ],
-  "bust": 1
+  ]
  },
  "Shojib Hossain": {
   "key": "shojibhossain",
@@ -62,7 +58,8 @@
    0,
    158
   ],
-  "bust": 1
+  "s": 2.3,
+  "top": 240
  },
  "Md Wahidur Zzaman": {
   "key": "mdwahidurzzaman",
@@ -81,7 +78,7 @@
    0,
    155
   ],
-  "bust": 1
+  "s": 2.1
  },
  "Fazle Rabby": {
   "key": "fazlerabby",
@@ -91,7 +88,7 @@
    0,
    100
   ],
-  "s": 2.2
+  "s": 2.15
  },
  "Antu": {
   "key": "antu",
@@ -100,8 +97,7 @@
    145,
    0,
    155
-  ],
-  "bust": 1
+  ]
  },
  "Md Nipu Sheikh": {
   "key": "mdnipusheikh",
@@ -147,8 +143,7 @@
    150,
    0,
    140
-  ],
-  "bust": 1
+  ]
  },
  "Muhammad Sabid": {
   "key": "muhammadsabid",
@@ -157,8 +152,7 @@
    150,
    0,
    155
-  ],
-  "bust": 1
+  ]
  },
  "NH Rony": {
   "key": "nhrony",
@@ -168,7 +162,7 @@
    0,
    148
   ],
-  "s": 2.12
+  "s": 2.02
  },
  "Mahbubur Rahmn": {
   "key": "mahbuburrahman",
@@ -178,7 +172,6 @@
    34,
    212
   ],
-  "bust": 1,
   "show": "Mahbubur Rahman",
   "flip": 1
  },
@@ -189,8 +182,7 @@
    148,
    0,
    142
-  ],
-  "bust": 1
+  ]
  },
  "Abdullah AL Rafi": {
   "key": "abdullahalrafi",
@@ -209,7 +201,6 @@
    0,
    148
   ],
-  "bust": 1,
   "levels": [
    34,
    226
@@ -223,7 +214,6 @@
    143,
    1,
    164
-  ],
-  "bust": 1
+  ]
  }
 }
