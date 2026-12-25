@@ -823,7 +823,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
  </div>
  <style>
-.fcar .fsl{position:absolute;inset:0;color:#fff;text-decoration:none;opacity:0;transition:opacity .7s;pointer-events:none}
+.fcar .fsl{position:absolute;inset:0;color:#fff;text-decoration:none;opacity:0;transition:opacity .5s;pointer-events:none}
 .fcar .fsl.on{opacity:1;pointer-events:auto;z-index:1}
 .fcar .fsl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fcar .fsl::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,10,12,.88))}
@@ -841,7 +841,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (function(){const c=document.getElementById('fCar');if(!c)return;const sl=[...c.querySelectorAll('.fsl')],fd=c.querySelector('.fdots');if(fd)fd.innerHTML=sl.map((_,j)=>'<i'+(j?'':' class="on"')+'></i>').join('');sl.forEach((x,j)=>x.classList.toggle('on',!j));const d=[...c.querySelectorAll('.fdots i')];let i=0,t;
  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle('on',j===i));d.forEach((x,j)=>x.classList.toggle('on',j===i))};
- const go=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show(i+1),3500)};go();
+ const go=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show(i+1),2700)};go();
  let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));go();c._sw=1;setTimeout(()=>c._sw=0,300)}x0=null},{passive:true});
  sl.forEach(a=>a.addEventListener('click',e=>{if(c._sw){e.preventDefault();return}const p=a.dataset.poster;if(!p)return;e.preventDefault();const o=document.createElement('div');o.className='plb';o.innerHTML='<div><img src="'+p+'" alt="'+a.querySelector('img').alt.replace(/"/g,'&quot;')+'"><div class="row"><a href="'+(a.getAttribute('href')||'#news')+'">'+(a.dataset.more||'See the stars')+'</a><button type="button">Close</button></div></div>';o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON'||ev.target.tagName==='A')o.remove()};document.body.append(o)}));
 })();
