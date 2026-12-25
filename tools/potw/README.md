@@ -1,5 +1,8 @@
 # Weekly "Players of the Week" poster
 
+> **Every Monday also make the BIG WINS poster (Romel approved design D on 25 Dec 2026), after the POTW poster is published:**
+> see `tools/bigwins/README.md`. First one: Monday 28 Dec 2026, for 21 to 27 December.
+
 Runs every Monday (Asia/Dhaka) after the live-update task has refreshed all community stats.
 
 1. `python3 tools/potw/week.py snap YYYY-MM-DD` — saves every player's current stats (club performance sheet, eFCOB, GKEC, ECOB, EFOB, total MOTM) to `snapshots/YYYY-MM-DD.json`.

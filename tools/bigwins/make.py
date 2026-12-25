@@ -1,0 +1,87 @@
+"""WCG Big Wins poster: the five biggest individual wins of the week, from the Match Centre scorecards (window.MC).
+Usage (repo root, local server on port 8765):
+  python3 tools/bigwins/make.py 2026-12-21 2026-12-27 bigwins/2026-12-28.jpg [--publish] [--style B]
+Rules: goal difference first, then goals scored, then newest; one (best) win per player; only wins by 2 or more.
+Fewer than 3 such players = no poster. Style D (line-up) when players 2-5 all have a cut-out in FACE, else style B (tiles)."""
+import sys,os,re,json,html,datetime as dt,unicodedata
+from playwright.sync_api import sync_playwright
+a1,a2,out=sys.argv[1:4];D=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(os.path.join(D,'..','..'));U='http://localhost:8765/'
+# cut-out -> [face centre x, top of head, chin], measured on the picture scaled to 300 px wide. Add a line for every new cut-out.
+FACE={'potw/cut/alvee.png':(155,0,175),'potw/cut/antu.png':(145,0,155),'potw/cut/fazlerabby.png':(183,0,100),'potw/cut/mdnipusheikh.png':(163,0,150),
+'potw/cut/mdwahidurzzaman.png':(140,0,165),'potw/cut/mdyousufhowlader.png':(170,0,158),'potw/cut/muhammadsabid.png':(150,0,155),'potw/cut/nazmul.png':(148,0,165),
+'potw/cut/nhrony.png':(150,0,148),'potw/cut/prothamsarker.png':(155,0,135),'potw/cut/rifathossain.png':(170,5,150),'potw/cut/smtajahmed.png':(152,0,155),
+'stars/cut/abdullahalrafi.webp':(150,0,152),'stars/cut/fahim.webp':(142,0,150),'stars/cut/mdraju.webp':(155,0,135),'stars/cut/shojibhossain.webp':(148,0,158)}
+KEY={'nazmulnayem':'nazmul'}
+key=lambda n:(lambda k:KEY.get(k,k))(re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()))
+cut=lambda n:next((f for f in FACE if os.path.basename(f).rsplit('.',1)[0]==key(n)),None)
+e=html.escape
+f1=lambda d:f"{d.day} {d:%b}"
+A,B=dt.date.fromisoformat(a1),dt.date.fromisoformat(a2)
+week=(f"{A.day} – {B.day} {B:%b %Y}" if A.month==B.month else f"{f1(A)} – {f1(B)} {B.year}" if A.year==B.year else f"{f1(A)} {A.year} – {f1(B)} {B.year}")
+full=(f"{A.day} – {B.day} {B:%B %Y}" if A.month==B.month else week)
+with sync_playwright() as pw:
+    br=pw.chromium.launch();g=br.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort());g.goto(U,wait_until='domcontentloaded');g.wait_for_timeout(1500)
+    MC,PHM=g.evaluate("[MC.map(m=>m[6]?[...m.slice(0,6),m[6].map(p=>[wcgSqName(p[0]),...p.slice(1)]),m[7]]:0).filter(Boolean),0]")
+    PHM=json.loads(re.search(r'^const PH=(\{.*?\});',open(os.path.join(R,'index.html'),encoding='utf-8').read(),re.M).group(1))
+    best={}
+    for m in MC:
+        if m[1]!='score' or not a1<=(m[7] or '')<=a2:continue
+        x=re.match(r'(.+?) \d+[–-]\d+ (.+)$',m[3]);opp=x.group(2) if x.group(1).startswith('WCG') else x.group(1)
+        d=dt.date.fromisoformat(m[7])
+        for p in m[6]:
+            n,gf,ga=p[:3]
+            if gf-ga<2:continue
+            w=dict(n=n,g=gf,o=ga,opp=opp,w=f"{m[2]} · {f1(d)}",k=(gf-ga,gf,m[7]))
+            if n not in best or w['k']>best[n]['k']:best[n]=w
+    L=sorted(best.values(),key=lambda w:w['k'],reverse=True);P=L[:5]
+    for i,w in enumerate(L[:9]):print(i+1,w['n'],f"{w['g']}–{w['o']}",'v',w['opp'],w['w'],'cut' if cut(w['n']) else 'NO CUT-OUT')
+    if len(P)<3:print('NO POSTER: fewer than 3 players with a win by 2 or more');sys.exit()
+    style='D' if len(P)==5 and all(cut(p['n']) for p in P[1:]) else 'B'
+    if '--style' in sys.argv:style=sys.argv[sys.argv.index('--style')+1]
+    size=g.evaluate("async L=>Object.fromEntries(await Promise.all(L.map(u=>new Promise(r=>{const i=new Image;i.onload=()=>r([u,i.height/i.width]);i.onerror=()=>r([u,1.5]);i.src='tools/'+u}))))",list(FACE))
+    def body(n,cx,top,head,floor=None,z=1):
+        f=cut(n);x,t,c=FACE[f];s=head/(c-t);h=300*s*size[f];y=top-t*s
+        if floor:y=max(y,floor-h)
+        return y,f'<img src="{U}tools/{f}" style="position:absolute;width:{300*s:.0f}px;left:{cx-x*s:.0f}px;top:{y:.0f}px;z-index:{int(y)}">'
+    def rnd(n,s,style=''):
+        ph=PHM.get(n)
+        if ph:return f'<img src="{U}{ph}" style="width:{s}px;height:{s}px;border-radius:50%;object-fit:cover;{style}">'
+        return f'<div class=s style="width:{s}px;height:{s}px;border-radius:50%;background:#2a2b30;color:#fff;display:grid;place-items:center;font-size:{s*.45:.0f}px;{style}">{e("".join(q[0] for q in n.split()[:2]).upper())}</div>'
+    logo=U+'tools/potw/wlogo.png'
+    CSS=f"""@font-face{{font-family:B;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:I;src:url({U}tools/potw/inter-wght-normal.ttf.woff2);font-weight:100 900}}
+*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:I}}b,h1,.s{{font-family:B;font-weight:800}}b{{text-transform:uppercase;line-height:1}}.fit{{white-space:nowrap}}"""
+    # .fit elements shrink until they are no wider than data-w
+    FIT="document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})"
+    foot='<div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font:700 22px I;z-index:9999"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'
+    t0=P[0];big=f"{t0['g']}–{t0['o']}"
+    if style=='D':
+        im=''.join(body(p['n'],156+i*256,[530,455,530,455][i],245,1062)[1] for i,p in enumerate(P[1:]))
+        cap=''.join(f'<div style="position:absolute;left:{36+i*256}px;top:1062px;width:240px;height:214px;background:#fff;color:#141416;border-radius:18px;text-align:center;z-index:5000"><div class=s style="font-size:112px;line-height:1.02;color:#D71920">{p["g"]}–{p["o"]}</div><b class=fit data-w=216 style="display:inline-block;max-width:216px;font-size:33px">{e(p["n"])}</b><p class=fit data-w=222 style="width:222px;margin:3px auto 0;font:600 16px/1.35 I">beat {e(p["opp"])}</p><p style="font:600 16px/1.35 I">{e(p["w"])}</p></div>' for i,p in enumerate(P[1:]))
+        H=f"""<style>{CSS}body{{background:#D71920;color:#fff}}</style><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#ff5a4f 0,#D71920 46%,#8f0d13 100%)"></div>
+<div class=s style="position:absolute;left:0;right:0;top:404px;text-align:center;font-size:420px;line-height:.8;color:rgba(255,255,255,.13);letter-spacing:-6px">WINS</div>
+<h1 style="position:absolute;left:44px;top:40px;font-size:150px;line-height:.86;text-transform:uppercase">Big wins</h1><div style="position:absolute;right:166px;top:62px;text-align:right;font:700 25px/1.4 I">This week<br>{full}</div><img src="{logo}" style="position:absolute;right:40px;top:40px;height:116px">
+<div style="position:absolute;left:36px;right:36px;top:196px;height:230px;background:#141416;border-radius:24px;overflow:hidden">{rnd(t0['n'],166,'position:absolute;left:30px;top:32px;border:5px solid #fff')}<div style="position:absolute;left:224px;top:0;height:180px;width:470px;display:flex;align-items:center"><b style="font-size:{72 if len(t0['n'])>9 else 100}px;line-height:.92">{e(t0['n'])}</b></div><div class=s style="position:absolute;right:34px;top:-4px;font-size:226px;line-height:1">{big}</div><p style="position:absolute;left:226px;bottom:16px;font:600 20px I;opacity:.85">beat {e(t0['opp'])} · {e(t0['w'])}</p></div>
+<div style="position:absolute;inset:0;overflow:hidden">{im}<div style="position:absolute;left:0;right:0;top:930px;bottom:0;background:linear-gradient(transparent,#2a0305 45%);z-index:4000"></div></div>{cap}{foot}"""
+    else:
+        n=len(P)-1;box=[(40,610,492,320),(548,610,492,320),(40,946,492,320),(548,946,492,320)]
+        if n==3:box[2]=(40,946,1000,320)
+        if n==2:box=[(40,610,492,656),(548,610,492,656)]
+        t=''
+        for i,p in enumerate(P[1:]):
+            x,y,w,h=box[i];c=cut(p['n']);k=1.45 if h>400 else 1
+            pic=body(p['n'],w-116*k,(250 if h>400 else 22),215*k)[1] if c else rnd(p['n'],int(166*k),f'z-index:902;position:absolute;right:24px;top:{250 if h>400 else 22}px;border:5px solid #fff')
+            t+=f'''<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:28px;overflow:hidden;color:#fff;background:{['#D71920','#1b1b1e','#1b1b1e','#D71920'][i]}">{pic}<div style="position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.82));z-index:900"></div>
+<div style="position:absolute;left:22px;top:6px;font-size:{150*k:.0f}px;line-height:1;z-index:901" class=s>{p['g']}–{p['o']}</div><div style="position:absolute;left:24px;bottom:18px;z-index:901"><b class=fit data-w={270 if w<600 and c else w-60} style="display:block;max-width:{270 if w<600 and c else w-60}px;font-size:44px">{e(p['n'])}</b><p style="font:600 20px/1.35 I">beat {e(p['opp'])}<br>{e(p['w'])}</p></div></div>'''
+        H=f"""<style>{CSS}body{{background:#f3f0e9;color:#1b1b1e}}</style><h1 style="position:absolute;left:40px;top:34px;font-size:132px;line-height:.9;text-transform:uppercase">Big <span style="color:#D71920">wins</span></h1><div style="position:absolute;right:170px;top:62px;text-align:right;font:700 26px/1.4 I">This week<br>{full}</div><img src="{logo}" style="position:absolute;right:40px;top:44px;height:112px">
+<div style="position:absolute;left:40px;top:196px;width:1000px;height:396px;background:#fff;border-radius:28px;overflow:hidden"><div class=s style="position:absolute;left:36px;top:2px;font-size:400px;line-height:.98;color:#D71920;letter-spacing:-10px">{big}</div>{rnd(t0['n'],172,'position:absolute;right:60px;top:30px;border:6px solid #D71920')}
+<div style="position:absolute;right:44px;bottom:26px;text-align:right;width:400px"><b style="font-size:62px;line-height:.92;display:block">{e(t0['n'])}</b><p style="font:600 21px/1.4 I;margin:6px 0 0 -120px">beat {e(t0['opp'])} · {e(t0['w'])}</p></div></div>{t}{foot}"""
+    q=br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);q.goto(U+'robots.txt');q.set_content('<!doctype html><meta charset=utf-8>'+H,wait_until='load');q.evaluate('document.fonts.ready');q.wait_for_timeout(500);q.evaluate(FIT)
+    op=os.path.join(R,out);os.makedirs(os.path.dirname(op),exist_ok=True);q.screenshot(path=op,type='jpeg',quality=90);br.close()
+print('style',style,'saved',out,'|',week)
+if '--publish' in sys.argv:
+    s=open(os.path.join(R,'index.html'),encoding='utf-8').read();m=re.search(r'^const N=(\[.*?\]);$',s,re.M);N=[x for x in json.loads(m.group(1)) if x[0]!=out]
+    old=[x for x in N if x[3]=='Big Wins']
+    if len(old)>=4:N.remove(old[-1])
+    names=[p['n'] for p in P]
+    N.insert(1 if N and N[0][3]=='Players of the week' else 0,[out,f"WCG Big Wins poster, {week}: "+', '.join(f"{p['n']} {p['g']}–{p['o']}" for p in P),week,'Big Wins',f'Big Wins: {week}',f"{t0['n']} had the biggest win of the week, {big} against {t0['opp']}. Also on the poster: "+', '.join(f"{p['n']} ({p['g']}–{p['o']})" for p in P[1:])+'.'])
+    s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):];open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(s);print('published in News')
