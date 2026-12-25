@@ -5,6 +5,7 @@ Every time a poster goes on the website, also make its teaser and send both file
 - Fridays, WCG Big Wins: `... bigwins <out.png>`
 - 1st of the month, Stars of the Month: `... stars <out.png>`
 - End of the month, WCG Club Rank (after his PPD): `... rank <out.png>`
+- 1st of the month, WCG on eKickHub: `... ekickhub <out.png>`
 - Any other poster (new feature, milestone, event): same idea by hand: show something exciting, hide the answer, big wcgefootball.com.
 
 The teaser shows the numbers and hides the players. Save it outside the repo; never put it on the website. It is what Romel posts on

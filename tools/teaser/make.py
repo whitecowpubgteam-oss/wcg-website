@@ -1,6 +1,6 @@
 """Facebook teaser for a WCG poster: shows the numbers, hides the players (black shadows with "?"), sends people to the website.
 Usage (repo root, local server on port 8765), after the real poster is on the site:
-  python3 tools/teaser/make.py bigwins|potw|stars|rank <out.png>
+  python3 tools/teaser/make.py bigwins|potw|stars|rank|ekickhub <out.png>
 Reads the newest data from index.html. Never put the teaser on the website: Romel posts it on Facebook instead of the full poster."""
 import sys,os,re,json,unicodedata
 from playwright.sync_api import sync_playwright
@@ -11,11 +11,14 @@ num=lambda x:str(int(float(x))) if float(x)==int(float(x)) else str(x)
 s=open(os.path.join(R,'index.html'),encoding='utf-8').read()
 with sync_playwright() as pw:
     b=pw.chromium.launch();g=b.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort());g.goto('http://localhost:8765/',wait_until='domcontentloaded');g.wait_for_timeout(1200)
-    A=g.evaluate("k=>window[k]||[]",{'potw':'POTWP','stars':'STARP','rank':'RANKP','bigwins':'MC'}[kind])
+    A=g.evaluate("k=>window[k]||[]",{'potw':'POTWP','stars':'STARP','rank':'RANKP','bigwins':'MC','ekickhub':'EK'}[kind])
     if kind=='bigwins':
         N=[x for x in json.loads(re.search(r'^const N=(\[.*?\]);$',s,re.M).group(1)) if x[3]=='Big Wins'][0]
         W=re.findall(r'(?:: |, )([^:,]+?) (\d+–\d+)(?=,|$)',N[1]);top=W[0][1]
         H,S,C,foot=f'Who won<br>{top}?',f'Our {len(W)} biggest wins this week. Can you guess the players?',[(n,v,'') for n,v in W[1:5]],f'See all {len(W)} players on'
+    elif kind=='ekickhub':
+        L=[x for x in A['pl'] if any(os.path.basename(f).rsplit('.',1)[0]==key(x[0]) for f in FACE)][:7]
+        H,S,C,foot=f'Who is<br>number {L[0][1]}?',f"{A['of']} players on eKickHub. A WCG player is number {L[0][1]}!",[(x[0],'#'+str(x[1]),f'{x[7]} points') for x in L[:4]],f'See our top {len(L)} on'
     else:
         per=A[0][1];L=[x for x in A if x[1]==per]
         if kind=='potw':H,S,C,foot='Who leads<br>the week?',f'{len(L)} players made our Players of the Week. Are you one of them?',[(x[0],num(x[3]),'points') for x in L[:4]],f'See all {len(L)} players on'
