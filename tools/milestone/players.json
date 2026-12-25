@@ -215,5 +215,15 @@
    226
   ],
   "col": 1.12
+ },
+ "Tasriq Alam": {
+  "key": "tasriqalam",
+  "cut": "tools/milestone/cut/tasriqalam.webp",
+  "face": [
+   143,
+   1,
+   164
+  ],
+  "bust": 1
  }
 }
