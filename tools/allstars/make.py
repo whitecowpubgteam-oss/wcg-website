@@ -1,4 +1,4 @@
-"""WCG "One club. N stars" poster (design A, Romel's choice 25 Dec 2026): one WCG player from each community, with score, opponent and opponent's club.
+"""WCG "One club. N stars" poster (design A1 "pop-out": heads come out of the cards; Romel's choice 25 Dec 2026): one WCG player from each community, with score, opponent and opponent's club.
 Usage (repo root, local server on port 8765):
   python3 tools/allstars/make.py tools/allstars/spec-2026-12-25.json [--publish]
 Spec: {"out":"allstars/2026-12-25.jpg","week":"18 – 23 December 2026","date":"25 December 2026",
@@ -18,27 +18,31 @@ P=[(*p[:6],cutof(p[1])) for p in S['players']]
 assert 4<=len(P)<=8 and len({p[1] for p in P})==len(P) and len({p[0] for p in P})==len(P),'4-8 players, every player and community once'
 for p in P:
     if not p[6]:print('NO CUT-OUT:',p[1],'(round photo used)' if p[1] in PH else '(initials used)')
-def figure(nm,cut,ch,head):
+def figure(nm,cut,hd):
     if cut:
-        x,t,ce=FACE[cut];s=head/(ce-t)
-        return f'<img src="{U}tools/{cut}" style="position:absolute;width:{300*s:.0f}px;left:{132-x*s:.0f}px;top:{20-t*s:.0f}px;filter:drop-shadow(0 0 14px rgba(0,0,0,.45))">'
-    d=ch*.5
-    if PH.get(nm):return f'<img src="{U}{PH[nm]}" style="position:absolute;left:28px;top:20px;width:{d:.0f}px;height:{d:.0f}px;border-radius:50%;object-fit:cover;border:5px solid #fff">'
-    return f'<div class=s style="position:absolute;left:28px;top:20px;width:{d:.0f}px;height:{d:.0f}px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;font-size:{d*.45:.0f}px">{html.escape("".join(q[0] for q in nm.split()[:2]).upper())}</div>'
-e=html.escape;n=len(P);rows=(n+1)//2;gap=18;H0=212;ch=(1286-H0-gap*(rows-1))//rows;c=''
-for i,(co,nm,sc,op,cl,dt,cut) in enumerate(P):
-    r,k=divmod(i,2);red=(r+k)%2==0;head=ch*.50;pic=figure(nm,cut,ch,head)
-    c+=f'''<div style="position:absolute;left:{36+k*513}px;top:{H0+r*(ch+gap)}px;width:495px;height:{ch}px;border-radius:24px;overflow:hidden;color:#fff;background:{'radial-gradient(circle at 24% 35%,#ff4a40,#D71920 45%,#8f0d13)' if red else 'radial-gradient(circle at 24% 35%,#4a4b52,#1b1b1f 50%,#0d0d0f)'}">
-{pic}
-<div style="position:absolute;left:0;right:0;bottom:0;height:54%;background:linear-gradient(transparent,rgba(8,2,3,.9) 66%)"></div>
-<div style="position:absolute;right:20px;top:18px;background:#fff;color:{'#D71920' if red else '#141416'};border-radius:99px;font:800 22px I;padding:6px 18px">{co}</div>
-<div class=s style="position:absolute;right:24px;top:58px;font-size:{ch*.47:.0f}px;line-height:1">{sc}</div>
-<div style="position:absolute;left:24px;right:20px;bottom:16px"><b class=fit data-w=450 style="display:inline-block;font-size:47px">{e(nm)}</b><p class=fit data-w=450 style="width:450px;font:600 21px/1.35 I;margin-top:5px">beat {e(op)}</p><p class=fit data-w=450 style="width:450px;font:600 18px/1.35 I;color:#ffcfca">{e(cl)} · {dt}</p></div></div>'''
-W={4:'four',5:'five',6:'six',7:'seven',8:'eight'}[n]
-D=f'''<!doctype html><meta charset=utf-8><style>@font-face{{font-family:B;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:I;src:url({U}tools/potw/inter-wght-normal.ttf.woff2);font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:I;background:#f3f0e9;color:#17171a}}b,h1,.s{{font-family:B;font-weight:800}}b,h1{{text-transform:uppercase;line-height:.95}}.fit{{white-space:nowrap}}</style>
-<h1 style="position:absolute;left:38px;top:30px;font-size:108px;line-height:.86">One club. <span style="color:#D71920">{W} stars.</span></h1><img src="{U}tools/potw/wlogo.png" style="position:absolute;right:36px;top:30px;height:128px">
-<p style="position:absolute;left:42px;top:150px;font:700 26px I">Our star from each community · {week}</p>{c}
-<div style="position:absolute;left:42px;right:42px;bottom:18px;display:flex;justify-content:space-between;font:700 22px I"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'''
+        x,t,ce=FACE[cut];s=hd/(ce-t)
+        return f'<img src="{U}tools/{cut}" class=a style="width:{300*s:.0f}px;left:{140-x*s:.0f}px;top:{8-t*s:.0f}px;filter:drop-shadow(0 0 3px rgba(255,255,255,.75)) drop-shadow(10px 6px 14px rgba(0,0,0,.5))">'
+    if PH.get(nm):return f'<img src="{U}{PH[nm]}" class=a style="left:34px;top:14px;width:{hd:.0f}px;height:{hd:.0f}px;border-radius:50%;object-fit:cover;border:5px solid #fff">'
+    return f'<div class="s a" style="left:34px;top:14px;width:{hd:.0f}px;height:{hd:.0f}px;border-radius:50%;border:5px solid #fff;background:#2a2b30;display:grid;place-items:center;font-size:{hd*.42:.0f}px">{html.escape("".join(q[0] for q in nm.split()[:2]).upper())}</div>'
+e=html.escape;n=len(P);W={4:'four',5:'five',6:'six',7:'seven',8:'eight'}[n]
+CSS=f'''<!doctype html><meta charset=utf-8><style>@font-face{{font-family:B;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:I;src:url({U}tools/potw/inter-wght-normal.ttf.woff2);font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:I}}b,h1,.s{{font-family:B;font-weight:800}}b,h1{{text-transform:uppercase;line-height:.95}}.fit{{white-space:nowrap}}.a{{position:absolute}}</style>'''
+logo=lambda st:f'<img src="{U}tools/potw/wlogo.png" class=a style="{st}">'
+foot=lambda c:f'<div class=a style="left:42px;right:42px;bottom:20px;display:flex;justify-content:space-between;font:700 22px I;color:{c};z-index:9000"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'
+CSS+='<style>.g{position:absolute;font-family:B;font-weight:800;line-height:.8;white-space:nowrap;-webkit-text-stroke:2px rgba(255,255,255,.17);color:transparent}</style>'
+HT=lambda c:f'radial-gradient({c} 1.7px,transparent 2.2px) 0 0/13px 13px'
+H0=226;gap=48;rows=(n+1)//2;ch=(1290-H0-gap*(rows-1))/rows
+A1=CSS+f'<style>body{{background:#f3f0e9;color:#141416}}</style><div class=a style="inset:0;background:{HT("rgba(215,25,32,.16)")};-webkit-mask:linear-gradient(120deg,#000,transparent 38%,transparent 68%,#000)"></div><h1 class="a fit" data-w=880 style="left:38px;top:28px;width:880px;font-size:108px;line-height:.86">One club. <span style="color:#D71920">'+W.capitalize()+' stars.</span></h1>'+logo('right:34px;top:26px;height:126px')+'<p class=a style="left:42px;top:136px;font:700 26px I">Our star from each community · '+week+'</p>'
+for i,q in enumerate(P):
+    r,k=divmod(i,2);red=(r+k)%2==0;x=292 if n%2 and i==n-1 else 36+k*513;y=H0+r*(ch+gap);hd=ch*.56;pic=figure(q[1],q[6],hd)
+    bg='linear-gradient(115deg,#ff4038 0,#D71920 42%,#97101a 42.3%,#6d0a12)' if red else 'linear-gradient(115deg,#4b4c54 0,#26272c 42%,#141417 42.3%,#0a0a0c)'
+    A1+=f'''<div class=a style="left:{x}px;top:{y:.0f}px;width:495px;height:{ch:.0f}px;border-radius:26px;overflow:hidden;background:{bg};box-shadow:0 14px 30px rgba(40,0,6,.28)"><div class=a style="inset:0;background:{HT("rgba(255,255,255,.13)")};-webkit-mask:linear-gradient(300deg,#000,transparent 55%)"></div><div class=g style="right:-6px;bottom:{ch*.30:.0f}px;font-size:{min(210,int(860/len(q[0])))}px">{q[0]}</div></div>
+<div class=a style="left:{x}px;top:{y-44:.0f}px;width:495px;height:{ch+44:.0f}px;border-radius:0 0 26px 26px;overflow:hidden;color:#fff">{pic}
+<div class=a style="left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(8,2,3,.94) 60%)"></div>
+<div class=a style="right:18px;top:{62 if rows<4 else 58}px;background:#fff;color:{'#D71920' if red else '#141416'};border-radius:99px;font:800 22px I;padding:6px 18px">{q[0]}</div>
+<div class=s style="position:absolute;right:20px;top:{100 if rows<4 else 98}px;font-size:{ch*.5:.0f}px;line-height:1;text-shadow:5px 5px 0 {'#5d0810' if red else '#D71920'}">{q[2]}</div>
+<div class=a style="left:22px;right:18px;bottom:14px"><b class=fit data-w={455 if rows<4 else 285} style="display:block;width:{455 if rows<4 else 285}px;font-size:48px">{e(q[1])}</b><p class=fit data-w=455 style="width:455px;font:700 20px/1.35 I;margin-top:4px">beat {e(q[3])}</p><p class=fit data-w=455 style="width:455px;font:600 17px/1.35 I;color:#ffcfca">{e(q[4])} · {q[5]}</p></div></div>'''
+A1+=foot('#141416')
+D=A1
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.goto(U+'robots.txt');g.set_content(D,wait_until='load');g.wait_for_timeout(600)
     g.evaluate("document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})")

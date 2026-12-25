@@ -1,6 +1,6 @@
 # "One club. N stars" poster (every Friday; Romel, 25 Dec 2026)
 
-One WCG player from each community with his score, the opponent and the opponent's club. Design A ("cards"). Goes in News AND the home slider.
+One WCG player from each community with his score, the opponent and the opponent's club. Design A1 ("pop-out", heads come out of the cards; the design Romel confirmed). Goes in News AND the home slider.
 1. Collect real played matches from the last 7 days (at most 10 if a community had none). Never use walkovers: skip "AUTO WIN", 0-0 auto results,
    "Home Player"/"Away Player", and 1-0 rows from a match the club won 12-0 or 36-0 style.
    | Community | Where |
