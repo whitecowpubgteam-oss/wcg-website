@@ -21,7 +21,7 @@ for p in P:
 def figure(nm,cut,hd):
     if cut:
         x,t,ce=FACE[cut];s=hd/(ce-t)
-        return f'<img src="{U}tools/{cut}" class=a style="width:{300*s:.0f}px;left:{140-x*s:.0f}px;top:{8-t*s:.0f}px;filter:drop-shadow(0 0 3px rgba(255,255,255,.75)) drop-shadow(10px 6px 14px rgba(0,0,0,.5))">'
+        return f'<img src="{U}tools/{cut}" class=a style="width:{300*s:.0f}px;left:{140-x*s:.0f}px;top:{8-t*s:.0f}px;filter:drop-shadow(0 0 9px rgba(0,0,0,.38)) drop-shadow(10px 6px 14px rgba(0,0,0,.45))">'
     if PH.get(nm):return f'<img src="{U}{PH[nm]}" class=a style="left:34px;top:14px;width:{hd:.0f}px;height:{hd:.0f}px;border-radius:50%;object-fit:cover;border:5px solid #fff">'
     return f'<div class="s a" style="left:34px;top:14px;width:{hd:.0f}px;height:{hd:.0f}px;border-radius:50%;border:5px solid #fff;background:#2a2b30;display:grid;place-items:center;font-size:{hd*.42:.0f}px">{html.escape("".join(q[0] for q in nm.split()[:2]).upper())}</div>'
 e=html.escape;n=len(P);W={4:'four',5:'five',6:'six',7:'seven',8:'eight'}[n]
