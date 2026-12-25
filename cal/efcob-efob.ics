@@ -9,8 +9,24 @@ X-WR-CALDESC:WCG eFootball Club fixtures from wcgefootball.com
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:04ca878af39817ddc450@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Darkscore Empire (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 20\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Darkscore Empire (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:8b176851593cac1a19a3@wcgefootball.com
-DTSTAMP:20261225T025119Z
+DTSTAMP:20261225T200429Z
 DTSTART:20261228T120000Z
 DURATION:PT1H
 SUMMARY:WCG vs Mafia Pes Club (eFCOB)
@@ -24,24 +40,8 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b729c4c8995f41808668@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-TRANSP:TRANSPARENT
-SUMMARY:Chattogram Trojans vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 50\nCommunity: EFOB\nKick-off time
-  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
-URL:https://wcgefootball.com/#allFx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Chattogram Trojans vs WCG (EFOB)
-TRIGGER:PT10H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:f3058398e2b7ec8b5dbe@wcgefootball.com
-DTSTAMP:20261225T025119Z
+DTSTAMP:20261225T200429Z
 DTSTART:20261229T120000Z
 DURATION:PT1H
 SUMMARY:Universal vs WCG (eFCOB)
@@ -55,13 +55,189 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:0087677ae80b1913ec17@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+UID:2038909e83f5701c8f0c@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Revengers NCP vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 15\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Revengers NCP vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c530d0903ae0f7508d6a@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Dream Weavers FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 10\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Dream Weavers FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:345e12154fde7a84976f@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:Universe Icon vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 62\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Universe Icon vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:32f665547229917051ad@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Arcane Syndicate (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 44\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Arcane Syndicate (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1c4827a62d0796d78c82@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:Nineteens Squad Of Pes vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 45\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nineteens Squad Of Pes vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8a4311992e279b7b6e7@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Gen-Z Gamers (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 40\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Gen-Z Gamers (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7fcb36a178d941b26670@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+TRANSP:TRANSPARENT
+SUMMARY:MUSLIM SULTAN'S vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 29\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MUSLIM SULTAN'S vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e294773dc2e86ab30161@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs ULTRAS (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 15\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs ULTRAS (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3013214cca08e563ce01@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+TRANSP:TRANSPARENT
+SUMMARY:Ancestors Of Narayanganj vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 69\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ancestors Of Narayanganj vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:06298eb424f9dd7b4446@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+TRANSP:TRANSPARENT
+SUMMARY:Chattogram Trojans vs WCG (EFOB)
+DESCRIPTION:EFPL premier league · eFOB 65\nCommunity: EFOB\nKick-off time
+  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chattogram Trojans vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:67972a6e4139e709016d@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs The Enigmatic Elite (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 05\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs The Enigmatic Elite (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:34427911f4e768833d63@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
 TRANSP:TRANSPARENT
 SUMMARY:Gen-Z Gamers vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 25\nCommunity: EFOB\nKick-off time
+DESCRIPTION:EFPL premier league · eFOB 39\nCommunity: EFOB\nKick-off time
   not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
@@ -71,13 +247,29 @@ TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b1f7ddef27a5eb321c51@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
+UID:6180cd58f137e913c7e8@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+TRANSP:TRANSPARENT
+SUMMARY:Cyber Warriors vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 61\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cyber Warriors vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1858d54da33b142b0ca3@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
 TRANSP:TRANSPARENT
 SUMMARY:MUSLIM SULTAN'S vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 03\nCommunity: EFOB\nKick-off time
+DESCRIPTION:EFPL premier league · eFOB 28\nCommunity: EFOB\nKick-off time
   not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
@@ -87,13 +279,13 @@ TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:878cc92c4d6bdbc10eff@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+UID:1c2ddfd043389b6b1931@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
 TRANSP:TRANSPARENT
 SUMMARY:WCG vs Mafia Pes Club (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 52\nCommunity: EFOB\nKick-off time
+DESCRIPTION:EFPL premier league · eFOB 55\nCommunity: EFOB\nKick-off time
   not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
@@ -103,13 +295,29 @@ TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:55fac8a2a1446025ddf9@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
+UID:460a3391c0757e3301d7@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Gamify BD FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 03\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Gamify BD FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b8ba4ca05b66552d4a28@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
 TRANSP:TRANSPARENT
 SUMMARY:Chandpur Warrior fc vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 28\nCommunity: EFOB\nKick-off time
+DESCRIPTION:EFPL premier league · eFOB 25\nCommunity: EFOB\nKick-off time
   not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
@@ -119,13 +327,13 @@ TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:059578eb67d1488e61cb@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+UID:bd62493a0479fc36d26c@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
 TRANSP:TRANSPARENT
 SUMMARY:WCG vs Club de Royal Wizards (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 28\nCommunity: EFOB\nKick-off time
+DESCRIPTION:EFPL premier league · eFOB 54\nCommunity: EFOB\nKick-off time
   not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
@@ -135,56 +343,24 @@ TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:858f9b89abebcf0566e3@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
+UID:1ed093777e79a50fce8a@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
 TRANSP:TRANSPARENT
-SUMMARY:WCG vs Undefeated Warriors of PES (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 49\nCommunity: EFOB\nKick-off time
-  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+SUMMARY:The Scouts Of Titans vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 04\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:WCG vs Undefeated Warriors of PES (EFOB)
-TRIGGER:PT10H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:132f2745dbf6a7b96ef4@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-TRANSP:TRANSPARENT
-SUMMARY:Invincible Bengal FC vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 04\nCommunity: EFOB\nKick-off time
-  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
-URL:https://wcgefootball.com/#allFx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Invincible Bengal FC vs WCG (EFOB)
-TRIGGER:PT10H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:c84d0c0ba94470aecf74@wcgefootball.com
-DTSTAMP:20261225T025119Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-TRANSP:TRANSPARENT
-SUMMARY:East Bengal vs WCG (EFOB)
-DESCRIPTION:EFPL premier league · eFOB 51\nCommunity: EFOB\nKick-off time
-  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
-URL:https://wcgefootball.com/#allFx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:East Bengal vs WCG (EFOB)
+DESCRIPTION:The Scouts Of Titans vs WCG (EFOB)
 TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e6b0910c4a510350b9de@wcgefootball.com
-DTSTAMP:20261225T025119Z
+DTSTAMP:20261225T200429Z
 DTSTART:20270201T120000Z
 DURATION:PT1H
 SUMMARY:WCG vs Universal (eFCOB)
@@ -195,6 +371,775 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:WCG vs Universal (eFCOB)
 TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3ad7ab8cd9c2022fa04f@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Undefeated Warriors of PES (EFOB)
+DESCRIPTION:EFPL premier league · eFOB 30 · marked walkover\nCommunity: 
+ EFOB\nKick-off time not announced yet.\nAll WCG matches: https://wcgefoot
+ ball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Undefeated Warriors of PES (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:272ffee845ddec51d656@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+TRANSP:TRANSPARENT
+SUMMARY:Invincible Bengal FC vs WCG (EFOB)
+DESCRIPTION:EFPL premier league · eFOB 53\nCommunity: EFOB\nKick-off time
+  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Invincible Bengal FC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c6a32a9ce08ec698abd7@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Mafia Pes Club (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 01\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Mafia Pes Club (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c80f7134c654a70af808@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+TRANSP:TRANSPARENT
+SUMMARY:East Bengal vs WCG (EFOB)
+DESCRIPTION:EFPL premier league · eFOB 27\nCommunity: EFOB\nKick-off time
+  not announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:East Bengal vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a188914bac531890f9d7@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Avengers NCP (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 49\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Avengers NCP (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bf48cc5bae0428731802@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:Green Sylhet E-Football Club vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 06\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Green Sylhet E-Football Club vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c988cb6dd9aa040d2889@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Mighty Monarchs (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 31\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Mighty Monarchs (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:55cf9408984729bf49c4@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+TRANSP:TRANSPARENT
+SUMMARY:Supreme Raiders vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 57\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Supreme Raiders vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7054c1cad5b803b87ffe@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs NexUS Efootball Bangladesh (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 11\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs NexUS Efootball Bangladesh (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:35a7130ff5bec504bfa3@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+TRANSP:TRANSPARENT
+SUMMARY:Invincible Bengal FC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 35\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Invincible Bengal FC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:63854ae25d62061ea1b5@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Red Aliens CF (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 61\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Red Aliens CF (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6973d7f88c5752ee7ad7@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+TRANSP:TRANSPARENT
+SUMMARY:Black Falcon Crew vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 14\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Black Falcon Crew vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d2db31f2dc303ae4c96e@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs My Club Legend JR (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 40\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs My Club Legend JR (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:54a07e612baa236f8fa9@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+TRANSP:TRANSPARENT
+SUMMARY:TITAN REBELS FC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 67\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TITAN REBELS FC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:320730e41c84fadb1b07@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Rise of The Antico (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 21\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Rise of The Antico (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:58d83dcedeef3205968f@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+TRANSP:TRANSPARENT
+SUMMARY:DWFC NextGen vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 66\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DWFC NextGen vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a01603eb4b19b56853a8@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Chandpur Warrior fc (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 23\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Chandpur Warrior fc (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5723c3e4b8126564ae02@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+TRANSP:TRANSPARENT
+SUMMARY:Noobs Arena vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 53\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Noobs Arena vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:74807b7d1e1fd20f2c36@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs East Bengal (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 10\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs East Bengal (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9284953d6177d15dab7b@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+TRANSP:TRANSPARENT
+SUMMARY:My Club Legend vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 39\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:My Club Legend vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cbcadb7be7a39b106196@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Celestial Warriors (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 68\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Celestial Warriors (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:44ce1158a99aad3b5342@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+TRANSP:TRANSPARENT
+SUMMARY:LA SPANIA Efootball Club vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 25\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:LA SPANIA Efootball Club vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e1aa8a5b33b9bf6b22c2@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs 90 Minutes FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 54\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs 90 Minutes FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6274a6d5fe655a330e80@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+SUMMARY:MIRSARAI NAKKHATRA FC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 11\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MIRSARAI NAKKHATRA FC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:580cc3ea6fe10c59b2f3@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Wildfire Invincibles FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 40\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Wildfire Invincibles FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dd4e45ddd36c008423ab@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+TRANSP:TRANSPARENT
+SUMMARY:Universal PES Guild vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 69\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Universal PES Guild vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0f90c7e197e2a69e0ec5@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Squad Of Evolution (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 26\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Squad Of Evolution (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8c74afe3c82dbf787625@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+TRANSP:TRANSPARENT
+SUMMARY:Brother's Of Destruction vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 55\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Brother's Of Destruction vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:51464d6075756cf13960@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Gang Of eFootball Brothers (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 12\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Gang Of eFootball Brothers (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2c745b5a88111a48de26@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:Chattogram Trojans vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 41\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chattogram Trojans vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9cab1aff7dcef2abf15a@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Narayanganj Pes Club (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 70\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Narayanganj Pes Club (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0b4c324eea6ab2495852@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+TRANSP:TRANSPARENT
+SUMMARY:Warriors of PBOC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 27\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Warriors of PBOC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fd8909cccd636b2710c4@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Nexius Esports (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 56\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Nexius Esports (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2efba76d781cad3ce91a@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+TRANSP:TRANSPARENT
+SUMMARY:Dhaka Elite Squad vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 13\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dhaka Elite Squad vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7b1c61135e744521da16@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+TRANSP:TRANSPARENT
+SUMMARY:Young Boys FC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 44\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Young Boys FC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:72a6c554860a8d7a44c2@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs DEDICATED WARRIORS FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 03\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs DEDICATED WARRIORS FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f16febff71ca3e04180b@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+TRANSP:TRANSPARENT
+SUMMARY:Pirates Of Pitch vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 34\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pirates Of Pitch vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:705e81f700a6b0227ff9@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Soccer Kings Of Bangladesh (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 65\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Soccer Kings Of Bangladesh (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:112adbcaa865c67fdd5f@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+TRANSP:TRANSPARENT
+SUMMARY:Stringy Striker's Efootball Club vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 24\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Stringy Striker's Efootball Club vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7be6618433bd7dd8c36c@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs TM NIGHTMARES (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 55\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs TM NIGHTMARES (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:885af862cfd4911bb7a1@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+TRANSP:TRANSPARENT
+SUMMARY:The Freestyler Fc vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 14\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Freestyler Fc vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:43325c9593455bda6a86@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Kopites PESer efc (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 45\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Kopites PESer efc (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4df21a3b8c2ca2a15f4f@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+TRANSP:TRANSPARENT
+SUMMARY:Reign Of CHAOS eFC vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 04\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reign Of CHAOS eFC vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6c27c030623fe5208567@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs NEXERA FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 35\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs NEXERA FC (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b5204ed29065e6c42c48@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+TRANSP:TRANSPARENT
+SUMMARY:Narsingdi Elite Squad vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 66\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Narsingdi Elite Squad vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0611565cf14c224bea65@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Club de Royal Wizards (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 25\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Club de Royal Wizards (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b42aa001957c1f1ff323@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+TRANSP:TRANSPARENT
+SUMMARY:Pes Research Club vs WCG (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 56\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pes Research Club vs WCG (EFOB)
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8aa8b42d029e1779ee97@wcgefootball.com
+DTSTAMP:20261225T200429Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+TRANSP:TRANSPARENT
+SUMMARY:WCG vs Ironclad FC (EFOB)
+DESCRIPTION:eFOB Victory Cup · eFOB 15\nCommunity: EFOB\nKick-off time no
+ t announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Ironclad FC (EFOB)
+TRIGGER:PT10H
 END:VALARM
 END:VEVENT
 END:VCALENDAR
