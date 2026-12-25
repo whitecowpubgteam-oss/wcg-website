@@ -90,7 +90,7 @@ if '--publish' in a:
     nm=lambda z:MAP[z['n']][1];c=Z[0];alt=f"WCG Best XI, {MONTH}: "+', '.join(nm(z) for z in Z)+'. Subs: '+', '.join(nm(z) for z in SUB)
     N.insert(0,[OUT,alt,MONTH,'Best XI',f'WCG Best XI: {MONTH}',f"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. Captain: {nm(c)}, {c['w']} wins and {c['mt']} MOTM awards. On the bench: "+', '.join(nm(z) for z in SUB)+'. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10.'])
     s=s[:mm.start(1)]+json.dumps(N,ensure_ascii=False)+s[mm.end(1):]
-    sl=f'<!--BESTXI-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{OUT}"><img loading="lazy" decoding="async" src="{OUT}" alt="{html.escape(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">WCG Best XI</span><h1>{html.escape(nm(c))} leads our best team</h1><span class="dt">All communities · {MONTH} · tap to see the full squad</span></div></a><!--/BESTXI-SLIDE-->'
+    sl=f'<!--BESTXI-SLIDE--><a class="fsl on" href="#news" data-more="See all news" data-poster="{OUT}"><img fetchpriority="high" decoding="async" src="{OUT}" alt="{html.escape(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">WCG Best XI</span><h1>{html.escape(nm(c))} leads our best team</h1><span class="dt">All communities · {MONTH} · tap to see the full squad</span></div></a><!--/BESTXI-SLIDE-->'
     s,n=re.subn(r'<!--BESTXI-SLIDE-->.*?<!--/BESTXI-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--MILE-SLIDE-->',sl+'\n<!--MILE-SLIDE-->',1)
     open('index.html','w',encoding='utf-8').write(s);x=s[s.find('id="fCar"'):];x=x[:x.find('</section>')];print('published; home slider slides:',x.count('class="fsl'))
