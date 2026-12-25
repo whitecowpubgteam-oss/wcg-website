@@ -10,7 +10,7 @@ a1,a2,out=sys.argv[1:4];D=os.path.dirname(os.path.abspath(__file__));R=os.path.a
 FACE={'potw/cut/alvee.png':(155,0,175),'potw/cut/antu.png':(145,0,155),'potw/cut/fazlerabby.png':(183,0,100),'potw/cut/mdnipusheikh.png':(163,0,150),
 'potw/cut/mdwahidurzzaman.png':(140,0,165),'potw/cut/mdyousufhowlader.png':(170,0,158),'potw/cut/muhammadsabid.png':(150,0,155),'potw/cut/nazmul.png':(148,0,165),
 'potw/cut/nhrony.png':(150,0,148),'potw/cut/prothamsarker.png':(155,0,135),'potw/cut/rifathossain.png':(170,5,150),'potw/cut/smtajahmed.png':(152,0,155),
-'potw/cut/rakinahmedzyan.png':(158,30,202),'potw/cut/mahbuburrahmn.png':(150,34,212),'stars/cut/ruhulamin.webp':(148,0,167),'stars/cut/abdullahalrafi.webp':(150,0,152),'stars/cut/fahim.webp':(142,0,150),'stars/cut/mdraju.webp':(150,0,154),'stars/cut/shojibhossain.webp':(148,0,158)}
+'potw/cut/rakinahmedzyan.png':(158,30,202),'potw/cut/mahbuburrahmn.png':(150,34,212),'stars/cut/fahimmoon.webp':(152,0,143),'stars/cut/ruhulamin.webp':(148,0,167),'stars/cut/abdullahalrafi.webp':(150,0,152),'stars/cut/fahim.webp':(142,0,150),'stars/cut/mdraju.webp':(150,0,154),'stars/cut/shojibhossain.webp':(148,0,158)}
 KEY={'nazmulnayem':'nazmul'}
 key=lambda n:(lambda k:KEY.get(k,k))(re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()))
 cut=lambda n:next((f for f in FACE if os.path.basename(f).rsplit('.',1)[0]==key(n)),None)
