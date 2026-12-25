@@ -15,3 +15,6 @@ COBEG's "Top Performance" name or design. Romel approved design D (line-up) with
 
 Rules: goal difference, then goals scored, then newest; one win per player. Show only the opponent CLUB, never the losing player's name.
 New cut-out photo: save it in `tools/potw/cut/<key>.png` and add its face position to `FACE` in make.py.
+
+Note for Monday 28 Dec 2026: an early poster (21 to 24 Dec, `bigwins/2026-12-25.jpg`) is already in News (Romel asked, 25 Dec). When the
+full-week poster (21 to 27 Dec) is published, take that early item out of `const N` so the week isn't shown twice.
