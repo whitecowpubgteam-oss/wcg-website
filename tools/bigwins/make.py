@@ -10,7 +10,7 @@ a1,a2,out=sys.argv[1:4];D=os.path.dirname(os.path.abspath(__file__));R=os.path.a
 FACE={'potw/cut/alvee.png':(155,0,175),'potw/cut/antu.png':(145,0,155),'potw/cut/fazlerabby.png':(183,0,100),'potw/cut/mdnipusheikh.png':(163,0,150),
 'potw/cut/mdwahidurzzaman.png':(140,0,165),'potw/cut/mdyousufhowlader.png':(170,0,158),'potw/cut/muhammadsabid.png':(150,0,155),'potw/cut/nazmul.png':(148,0,165),
 'potw/cut/nhrony.png':(150,0,148),'potw/cut/prothamsarker.png':(155,0,135),'potw/cut/rifathossain.png':(170,5,150),'potw/cut/smtajahmed.png':(152,0,155),
-'potw/cut/rakinahmedzyan.png':(158,30,202),'potw/cut/mahbuburrahmn.png':(150,34,212),'stars/cut/fahimmoon.webp':(152,0,143),'stars/cut/ruhulamin.webp':(148,0,167),'stars/cut/abdullahalrafi.webp':(150,0,152),'stars/cut/fahim.webp':(142,0,150),'stars/cut/mdraju.webp':(150,0,154),'stars/cut/shojibhossain.webp':(148,0,158)}
+'potw/cut/rakinahmedzyan.png':(158,30,202),'potw/cut/mahbuburrahmn.png':(150,34,212),'stars/cut/redoanalazizrafy.webp':(149,0,139),'stars/cut/fahimmoon.webp':(152,0,143),'stars/cut/ruhulamin.webp':(148,0,167),'stars/cut/abdullahalrafi.webp':(150,0,152),'stars/cut/fahim.webp':(142,0,150),'stars/cut/mdraju.webp':(150,0,154),'stars/cut/shojibhossain.webp':(148,0,158)}
 KEY={'nazmulnayem':'nazmul'}
 key=lambda n:(lambda k:KEY.get(k,k))(re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower()))
 cut=lambda n:next((f for f in FACE if os.path.basename(f).rsplit('.',1)[0]==key(n)),None)
@@ -55,12 +55,17 @@ with sync_playwright() as pw:
     foot='<div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font:700 22px I;z-index:9999"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'
     t0=P[0];big=f"{t0['g']}–{t0['o']}"
     if style=='D':
+        # winner: cut-out on a red block at the left of the black bar, head a little above the bar; round photo only when there is no cut-out
+        hc=cut(t0['n']);hx=290 if hc else 224;hero=''
+        if hc:
+            x,tp,c=FACE[hc];k=164/(c-tp)
+            hero=f'<div style="position:absolute;left:36px;top:150px;width:236px;height:276px;overflow:hidden;border-radius:0 0 0 24px;z-index:50"><div style="position:absolute;left:0;right:0;top:46px;bottom:0;background:linear-gradient(#ff5a4f,#b3141b);border-radius:24px 0 0 24px"></div><img src="{U}tools/{hc}" style="position:absolute;width:{300*k:.0f}px;left:{118-x*k:.0f}px;top:{26-tp*k:.0f}px"></div>'
         im=''.join(body(p['n'],156+i*256,[530,455,530,455][i],245,1062)[1] for i,p in enumerate(P[1:]))
         cap=''.join(f'<div style="position:absolute;left:{36+i*256}px;top:1062px;width:240px;height:214px;background:#fff;color:#141416;border-radius:18px;text-align:center;z-index:5000"><div class=s style="font-size:112px;line-height:1.02;color:#D71920">{p["g"]}–{p["o"]}</div><b class=fit data-w=216 style="display:inline-block;max-width:216px;font-size:33px">{e(p["n"])}</b><p class=fit data-w=222 style="width:222px;margin:3px auto 0;font:600 16px/1.35 I">beat {e(p["opp"])}</p><p style="font:600 16px/1.35 I">{e(p["w"])}</p></div>' for i,p in enumerate(P[1:]))
         H=f"""<style>{CSS}body{{background:#D71920;color:#fff}}</style><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#ff5a4f 0,#D71920 46%,#8f0d13 100%)"></div>
 <div class=s style="position:absolute;left:0;right:0;top:404px;text-align:center;font-size:420px;line-height:.8;color:rgba(255,255,255,.13);letter-spacing:-6px">WINS</div>
 <h1 style="position:absolute;left:44px;top:40px;font-size:150px;line-height:.86;text-transform:uppercase">Big wins</h1><div style="position:absolute;right:166px;top:62px;text-align:right;font:700 25px/1.4 I">This week<br>{full}</div><img src="{logo}" style="position:absolute;right:40px;top:40px;height:116px">
-<div style="position:absolute;left:36px;right:36px;top:196px;height:230px;background:#141416;border-radius:24px;overflow:hidden">{rnd(t0['n'],166,'position:absolute;left:30px;top:32px;border:5px solid #fff')}<div style="position:absolute;left:224px;top:0;height:180px;width:470px;display:flex;align-items:center"><b style="font-size:{72 if len(t0['n'])>9 else 100}px;line-height:.92">{e(t0['n'])}</b></div><div class=s style="position:absolute;right:34px;top:-4px;font-size:226px;line-height:1">{big}</div><p style="position:absolute;left:226px;bottom:16px;font:600 20px I;opacity:.85">beat {e(t0['opp'])} · {e(t0['w'])}</p></div>
+<div style="position:absolute;left:36px;right:36px;top:196px;height:230px;background:#141416;border-radius:24px;overflow:hidden">{'' if hc else rnd(t0['n'],166,'position:absolute;left:30px;top:32px;border:5px solid #fff')}<div style="position:absolute;left:{hx}px;top:0;height:180px;width:{694-hx}px;display:flex;align-items:center"><b style="font-size:{72 if len(t0['n'])>9 else 100}px;line-height:.92">{e(t0['n'])}</b></div><div class=s style="position:absolute;right:34px;top:-4px;font-size:226px;line-height:1">{big}</div><p style="position:absolute;left:{hx+2}px;bottom:16px;font:600 20px I;opacity:.85">beat {e(t0['opp'])} · {e(t0['w'])}</p></div>{hero}
 <div style="position:absolute;inset:0;overflow:hidden">{im}<div style="position:absolute;left:0;right:0;top:930px;bottom:0;background:linear-gradient(transparent,#2a0305 45%);z-index:4000"></div></div>{cap}{foot}"""
     else:
         n=len(P)-1;box=[(40,610,492,320),(548,610,492,320),(40,946,492,320),(548,946,492,320)]
