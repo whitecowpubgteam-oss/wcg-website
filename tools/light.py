@@ -27,6 +27,16 @@ car=re.sub(r'(data-poster="([^"]+)"[^>]*><img [^>]*?src=")[^"]+"',lambda m:m[1]+
 s=s[:a]+car+s[b:]
 s=re.sub(r'/\*LT-START\*/.*?/\*LT-END\*/',lambda _:'/*LT-START*/window.LT='+json.dumps(L,ensure_ascii=False)+';/*LT-END*/',s,flags=re.S)
 if s!=o:open('index.html','w',encoding='utf-8').write(s)
+# small pictures (380 px) for the lists in the app: thumb/<name>.webp for every News picture, poster and Match Centre card
+os.makedirs('thumb',exist_ok=True);T=set()
+for p in P+re.findall(r'^\["(mc/[^"]+)"',s,re.M):
+    f=p.split('?')[0]
+    if not os.path.exists(f):continue
+    q='thumb/'+re.sub(r'\.\w+$','',f).replace('/','-')+'.webp';T.add(q)
+    if not os.path.exists(q) or os.path.getmtime(q)<os.path.getmtime(f):
+        im=Image.open(f).convert('RGB');im=im.crop((0,0,im.width,min(im.height,int(im.width*1.1))));im.thumbnail((380,420),Image.LANCZOS);im.save(q,quality=78,method=6)
+for f in os.listdir('thumb'):
+    if 'thumb/'+f not in T:os.remove('thumb/'+f)
 x=open('sitemap.xml').read();y=re.sub(r'(wcgefootball\.com/</loc><lastmod>)[\d-]+',lambda m:m[1]+datetime.date.today().isoformat(),x)
 if x!=y:open('sitemap.xml','w').write(y)
 print('light posters',len(L),'|',sum(os.path.getsize(p.split('?')[0]) for p in L)//1024,'KB ->',sum(os.path.getsize(p.split('?')[0]) for p in L.values())//1024,'KB')
