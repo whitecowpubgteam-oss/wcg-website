@@ -21,6 +21,6 @@ with sync_playwright() as p:
         r=pg.evaluate("""()=>{const out=[];const all=[...new Set([...CBALL.map(x=>x[0]),...GK.pl.map(x=>x[0]),...EC.pl.map(x=>x[0]),...EB.pl.map(x=>x[0])])];
          for(const n of all){try{wcgOpenPlayer(n);const t=document.body.innerText;if(/\\bNaN\\b|undefined/.test(t))out.push('text '+n)}catch(e){out.push(n+': '+e.message)}}
          const im=[...RANKP,...POTWP,...STARP].map(x=>x.find(v=>/\\.jpg/.test(v)));return {n:all.length,out,im}}""")
-        print('players opened',r['n'],r['out']);print('missing cards',[x for x in r['im'] if not os.path.exists(x.split('?')[0])])
+        print('vote buttons',pg.evaluate("document.querySelectorAll('#mcTr .mcs figcaption button').length"),'(0 = broken)');print('players opened',r['n'],r['out']);print('missing cards',[x for x in r['im'] if not os.path.exists(x.split('?')[0])])
       pg.close()
   b.close()

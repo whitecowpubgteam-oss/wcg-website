@@ -5,3 +5,4 @@ Romel writes "send card emails" in the WCG chat -> send them from the club Gmail
 2. One email per player (never several players in To/Cc): congratulations, which card, direct link https://wcgefootball.com/<card file>, link to #members.
 3. After sending add the card file (without ?v=) to `window.MAILED` in index.html, push. The admin panel then shows "Email sent".
 4. Approval of a new profile no longer sends an email: he uses "Tell player".
+5. Check the address before sending: a saved address can hold a typing mistake (for example ".con"). Never guess another address: ask Romel for the right one.
