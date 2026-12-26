@@ -103,7 +103,7 @@ if '--publish' in ar:
     s=s[:mm.start(1)]+json.dumps(N,ensure_ascii=False)+s[mm.end(1):]
     keep={x[0] for x in N};hm=re.search(r'/\*HOW-START\*/window\.NHOW=(.*?);/\*HOW-END\*/',s);H={k:v for k,v in json.loads(hm.group(1)).items() if k in keep};H[OUT]={'en':HOW,'bn':BN}
     s=s[:hm.start(1)]+json.dumps(H,ensure_ascii=False)+s[hm.end(1):]
-    sl=f'<!--REC-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{OUT}"><img decoding="async" src="{OUT}" alt="{E(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">Record Holders</span><h1>{E(nm(R))}: {R["w"]} wins for WCG</h1><span class="dt">Up to {UPTO} · tap to see how we calculated it</span></div></a><!--/REC-SLIDE-->'
+    sl=f'<!--REC-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{OUT}"><img decoding="async" src="{OUT}" alt="{E(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">Record Holders</span><h2>{E(nm(R))}: {R["w"]} wins for WCG</h2><span class="dt">Up to {UPTO} · tap to see how we calculated it</span></div></a><!--/REC-SLIDE-->'
     s,n=re.subn(r'<!--REC-SLIDE-->.*?<!--/REC-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--/BESTXI-SLIDE-->','<!--/BESTXI-SLIDE-->\n'+sl,1)
     open('index.html','w',encoding='utf-8').write(s);print('published')

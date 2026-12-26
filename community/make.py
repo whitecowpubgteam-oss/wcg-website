@@ -73,7 +73,7 @@ if PUB:
     if climb:tx+=f' Climber of the week: {show(climb[0])}, '+(f'+{climb[1]} {unit}.' if up else f'up {f0(climb[1])} place{"s" if climb[1]>1 else ""}.')
     N.insert(0,[out,al,nice,c,lead,tx]);s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
     sl=(f'<!--COMM-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{e(al)}" style="object-position:50% 34%">'
-        f'<div class="fcap"><span class="kick" style="text-transform:none">WCG on {c}</span><h1>{e(lead)}</h1><span class="dt">{nice} · tap to see the full poster</span></div></a><!--/COMM-SLIDE-->')
+        f'<div class="fcap"><span class="kick" style="text-transform:none">WCG on {c}</span><h2>{e(lead)}</h2><span class="dt">{nice} · tap to see the full poster</span></div></a><!--/COMM-SLIDE-->')
     s,n=re.subn(r'<!--(EKH|COMM)-SLIDE-->.*?<!--/(EKH|COMM)-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--BIGWINS-SLIDE-->',sl+'\n<!--BIGWINS-SLIDE-->',1)
     k=s[s.find('id="fCar"'):];k=k[:k.find('</section>')];print('home slider slides:',k.count('class="fsl'),'(tell Romel when it reaches 8)')

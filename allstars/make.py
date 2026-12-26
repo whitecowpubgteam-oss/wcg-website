@@ -56,7 +56,7 @@ if '--publish' in sys.argv:
     N.insert(0,[out,alt,week,'All communities',f'One club, {W} stars: {week}',f"Our star from each community. {t[1]} won {t[2]} against {t[3]} ({t[4]}) on {t[0]}. Also on the poster: "+', '.join(f"{q[1]} ({q[0]}, {q[2]} v {q[3]})" for q in P[1:])+'.'])
     s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
     sl=(f'<!--ALLSTARS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{e(alt)}" style="object-position:50% 40%">'
-        f'<div class="fcap"><span class="kick">All communities</span><h1>One club. {W.capitalize()} stars.</h1><span class="dt">{week} · tap to see the full poster</span></div></a><!--/ALLSTARS-SLIDE-->')
+        f'<div class="fcap"><span class="kick">All communities</span><h2>One club. {W.capitalize()} stars.</h2><span class="dt">{week} · tap to see the full poster</span></div></a><!--/ALLSTARS-SLIDE-->')
     s,k=re.subn(r'<!--ALLSTARS-SLIDE-->.*?<!--/ALLSTARS-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not k:
         assert '<!--COMM-SLIDE-->' in s;s=s.replace('<!--COMM-SLIDE-->',sl+'\n<!--COMM-SLIDE-->',1)

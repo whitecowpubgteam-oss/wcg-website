@@ -1,0 +1,827 @@
+{
+"pics": {
+"win-milestones-december-2026": "milestones/wall-2026-12-26.jpg|1063524",
+"record-holders-december-2026": "records/2026-12.jpg|813895",
+"efob-top-players-26-december-2026": "community/efob-2026-12-26.jpg|504328",
+"best-xi-december-2026": "bestxi/2026-12c.jpg|1149486",
+"one-club-stars-25-december-2026": "allstars/2026-12-25c.jpg|800501",
+"ekickhub-top-players-25-december-2026": "community/ekickhub-2026-12-25.jpg|486302",
+"big-wins-25-december-2026": "bigwins/2026-12-25b.jpg|672914",
+"stars-of-november-december-2026": "news-stars-novdec.jpg?v=7|235192",
+"nazmul-nayem-reaches-200-wins": "a/8.jpg?v=2|116453",
+"match-reminders-and-fan-vote": "news/features-reminders-vote.jpg|213800",
+"club-rank-november-december-2026": "news-rank-novdec.jpg?v=1|253884",
+"players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484"
+},
+"st": {
+"record-holders-december-2026": {
+"src": "records/2026-12.jpg",
+"alt": "WCG Record Holders up to 26 Dec 2026: Md. Raju most wins 454, Wahidur Zzaman most man of the match 40, Abdullah Rafi best win rate 68%, Protham Sarker top score in wcg best xi 86.8, FaHim number 1 in club rank 166",
+"kick": "Records",
+"when": "26 Dec 2026",
+"date": "2026-12-26",
+"title": "WCG Record Holders, December 2026: Md. Raju leads with 454 wins",
+"desc": "Md. Raju has the most wins (454). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best…",
+"intro": [
+"Md. Raju has the most wins (454). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best XI score (86.8). FaHim is number 1 in Club Rank.",
+"Every number is a real, official result from the communities WCG plays in. This is how each record was calculated."
+],
+"sec": [
+[
+"How we calculated each record",
+"<div class=\"card\"><b>Which dates?</b><br>COBEG, ECOB, EFOB and eKickHub: all time, up to 26 Dec 2026. eFCOB: season 2025/26. GKEC: 2026. Club Rank: November → December 2026 only.</div><div class=\"card\"><b>Most wins: Md. Raju, 454</b><br>We add his official wins from every community: COBEG 315 + eFCOB 44 + GKEC 20 + ECOB 19 + EFOB 44 + eKickHub 12 = 454. Next: Shojib Hossain 352, S M Taj Ahmed 311. COBEG&#x27;s Career box also counts unofficial matches. With them he has 483 wins in 925 matches (small line on the poster).</div><div class=\"card\"><b>Most Man of the Match: Wahidur Zzaman, 40</b><br>We add every MOTM award: COBEG 31 + eFCOB 3 + GKEC 3 + ECOB 3 = 40. Next: Yousuf Howlader 35, Rakin Zyan 35.</div><div class=\"card\"><b>Best win rate: Abdullah Rafi, 68.3%</b><br>Wins divided by matches: 114 ÷ 167 = 68.3%. A draw is not a win. Only players with 100 or more official matches can take this record, so a few lucky games are not enough. Next: Raiyan Zaman 64.9%, Protham Sarker 61.0%. With COBEG unofficial matches: 153 wins in 223, 68.6% (small line on the poster).</div><div class=\"card\"><b>Top score in Best XI: Protham Sarker, 86.8 of 100</b><br>Win rate 44.4 of 50 + wins 18.8 of 25 + MOTM 13.6 of 15 + communities 10.0 of 10 = 86.8. Here a draw counts as half a win (ECOB does not show draws), and the win rate part is adjusted so a few lucky games are not enough. Next: S M Taj Ahmed 85.2, Yousuf Howlader 82.5.</div><div class=\"card\"><b>Number 1 in Club Rank: FaHim, 165.73 points</b><br>The points come from our club sheet (Player Performance Database). In November → December 2026 he played 85 matches: 52 wins, 9 draws, 24 losses. Next: Abdullah Rafi 152.21, Nazmul Nayem 150.18.</div><div class=\"card\"><b>Why is the big number lower than my COBEG Career number?</b><br>COBEG shows two boxes. All-Time has official matches. Career has the same matches plus unofficial ones. We never add the two boxes together, because that would count the same match twice. Records use official matches so it is fair for everyone.</div><div class=\"card\"><b>Not counted</b><br>PESBD and TTSBD, because we can&#x27;t read full player stats there.</div>"
+]
+],
+"bn": [
+"WCG রেকর্ড হোল্ডারস, ডিসেম্বর ২০২৬",
+[
+"কোন সময়ের হিসাব?: COBEG, ECOB, EFOB, eKickHub: শুরু থেকে 26 Dec 2026 পর্যন্ত। eFCOB: ২০২৫/২৬ সিজন। GKEC: ২০২৬। Club Rank: শুধু November → December 2026।",
+"সবচেয়ে বেশি জয়: Md. Raju, 454: সব কমিউনিটির অফিসিয়াল জয় যোগ করা হয়েছে: COBEG 315 + eFCOB 44 + GKEC 20 + ECOB 19 + EFOB 44 + eKickHub 12 = 454। COBEG-এর আনঅফিসিয়াল ম্যাচসহ 925 ম্যাচে 483 জয় (পোস্টারের ছোট লাইন)।",
+"সবচেয়ে বেশি MOTM: Wahidur Zzaman, 40: সব MOTM যোগ করা হয়েছে: COBEG 31 + eFCOB 3 + GKEC 3 + ECOB 3 = 40।",
+"সেরা জয়ের হার: Abdullah Rafi, 68.3%: জয় ÷ ম্যাচ: 114 ÷ 167 = 68.3%। ড্র জয় হিসেবে ধরা হয় না। কমপক্ষে ১০০টি অফিসিয়াল ম্যাচ খেলতে হবে।",
+"Best XI-এ সর্বোচ্চ স্কোর: Protham Sarker, 86.8: ১০০-এর মধ্যে: জয়ের হার 44.4/50 + জয় 18.8/25 + MOTM 13.6/15 + কমিউনিটি 10.0/10।",
+"Club Rank-এ ১ নম্বর: FaHim, 165.73: আমাদের ক্লাব শিটের পয়েন্ট। November → December 2026: 85 ম্যাচ, 52 জয়, 9 ড্র, 24 হার।"
+]
+],
+"slug": "record-holders-december-2026",
+"q": "206cd9fe1387",
+"mod": "2026-12-26"
+},
+"efob-top-players-26-december-2026": {
+"src": "community/efob-2026-12-26.jpg",
+"alt": "WCG on EFOB poster, 26 December 2026: Mahbubur Rahman #54, Md. Raju #65, NH Rony #99, Shojib Hossain #106, S M Taj Ahmed #143, Antu #226, Al Vèè #240",
+"kick": "EFOB",
+"when": "26 December 2026",
+"date": "2026-12-26",
+"title": "WCG on EFOB: Mahbubur Rahman is ranked #54",
+"desc": "Mahbubur Rahman is ranked #54 with 971 points, 44 wins in 93 matches. Also on the poster: Md. Raju (#65), NH Rony (#99), Shojib Hossain (#106), S M Taj…",
+"intro": [
+"Mahbubur Rahman is ranked #54 with 971 points, 44 wins in 93 matches. Also on the poster: Md. Raju (#65), NH Rony (#99), Shojib Hossain (#106), S M Taj Ahmed (#143), Antu (#226), Al Vèè (#240).",
+"These are the seven WCG players shown on our EFOB poster of 26 December 2026, with their place in the EFOB player ranking on that day."
+],
+"sec": [
+[
+"WCG players in the EFOB ranking, 26 December 2026",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>#54</td><td><b>Mahbubur Rahman</b></td><td>971 points</td></tr><tr><td>#65</td><td><b>Md. Raju</b></td><td>934 points</td></tr><tr><td>#99</td><td><b>NH Rony</b></td><td>847 points</td></tr><tr><td>#106</td><td><b>Shojib Hossain</b></td><td>834 points</td></tr><tr><td>#143</td><td><b>S M Taj Ahmed</b></td><td>760 points</td></tr><tr><td>#226</td><td><b>Antu</b></td><td>656 points</td></tr><tr><td>#240</td><td><b>Al Vèè</b></td><td>636 points</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"EFOB-এ WCG: Mahbubur Rahman এখন #৫৪",
+[
+"২৬ ডিসেম্বর ২০২৬ তারিখের EFOB প্লেয়ার র‍্যাঙ্কিংয়ে WCG-র সেরা অবস্থান Mahbubur Rahman-এর, #৫৪। তিনি ৯৩ ম্যাচে ৪৪টি জয় পেয়েছেন।",
+"পোস্টারে আরও আছেন: Md. Raju (#৬৫), NH Rony (#৯৯), Shojib Hossain (#১০৬), S M Taj Ahmed (#১৪৩), Antu (#২২৬), Al Vèè (#২৪০)।"
+]
+],
+"slug": "efob-top-players-26-december-2026",
+"q": "8b46a0e38d1c",
+"mod": "2026-12-26"
+},
+"best-xi-december-2026": {
+"src": "bestxi/2026-12c.jpg",
+"alt": "WCG Best XI, December 2026: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, Shojib Hossain, NH Rony, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh. Subs: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy",
+"kick": "Best XI",
+"when": "December 2026",
+"date": "2026-12-26",
+"title": "WCG Best XI, December 2026: Protham Sarker is captain",
+"desc": "Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 26 Dec 2026, not one month. Captain: Protham Sarker…",
+"intro": [
+"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 26 Dec 2026, not one month. Captain: Protham Sarker, 258 wins and 33 MOTM awards. On the bench: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10."
+],
+"sec": [
+[
+"The first eleven",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>Protham Sarker</b></td><td>258</td><td>61%</td><td>33</td><td>86.8</td></tr><tr><td>2</td><td><b>S M Taj Ahmed</b></td><td>311</td><td>59%</td><td>29</td><td>85.2</td></tr><tr><td>3</td><td><b>Yousuf Howlader</b></td><td>288</td><td>56%</td><td>35</td><td>82.5</td></tr><tr><td>4</td><td><b>Md. Raju</b></td><td>454</td><td>52%</td><td>28</td><td>81.4</td></tr><tr><td>5</td><td><b>Wahidur Zzaman</b></td><td>293</td><td>55%</td><td>40</td><td>81.4</td></tr><tr><td>6</td><td><b>Shojib Hossain</b></td><td>352</td><td>54%</td><td>33</td><td>80.2</td></tr><tr><td>7</td><td><b>NH Rony</b></td><td>205</td><td>59%</td><td>22</td><td>80.1</td></tr><tr><td>8</td><td><b>Fazle Rabby</b></td><td>279</td><td>55%</td><td>20</td><td>78.2</td></tr><tr><td>9</td><td><b>Abdullah Rafi</b></td><td>114</td><td>68%</td><td>15</td><td>76.8</td></tr><tr><td>10</td><td><b>Rakin Zyan</b></td><td>249</td><td>57%</td><td>35</td><td>76.1</td></tr><tr><td>11</td><td><b>Nipu Sheikh</b></td><td>231</td><td>60%</td><td>17</td><td>74.5</td></tr></tbody></table></div>"
+],
+[
+"On the bench",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>12</td><td><b>Alvee</b></td><td>308</td><td>50%</td><td>24</td><td>73.0</td></tr><tr><td>13</td><td><b>Antu</b></td><td>276</td><td>51%</td><td>20</td><td>71.9</td></tr><tr><td>14</td><td><b>Nazmul Nayem</b></td><td>248</td><td>53%</td><td>21</td><td>69.5</td></tr><tr><td>15</td><td><b>Rifat Hossain</b></td><td>207</td><td>53%</td><td>23</td><td>69.1</td></tr><tr><td>16</td><td><b>Nizamul Ramim</b></td><td>170</td><td>58%</td><td>17</td><td>68.8</td></tr><tr><td>17</td><td><b>FaHim</b></td><td>237</td><td>50%</td><td>28</td><td>67.3</td></tr><tr><td>18</td><td><b>Redoan Al Aziz Rafy</b></td><td>70</td><td>56%</td><td>8</td><td>63.1</td></tr></tbody></table></div>"
+],
+[
+"How the points work",
+"<div class=\"card\"><b>Win rate: up to 50 points</b><br>A draw counts as half a win, and a few lucky matches are not enough.</div><div class=\"card\"><b>Wins: up to 25 points</b><br>The more official wins, the more points.</div><div class=\"card\"><b>Man of the Match awards: up to 15 points</b><br>Every MOTM award from every community counts.</div><div class=\"card\"><b>Communities: up to 10 points</b><br>Playing in all six communities gives the full 10. At least 5 matches are needed in each.</div><div class=\"card\"><b>Which matches count?</b><br>COBEG, ECOB, EFOB and eKickHub: all time. eFCOB: season 2025/26. GKEC: 2026. PESBD and TTSBD are not counted, because full player numbers cannot be read there.</div>"
+]
+],
+"bn": [
+"WCG সেরা একাদশ, ডিসেম্বর ২০২৬",
+[
+"ছয়টি কমিউনিটির (COBEG, eFCOB, GKEC, ECOB, EFOB, eKickHub) মোট পরিসংখ্যান মিলিয়ে আমাদের সেরা দল। অধিনায়ক Protham Sarker।",
+"একাদশ: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, Shojib Hossain, NH Rony, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh।",
+"বেঞ্চ: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy।",
+"১০০ পয়েন্টের হিসাব: জয়ের হার ৫০, জয় ২৫, ম্যান অব দ্য ম্যাচ ১৫, কমিউনিটির সংখ্যা ১০।"
+]
+],
+"slug": "best-xi-december-2026",
+"q": "c96efd0cbcca",
+"mod": "2026-12-26"
+},
+"one-club-stars-25-december-2026": {
+"src": "allstars/2026-12-25c.jpg",
+"alt": "One club, six stars, 18 – 23 December 2026: Redoan Al Aziz Rafy 9–1 (COBEG), S M Taj Ahmed 5–0 (PESBD), Shojib Hossain 8–4 (ECOB), Abdullah AL Rafi 5–1 (EFOB), NH Rony 4–1 (eFCOB), Nazmul Nayem 3–2 (eKickHub)",
+"kick": "All communities",
+"when": "18 – 23 December 2026",
+"date": "2026-12-25",
+"title": "One club, six stars: Redoan Al Aziz Rafy wins 9–1",
+"desc": "Our star from each community. Redoan Al Aziz Rafy won 9–1 against Asadul Islam (Red Aliens CF) on COBEG. Also on the poster: S M Taj Ahmed (PESBD, 5–0 v…",
+"intro": [
+"Our star from each community. Redoan Al Aziz Rafy won 9–1 against Asadul Islam (Red Aliens CF) on COBEG. Also on the poster: S M Taj Ahmed (PESBD, 5–0 v Inzamam Hossain Jim), Shojib Hossain (ECOB, 8–4 v Ris Had), Abdullah AL Rafi (EFOB, 5–1 v Al Amin Ibna Talha), NH Rony (eFCOB, 4–1 v Muhammad Farhan Mahtab), Nazmul Nayem (eKickHub, 3–2 v Istiak Awal Khan)."
+],
+"sec": [
+[
+"The star of each community",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Community</th><th scope=\"col\">WCG player</th><th scope=\"col\">Score</th><th scope=\"col\">Opponent</th><th scope=\"col\">Date</th></tr></thead><tbody><tr><td><b>COBEG</b></td><td>Redoan Al Aziz Rafy</td><td>9–1</td><td>Asadul Islam (Red Aliens CF)</td><td>23 Dec</td></tr><tr><td><b>PESBD</b></td><td>S M Taj Ahmed</td><td>5–0</td><td>Inzamam Hossain Jim (Dhaka Ferocious Fasties)</td><td>21 Dec</td></tr><tr><td><b>ECOB</b></td><td>Shojib Hossain</td><td>8–4</td><td>Ris Had (Game Changer FC)</td><td>21 Dec</td></tr><tr><td><b>EFOB</b></td><td>Abdullah AL Rafi</td><td>5–1</td><td>Al Amin Ibna Talha (Pes Superstarz)</td><td>21 Dec</td></tr><tr><td><b>eFCOB</b></td><td>NH Rony</td><td>4–1</td><td>Muhammad Farhan Mahtab (Gamify BD Football Club)</td><td>18 Dec</td></tr><tr><td><b>eKickHub</b></td><td>Nazmul Nayem</td><td>3–2</td><td>Istiak Awal Khan (Extreme Hunter)</td><td>18 Dec</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"এক ক্লাব, ৬ তারকা",
+[
+"প্রতিটি কমিউনিটি থেকে WCG-র একজন করে তারকা: Redoan Al Aziz Rafy (COBEG, ৯–১), S M Taj Ahmed (PESBD, ৫–০), Shojib Hossain (ECOB, ৮–৪), Abdullah AL Rafi (EFOB, ৫–১), NH Rony (eFCOB, ৪–১), Nazmul Nayem (eKickHub, ৩–২)।"
+]
+],
+"slug": "one-club-stars-25-december-2026",
+"q": "fd9ec8d600c6",
+"mod": "2026-12-26"
+},
+"win-milestones-december-2026": {
+"src": "milestones/wall-2026-12-26.jpg",
+"alt": "WCG win milestones: 22 players in the 50, 100, 150, 200 and 300 wins clubs on COBEG",
+"kick": "Milestones",
+"when": "26 December 2026",
+"date": "2026-12-26",
+"title": "WCG win milestones: 22 players with 50 to 300 wins on COBEG",
+"desc": "Every player with 50+ COBEG wins and a clear jersey photo now has his own milestone poster. Md. Raju leads with 315 wins. Open your profile on the website…",
+"intro": [
+"Every player with 50+ COBEG wins and a clear jersey photo now has his own milestone poster. Md. Raju leads with 315 wins. Open your profile on the website or app to see and download yours. No poster yet? Send WCG a clear photo in your jersey.",
+"All numbers are official all-time COBEG totals on 26 December 2026."
+],
+"sec": [
+[
+"300 wins club",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Matches</th><th scope=\"col\">Goals</th><th scope=\"col\">Win rate</th></tr></thead><tbody><tr><td><b>Md. Raju</b></td><td>315</td><td>614</td><td>1286</td><td>59.9%</td></tr></tbody></table></div>"
+],
+[
+"200 wins club",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Matches</th><th scope=\"col\">Goals</th><th scope=\"col\">Win rate</th></tr></thead><tbody><tr><td><b>Rakin Ahmed Zyan</b></td><td>210</td><td>371</td><td>915</td><td>62.5%</td></tr><tr><td><b>Al Vèè</b></td><td>204</td><td>417</td><td>824</td><td>59%</td></tr><tr><td><b>Nazmul Nayem</b></td><td>202</td><td>383</td><td>942</td><td>59.7%</td></tr><tr><td><b>Md Yousuf Howlader</b></td><td>200</td><td>369</td><td>751</td><td>64.1%</td></tr></tbody></table></div>"
+],
+[
+"150 wins club",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Matches</th><th scope=\"col\">Goals</th><th scope=\"col\">Win rate</th></tr></thead><tbody><tr><td><b>Shojib Hossain</b></td><td>197</td><td>401</td><td>935</td><td>57.2%</td></tr><tr><td><b>Md Wahidur Zzaman</b></td><td>195</td><td>354</td><td>899</td><td>62.4%</td></tr><tr><td><b>S M Taj Ahmed</b></td><td>190</td><td>337</td><td>791</td><td>63.6%</td></tr><tr><td><b>Fazle Rabby</b></td><td>168</td><td>319</td><td>685</td><td>63.5%</td></tr><tr><td><b>Md Nipu Sheikh</b></td><td>164</td><td>286</td><td>639</td><td>61.9%</td></tr><tr><td><b>Antu</b></td><td>162</td><td>341</td><td>742</td><td>56.2%</td></tr><tr><td><b>FaHim</b></td><td>152</td><td>306</td><td>656</td><td>55.7%</td></tr></tbody></table></div>"
+],
+[
+"100 wins club",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Matches</th><th scope=\"col\">Goals</th><th scope=\"col\">Win rate</th></tr></thead><tbody><tr><td><b>Protham Sarker</b></td><td>141</td><td>239</td><td>642</td><td>65.7%</td></tr><tr><td><b>Rifat Hossain</b></td><td>139</td><td>263</td><td>600</td><td>59.3%</td></tr><tr><td><b>Nizamul Islam Ramim</b></td><td>130</td><td>226</td><td>465</td><td>61.5%</td></tr><tr><td><b>Muhammad Sabid</b></td><td>117</td><td>257</td><td>556</td><td>52.9%</td></tr><tr><td><b>NH Rony</b></td><td>116</td><td>205</td><td>460</td><td>66.6%</td></tr><tr><td><b>Tasriq Alam</b></td><td>108</td><td>203</td><td>478</td><td>61.6%</td></tr><tr><td><b>Mahbubur Rahman</b></td><td>106</td><td>241</td><td>464</td><td>51.7%</td></tr></tbody></table></div>"
+],
+[
+"50 wins club",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Matches</th><th scope=\"col\">Goals</th><th scope=\"col\">Win rate</th></tr></thead><tbody><tr><td><b>Tanvir Ahmed</b></td><td>98</td><td>221</td><td>407</td><td>54.5%</td></tr><tr><td><b>Abdullah AL Rafi</b></td><td>86</td><td>130</td><td>422</td><td>71.2%</td></tr><tr><td><b>MD Omor</b></td><td>65</td><td>129</td><td>288</td><td>56.6%</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG জয়ের মাইলফলক: ২২ জন খেলোয়াড়",
+[
+"COBEG-এ সর্বকালের হিসাবে ৫০ বা তার বেশি জয় পাওয়া ২২ জন WCG খেলোয়াড়ের নিজস্ব মাইলফলক পোস্টার আছে। সবার উপরে Md. Raju, ৩১৫ জয়।",
+"আপনার প্রোফাইল খুলে নিজের পোস্টার দেখুন ও ডাউনলোড করুন। পোস্টার নেই? জার্সি পরা একটি পরিষ্কার ছবি WCG-কে পাঠান।"
+]
+],
+"slug": "win-milestones-december-2026",
+"q": "a58c29750a38",
+"mod": "2026-12-26"
+},
+"ekickhub-top-players-25-december-2026": {
+"src": "community/ekickhub-2026-12-25.jpg",
+"alt": "WCG on eKickHub poster, 25 December 2026: Abdullah AL Rafi #1, Md. Raju #7, Shojib Hossain #11, S M Taj Ahmed #23, Al Vèè #46, Nazmul Nayem #57, Protham Sarker #76",
+"kick": "eKickHub",
+"when": "25 December 2026",
+"date": "2026-12-25",
+"title": "WCG on eKickHub: Abdullah AL Rafi is ranked #1",
+"desc": "Abdullah AL Rafi is ranked #1 with 54 points, 13 wins in 17 matches. Also on the poster: Md. Raju (#7), Shojib Hossain (#11), S M Taj Ahmed (#23), Al Vèè…",
+"intro": [
+"Abdullah AL Rafi is ranked #1 with 54 points, 13 wins in 17 matches. Also on the poster: Md. Raju (#7), Shojib Hossain (#11), S M Taj Ahmed (#23), Al Vèè (#46), Nazmul Nayem (#57), Protham Sarker (#76).",
+"These are the seven WCG players shown on our eKickHub poster of 25 December 2026, with their place in the eKickHub player ranking on that day."
+],
+"sec": [
+[
+"WCG players in the eKickHub ranking, 25 December 2026",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th></tr></thead><tbody><tr><td>#1</td><td><b>Abdullah AL Rafi</b></td></tr><tr><td>#7</td><td><b>Md. Raju</b></td></tr><tr><td>#11</td><td><b>Shojib Hossain</b></td></tr><tr><td>#23</td><td><b>S M Taj Ahmed</b></td></tr><tr><td>#46</td><td><b>Al Vèè</b></td></tr><tr><td>#57</td><td><b>Nazmul Nayem</b></td></tr><tr><td>#76</td><td><b>Protham Sarker</b></td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"eKickHub-এ WCG: Abdullah AL Rafi এখন #১",
+[
+"২৫ ডিসেম্বর ২০২৬ তারিখের eKickHub প্লেয়ার র‍্যাঙ্কিংয়ে WCG-র সেরা অবস্থান Abdullah AL Rafi-এর, #১। তিনি ১৭ ম্যাচে ১৩টি জয় পেয়েছেন।",
+"পোস্টারে আরও আছেন: Md. Raju (#৭), Shojib Hossain (#১১), S M Taj Ahmed (#২৩), Al Vèè (#৪৬), Nazmul Nayem (#৫৭), Protham Sarker (#৭৬)।"
+]
+],
+"slug": "ekickhub-top-players-25-december-2026",
+"q": "c8389553c347",
+"mod": "2026-12-26"
+},
+"big-wins-25-december-2026": {
+"src": "bigwins/2026-12-25b.jpg",
+"alt": "WCG Big Wins poster, 21 – 24 Dec 2026: Redoan Al Aziz Rafy 9–1, NH Rony 7–0, S M Taj Ahmed 5–0, Antu 6–2, Md Nipu Sheikh 5–1",
+"kick": "Big Wins",
+"when": "21 – 24 Dec 2026",
+"date": "2026-12-24",
+"title": "WCG Big Wins, 21 – 24 Dec 2026: Redoan Al Aziz Rafy wins 9–1",
+"desc": "Redoan Al Aziz Rafy had the biggest win of the week, 9–1 against Red Aliens CF. Also on the poster: NH Rony (7–0), S M Taj Ahmed (5–0), Antu (6–2), Md Nipu…",
+"intro": [
+"Redoan Al Aziz Rafy had the biggest win of the week, 9–1 against Red Aliens CF. Also on the poster: NH Rony (7–0), S M Taj Ahmed (5–0), Antu (6–2), Md Nipu Sheikh (5–1).",
+"Big Wins shows the biggest individual wins of WCG players in one week, taken from the official match scorecards. Goal difference comes first, then goals scored."
+],
+"sec": [
+[
+"The five biggest wins",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Score</th><th scope=\"col\">Against</th><th scope=\"col\">Community</th></tr></thead><tbody><tr><td><b>Redoan Al Aziz Rafy</b></td><td>9–1</td><td>Red Aliens CF</td><td>COBEG</td></tr><tr><td><b>NH Rony</b></td><td>7–0</td><td>Real Dominion Fc</td><td>COBEG</td></tr><tr><td><b>S M Taj Ahmed</b></td><td>5–0</td><td>Dhaka Ferocious Fasties</td><td>PESBD</td></tr><tr><td><b>Antu</b></td><td>6–2</td><td>Gladiator Gang Fc</td><td>COBEG</td></tr><tr><td><b>Md Nipu Sheikh</b></td><td>5–1</td><td>Real Dominion Fc</td><td>COBEG</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG বিগ উইনস: সপ্তাহের বড় জয়",
+[
+"সপ্তাহের সবচেয়ে বড় জয় Redoan Al Aziz Rafy-এর, ৯–১।",
+"পোস্টারে আরও আছেন: NH Rony (৭–০), S M Taj Ahmed (৫–০), Antu (৬–২), Md Nipu Sheikh (৫–১)।"
+]
+],
+"slug": "big-wins-25-december-2026",
+"q": "b0adde23cdb3",
+"mod": "2026-12-26"
+},
+"match-reminders-and-fan-vote": {
+"src": "news/features-reminders-vote.jpg",
+"alt": "New on the WCG website: match reminders in your phone calendar for all 7 communities, and a fans' Man of the Match vote in the Match Centre",
+"kick": "New on the site",
+"when": "23 December 2026",
+"date": "2026-12-23",
+"title": "WCG match reminders in your phone calendar and the fans' MOTM vote",
+"desc": "Get every WCG match from all 7 communities in your phone calendar with an alert 1 hour before kick-off: Matches → Never miss a WCG match. And vote for the…",
+"intro": [
+"Get every WCG match from all 7 communities in your phone calendar with an alert 1 hour before kick-off: Matches → Never miss a WCG match. And vote for the fans' Man of the Match on any scorecard in the Match Centre (members only, one vote each)."
+],
+"sec": [
+[
+"How to get match reminders",
+"<div class=\"card\"><b>1. Open wcgefootball.com</b><br>Go to Matches and tap &quot;Never miss a WCG match&quot;.</div><div class=\"card\"><b>2. Choose your communities</b><br>All of them, or only the ones you play in.</div><div class=\"card\"><b>3. Add them to your phone calendar</b><br>You get an alert one hour before kick-off when the time is known. New matches are added by themselves.</div>"
+],
+[
+"How the fans' Man of the Match vote works",
+"<div class=\"card\"><b>1. Open a scorecard in the Match Centre</b><br>Tap &quot;Fans&#x27; MOTM vote&quot;.</div><div class=\"card\"><b>2. Log in</b><br>Only approved WCG members can vote, one vote for each match.</div><div class=\"card\"><b>3. See the result</b><br>The vote closes three days after the match.</div>"
+]
+],
+"bn": [
+"ম্যাচ রিমাইন্ডার ও ফ্যানদের MOTM ভোট",
+[
+"WCG-র সব ম্যাচ এখন আপনার ফোনের ক্যালেন্ডারে: Matches → Never miss a WCG match। সময় জানা থাকলে ম্যাচের ১ ঘণ্টা আগে অ্যালার্ট আসে।",
+"Match Centre-এর যেকোনো স্কোরকার্ডে ফ্যানদের ম্যান অব দ্য ম্যাচ ভোট দিন। শুধু অনুমোদিত সদস্যরা ভোট দিতে পারেন, প্রতি ম্যাচে একটি।"
+]
+],
+"slug": "match-reminders-and-fan-vote",
+"q": "c0bb056121e3",
+"mod": "2026-12-26"
+},
+"club-rank-november-december-2026": {
+"src": "news-rank-novdec.jpg?v=1",
+"alt": "WCG Club Rank top 8 poster, November–December 2026: FaHim, Abdullah AL Rafi, NazMul, Protham Sarker, Shojib Hossain, Antu, Fazle Rabby and Alvee",
+"kick": "Club Rank",
+"when": "23 December 2026",
+"date": "2026-12-23",
+"title": "WCG Club Rank, November to December 2026: FaHim is number 1",
+"desc": "FaHim is #1 with 165.73 points, ahead of Abdullah AL Rafi (152.21) and NazMul (150.18), out of 58 players in the Player Performance Database 3.0. The top 8…",
+"intro": [
+"FaHim is #1 with 165.73 points, ahead of Abdullah AL Rafi (152.21) and NazMul (150.18), out of 58 players in the Player Performance Database 3.0. The top 8 can download their personal Club Rank card on their profile.",
+"WCG Club Rank follows the club's own Player Performance Database. It counts the club matches of the period."
+],
+"sec": [
+[
+"Top 8 of 58 players",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>FaHim</b></td><td>165.73</td></tr><tr><td>2</td><td><b>Abdullah AL Rafi</b></td><td>152.21</td></tr><tr><td>3</td><td><b>NazMul</b></td><td>150.18</td></tr><tr><td>4</td><td><b>Protham Sarker</b></td><td>147.65</td></tr><tr><td>5</td><td><b>Shojib Hossain</b></td><td>147.44</td></tr><tr><td>6</td><td><b>Antu</b></td><td>145.55</td></tr><tr><td>7</td><td><b>Fazle Rabby</b></td><td>143.37</td></tr><tr><td>8</td><td><b>Alvee</b></td><td>133.73</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG ক্লাব র‍্যাঙ্ক: FaHim এক নম্বরে",
+[
+"৫৮ জন খেলোয়াড়ের মধ্যে FaHim ১৬৫.৭৩ পয়েন্ট নিয়ে প্রথম।",
+"সেরা আট: FaHim, Abdullah AL Rafi, NazMul, Protham Sarker, Shojib Hossain, Antu, Fazle Rabby, Alvee।"
+]
+],
+"slug": "club-rank-november-december-2026",
+"q": "63fa0a1e9965",
+"mod": "2026-12-26"
+},
+"players-of-the-week-21-december-2026": {
+"src": "potw/2026-12-21.jpg?v=7",
+"alt": "WCG Players of the Week poster, 15 – 21 Dec 2026: Antu, S M Taj Ahmed, Dewan Mehetesham, ওয়াসিফ সাবাব, Al Vèè, Protham Sarker, Muhammad Sabid, Md Wahidur Zzaman, NH Rony, Mahadi Hassan Leon, Rifat Hossain, Redoan Al Aziz Rafy",
+"kick": "Players of the week",
+"when": "15 – 21 Dec 2026",
+"date": "2026-12-21",
+"title": "WCG Players of the Week, 15 – 21 Dec 2026: Antu is number 1",
+"desc": "Antu tops the week with 11 points (1W · 6 goals · 1 MOTM). Also on the poster: S M Taj Ahmed, Dewan Mehetesham, ওয়াসিফ সাবাব and more.",
+"intro": [
+"Antu tops the week with 11 points (1W · 6 goals · 1 MOTM). Also on the poster: S M Taj Ahmed, Dewan Mehetesham, ওয়াসিফ সাবাব and more.",
+"Players of the Week uses only real matches of that week, from every community where the player scores could be read."
+],
+"sec": [
+[
+"The ranking of the week",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th><th scope=\"col\">Matches, goals and awards</th></tr></thead><tbody><tr><td>1</td><td><b>Antu</b></td><td>11</td><td>1P · 1W 0D 0L · 6 goals · 1 MOTM</td></tr><tr><td>2</td><td><b>S M Taj Ahmed</b></td><td>10.5</td><td>1P · 1W 0D 0L · 5 goals · 1 MOTM</td></tr><tr><td>3</td><td><b>Dewan Mehetesham</b></td><td>9.5</td><td>2P · 2W 0D 0L · 7 goals</td></tr><tr><td>4</td><td><b>ওয়াসিফ সাবাব</b></td><td>9</td><td>2P · 2W 0D 0L · 6 goals</td></tr><tr><td>5</td><td><b>Al Vèè</b></td><td>8</td><td>2P · 2W 0D 0L · 4 goals</td></tr><tr><td>6</td><td><b>Protham Sarker</b></td><td>8</td><td>2P · 2W 0D 0L · 4 goals</td></tr><tr><td>7</td><td><b>Muhammad Sabid</b></td><td>7</td><td>2P · 1W 0D 1L · 8 goals</td></tr><tr><td>8</td><td><b>Md Wahidur Zzaman</b></td><td>5</td><td>1P · 1W 0D 0L · 4 goals</td></tr><tr><td>9</td><td><b>NH Rony</b></td><td>5</td><td>1P · 1W 0D 0L · 4 goals</td></tr><tr><td>10</td><td><b>Mahadi Hassan Leon</b></td><td>4.5</td><td>1P · 1W 0D 0L · 3 goals</td></tr><tr><td>11</td><td><b>Rifat Hossain</b></td><td>4.5</td><td>1P · 1W 0D 0L · 3 goals</td></tr><tr><td>12</td><td><b>Redoan Al Aziz Rafy</b></td><td>4</td><td>1P · 1W 0D 0L · 2 goals</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG সপ্তাহের সেরা খেলোয়াড়: Antu",
+[
+"Antu ১১ পয়েন্ট নিয়ে সপ্তাহের সেরা।",
+"আরও আছেন: S M Taj Ahmed, Dewan Mehetesham, ওয়াসিফ সাবাব, Al Vèè, Protham Sarker, Muhammad Sabid, Md Wahidur Zzaman, NH Rony, Mahadi Hassan Leon, Rifat Hossain, Redoan Al Aziz Rafy।"
+]
+],
+"slug": "players-of-the-week-21-december-2026",
+"q": "a05511ad0a18",
+"mod": "2026-12-26"
+},
+"nazmul-nayem-reaches-200-wins": {
+"src": "a/8.jpg?v=2",
+"alt": "Nazmul Nayem COBEG all-time stats card: 381 played, 200 wins, 934 goals, all-time rank #371",
+"kick": "Milestone",
+"when": "23 December 2026",
+"date": "2026-12-23",
+"title": "Nazmul Nayem reaches 200 wins on COBEG",
+"desc": "381 matches, 200 wins and 934 goals on COBEG, now all-time rank #371 with a 59% win rate. Congratulations, Nazmul!",
+"intro": [
+"381 matches, 200 wins and 934 goals on COBEG, now all-time rank #371 with a 59% win rate. Congratulations, Nazmul!"
+],
+"sec": [
+[
+"All-time numbers on COBEG",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Matches</th><th scope=\"col\">Wins</th><th scope=\"col\">Goals</th><th scope=\"col\">All-time rank</th></tr></thead><tbody><tr><td><b>381</b></td><td>200</td><td>934</td><td>#371</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"Nazmul Nayem: COBEG-এ ২০০ জয়",
+[
+"৩৮১ ম্যাচে ২০০ জয় ও ৯৩৪ গোল, সর্বকালের র‍্যাঙ্ক #৩৭১। অভিনন্দন!"
+]
+],
+"slug": "nazmul-nayem-reaches-200-wins",
+"q": "c00965df649b",
+"mod": "2026-12-26"
+},
+"stars-of-november-december-2026": {
+"src": "news-stars-novdec.jpg?v=7",
+"alt": "Stars of November–December 2026 poster with FaHim, Shojib Hossain, Abdullah Al Rafi and Md. Raju",
+"kick": "Stars",
+"when": "23 December 2026",
+"date": "2026-12-23",
+"title": "WCG Stars of November–December 2026: FaHim, Shojib Hossain and more",
+"desc": "FaHim tops the rankings and the scoring charts, Shojib Hossain is our Man of the Match king, Abdullah Al Rafi has the best win rate and Md. Raju leads for…",
+"intro": [
+"FaHim tops the rankings and the scoring charts, Shojib Hossain is our Man of the Match king, Abdullah Al Rafi has the best win rate and Md. Raju leads for clean sheets."
+],
+"sec": [
+[
+"The stars and why they were chosen",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Award</th></tr></thead><tbody><tr><td><b>FaHim</b></td><td>No.1 ranked · Top scorer</td></tr><tr><td><b>Shojib Hossain</b></td><td>Man of the Match king</td></tr><tr><td><b>Abdullah AL Rafi</b></td><td>Best win rate</td></tr><tr><td><b>Md. Raju</b></td><td>Most clean sheets</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG তারকা খেলোয়াড়",
+[
+"November–December 2026-এর তারকারা: FaHim, Shojib Hossain, Abdullah AL Rafi, Md. Raju।"
+]
+],
+"slug": "stars-of-november-december-2026",
+"q": "acdc382f32a7",
+"mod": "2026-12-26"
+}
+},
+"res": {
+"2026-12": {
+"eFCOB|2026-12-23|wcg|gang-of-efootball-brothers|battle-championshi": [
+"eFCOB",
+"2026-12-23",
+"Battle Championship 2026",
+"WCG",
+"W/O",
+"",
+"Gang of eFootball Brothers"
+],
+"eFCOB|2026-12-21|wcg|silent-killers|helpline-fantasy-l": [
+"eFCOB",
+"2026-12-21",
+"Helpline Fantasy League (S2)",
+"WCG",
+8,
+23,
+"Silent Killers"
+],
+"eFCOB|2026-12-20|dhaka-phoenix-fc|wcg|prestigious-league": [
+"eFCOB",
+"2026-12-20",
+"Prestigious League",
+"Dhaka Phoenix FC",
+"",
+"W/O",
+"WCG"
+],
+"eFCOB|2026-12-18|gamify-bd|wcg|prestigious-league": [
+"eFCOB",
+"2026-12-18",
+"Prestigious League",
+"Gamify BD",
+7,
+25,
+"WCG"
+],
+"eFCOB|2026-12-17|wcg|aether-athletic|battle-of-help-zon": [
+"eFCOB",
+"2026-12-17",
+"Battle of Help Zone",
+"WCG",
+"W/O",
+"",
+"Aether Athletic"
+],
+"eFCOB|2026-12-12|wcg|obsidian-efootball-club|battle-championshi": [
+"eFCOB",
+"2026-12-12",
+"Battle Championship 2026",
+"WCG",
+16,
+16,
+"Obsidian eFootball Club"
+],
+"COBEG|2026-12-26|wcg-academy|brothers-of-destruction-academy|synthwave-strikers": [
+"COBEG",
+"2026-12-26",
+"Synthwave Strikers · Round of 16",
+"WCG Academy",
+3,
+8,
+"Brothers Of Destruction Academy"
+],
+"COBEG|2026-12-26|wcg|rising-stars-efootball-club|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-26",
+"CR7 Legacy Cup · Matchday 9",
+"WCG",
+4,
+5,
+"Rising Stars Efootball Club"
+],
+"COBEG|2026-12-26|wcg-b|legacy-lions-club|hexagon-heros-matc": [
+"COBEG",
+"2026-12-26",
+"Hexagon Heros · Matchday 7",
+"WCG B",
+4,
+0,
+"Legacy Lions Club"
+],
+"COBEG|2026-12-25|wcg-academy|warriors-of-pboc-academy|efootball-league-d": [
+"COBEG",
+"2026-12-25",
+"eFootball League Division 11 · Round 14",
+"WCG Academy",
+4,
+7,
+"Warriors Of Pboc Academy"
+],
+"COBEG|2026-12-25|dhaka-elite-squad|wcg|efootball-league-d": [
+"COBEG",
+"2026-12-25",
+"eFootball League Division 1 · Round 14",
+"Dhaka Elite Squad",
+9,
+2,
+"WCG"
+],
+"COBEG|2026-12-24|wcg|real-dominion-fc|redoan-sarder-birt": [
+"COBEG",
+"2026-12-24",
+"Redoan Sarder Birthday Special Cup · Matchday 2",
+"WCG",
+8,
+2,
+"Real Dominion Fc"
+],
+"COBEG|2026-12-23|wcg|red-aliens-cf|redoan-sarder-birt": [
+"COBEG",
+"2026-12-23",
+"Redoan Sarder Birthday Special Cup · Matchday 1",
+"WCG",
+6,
+3,
+"Red Aliens CF"
+],
+"COBEG|2026-12-22|wcg-b|crown-legacy|hexagon-heros-matc": [
+"COBEG",
+"2026-12-22",
+"Hexagon Heros · Matchday 6",
+"WCG B",
+6,
+0,
+"Crown Legacy"
+],
+"COBEG|2026-12-22|wcg-d|thrill-seekers|hexagon-heros-matc": [
+"COBEG",
+"2026-12-22",
+"Hexagon Heros · Matchday 6",
+"WCG D",
+4,
+2,
+"Thrill Seekers"
+],
+"COBEG|2026-12-22|wcg|unmaad-efc|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-22",
+"CR7 Legacy Cup · Matchday 8",
+"WCG",
+8,
+2,
+"Unmaad efc"
+],
+"COBEG|2026-12-23|wcg-academy|el-madridista-chittagong|nextgen-cup-round-": [
+"COBEG",
+"2026-12-23",
+"NEXTGEN Cup · Round 15",
+"WCG Academy",
+7,
+3,
+"El Madridista Chittagong"
+],
+"COBEG|2026-12-22|wcg-academy|stringy-strikers|synthwave-strikers": [
+"COBEG",
+"2026-12-22",
+"Synthwave Strikers · Round of 32",
+"WCG Academy",
+6,
+4,
+"Stringy Strikers"
+],
+"COBEG|2026-12-21|wcg|gladiator-gang-fc|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-21",
+"CR7 Legacy Cup · Matchday 7",
+"WCG",
+9,
+2,
+"Gladiator Gang Fc"
+],
+"COBEG|2026-12-19|wcg|kopites-peser-efc|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-19",
+"CR7 Legacy Cup · Matchday 4",
+"WCG",
+7,
+3,
+"Kopites Peser Efc"
+],
+"COBEG|2026-12-19|wcg-academy|goal-diggers-fc|nextgen-cup-round-": [
+"COBEG",
+"2026-12-19",
+"NEXTGEN Cup · Round 14",
+"WCG Academy",
+8,
+3,
+"Goal Diggers Fc"
+],
+"COBEG|2026-12-14|wcg|black-knight-fc|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-14",
+"CR7 Legacy Cup · Matchday 6",
+"WCG",
+7,
+4,
+"Black Knight FC"
+],
+"COBEG|2026-12-13|efootball-rangers-bd-youth|wcg-academy|nextgen-cup-round-": [
+"COBEG",
+"2026-12-13",
+"NEXTGEN Cup · Round 12",
+"Efootball Rangers BD Youth",
+5,
+4,
+"WCG Academy"
+],
+"COBEG|2026-12-13|wcg|universal-unity-fc|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-13",
+"CR7 Legacy Cup · Matchday 3",
+"WCG",
+5,
+7,
+"Universal Unity FC"
+],
+"COBEG|2026-12-12|wcg-main|saints-of-the-pitch|legends-cup-s2-gro": [
+"COBEG",
+"2026-12-12",
+"Legends Cup S2 · Group 8 · Round 15",
+"WCG Main",
+3,
+6,
+"Saints Of The Pitch"
+],
+"COBEG|2026-12-12|river-bolesswar-efc|wcg-academy|nextgen-cup-round-": [
+"COBEG",
+"2026-12-12",
+"NEXTGEN Cup · Round 13",
+"River Bolesswar EFC",
+3,
+9,
+"WCG Academy"
+],
+"COBEG|2026-12-11|wcg|narayanganj-pes-club|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-11",
+"CR7 Legacy Cup · Matchday 1",
+"WCG",
+3,
+7,
+"Narayanganj PES Club"
+],
+"COBEG|2026-12-10|pythagoras-fc-a|wcg-d|hexagon-heros-matc": [
+"COBEG",
+"2026-12-10",
+"Hexagon Heros · Matchday 5",
+"Pythagoras FC A",
+2,
+4,
+"WCG D"
+],
+"COBEG|2026-12-10|wcg-b|visca-brothers|hexagon-heros-matc": [
+"COBEG",
+"2026-12-10",
+"Hexagon Heros · Matchday 5",
+"WCG B",
+1,
+4,
+"Visca Brothers"
+],
+"COBEG|2026-12-10|wcg-academy|golden-dawn-efc-academy|nextgen-cup-round-": [
+"COBEG",
+"2026-12-10",
+"NEXTGEN Cup · Round 11",
+"WCG Academy",
+10,
+1,
+"Golden Dawn EFC Academy"
+],
+"COBEG|2026-12-10|dark-horse-bd|wcg|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-10",
+"CR7 Legacy Cup · Matchday 2",
+"Dark Horse BD",
+7,
+2,
+"WCG"
+],
+"GKEC|2026-12-17|wcg|narcos-athletico-efc|gkec-clubs-clash-r": [
+"GKEC",
+"2026-12-17",
+"GKEC Clubs Clash · Round 2 (Leg 1)",
+"WCG",
+36,
+0,
+"NARCOS ATHLETICO EFC"
+],
+"GKEC|2026-12-13|wcg|the-potterheads-team|gkec-clubs-clash-r": [
+"GKEC",
+"2026-12-13",
+"GKEC Clubs Clash · Round 3 (Leg 1)",
+"WCG",
+34,
+1,
+"The Potterheads Team"
+],
+"GKEC|2026-12-07|pboc-nextgen|wcg|round-of-32": [
+"GKEC",
+"2026-12-07",
+"Round of 32",
+"PBOC NextGen",
+21,
+12,
+"WCG"
+],
+"ECOB|2026-12-23|chandpur-warrior-fc|wcg|2nd-anniversary-cu": [
+"ECOB",
+"2026-12-23",
+"2nd Anniversary Cup",
+"Chandpur Warrior fc",
+5,
+4,
+"WCG"
+],
+"ECOB|2026-12-21|wcg|game-changer-fc|ecob-elite-cup-rou": [
+"ECOB",
+"2026-12-21",
+"ECOB Elite Cup · Round of 32",
+"WCG",
+5,
+6,
+"GAME CHANGER FC"
+],
+"ECOB|2026-12-11|ancestors-of-narayanganj-2-0|wcg|2nd-anniversary-cu": [
+"ECOB",
+"2026-12-11",
+"2nd Anniversary Cup",
+"ANCESTORS OF NARAYANGANJ 2.0",
+3,
+7,
+"WCG"
+],
+"ECOB|2026-12-06|dark-giants-of-pes|wcg|2nd-anniversary-cu": [
+"ECOB",
+"2026-12-06",
+"2nd Anniversary Cup",
+"Dark Giants of Pes",
+6,
+5,
+"WCG"
+],
+"EFOB|2026-12-24|wcg|reign-of-chaos-efc|efpl-premier-leagu": [
+"EFOB",
+"2026-12-24",
+"EFPL premier league",
+"WCG",
+23,
+11,
+"Reign Of CHAOS eFC"
+],
+"PESBD|2026-12-21|wcg|dhaka-ferocious-fasties|pesbd-premier-leag": [
+"PESBD",
+"2026-12-21",
+"PESBD Premier League",
+"WCG",
+10,
+2,
+"Dhaka Ferocious Fasties"
+],
+"eKickHub|2026-12-18|extreme-hunter|wcg|ekickhub-clash-of-": [
+"eKickHub",
+"2026-12-18",
+"eKickHub Clash of Titans · Group A · Round 7",
+"Extreme Hunter",
+3,
+5,
+"WCG"
+]
+}
+},
+"mod": {
+"results-december-2026": [
+"682d0ed7575c",
+"2026-12-26"
+],
+"win-milestones-december-2026": [
+"24508005b3db",
+"2026-12-26"
+],
+"record-holders-december-2026": [
+"2de2b48e2545",
+"2026-12-26"
+],
+"efob-top-players-26-december-2026": [
+"d203d510f5c8",
+"2026-12-26"
+],
+"best-xi-december-2026": [
+"cdc73bdaeb71",
+"2026-12-26"
+],
+"one-club-stars-25-december-2026": [
+"7ec63ecc99a7",
+"2026-12-26"
+],
+"ekickhub-top-players-25-december-2026": [
+"1a72b31ffec2",
+"2026-12-26"
+],
+"big-wins-25-december-2026": [
+"35c9f5317984",
+"2026-12-26"
+],
+"stars-of-november-december-2026": [
+"04b0122bb50e",
+"2026-12-26"
+],
+"nazmul-nayem-reaches-200-wins": [
+"d1fa1525b87f",
+"2026-12-26"
+],
+"match-reminders-and-fan-vote": [
+"df2fdfb35e4d",
+"2026-12-26"
+],
+"club-rank-november-december-2026": [
+"3ca5e63c0698",
+"2026-12-26"
+],
+"players-of-the-week-21-december-2026": [
+"4cd89e34ba68",
+"2026-12-26"
+],
+"news/": [
+"5b238ba54419",
+"2026-12-26"
+],
+"bn/": [
+"94ab9ad2eb9f",
+"2026-12-26"
+]
+}
+}

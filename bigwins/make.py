@@ -112,7 +112,7 @@ if '--publish' in sys.argv:
     s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
     # home slider (#fCar): one Big Wins slide, always replaced, in front of the Players of the Week slide
     al=html.escape(N[0][1] if N[0][0]==out else N[1][1]);sl=(f'<!--BIGWINS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{al}" style="object-position:50% 40%">'
-        f'<div class="fcap"><span class="kick">WCG Big Wins</span><h1>{e(t0["n"])} wins <span style="white-space:nowrap">{big}</span></h1><span class="dt">{week} · tap to see the full poster</span></div></a><!--/BIGWINS-SLIDE-->')
+        f'<div class="fcap"><span class="kick">WCG Big Wins</span><h2>{e(t0["n"])} wins <span style="white-space:nowrap">{big}</span></h2><span class="dt">{week} · tap to see the full poster</span></div></a><!--/BIGWINS-SLIDE-->')
     s,n=re.subn(r'<!--BIGWINS-SLIDE-->.*?<!--/BIGWINS-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--POTW-SLIDE-->',sl+'\n<!--POTW-SLIDE-->',1)
     c=s[s.find('id="fCar"'):];c=c[:c.find('</section>')];print('home slider slides:',c.count('class="fsl'),'(tell Romel when it reaches 8)')

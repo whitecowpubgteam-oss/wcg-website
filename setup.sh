@@ -8,4 +8,12 @@ cat > .git/hooks/post-commit <<'H'
 [ "$(git symbolic-ref --short HEAD 2>/dev/null)" = main ] || exit 0
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX; [ -f tools/save.sh ] && bash tools/save.sh || true
 H
-chmod +x .git/hooks/post-commit; echo "tools ready"
+cat > .git/hooks/pre-commit <<'H'
+#!/bin/bash
+# home page changed -> story pages, Bangla page, match data and sitemap are made again (tools/pages.py)
+[ "$(git symbolic-ref --short HEAD 2>/dev/null)" = main ] || exit 0
+git diff --cached --name-only | grep -qx index.html || exit 0
+( unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX; [ -f tools/pages.py ] && timeout 150 python3 tools/pages.py ) || echo "!! tools/pages.py failed: run it by hand"
+git add index.html news bn sitemap.xml 2>/dev/null; exit 0
+H
+chmod +x .git/hooks/post-commit .git/hooks/pre-commit; echo "tools ready"

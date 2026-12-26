@@ -1,7 +1,7 @@
 """Light copies of big posters, so the site opens fast on mobile data. Runs by itself at the start of tools/health.py.
 Every News / home slider picture wider than 1080 px or over 220 KB gets a 1080 px WebP next to it in light/.
 The slider and the News cards show the light one; tapping still opens the full-quality poster (data-poster / News link).
-Also sets today's date for the home page in sitemap.xml."""
+(The sitemap is written by tools/pages.py.)"""
 import re,json,os,datetime
 from PIL import Image
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');os.chdir(R)
@@ -82,6 +82,4 @@ for p in P+re.findall(r'^\["(mc/[^"]+)"',s,re.M):
         im=Image.open(f).convert('RGB');im=im.crop((0,0,im.width,min(im.height,int(im.width*1.1))));im.thumbnail((380,420),Image.LANCZOS);im.save(q,quality=78,method=6)
 for f in os.listdir('thumb'):
     if 'thumb/'+f not in T:os.remove('thumb/'+f)
-x=open('sitemap.xml').read();y=re.sub(r'(wcgefootball\.com/</loc><lastmod>)[\d-]+',lambda m:m[1]+datetime.date.today().isoformat(),x)
-if x!=y:open('sitemap.xml','w').write(y)
 print('light posters',len(L),'|',sum(os.path.getsize(p.split('?')[0]) for p in L)//1024,'KB ->',sum(os.path.getsize(p.split('?')[0]) for p in L.values())//1024,'KB')
