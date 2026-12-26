@@ -165,7 +165,7 @@ function lists(c){const o=[];const num=v=>+String(v).replace(/[^\d.]/g,'')||1e9;
  if(c==='EFOB')((window.EB||{}).pl||[]).slice().sort((a,b)=>a[1]-b[1]).forEach(r=>o.push([r[0],r[2]+' played · '+r[3]+' wins','#'+r[1]]));
  if(c==='eKickHub')((window.EK||{}).pl||[]).slice().sort((a,b)=>a[1]-b[1]).forEach(r=>o.push([r[0],r[2]+' played · '+r[3]+' wins','#'+r[1]]));
  return o.filter(r=>!left(r[0]))}
-const CN={WCG:'Our own club ranking · points',eFCOB:'eFCOB 2025/26 season · points',COBEG:'All-time rank on COBEG',GKEC:'World rank on GKEC',ECOB:'ECOB · most wins',EFOB:'Player rank on EFOB',eKickHub:'All-time rank on eKickHub'};
+const CN={WCG:'Club sheet, '+(((window.RANKP||[])[0]||[])[1]||'').replace('November','Nov').replace('December','Dec').replace(' to ','–')+' · new one every month end',eFCOB:'eFCOB 2025/26 season · points',COBEG:'All-time rank on COBEG',GKEC:'World rank on GKEC',ECOB:'ECOB · most wins',EFOB:'Player rank on EFOB',eKickHub:'All-time rank on eKickHub'};
 
 function awards(){const seg=[['rank','Rankings'],['mile','Milestones'],['star','Stars'],['card','My cards']];let h=head('Awards')+'<div class="wr"><div class="seg">'+seg.map(([k,t])=>B('aw:'+k,S.aw===k?'on':'',t)).join('')+'</div>';
  if(S.aw==='rank'){h+='<div class="sw">'+B('rk:pl',S.rk==='pl'?'on':'','Players')+B('rk:cl',S.rk==='cl'?'on':'','Our club')+'</div>';
