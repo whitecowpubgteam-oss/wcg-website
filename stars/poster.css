@@ -1,0 +1,34 @@
+
+@font-face{font-family:B;src:url(barlowcondensed-800-normal.ttf.woff2)}
+@font-face{font-family:I;src:url(inter-wght-normal.ttf.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:I;position:relative;
+background:radial-gradient(ellipse 80% 55% at 50% 55%,#c4141f 0%,#7a0a12 40%,#2a0507 75%,#120203 100%)}
+.pos{position:absolute;inset:0}
+.rays{background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.06) 0 3deg,transparent 3deg 10deg);mask:radial-gradient(circle at 50% 60%,#000 0,transparent 65%)}
+.hex{background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:22px 22px;mask:linear-gradient(180deg,#000,transparent 45%)}
+.top{position:absolute;top:40px;left:0;right:0;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;font:700 18px I;letter-spacing:.32em;color:#fff}
+.brand img{width:54px;height:54px}
+h1{margin-top:14px;font:800 132px/.86 B;color:#ffd23f;text-transform:uppercase;letter-spacing:1px;text-shadow:0 6px 0 #7a0a12,0 12px 30px rgba(0,0,0,.5)}
+h2{font:800 74px/.95 B;color:#fff;text-transform:uppercase;letter-spacing:2px;text-shadow:0 5px 0 #4a060b,0 10px 24px rgba(0,0,0,.5)}
+.pl{position:absolute;display:flex;justify-content:center;align-items:flex-end}
+.pl img{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);display:block;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.55))}
+.tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;z-index:20}
+.tag b{display:block;font:800 30px/1 B;color:#fff;text-transform:uppercase;letter-spacing:.5px;background:#111;padding:6px 14px 5px;border-radius:4px 4px 0 0;border-bottom:3px solid #ffd23f}
+.tag span{display:block;font:800 15px/1 B;letter-spacing:.14em;text-transform:uppercase;color:#1b1206;background:#ffd23f;padding:5px 10px;border-radius:0 0 4px 4px}
+.ban{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,#d71920,#8e0d14);clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%);z-index:30;text-align:center;color:#fff;padding-top:78px}
+.ban .h{font:800 56px/1 B;color:#ffd23f;text-transform:uppercase;letter-spacing:1px;text-shadow:0 3px 0 #5c070c}
+.ban .s{font:800 30px/1 B;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.ban .row{display:flex;justify-content:center;gap:16px;margin-top:20px}
+.ban .row div{display:flex;align-items:center;gap:10px;font:700 18px I;background:rgba(0,0,0,.28);padding:9px 18px;border-radius:999px}
+.ban .row img{width:30px;height:30px}
+.fade{position:absolute;left:0;right:0;bottom:200px;height:140px;background:linear-gradient(transparent,rgba(90,6,12,.85));z-index:8}
+.glow{position:absolute;left:190px;right:190px;bottom:230px;height:120px;background:radial-gradient(ellipse at 50% 100%,rgba(255,210,63,.45),transparent 70%);z-index:1}
+body{background:radial-gradient(ellipse 90% 50% at 50% 100%,#1d3b2a 0%,#0d1a14 40%,transparent 70%),linear-gradient(#04070d,#0b1422 55%,#0a0f18)!important}
+.fl{position:absolute;top:-40px;width:520px;height:900px;background:conic-gradient(from 160deg at 50% 0%,transparent 0 10deg,rgba(220,235,255,.22) 18deg,transparent 30deg);filter:blur(6px)}
+.fl1{left:-180px;transform:rotate(-8deg)}.fl2{right:-180px;transform:rotate(8deg)}
+.bulbs{position:absolute;top:30px;width:150px;height:46px;background-image:radial-gradient(circle,#fff 4px,rgba(255,255,255,.4) 6px,transparent 9px);background-size:25px 23px;filter:drop-shadow(0 0 12px #cfe3ff)}
+.crowd{position:absolute;left:0;right:0;top:540px;height:300px;background-image:radial-gradient(rgba(255,255,255,.10) 2px,transparent 3px),radial-gradient(rgba(215,25,32,.18) 2px,transparent 3px);background-size:14px 12px,22px 17px;filter:blur(1.5px);mask:linear-gradient(transparent,#000 40%,transparent)}
+h1{text-shadow:0 6px 0 #0b1422,0 12px 30px rgba(0,0,0,.7)!important}h2{text-shadow:0 5px 0 #0b1422!important}
+.glow{background:radial-gradient(ellipse at 50% 100%,rgba(150,200,255,.35),transparent 70%)!important}.fade{background:linear-gradient(transparent,rgba(5,9,15,.9))!important}

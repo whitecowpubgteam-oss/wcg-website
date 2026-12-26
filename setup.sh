@@ -1,0 +1,11 @@
+#!/bin/bash
+# run from the root of a fresh clone of wcg-website: puts the work files into tools/ and switches on auto-saving
+set -e
+git fetch -q origin work; [ -e tools/.git ] || git worktree add -q -B work tools origin/work
+grep -qx 'tools/' .git/info/exclude || echo 'tools/' >> .git/info/exclude
+cat > .git/hooks/post-commit <<'H'
+#!/bin/bash
+[ "$(git symbolic-ref --short HEAD 2>/dev/null)" = main ] || exit 0
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX; [ -f tools/save.sh ] && bash tools/save.sh || true
+H
+chmod +x .git/hooks/post-commit; echo "tools ready"

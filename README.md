@@ -1,0 +1,5 @@
+# WCG work files (branch `work`, not on the public website)
+Moved off `main` on 26 Dec 2026 so visitors can't open them. In the clone they still sit in `tools/` (a git worktree), so every command
+`python3 tools/...` is unchanged. New clone: `bash <(git show origin/work:setup.sh)` from the repo root.
+A commit on main also saves and pushes tools/ by itself (post-commit hook). By hand: `bash tools/save.sh`.
+The branch is still public on GitHub: write nothing private here.

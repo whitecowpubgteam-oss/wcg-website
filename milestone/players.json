@@ -1,0 +1,218 @@
+{
+ "Md. Raju": {
+  "key": "mdraju",
+  "cut": "tools/stars/cut/mdraju.webp",
+  "face": [
+   150,
+   0,
+   154
+  ],
+  "levels": [
+   0,
+   255
+  ],
+  "col": 1.14
+ },
+ "Rakin Ahmed Zyan": {
+  "key": "rakinahmedzyan",
+  "cut": "tools/milestone/cut/rakinahmedzyan.webp",
+  "face": [
+   155,
+   0,
+   157
+  ]
+ },
+ "Al Vèè": {
+  "key": "alvee",
+  "cut": "tools/milestone/cut/alvee.webp",
+  "face": [
+   160,
+   0,
+   169
+  ],
+  "fs": 92
+ },
+ "Nazmul Nayem": {
+  "key": "nazmulnayem",
+  "cut": "tools/milestone/cut/nazmulnayem.webp",
+  "face": [
+   144,
+   0,
+   165
+  ]
+ },
+ "Md Yousuf Howlader": {
+  "key": "mdyousufhowlader",
+  "cut": "tools/potw/cut/mdyousufhowlader.png",
+  "face": [
+   170,
+   0,
+   158
+  ]
+ },
+ "Shojib Hossain": {
+  "key": "shojibhossain",
+  "cut": "tools/stars/cut/shojibhossain.webp",
+  "face": [
+   148,
+   0,
+   158
+  ],
+  "s": 2.3,
+  "top": 240
+ },
+ "Md Wahidur Zzaman": {
+  "key": "mdwahidurzzaman",
+  "cut": "tools/potw/cut/mdwahidurzzaman.png",
+  "face": [
+   140,
+   0,
+   165
+  ]
+ },
+ "S M Taj Ahmed": {
+  "key": "smtajahmed",
+  "cut": "tools/potw/cut/smtajahmed.png",
+  "face": [
+   152,
+   0,
+   155
+  ],
+  "s": 2.1
+ },
+ "Fazle Rabby": {
+  "key": "fazlerabby",
+  "cut": "tools/potw/cut/fazlerabby.png",
+  "face": [
+   170,
+   0,
+   100
+  ],
+  "s": 2.15
+ },
+ "Antu": {
+  "key": "antu",
+  "cut": "tools/potw/cut/antu.png",
+  "face": [
+   145,
+   0,
+   155
+  ]
+ },
+ "Md Nipu Sheikh": {
+  "key": "mdnipusheikh",
+  "cut": "tools/potw/cut/mdnipusheikh.png",
+  "face": [
+   156,
+   0,
+   150
+  ]
+ },
+ "Fa Him": {
+  "key": "fahim",
+  "cut": "tools/stars/cut/fahim.webp",
+  "face": [
+   147,
+   0,
+   150
+  ],
+  "show": "FaHim"
+ },
+ "Protham Sarker": {
+  "key": "prothamsarker",
+  "cut": "tools/potw/cut/prothamsarker.png",
+  "face": [
+   152,
+   0,
+   135
+  ]
+ },
+ "Rifat Hossain": {
+  "key": "rifathossain",
+  "cut": "tools/potw/cut/rifathossain.png",
+  "face": [
+   158,
+   5,
+   150
+  ]
+ },
+ "Nizamul Islam Ramim": {
+  "key": "nizamulislamramim",
+  "cut": "tools/milestone/cut/nizamulislamramim.webp",
+  "face": [
+   150,
+   0,
+   140
+  ]
+ },
+ "Muhammad Sabid": {
+  "key": "muhammadsabid",
+  "cut": "tools/potw/cut/muhammadsabid.png",
+  "face": [
+   150,
+   0,
+   155
+  ]
+ },
+ "NH Rony": {
+  "key": "nhrony",
+  "cut": "tools/potw/cut/nhrony.png",
+  "face": [
+   150,
+   0,
+   148
+  ],
+  "s": 2.02
+ },
+ "Mahbubur Rahmn": {
+  "key": "mahbuburrahman",
+  "cut": "tools/potw/cut/mahbuburrahmn.png",
+  "face": [
+   150,
+   34,
+   212
+  ],
+  "show": "Mahbubur Rahman"
+ },
+ "Tanvir Ahmed": {
+  "key": "tanvirahmed",
+  "cut": "tools/milestone/cut/tanvirahmed.webp",
+  "face": [
+   148,
+   0,
+   142
+  ]
+ },
+ "Abdullah AL Rafi": {
+  "key": "abdullahalrafi",
+  "cut": "tools/stars/cut/abdullahalrafi.webp",
+  "face": [
+   150,
+   0,
+   152
+  ]
+ },
+ "MD Omor": {
+  "key": "mdomor",
+  "cut": "tools/milestone/cut/mdomor.webp",
+  "face": [
+   142,
+   0,
+   148
+  ],
+  "levels": [
+   34,
+   226
+  ],
+  "col": 1.12
+ },
+ "Tasriq Alam": {
+  "key": "tasriqalam",
+  "cut": "tools/milestone/cut/tasriqalam.webp",
+  "face": [
+   151,
+   0,
+   154
+  ]
+ }
+}
