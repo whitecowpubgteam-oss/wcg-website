@@ -1,7 +1,7 @@
 # COBEG all-time stats + automatic win milestones
 
 - index.html `CBALL` (between `const CBALL=` and `/*CBALL-END*/`): every WCG player's public COBEG all-time stats
-  [site name, district, played, wins, goals, win %, all-time rank]. Shown on player profiles ("COBEG all-time").
+  [site name, district, played, wins, goals, win %, all-time rank, MOTM]. MOTM = COBEG's own Man of the Match total (added 26 Dec 2026 after a captain asked why it was so low). Shown on player profiles ("COBEG all-time").
 - index.html `window.CBMS` (between `/*CBMS-START*/` and `/*CBMS-END*/`): win milestones detected automatically.
 - The page then shows, in Players' achievements → Milestones:
   - new milestones from CBMS (e.g. "Shojib Hossain reaches 200 wins"),

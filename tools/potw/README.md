@@ -30,3 +30,6 @@ report to him, list the slides by title, and ask which to take out. publish.py p
 
 ## Facebook teaser (every time; Romel, 25 Dec 2026)
 After publishing, also make the teaser and a Facebook text that does NOT give away the names: see `tools/teaser/README.md`.
+
+## COBEG MOTM (26 Dec 2026)
+The site total `mt` now includes COBEG's own all-time MOTM (`mo.cb`). week.py takes it out again: a week's COBEG MOTMs come only from the scorecards (extra file), so nothing is counted twice.

@@ -36,6 +36,8 @@ for d in data:
     P_, W, X, G = d['st']
     row = [n, d.get('loc') or (byname.get(n) or [0, ''])[1], int(P_), int(W), int(G), (X.rstrip('0').rstrip('.') if '.' in X else X) + '%', '#' + str(d.get('rk') or '')]
     o = byname.get(n)
+    mv = d.get('motm') if d.get('motm') is not None else (o[7] if o and len(o) > 7 else None)   # MOTM: keep the old total if it wasn't scraped
+    if mv is not None: row.append(max(int(mv), o[7] if o and len(o) > 7 else 0))
     if o:
         for t in range(50, 2001, 50):
             if o[3] < t <= row[3] and not any(m[0] == n and m[1] == t for m in ms):

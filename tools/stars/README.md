@@ -13,3 +13,6 @@ report to him, list the slides by title, and ask which to take out. publish.py p
 
 ## Facebook teaser (every time; Romel, 25 Dec 2026)
 After publishing, also make the teaser and a Facebook text that does NOT give away the names: see `tools/teaser/README.md`.
+
+## COBEG MOTM (26 Dec 2026)
+`mt` now includes COBEG's own total (`mo.cb`). The 2026-12 snapshot was given the matching COBEG baseline, so January's difference counts only new awards, not all old ones.

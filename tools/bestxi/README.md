@@ -9,3 +9,5 @@ Top 11 = team, 12-18 = subs. Attack = most goals a game, goalkeeper and defence 
 last.json = the ranking of the last published poster: say in the report who came in, who went to the bench, who moved up.
 A player needs a cut-out in tools/milestone/players.json; if one is missing, tell Romel whose photo is needed (do not skip him silently).
 Differences with Club Rank are normal: Club Rank is the PPD of one period, this is all communities together. ECOB shows no draws; PESBD and TTSBD have no player stats.
+
+MOTM includes COBEG's own total since 26 Dec 2026 (before that it was missing, so the first December poster showed too few).
