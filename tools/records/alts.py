@@ -1,6 +1,6 @@
 src=open('/home/claude/wcg-website/tools/records/make.py').read()
 import sys;sys.argv=['x','26 Dec 2026','/tmp/x.jpg'];__file__='/home/claude/wcg-website/tools/records/make.py'
-exec(src.split("\nh=''\n")[0])
+exec(src.split('# ---- design C')[0])
 C=[];SZ={}
 for (t,rec,num,un,sub,pr,xx) in rows:
     u,cx,ch=pic(t['n']);im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1])));C.append(dict(u=u,cx=cx,ch=ch,h=300*im.height/im.width,rec=rec,num=num,un=un,sub=sub.replace(' · 100+ matches only',''),pr=pr,xx=xx,nm=nm(t)))
@@ -41,5 +41,5 @@ O['D']=('#050d1f',b+FT('#fff','#c7d8f0',1262))
 with sync_playwright() as p:
     br=p.chromium.launch();g=br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)
     for k,(bg,b) in O.items():
-        g.set_content(m.FONT+f'<style>body{{background:{bg}}}</style>'+b,wait_until='load');g.wait_for_timeout(300);g.screenshot(path=f'/home/claude/records/Record Holders design {k}.jpg',type='jpeg',quality=90)
+        g.set_content(m.FONT+f'<style>body{{background:{bg}}}</style>'+b,wait_until='load');g.wait_for_timeout(300);g.screenshot(path=f'/tmp/Record Holders design {k}.jpg',type='jpeg',quality=90)
     br.close()

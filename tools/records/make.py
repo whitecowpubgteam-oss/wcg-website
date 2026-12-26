@@ -37,22 +37,36 @@ def pic(n):
     if q.get('levels'):
         lo,hi=q['levels'];al=im.getchannel('A');im=ImageEnhance.Color(im.convert('RGB').point(lambda v:max(0,min(255,(v-lo)*255/(hi-lo))))).enhance(q.get('col',1));im.putalpha(al)
     im=im.crop((0,int(tp*k),im.width,im.height));im,_=m.tone(im,(chin-tp)*k);b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode(),cx,chin-tp
-h=''
-for i,(t,rec,num,un,sub,pr,xx) in enumerate(rows):
-    y=236+i*204;u,cx,ch=pic(t['n']);z=88/ch;c=(cx+150)/2
-    h+=f'''<div class=a style="left:36px;top:{y+22}px;width:1008px;height:168px;border-radius:18px;background:linear-gradient(100deg,#34373d,#17181b 55%,#24262a);border:1.5px solid #5b5f66;overflow:hidden"><div class=a style="right:-40px;top:-20px;width:300px;height:230px;background:linear-gradient(120deg,#a80d16,#e01b22);transform:skewX(-14deg)"></div></div>
-<div class=a style="left:44px;top:{y-4}px;width:216px;height:194px;overflow:hidden;border-radius:0 0 0 17px"><img class=a src="{u}" style="left:{108-c*z:.1f}px;top:8px;width:{300*z:.1f}px;filter:drop-shadow(0 0 9px rgba(0,0,0,.6))"></div>
-<div class=a style="left:278px;top:{y+(29 if xx else 36)}px;width:510px"><div style="font:800 19px/1 I;color:#ff5a55;letter-spacing:.3px">{rec}</div><div class=t style="font-size:46px;line-height:1.2;margin-top:3px">{E(nm(t))}</div><div style="font:700 18px/1.3 I;color:#fff;margin-top:1px">{sub}</div><div style="font:600 16px/1.3 I;color:#b9bdc4;margin-top:4px">{pr}</div>{f'<div style="font:700 16px/1.3 I;color:#ffd75e;margin-top:3px">{xx}</div>' if xx else ''}</div>
-<div class=a style="right:44px;top:{y+40}px;width:216px;text-align:center"><div class=t style="font-size:88px;line-height:1.08">{num}</div><div style="font:800 21px/1 I;margin-top:3px">{un}</div></div>'''
-pg=m.FONT+f'''<style>body{{background:radial-gradient(900px 620px at 50% 20%,#3a3d43,#0d0e10 75%);color:#fff}}</style>
-<div class=a style="inset:0;background:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 9px)"></div>
-<img class=a src="{m.LOGO}" style="left:34px;top:26px;height:158px">
-<div class=t style="position:absolute;left:226px;top:14px;font-size:112px;line-height:1.16">Record <span style="color:#ff4a43">holders</span></div>
-<div class=a style="left:230px;top:148px;font:700 25px/1.3 I;color:#d8dade">The best of WCG. Every record shows its dates.</div>{h}
-<div class=a style="left:36px;right:36px;top:1262px;font:600 16.5px/1.45 I;color:#d8dade"><b style="color:#fff">COBEG:</b> big numbers use the official All-Time box. Yellow lines use the Career box (with unofficial matches).<br><b style="color:#fff">Others:</b> ECOB, EFOB, eKickHub all time. eFCOB season 2025/26. GKEC 2026. PESBD and TTSBD not counted.<br><b style="color:#fff">How we calculated it:</b> wcgefootball.com → News → tap this poster</div>'''
+# ---- design C, black and gold line-up (Romel's choice, 26 Dec 2026; the other designs are in alts.py) ----
+C=[]
+for (t,rec,num,un,sub,pr,xx) in rows:
+    u,cx,ch=pic(t['n']);im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1])));C.append(dict(u=u,cx=cx,ch=ch,h=300*im.height/im.width,rec=rec,num=num,un=un,sub=sub.replace(' · 100+ matches only',''),pr=pr,xx=xx,nm=nm(t)))
+def man(c,x,w,bot,face,maxh=None,cls=''):
+    """cut-out inside a box (x, width w, its bottom), face = head height in px; bottom edge always hidden"""
+    z=face/c['ch'];H=c['h']*z
+    return x+w/2-(c['cx']*.6+150*.4)*z,z*300,H
+def fig(c,x,y,w,h,face,top=0,extra=''):
+    l,iw,H=man(c,0,w,0,face)
+    if top+H<h:k=(h-top)/H;face*=k;l,iw,H=man(c,0,w,0,face)
+    return f'<div class=a style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;overflow:hidden;{extra}"><img class=a src="{c["u"]}" style="left:{l:.0f}px;top:{top}px;width:{iw:.0f}px"></div>'
+FT=lambda c1,c2,y=1258:f'<div class=a style="left:44px;right:44px;top:{y}px;font:600 16px/1.45 I;color:{c2}"><b style="color:{c1}">COBEG:</b> big numbers are official (All-Time box). Extra lines show Career box, with unofficial matches.<br><b style="color:{c1}">Others:</b> ECOB, EFOB, eKickHub all time. eFCOB season 2025/26. GKEC 2026. PESBD and TTSBD not counted.<br><b style="color:{c1}">How we calculated it:</b> wcgefootball.com → News → tap this poster</div>'
+LG=lambda x,y,h:f'<img class=a src="{m.LOGO}" style="left:{x}px;top:{y}px;height:{h}px">'
+b=f'<div class=a style="inset:0;background:radial-gradient(800px 700px at 50% 45%,#4a3a12,#0b0a08 75%)"></div>'+LG(476,22,128)+f'<div class=t style="position:absolute;left:0;right:0;top:146px;text-align:center;font-size:112px;line-height:1.16;background:linear-gradient(#fff0b8,#d19a2a);-webkit-background-clip:text;color:transparent">Record holders</div><div class=a style="left:0;right:0;top:280px;text-align:center;font:700 21px I;color:#e9dfc4">The best of WCG. Every record shows its dates.</div>'
+for k,c in zip((2,1,0,3,4),(C[2],C[1],C[0],C[3],C[4])):
+    i=[2,1,0,3,4].index(k);x=36+i*203;hi={0:0,1:1,2:2,3:1,4:2}[k]*46;y=330+hi;hh=1238-y
+    b+=f'<div class=a style="left:{x}px;top:{y}px;width:196px;height:{hh}px;border-radius:16px;background:linear-gradient(#6b5218,#1b150a 60%);border:2px solid #d8aa45"></div><div class=a style="left:{x}px;top:{y+16}px;width:196px;text-align:center;font:800 16px/1.2 I;color:#ffe39a;height:40px">{c["rec"].replace("Man of the Match","MOTM").replace("in WCG Best XI","in Best XI")}</div><div class=t style="position:absolute;left:{x}px;top:{y+46}px;width:196px;text-align:center;font-size:92px;line-height:1.14;color:#fff">{c["num"]}</div><div class=a style="left:{x}px;top:{y+150}px;width:196px;text-align:center;font:800 18px I;color:#ffe39a">{c["un"]}</div>'
+    b+=fig(c,x+2,y+180,192,1052-(y+180),104,4)
+    b+=f'<div class=a style="left:{x}px;top:1052px;width:196px;height:188px;background:linear-gradient(#e2b451,#a87418);border-radius:0 0 16px 16px;text-align:center;color:#1a1305"><div class=t style="font-size:26.5px;line-height:1.2;margin-top:10px;white-space:nowrap">{c["nm"]}</div><div style="font:800 14px/1.35 I;margin:4px 6px 0">{c["sub"].replace(" in "," in<br>") if "wins in" in c["sub"] else c["sub"]}</div><div style="font:700 12.5px/1.35 I;margin:5px 6px 0">{c["pr"].replace(" · ","<br>").replace("COBEG, GKEC, EFOB, eKickHub","4 communities")}</div><div style="font:800 12px/1.3 I;margin:4px 4px 0;color:#7a0b10">{("Unofficial too: "+c["xx"].split(": ")[1]) if c["xx"] else ""}</div></div>'
+pg=m.FONT+'<style>body{background:#0b0a08}</style>'+b+FT('#ffe39a','#e9dfc4')
+if '--teaser' in ar: # same poster with the players hidden
+    b=re.sub(r'(<img class=a src="data:image/png[^"]*" style="left:-?\d+px;top:4px;[^"]*)"',r'\1;filter:brightness(0) drop-shadow(0 0 7px #ffcf5a)"',b)
+    for c in C:b=b.replace(c['nm'],'? ? ?')
+    b=b.replace('The best of WCG. Every record shows its dates.','Who holds each record? Guess in the comments!')
+    pg=m.FONT+'<style>body{background:#0b0a08}</style>'+b+'<div class=t style="position:absolute;left:0;right:0;top:1254px;text-align:center;font-size:54px;line-height:1.2;color:#ffe39a;text-transform:none">Answers: wcgefootball.com</div>'
 os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.set_content(pg,wait_until='load');g.wait_for_timeout(400);g.screenshot(path=OUT,type='jpeg',quality=91);b.close()
+if '--teaser' in ar:sys.exit('teaser saved')
 # ---- the explanation: [heading, text or list] ----
 ORD=['COBEG','eFCOB','GKEC','ECOB','EFOB','eKickHub'];sm=lambda t,i:' + '.join(f"{k} {t['c'][k][i]}" for k in ORD if k in t['c'])
 nx=lambda L,f,u='':'Next: '+', '.join(f"{nm(t)} {f(t)}{u}" for t in L[1:3])+'.'

@@ -5,3 +5,5 @@
 4. Delete tools/bestxi/now.json (points.py makes a new one; last.json belongs to Best XI).
 Rules: big numbers = official matches only. COBEG Career box = All-Time PLUS unofficial matches, so never add the two. Win rate needs 100+ matches. Every record shows its dates.
 "How we calculated this": window.NHOW in index.html, key = News picture path, {en:[[heading,text]],bn:[...]}. The site pop-up, the slider pop-up and the app's News page show it by themselves (window.howHTML). Any other poster can use it too.
+Design C (black and gold line-up) is Romel's choice, 26 Dec 2026. Text on the website calls the unofficial totals "the small line on the poster".
+Facebook teaser: `python3 tools/records/make.py "<date>" /tmp/teaser.jpg --teaser` (black shapes, names hidden; keep it out of the repo).
