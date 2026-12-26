@@ -114,7 +114,6 @@ const go2=(t,h)=>`<a class="btn" href="${h}">${t}</a>`,goV=(t,v)=>`<button class
 function jobs(){const o=[],ps=LIVE.players||[],pend=ps.filter(p=>p.status==='pending'),s=n=>n===1?'':'s',names=l=>l.slice(0,3).join(', ')+(l.length>3?` and ${l.length-3} more`:'');
  if(pend.length)o.push([`${pend.length} new player${s(pend.length)} to approve`,names(pend.map(p=>p.name)),go2('Open','/#admin')]);
  const cg=LIVE.changes||[];if(cg.length)o.push([`${cg.length} new name or photo to approve`,names(cg.map(c=>(ps.find(p=>p.id===c.id)||{}).name||'Player')),go2('Open','/#admin')]);
- const cl=(LIVE.clips||[]).filter(c=>c.status!=='approved');if(cl.length)o.push([`${cl.length} gameplay video${s(cl.length)} to approve`,names(cl.map(c=>c.player||'Player')),go2('Open','/#admin')]);
  const un=unread();if(un.length)o.push([`${un.length} new message${s(un.length)}`,names([...new Set(un.map(f=>f.name||'Player'))]),goV('Read','feedback')]);
  const g={},id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');ps.filter(p=>p.status!=='rejected').forEach(p=>{const n='n'+DATA.sq(p.name||'').toLowerCase().replace(/\s+/g,''),e=id(p.efId);(g[n]=g[n]||new Set).add(p);if(e.length>5)(g['e'+e]=g['e'+e]||new Set).add(p)});
  const dup=new Map;Object.values(g).filter(x=>x.size>1).forEach(x=>dup.set([...x].map(p=>p.id).sort().join(),[...x]));if(dup.size)o.push([`${dup.size} possible double account${s(dup.size)}`,names([...dup.values()].map(x=>x[0].name)),go2('Check','/#admin')]);

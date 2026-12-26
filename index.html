@@ -75,25 +75,6 @@ input:focus,select:focus,textarea:focus{border-color:#d71920;box-shadow:0 0 0 3p
 .mbrun .mbc{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:10px 6px;text-align:center;flex:none}
 .mbrun .mbc img,.mbrun .mbc .mbi{width:52px;height:52px;font-size:15px}
 .mbrun .mbc b{font-size:12px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:30px}
-.vcard .vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#111;cursor:pointer;overflow:hidden}
-.vcard .vplay img{width:100%;height:100%;object-fit:cover;display:block}
-.vcard .vfb{background:linear-gradient(135deg,#1877f2,#0b3d91)}.vfbl{position:absolute;left:14px;top:8px;font:900 40px/1 Arial,sans-serif;color:#fff;opacity:.9}
-.vpi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(215,25,32,.92);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.vfr{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
-.vcard .vvs{margin:2px 0 0;font-weight:700}.vcard .vsub{margin:2px 0 8px;color:var(--soft);font-size:13px}
-.vext{font-size:13px;font-weight:700;color:var(--red,#d71920)}
-.vnote{margin:10px 0 0;font-weight:600}.vhint{font-size:13.5px;color:var(--soft);margin:0}
-#vF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-#vF[hidden]{display:none}#vF .full{grid-column:1/-1}#vF label{display:grid;gap:4px;font-weight:600;font-size:14px}
-#vF input,#vF select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1b1d21;min-width:0}
-@media(max-width:560px){#vF{grid-template-columns:1fr}}
-#vMore[hidden],#vNote[hidden]{display:none!important}
-.vcard .vplay[hidden]{display:none!important}
-a.vplay{text-decoration:none}.vfbt{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:700;font-size:14px}
-.vcl{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:contain}
-.vtabs{display:flex;gap:8px}.vtabs button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1b1d21;cursor:pointer}.vtabs button.on{background:#1b1d21;color:#fff;border-color:#1b1d21}
-#vF .vhint{font-weight:400;font-size:13px}#vUpBox[hidden],#vLinkBox[hidden],#vProg[hidden]{display:none}
-.vprog{display:flex;align-items:center;gap:10px}.vprog div{flex:1;height:10px;border-radius:6px;background:#e3e4e7;overflow:hidden}.vprog i{display:block;height:100%;width:0;background:#d71920;transition:width .2s}
 .efw{margin:6px 0 22px;background:#1b1d21;color:#fff;border-radius:18px;padding:16px 16px 12px;border:1px solid #2e333b}
 .efh h3{margin:0;font-size:20px;color:#fff}.efh span{display:block;font-size:12.5px;color:#aab0ba;margin-top:2px}
 .efrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 6px;scrollbar-width:none}.efrow::-webkit-scrollbar{display:none}
@@ -311,7 +292,7 @@ nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size
  <a class="btn" href="#join">Join WCG</a>
 </div></div>
 <header><div class="wrap">
- <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#mcards">Match Centre</a><a href="#ttsbd">Club rankings</a><a href="#progress">Achievements</a><a href="#rankings">Rankings</a><a href="#motm">MOTM</a><a href="#pcards">Player cards</a><a href="#squad">Squad</a><a href="#captains">Captains</a><a href="#videos">Videos</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#about">About</a><a href="#members">Sign up</a><a href="#join">Register club</a></nav>
+ <nav aria-label="Main"><a href="#top">Home</a><a href="#matches">Matches</a><a href="#mcards">Match Centre</a><a href="#ttsbd">Club rankings</a><a href="#progress">Achievements</a><a href="#rankings">Rankings</a><a href="#motm">MOTM</a><a href="#pcards">Player cards</a><a href="#squad">Squad</a><a href="#captains">Captains</a><a href="#anniversary">Anniversary</a><a href="#news">News</a><a href="#about">About</a><a href="#members">Sign up</a><a href="#join">Register club</a></nav>
 </div></header>
 <div class="strip" aria-label="Match centre"><div class="wrap" id="strip"></div></div>
 
@@ -1362,26 +1343,6 @@ window.MC=[
  <div class="slides cap" id="cSl" tabindex="0" aria-label="Captains slideshow"></div>
  <div class="snav"><button class="ar" id="cPrev" aria-label="Previous">&#8249;</button><button class="ar" id="cNext" aria-label="Next">&#8250;</button><div class="dots" id="cDots"></div></div>
 </div></section>
-<section id="videos"><div class="wrap">
- <h2>Gameplay videos</h2>
- <p style="color:var(--soft);max-width:44em;margin:0 0 20px">Match clips from WCG players and players from other clubs, newest first. Any eFootball player can sign up and post. Videos play automatically (sound off) as you scroll; tap for sound.</p>
- <div class="vgrid" id="vList"><p class="vempty" id="vEmpty">Loading videos…</p></div>
- <button class="btn" type="button" id="vMore" hidden style="margin-top:12px">Show more videos</button>
- <div style="margin-top:14px"><button class="btn fill" type="button" id="vPost">+ Post your gameplay</button></div>
- <p class="vnote" id="vNote" hidden></p>
- <form id="vF" novalidate hidden>
-  <h3 class="full" style="font-size:22px;margin:0">Post your gameplay</h3>
-  <div class="full vtabs" role="tablist"><button type="button" class="on" data-vm="up">📤 Upload a clip</button><button type="button" data-vm="link">🔗 Paste a link</button></div>
-  <label class="full" id="vUpBox">Video from your phone<input id="vFile" type="file" accept="video/*"><span class="vhint">Short clips work best: a goal, a skill, a great save. Up to 50 MB (about 1–2 minutes). It plays right here on the site.</span><span class="verr" data-for="vFile"></span></label>
-  <label class="full" id="vLinkBox" hidden>Video link<input id="vUrl" inputmode="url" maxlength="400" placeholder="https://youtu.be/… or https://www.facebook.com/…"><span class="vhint">YouTube links play here on the site. Facebook videos (including WCG group posts) open in Facebook when tapped.</span><span class="verr" data-for="vUrl"></span></label>
-  <div class="full vprog" id="vProg" hidden><div><i id="vBar"></i></div><span id="vPct">0%</span></div>
-  <label>Game<select id="vGame"><option>eFootball Mobile</option><option>eFootball Console</option><option>eFootball PC</option></select></label>
-  <label>Community<input id="vComm" placeholder="eFCOB" maxlength="60"><span class="verr" data-for="vComm"></span></label>
-  <label>Tournament<input id="vTour" placeholder="Prestigious League" maxlength="80"><span class="verr" data-for="vTour"></span></label>
-  <label>Opponent<input id="vOpp" placeholder="Gamify BD" maxlength="80"><span class="verr" data-for="vOpp"></span></label>
-  <div class="full"><button class="btn fill" type="submit" id="vSend">Send for approval</button> <span id="vMsg" role="status"></span></div>
- </form>
-</div></section>
 <style>
 #stars{padding:20px 0!important}
 #stars h2{margin:0 0 2px}
@@ -1702,10 +1663,6 @@ function pExtras(p){let h='';
  const so=[[p.fb,'Facebook',/^https:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.com)\//i],[p.tiktok,'TikTok',/^https:\/\/([a-z0-9-]+\.)?tiktok\.com\//i],[p.yt,'YouTube',/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be)\//i],[p.ig,'Instagram',/^https:\/\/([a-z0-9-]+\.)?instagram\.com\//i]].filter(x=>okU(x[0],x[2]));
  if(so.length)h+=`<div class="psoc">${so.map(([u,l])=>`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener nofollow">${l}</a>`).join('')}</div>`;
  return h}
-function pClips(uid,pin){const m=(CL||[]).filter(c=>c.uid===uid);if(pin){const i=m.findIndex(c=>c.id===pin);if(i>0)m.unshift(m.splice(i,1)[0])}return m}
-function pClipsHTML(uid,pin){const m=pClips(uid,pin);if(!m.length)return '';
- return `<div class="pvids"><h4>${m.length===1?'Gameplay video':'Gameplay videos ('+m.length+')'}</h4>${m.slice(0,4).map((c,i)=>(i===0&&pin&&c.id===pin?'<div class="ppin">📌 Pinned</div>':'')+clipCard(c)).join('')}</div>`}
-function pVidsWire(){if(vIO)body.querySelectorAll('.pvids .vmed').forEach(x=>vIO.observe(x));body.querySelectorAll('.pvids video.vcl').forEach(v=>v.addEventListener('error',()=>{if(v.dataset.raw&&v.src!==v.dataset.raw){v.src=v.dataset.raw}},{once:true}))}
 async function shareLink(id,name,btn){const u=profUrl(id),t=name+' on WCG eFootball Club';
  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);btn.textContent='✓ Link copied'}catch(e){prompt('Copy your profile link:',u)}}
@@ -1755,82 +1712,6 @@ const errText=e=>{const c=(e&&e.code)||'';return({
 })[c]||('Something went wrong: '+(e&&e.message||e))};
 
 
-/* ---- Gameplay videos (links to YouTube / Facebook, approved by admin) ---- */
-const parseClip=u=>{u=String(u||'').trim();let x;try{x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u)}catch(e){return null}
- const h=x.hostname.replace(/^(www|m|web|mbasic)\./,'');let id='';
- if(h==='youtu.be')id=x.pathname.slice(1,12);
- else if(h==='youtube.com'||h==='music.youtube.com'){id=x.searchParams.get('v')||((x.pathname.match(/^\/(shorts|live|embed)\/([A-Za-z0-9_-]{11})/)||[])[2])||''}
- if(/^[A-Za-z0-9_-]{11}$/.test(id))return{kind:'yt',vid:id,url:'https://www.youtube.com/watch?v='+id};
- if(h==='facebook.com'||h==='fb.watch')return{kind:'fb',vid:'',url:'https://'+(h==='fb.watch'?'fb.watch':'www.facebook.com')+x.pathname+(x.search||'')};
- return null};
-let CL=[],clShown=6;
-const CLD='https://res.cloudinary.com/oy2qsxrj/video/upload/';
-window.wcgReport=(what,ref)=>'<a class="wrep" href="mailto:whitecowpubgteam@gmail.com?subject='+encodeURIComponent('Report: '+what)+'&body='+encodeURIComponent('I want to report this on the WCG website or app: '+what+(ref?' ('+ref+')':'')+'\n\nWhat is wrong:\n').replace(/'/g,'%27')+'">⚑ Report</a>';
-const clipCard=c=>{if(c.kind==='cl'){const id=String(c.vid||''),u=String(c.url||'');if(!/^[A-Za-z0-9_\-\/]+$/.test(id)||!u.startsWith(CLD))return '';
-  return `<article class="vcard"><div class="vmed"><video class="vcl" controls muted playsinline loop preload="none" poster="${CLD}so_1,w_720,c_limit,q_auto,f_jpg/${id}.jpg" src="${CLD}q_auto,w_720,c_limit/${id}.mp4" data-raw="${esc(u)}"></video></div>
-  <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p>${wcgReport('video by '+(c.player||'WCG player'),c.id)}</div></article>`}
- const yt=c.kind==='yt'&&/^[A-Za-z0-9_-]{11}$/.test(c.vid),link=yt?'https://www.youtube.com/watch?v='+c.vid:String(c.url||'');
- if(!/^https:\/\/(www\.youtube\.com|www\.facebook\.com|fb\.watch)\//.test(link))return '';
- const media=yt?`<button type="button" class="vplay" data-k="yt" data-v="${esc(c.vid)}" aria-label="Play video"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy"><span class="vpi">▶</span></button>`
-  :`<a class="vplay vfb" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Watch on Facebook"><span class="vfbl">f</span><span class="vpi">▶</span><span class="vfbt">Tap to watch on Facebook</span></a>`;
- return `<article class="vcard"><div class="vmed">${media}</div>
- <div class="vb"><h3>${esc(c.player||'WCG player')}</h3><p class="vvs">vs ${esc(c.opponent||'–')}</p><p class="vsub">${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</p><a class="vext" href="${esc(link)}" target="_blank" rel="noopener">Watch on ${yt?'YouTube':'Facebook'} ↗</a> ${wcgReport('video by '+(c.player||'WCG player'),c.id)}</div></article>`};
-function drawClips(){const g=$('vList');if(!g)return;
- if(!CL.length){g.innerHTML='<p class="vempty" id="vEmpty">No videos yet. Be the first: tap "Post your gameplay".</p>';$('vMore').hidden=true;return}
- g.innerHTML=CL.slice(0,clShown).map(clipCard).join('');$('vMore').hidden=CL.length<=clShown;if(vIO)g.querySelectorAll('.vmed').forEach(x=>vIO.observe(x));
- g.querySelectorAll('video.vcl').forEach(v=>v.addEventListener('error',()=>{if(v.dataset.raw&&v.src!==v.dataset.raw){v.src=v.dataset.raw;v.play().catch(()=>{})}},{once:true}))}
-const vSrc=(k,v,mute)=>k==='yt'?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&playsinline=1&rel=0${mute?'&mute=1':''}`:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v)}&show_text=false&autoplay=true${mute?'&mute=true':''}`;
-const vStop=b=>{const f=b.nextElementSibling;if(f&&f.classList.contains('vfr'))f.remove();b.hidden=false};
-const vStart=(b,auto)=>{if(!b.hidden)document.querySelectorAll('.vplay[hidden]').forEach(x=>{if(x!==b)vStop(x)});vStop(b);const f=document.createElement('iframe');
- f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='vfr';f.title='Gameplay video';f.dataset.auto=auto?'1':'';
- f.src=vSrc(b.dataset.k,b.dataset.v,auto);b.hidden=true;b.after(f)};
-document.addEventListener('click',e=>{const b=e.target.closest('button.vplay');if(b)vStart(b,false)});
-const vIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{const vd=en.target.querySelector('video.vcl');
- if(vd){if(en.isIntersecting&&en.intersectionRatio>=0.6){document.querySelectorAll('video.vcl').forEach(o=>{if(o!==vd&&!o.paused)o.pause()});document.querySelectorAll('.vplay[hidden]').forEach(vStop);if(vd.preload!=='auto')vd.preload='auto';const p=vd.play();if(p)p.catch(()=>{})}else if(!en.isIntersecting&&!vd.paused)vd.pause();return}
- const b=en.target.querySelector('button.vplay');if(!b)return;
- if(en.isIntersecting&&en.intersectionRatio>=0.6){if(!b.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)vStart(b,true)}
- else if(b.hidden&&!en.isIntersecting)vStop(b)})},{threshold:[0,0.6]}):null;
-async function loadClips(){try{const snap=await F.getDocs(F.query(F.collection(DB,'clips'),F.where('status','==','approved')));
-  const L=[];snap.forEach(d=>L.push({id:d.id,...d.data()}));const t=x=>(x.at&&x.at.seconds)||0;L.sort((a,b)=>t(b)-t(a));CL=L;drawClips()}
- catch(e){const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}}
-{const vm=$('vMore');if(vm)vm.onclick=()=>{clShown+=6;drawClips()};
- const note=t=>{const n=$('vNote');n.textContent=t;n.hidden=!t};
- $('vPost').onclick=()=>{const f=$('vF');note('');
-  if(!A){note('Posting is loading… try again in a moment.');return}
-  const why=t=>setTimeout(()=>{const p=document.createElement('p');p.className='acmsg ok';p.style.marginTop='0';p.textContent='🎮 '+t;body.prepend(p);body.scrollTop=0},60);
-  if(!user){note('Log in first. After your player profile is approved you can post videos.');open();why('To post gameplay videos, log in or create an account first. Then fill in your player profile and wait for WCG approval.');return}
-  if(!mine){note('Create your player profile first. After WCG approves it, you can post videos.');open();why('To post gameplay videos, first fill in your player profile below and tap Save. After a WCG admin approves it, you can post videos.');return}
-  if(mine.status!=='approved'){note('Your player profile is waiting for approval. Once WCG approves it, you can post videos.');return}
-  f.hidden=!f.hidden;if(!f.hidden)$('vUrl').focus()};
- const vf=$('vF'),err=(i,t)=>{vf.querySelector(`.verr[data-for="${i}"]`).textContent=t};
- ['vUrl','vComm','vTour','vOpp','vFile'].forEach(i=>$(i).addEventListener('input',()=>err(i,'')));
- let vMode='up';vf.querySelectorAll('[data-vm]').forEach(t=>t.onclick=()=>{vMode=t.dataset.vm;vf.querySelectorAll('[data-vm]').forEach(x=>x.classList.toggle('on',x===t));$('vUpBox').hidden=vMode!=='up';$('vLinkBox').hidden=vMode!=='link'});
- const upload=f=>new Promise((res,rej)=>{const x=new XMLHttpRequest(),fd=new FormData();fd.append('file',f);fd.append('upload_preset','wcg_clips');
-  x.open('POST','https://api.cloudinary.com/v1_1/oy2qsxrj/video/upload');
-  x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$('vBar').style.width=p+'%';$('vPct').textContent=p+'%'}};
-  x.onload=()=>{try{const r=JSON.parse(x.responseText);if(x.status<300&&r.public_id&&r.secure_url)res(r);else rej(new Error(r.error&&r.error.message||'Upload failed'))}catch(e){rej(e)}};
-  x.onerror=()=>rej(new Error('Network error'));x.send(fd)});
- vf.onsubmit=async e=>{e.preventDefault();const m=$('vMsg');m.textContent='';let ok=true;
-  let c=null;const f=$('vFile').files[0];
-  if(vMode==='up'){if(!f){err('vFile','Choose a video from your phone');ok=false}else if(f.type&&!/^video\//.test(f.type)){err('vFile','This file is not a video');ok=false}else if(f.size>50*1024*1024){err('vFile','This video is over 50 MB. Trim it to the best moment, or post a YouTube link instead.');ok=false}}
-  else{c=parseClip($('vUrl').value);if(!c){err('vUrl','Paste a YouTube or Facebook video link');ok=false}}
-  for(const i of ['vComm','vTour','vOpp'])if(!$(i).value.trim()){err(i,'Fill this in');ok=false}
-  if(!ok)return;const btn=$('vSend');btn.disabled=true;m.textContent='Sending…';
-  try{if(vMode==='up'){$('vProg').hidden=false;m.textContent='Uploading… keep this page open.';const r=await upload(f);c={kind:'cl',vid:String(r.public_id),url:String(r.secure_url)};m.textContent='Saving…'}
-   await F.addDoc(F.collection(DB,'clips'),{uid:user.uid,player:String(mine.name||'').slice(0,80),url:c.url,kind:c.kind,vid:c.vid,game:$('vGame').value,community:$('vComm').value.trim(),tournament:$('vTour').value.trim(),opponent:$('vOpp').value.trim(),status:'pending',at:F.serverTimestamp()});
-   vf.reset();vf.hidden=true;note('✅ Sent! Your video will appear here after a WCG admin approves it.')}
-  catch(e){m.textContent=e&&e.code==='permission-denied'?'Not allowed. Your profile must be approved first.':'Could not send: '+((e&&e.message)||'try again')}
-  finally{btn.disabled=false;$('vProg').hidden=true;$('vBar').style.width='0';$('vPct').textContent='0%'}}}
-async function admClips(box){if(!box)return;box.innerHTML='<p class="acmsg">Loading videos…</p>';
- try{const snap=await F.getDocs(F.collection(DB,'clips'));const all=[];snap.forEach(d=>all.push({id:d.id,...d.data()}));const t=x=>(x.at&&x.at.seconds)||0;all.sort((a,b)=>t(b)-t(a));
-  const row=c=>`<div class="admc"><b>${esc(c.player||'?')}</b> vs ${esc(c.opponent||'–')} <span class="stbadge st-${esc(c.status)}">${esc(c.status||'').toUpperCase()}</span><br><small>${esc([c.tournament,c.community,c.game].filter(Boolean).join(' · '))}</small><br><a href="${esc(c.url)}" target="_blank" rel="noopener">Open video ↗</a>
-   <div class="row">${c.status!=='approved'?`<button class="btn fill sm" data-ca="approve" data-id="${esc(c.id)}">Approve</button>`:''}<button class="btn sm" data-ca="delete" data-id="${esc(c.id)}">Delete</button></div></div>`;
-  const pend=all.filter(c=>c.status!=='approved'),live=all.filter(c=>c.status==='approved');
-  box.innerHTML=`<h3>Gameplay videos waiting (${pend.length})</h3><div class="adm">${pend.map(row).join('')||'<p class="mbempty">No new videos.</p>'}</div><h3>Videos on the site (${live.length})</h3><div class="adm">${live.map(row).join('')||'<p class="mbempty">None yet.</p>'}</div>`;
-  box.querySelectorAll('[data-ca]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id;
-   if(b.dataset.ca==='delete'&&!confirm('Delete this video from the site?'))return;
-   try{if(b.dataset.ca==='delete')await F.deleteDoc(F.doc(DB,'clips',id));else await F.updateDoc(F.doc(DB,'clips',id),{status:'approved'});await admClips(box);loadClips()}catch(e){alert(errText(e))}})}
- catch(e){box.innerHTML='<p class="acmsg err">Videos: '+esc(errText(e))+' (publish the new Firestore rules)</p>'}}
 function render(){
  acct.classList.remove('pt-dark','pt-gold');
  if(!A){body.innerHTML='<p class="acmsg">Accounts are loading… If this stays, open <a href="https://wcgefootball.com/#members">wcgefootball.com</a> to sign up.</p>';return}
@@ -1883,7 +1764,6 @@ function renderProfile(){
  else if(mine&&st==='approved')rec='<div class="myrec"><h3>My WCG records</h3><p class="mysoft">We couldn\'t find club stats for <b>'+esc(mine.name)+'</b>. If you play for WCG, open <b>Edit my profile</b>, set your name exactly as it is in the club (start typing to pick from the list) and tap Save.</p></div>';
  const sqOpts=(window.wcgSquadNames?window.wcgSquadNames():[]).map(n=>'<option value="'+esc(n)+'">').join('');
  const isAp=mine&&st==='approved';
- const myClips=user?pClips(user.uid):[];
  acct.classList.toggle('pt-dark',p.theme==='dark');acct.classList.toggle('pt-gold',p.theme==='gold');
  const pbr=isAp&&P&&P.r?`<span class="pbr">#${P.r.rk}<small>CLUB RANK · ${P.r.win}% WIN</small></span>`:'';
  body.innerHTML=`<div class="pband" style="background:${pcol(p)}">${pbr}</div><div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&st==='approved'&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img loading="lazy" decoding="async" src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name||'New player')}</b><br><small style="color:var(--soft)">${esc(user.email||'')} · only you see this</small><br>${badge}${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
@@ -1892,7 +1772,7 @@ function renderProfile(){
  ${mine?pExtras(p):''}
  ${isAp?`<p class="row" style="margin:6px 0 4px"><button type="button" class="btn sm" id="myLink">🔗 Share my profile link</button></p>`:''}
  ${rec}
- ${isAp?pClipsHTML(user.uid,p.pin):''}
+ 
  <details class="myedit"${mine?'':' open'}><summary>✏️ ${mine?'Edit my profile':'Fill in my profile'}</summary>
  <form id="pF">
  <label>Name (as in the club)<input id="pN" required maxlength="60" value="${esc(p.name)}" list="sqNames" autocomplete="off"></label><datalist id="sqNames">${sqOpts}</datalist>
@@ -1917,7 +1797,7 @@ function renderProfile(){
  <label>YouTube<input id="pYt" maxlength="200" value="${esc(p.yt||'')}" placeholder="https://www.youtube.com/@…"></label>
  <label>Instagram<input id="pIg" maxlength="200" value="${esc(p.ig||'')}" placeholder="https://www.instagram.com/…"></label>
  </fieldset>
- ${myClips.length?`<label>Pinned video (shows first on your profile)<select id="pPin"><option value="">None</option>${myClips.map(c=>`<option value="${esc(c.id)}"${c.id===p.pin?' selected':''}>vs ${esc(c.opponent||'–')}${c.tournament?' · '+esc(c.tournament):''}</option>`).join('')}</select></label>`:''}
+ 
  <div class="phup"><span class="phl">Your photo (optional)</span><div class="row"><button class="btn sm" type="button" id="pPhB">📷 Upload photo</button><button class="btn sm" type="button" id="pPhX"${p.photo?'':' hidden'}>Remove photo</button></div><input id="pPhF" type="file" accept="image/*" hidden><small style="color:var(--soft)">Pick a clear photo of your face. It's cropped to a square and made small.</small></div>
  <div class="row"><button class="btn fill" type="submit">Save</button></div>
  ${user.email===ADMIN&&!user.emailVerified?'<p class="acmsg err">Admin: confirm your email first. We sent a link to '+esc(user.email)+' (check spam). Open it, then tap the button below.</p><div class="row"><button class="btn fill" type="button" id="vChk">I\'ve confirmed my email</button><button class="btn" type="button" id="vRe">Send link again</button></div>':''}
@@ -1926,7 +1806,6 @@ function renderProfile(){
  <p class="row" style="margin-top:18px"><button class="btn sm" type="button" id="sOut">Log out</button></p>`;
  $('sOut').onclick=()=>F.signOut(A);
  if($('myLink'))$('myLink').onclick=()=>shareLink(user.uid,p.name,$('myLink'));
- pVidsWire();
  if(P&&$('myCard')){const ph=(mine&&mine.photo)||P.img||'';
   $('myCard').onclick=()=>window.wcgFullCard&&wcgFullCard(P,ph,$('myCard'));
   body.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const x=P.m[+b.dataset.mo];window.wcgShare&&wcgShare({name:P.name,img:ph,kicker:'★ MAN OF THE MATCH',sub:x.t,line:x.d+' · '+x.sc,stats:[[x.g,'Goals'],[x.r,'Score'],[x.cs?'Yes':'No','Clean sheet']]},b)})}
@@ -1995,8 +1874,8 @@ async function renderAdmin(){
   body.innerHTML=`<p class="acmsg" id="acMsg" hidden></p>${chH}<h3 style="margin-top:0">Waiting for approval (${pend.length})</h3><div class="adm" style="margin-bottom:18px">${pend.map(card).join('')||'<p class="mbempty">No new sign-ups.</p>'}</div>${starH}${mileH}${potwH}${rankH}${avH}
    ${nopH}
    <h3>Everyone else (${rest.length})</h3><div class="adm">${rest.map(card).join('')||'<p class="mbempty">None yet.</p>'}</div>
-   <div id="admClips"></div><p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
-  $('bk').onclick=()=>{view='main';render()};admClips($('admClips'));
+   <p style="margin-top:18px"><button class="btn sm" type="button" id="bk">← My profile</button></p>`;
+  $('bk').onclick=()=>{view='main';render()};
   if($('avCopy'))$('avCopy').onclick=async()=>{const t='Available for club matches:\n'+avl.map(p=>'• '+p.name+(p.pos?' ('+p.pos+')':'')+(p.availTimes?' – '+p.availTimes:'')).join('\n');try{await navigator.clipboard.writeText(t);$('avCopy').textContent='✓ Copied'}catch(e){prompt('Copy the list:',t)}};
   if($('miMail'))$('miMail').onclick=async()=>{const b=$('miMail');b.disabled=true;let ok=0,bad=0;
     for(const r of mReady){b.textContent='Sending '+(ok+bad+1)+'/'+mReady.length;const link='https://wcgefootball.com/'+r.x[2].split('?')[0];
@@ -2067,9 +1946,9 @@ function showPeek(p){if(!p)return;acct.hidden=false;document.body.style.overflow
  body.innerHTML=`<div class="pband" style="background:${pcol(p)}">${pbr}</div><div class="mbdet myhead"><span id="pAv">${!p.photo&&P&&/^(p|c)\/[\w.-]+$/.test(P.img)?`<img loading="lazy" decoding="async" src="${esc(P.img)}" alt="">`:av(p)}</span><div><b style="font-size:19px">${esc(p.name)}</b><br><span class="stbadge st-approved">WCG PLAYER</span>${info?`<div class="myinfo">${esc(info)}</div>`:''}</div></div>
  ${p.bio?`<p>${esc(p.bio)}</p>`:''}${pExtras(p)}
  ${P&&P.has?`<div class="myrec"><h3>WCG records</h3>${P.stats}</div>`:''}
- ${pClipsHTML(p.id,p.pin)}
+ 
  <p class="row" style="margin-top:14px"><button type="button" class="btn sm" id="pkLink">🔗 Share this profile</button></p>`;
- $('pkLink').onclick=()=>shareLink(p.id,p.name,$('pkLink'));pVidsWire();body.scrollTop=0;acct.scrollTop=0;requestAnimationFrame(()=>{acct.scrollTop=0;body.scrollTop=0})}
+ $('pkLink').onclick=()=>shareLink(p.id,p.name,$('pkLink'));body.scrollTop=0;acct.scrollTop=0;requestAnimationFrame(()=>{acct.scrollTop=0;body.scrollTop=0})}
 function openHashPlayer(){const m=location.hash.match(/^#player\/([A-Za-z0-9_-]{6,60})$/);if(!m||!PUB.length)return;const p=PUB.find(x=>x.id===m[1]);if(p)showPeek(p)}
 addEventListener('hashchange',openHashPlayer);
 async function loadPublic(){
@@ -2134,8 +2013,8 @@ function L2(t){try{return (document.documentElement.lang==='bn'&&BN[t])||t}catch
   A=auth.getAuth(fa);DB=fs.getFirestore(fa);window.__wcgApp={fa,V,B};pushInit();
   auth.getRedirectResult(A).catch(()=>{});
   auth.onAuthStateChanged(A,async u=>{user=u;await loadMine();try{window.wcgMe={user:u,mine};dispatchEvent(new CustomEvent('wcg-me'))}catch(e){};if(u)saveContact();try{starAlert()}catch(e){};lss('wcgIn',u?'1':'0');const b=$('acctBtn');if(b)b.textContent=u?'My profile':'Log in';if(!acct.hidden&&view!=='peek')render();if(u&&location.hash==='#admin'){window.wcgNoPop=1;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}if(u.email===ADMIN)view='admin';open()}});
-  loadClips().finally(()=>loadPublic());
- }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.';const g=$('vList');if(g)g.innerHTML='<p class="vempty">Videos could not load right now. Watch club clips in the <a href="https://www.facebook.com/share/g/1FwJCzRDLu/">WCG Facebook group</a>.</p>'}
+  loadPublic();
+ }catch(e){$('mbEmpty').textContent='Player sign-ups open on wcgefootball.com.';}
 })();
 </script>
 
@@ -2279,8 +2158,6 @@ button.pl:focus-visible{outline:3px solid #d71920;outline-offset:2px}
 #about h2{font-size:20px!important}
 .lead-list li{font-size:12px!important;line-height:1.3}.vals b{font-size:15px!important}.vals div{padding:8px 10px!important;font-size:12px!important}
 /* videos */
-#videos h2{font-size:20px!important}#videos>.wrap>p{font-size:12px!important;margin-bottom:8px!important}
-.vempty{padding:10px!important;font-size:12px}
 /* rankings */
 #rankings>.wrap>p{font-size:12px!important}
 #rankings .tabs button{padding:5px 10px!important;font-size:12px!important;min-height:30px!important}
@@ -2415,20 +2292,9 @@ go(0);restart();
 
 
 <style>
-#videos{background:var(--card)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.vcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.vcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.vcard .vb{padding:12px 14px}.vcard h3{font-size:22px;margin:0 0 4px}
 .vmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px;margin:6px 0 0}.vmeta dt{color:var(--soft)}.vmeta dd{margin:0;overflow-wrap:anywhere}
 .vdel{margin-top:10px;min-height:44px;font-size:14px;padding:0 16px}
-.vempty{color:var(--soft);padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center}
-#vForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin-top:28px}
-#vForm label{display:grid;gap:6px;font-weight:600;font-size:15px}
-#vForm input,#vForm select{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-#vForm .full{grid-column:1/-1}.verr{color:var(--red);font-size:13px;font-weight:600;min-height:1em}
 #vMsg{font-weight:600}
-#vForm[hidden],#vAsk[hidden]{display:none}
 @media(max-width:600px){#vForm{grid-template-columns:minmax(0,1fr)}}
 </style>
 
@@ -2587,10 +2453,8 @@ h2{font-size:26px!important}
 .rc{padding:8px 10px}.rc .rk{font-size:20px}.rc .pn{font-size:13px}.rc .pt{font-size:19px}.rc .ln{font-size:11px;gap:2px 7px}
 .cap .slide{grid-template-columns:110px minmax(0,1fr)!important;gap:12px;padding:12px;align-items:center}.cap .slide .ph{max-height:150px!important;aspect-ratio:3/4}.cap .slide .av{width:96px;margin:0}.cap .slide h3{font-size:22px!important;margin:4px 0}.role{font-size:16px;margin:0 0 4px}.comms{gap:4px;margin:4px 0}.comms span{padding:4px 10px;font-size:12px}.cap .slide p{font-size:13px}
 .grid3{gap:8px}.star{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px;border-radius:12px}.star .av{width:48px;height:48px;font-size:20px;margin:0;grid-row:span 3}.star .award{margin:0;font-size:12px;padding:2px 8px;justify-self:start}.star h3{font-size:20px!important;margin:0}.star p{font-size:13px}
-#vForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}#vForm label{font-size:13px;gap:4px}#vForm input,#vForm select{padding:8px 10px;min-height:40px;font-size:16px}#vForm h3{font-size:20px!important}.verr{font-size:12px}
 #join form{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#join label{font-size:13px;gap:4px}#join input,#join select,#join textarea{padding:8px 10px;min-height:40px}#join textarea{min-height:64px}
 .vals{gap:8px}.vals div{padding:10px 12px;font-size:14px}.vals b{font-size:18px}.about p{font-size:15px}
-.vgrid{gap:8px}.vcard h3{font-size:18px!important}.vmeta{font-size:12px}
 .pl{padding:8px 4px}.pl .ini{width:44px!important;height:44px!important}.pl b{font-size:12px}
 .flead{min-height:230px!important}.flead .fcap{padding:14px}.flead h1{font-size:22px!important;margin:6px 0 2px}.flead .fcap span,.flead time{font-size:12px}
 .si{grid-template-columns:34% minmax(0,1fr);gap:10px}.si h2{font-size:17px!important;margin:4px 0 2px}.si .ph{aspect-ratio:1/1}.si time,.si small{font-size:11px}
@@ -2603,7 +2467,6 @@ section{padding:22px 0!important}h2{font-size:22px!important}
 .anni h2{font-size:21px!important;line-height:1.15}.anni>div:first-child>p{font-size:13px!important}.cats div{padding:6px 8px!important;font-size:12px!important}.cats b{font-size:20px!important}.count div{padding:6px 2px!important}.count b{font-size:22px!important}.count span{font-size:11px!important}
 .mrow{padding:6px 8px!important;gap:2px 6px}.mrow b{font-size:13px}.mrow .m{font-size:15px!important}.mrow small{font-size:11px!important;line-height:1.3}.mlist{gap:6px}
 .mi:not(:first-child) p{display:none}.mi:not(:first-child){margin-bottom:6px}.mi:not(:first-child) h3{font-size:15px!important;margin:0}.mi:not(:first-child) time{font-size:11px}.mi:first-child p{font-size:12.5px!important}.mi:first-child h3{font-size:17px!important}.who div{font-size:12px}.road{padding:8px!important}
-#vForm label{font-size:12px!important}#vForm input,#vForm select{min-height:36px!important;padding:6px 8px!important}#vForm span{font-size:11px}#vForm h3{font-size:18px!important}
 .slide{padding:10px!important;gap:8px!important;border-radius:14px}.slide img{max-height:230px!important}.slide h3{font-size:19px!important;margin:4px 0!important}.slide p{font-size:13px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.snav{margin-top:8px}.snav button.ar{width:36px;height:36px;font-size:17px}
 .about{gap:12px!important}#about .about>div:first-child>img{width:60px!important;float:left;margin:0 12px 4px 0!important}.about p{font-size:14px!important;line-height:1.5!important;margin:0 0 8px}
 .vals{grid-template-columns:1fr 1fr;gap:8px!important}.vals>div:first-child{grid-column:1/-1}.vals div{padding:10px 12px!important;font-size:12.5px!important;line-height:1.4!important}.vals b{font-size:17px!important;margin-bottom:2px}
@@ -3042,7 +2905,7 @@ html[lang=bn] body{font-family:"Hind Siliguri","Noto Sans Bengali",Inter,sans-se
 .pavl{display:inline-block;margin:6px 0;padding:5px 12px;border-radius:999px;background:#dcfce7;color:#14532d;font-weight:700;font-size:13px}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchips span{background:var(--card,#f3f3f3);border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:5px 10px;font-weight:700;font-size:13.5px;line-height:1.25}.pchips small{display:block;font-weight:500;font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
 .psoc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.pvids{margin:14px 0}.pvids h4{margin:0 0 8px;font-size:15px}.pvids .vcard{margin-bottom:10px}.ppin{font-size:12px;font-weight:800;color:#d71920;margin:0 0 4px}
+.vempty{color:var(--soft);padding:10px;font-size:12px;border:1px dashed var(--line);border-radius:14px;text-align:center}.verr{color:var(--red);font-size:12px;font-weight:600;min-height:1em}
 .pfx{border:1px solid var(--line);border-radius:12px;padding:8px 12px 4px;margin:10px 0}.pfx legend{font-weight:800;font-size:14px;padding:0 4px}
 .ptgl{display:flex!important;align-items:center;gap:10px;font-weight:700}.ptgl input{width:22px;height:22px;accent-color:#16a34a}
 .pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
@@ -3358,7 +3221,7 @@ html.aui #wapp{display:block}
 #wapp .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px}#wapp .hd b{font:800 21px/1.1 var(--wbc)}#wapp .hd span,#wapp .hd .aw{font-size:13px;color:#ff6b70;font-weight:700;white-space:nowrap}
 #wapp .hd .aw{padding:10px 0 10px 14px;margin:-10px 0}
 #wapp .bar{height:9px;border-radius:9px;background:var(--wchip);overflow:hidden}#wapp .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#d71920,#ffcf3d)}
-#wapp .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#wapp .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#wapp .two>:last-child:nth-child(odd){grid-column:1/-1}
 #wapp .tl{border-radius:20px;overflow:hidden;background:var(--wcd);display:flex;flex-direction:column;justify-content:flex-start}#wapp .tl img{width:100%;height:112px;object-fit:cover;object-position:50% 25%;display:block}#wapp .tl.xl img{height:auto;min-height:150px;max-height:420px;object-fit:contain;background:#000}#wapp .tl span{display:block;padding:10px 13px 13px}#wapp .tl b{font:800 19px/1.08 var(--wbc);display:block}#wapp .tl small{font-size:12px;color:var(--wso);display:block;margin-top:3px}
 #wapp .tab{position:absolute;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom));background:var(--wtab);border-top:1px solid var(--wln);display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px env(safe-area-inset-bottom)}
 #wapp .tab .aw{text-align:center;font-size:12px;font-weight:600;color:var(--wso);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}#wapp .tab .on{color:#ff5a60}#wapp .tab .on svg{fill:#ff5a6030}
@@ -3527,7 +3390,7 @@ function more(){const t=(a,i,b,s)=>B(a,'cd gt','<span class="ic">'+ic(i)+'</span
  return head('More')+'<div class="wr">'+B('acct','cd big','<span style="display:flex;align-items:center;gap:14px">'+(me&&me.name?av(me.name,me.photo&&!pic(me.name)?me.photo:''):'<span class="av">WCG</span>')+'<span class="d" style="min-width:0;flex:1"><b style="font:800 25px/1.05 var(--wbc);display:block;overflow-wrap:anywhere">'+e(me&&me.name||'Log in or sign up')+'</b><small style="font-size:13px;color:#ffe3e4">'+(me?'My profile, cards and alerts':'Your stats and cards in one place')+'</small></span><span style="font-size:26px">›</span></span>',' style="background:linear-gradient(120deg,#d71920,#7a0b10)"')
  +B('fb','cd gt','<span class="ic">'+ic('msg')+'</span><span class="d"><b>Give feedback</b><small>Tell us what you like or what to fix</small></span><span class="ar">›</span>')
  +(me&&me.adm?B('fbin','cd gt','<span class="ic">'+ic('chat')+'</span><span class="d"><b>Feedback inbox</b><small>Only you can see this</small></span><span class="ar">›</span>'):'')
- +'<div class="two">'+t('votes','vote','Vote','Fans\' MOTM')+t('squad','squad','Squad','All players')+t('videos','video','Videos','Gameplay')+t('chat','chat','Live chat','Ask an admin')+t('alerts','bell','News alerts','On this phone')+t('rem','bell','Reminders','Calendar')+t('admins','shield','Admins','Club team')+t('members','squad','Members','Who joined')+t('lang','lang',bn?'English':'বাংলা','Language')+t('thm','sun',lt()?'Dark look':'Light look','Colour')+'</div></div>'}
+ +'<div class="two">'+t('votes','vote','Vote','Fans\' MOTM')+t('squad','squad','Squad','All players')+t('chat','chat','Live chat','Ask an admin')+t('alerts','bell','News alerts','On this phone')+t('rem','bell','Reminders','Calendar')+t('admins','shield','Admins','Club team')+t('members','squad','Members','Who joined')+t('lang','lang',bn?'English':'বাংলা','Language')+t('thm','sun',lt()?'Dark look':'Light look','Colour')+'</div></div>'}
 const V={home,matches,awards,news:newsT,more};
 
 /* ---------- frame ---------- */
@@ -3597,7 +3460,7 @@ const closeAll=f=>{const n=D.length;if(!n)return f();busyBack=true;history.go(-n
 function act(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
  switch(k){case 'tab':return closeAll(()=>goTab(v));case 'back':return history.back();case 'web':return closeAll(web);case 'bell':return bell();case 'acct':return acct();case 'player':return player(v);case 'poster':if((window.NHOW||{})[v]){const i=news().findIndex(x=>x[0]===v);if(i>=0)return newsP(i)}case 'img':return img(v);case 'news':return newsP(+v);
  case 'mc':S.mc=v;S.all=false;return draw(1);case 'mt':S.mt=v;S.all=false;return S.tab==='matches'?draw():goTab('matches');case 'aw':return closeAll(()=>{S.aw=v;S.all=false;S.tab==='awards'?draw():goTab('awards')});case 'rk':S.rk=v;S.all=false;return draw(1);case 'ms':S.ms=v;put('wcgAppMs',v);return draw(1);case 'co':S.co=v;S.all=false;return draw(1);case 'nw':S.nw=v;return draw();case 'all':S.all=true;return draw(1);
- case 'thm':put('wcgAppLook',lt()?'dark':'light');look();lastH='';return draw(1);case 'alerts':return window.wcgAlertCard?wcgAlertCard():0;case 'votes':return votes();case 'vote':return vote((window.MC||[])[+v]);case 'clubs':S.rk='cl';return act('aw:rank');case 'squad':return squad();case 'videos':return sect('Gameplay videos','videos');case 'members':return sect('Registered players','members');case 'admins':return sect('WCG admins','leaders');case 'rem':return sect('Match reminders','afRem');case 'chat':return chat();case 'fb':return feedback();case 'fbin':return inbox();
+ case 'thm':put('wcgAppLook',lt()?'dark':'light');look();lastH='';return draw(1);case 'alerts':return window.wcgAlertCard?wcgAlertCard():0;case 'votes':return votes();case 'vote':return vote((window.MC||[])[+v]);case 'clubs':S.rk='cl';return act('aw:rank');case 'squad':return squad();case 'members':return sect('Registered players','members');case 'admins':return sect('WCG admins','leaders');case 'rem':return sect('Match reminders','afRem');case 'chat':return chat();case 'fb':return feedback();case 'fbin':return inbox();
  case 'lang':{const b=document.querySelector('#langB [data-l='+(get('wcgLang')==='bn'?'en':'bn')+']');if(b)b.click();return draw()}}}
 A.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b){ev.preventDefault();act(b.dataset.a)}});
 /* pull down to refresh: gets the newest page if there is one, otherwise the newest votes and matches */
