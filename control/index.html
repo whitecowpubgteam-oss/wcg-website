@@ -101,7 +101,7 @@ async function site(){
 }
 /* 2. PRIVATE DATA: only the admin account can read these */
 async function live(){const get=async n=>{try{const q=await F.getDocs(F.collection(DB,n)),l=[];q.forEach(d=>l.push({id:d.id,...d.data()}));return l}catch(e){LIVE.err=1;return null}};
- LIVE={};const [players,contacts,clips,feedback,fanvotes,fixtures]=await Promise.all(['players','contacts','clips','feedback','fanvotes','fixtures'].map(get));Object.assign(LIVE,{players,contacts,clips,feedback:feedback&&feedback.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0)),fanvotes,fixtures})}
+ LIVE={};const [players,contacts,clips,feedback,fanvotes,fixtures,changes]=await Promise.all(['players','contacts','clips','feedback','votes','fixtures','changes'].map(get));Object.assign(LIVE,{players,contacts,clips,feedback:feedback&&feedback.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0)),fanvotes,fixtures,changes})}
 /* HELPERS */
 const day=d=>d?new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'No date yet';
 const res=m=>m[4]==='W'||m[4]==='L'?m[4]:m[4]>m[5]?'W':m[4]<m[5]?'L':'D',score=m=>m[5]==='O'?'Walkover':m[4]+'–'+m[5];
@@ -113,6 +113,7 @@ const go2=(t,h)=>`<a class="btn" href="${h}">${t}</a>`,goV=(t,v)=>`<button class
 /* what needs the admin: worked out from the live data, so it clears itself when it is done */
 function jobs(){const o=[],ps=LIVE.players||[],pend=ps.filter(p=>p.status==='pending'),s=n=>n===1?'':'s',names=l=>l.slice(0,3).join(', ')+(l.length>3?` and ${l.length-3} more`:'');
  if(pend.length)o.push([`${pend.length} new player${s(pend.length)} to approve`,names(pend.map(p=>p.name)),go2('Open','/#admin')]);
+ const cg=LIVE.changes||[];if(cg.length)o.push([`${cg.length} new name or photo to approve`,names(cg.map(c=>(ps.find(p=>p.id===c.id)||{}).name||'Player')),go2('Open','/#admin')]);
  const cl=(LIVE.clips||[]).filter(c=>c.status!=='approved');if(cl.length)o.push([`${cl.length} gameplay video${s(cl.length)} to approve`,names(cl.map(c=>c.player||'Player')),go2('Open','/#admin')]);
  const un=unread();if(un.length)o.push([`${un.length} new message${s(un.length)}`,names([...new Set(un.map(f=>f.name||'Player'))]),goV('Read','feedback')]);
  const g={},id=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');ps.filter(p=>p.status!=='rejected').forEach(p=>{const n='n'+DATA.sq(p.name||'').toLowerCase().replace(/\s+/g,''),e=id(p.efId);(g[n]=g[n]||new Set).add(p);if(e.length>5)(g['e'+e]=g['e'+e]||new Set).add(p)});
@@ -121,7 +122,7 @@ function jobs(){const o=[],ps=LIVE.players||[],pend=ps.filter(p=>p.status==='pen
  const nf=DATA.P.filter(p=>!p[8]);if(nf.length)o.push([`${nf.length} player${s(nf.length)} with no photo`,names(nf.map(p=>p[0]))+'. Send photos to Claude.','']);
  if(DATA.tt&&addDays(DATA.tt,7)<=TODAY)o.push(['TTSBD numbers are old',`Last updated ${day(DATA.tt)}. Send Claude a screenshot.`,'']);
  return o}
-const votes=()=>DATA.MC.filter(m=>m[1]==='score'&&m[6]&&m[7]&&Date.now()<Date.parse(m[7]+'T23:59:00+06:00')+2592e5).map(m=>{const k=m[0].replace(/^mc\//,'').replace(/\.\w+$/,''),c={};(LIVE.fanvotes||[]).filter(v=>v.m===k).forEach(v=>c[v.p]=(c[v.p]||0)+1);const l=Object.entries(c).sort((a,b)=>b[1]-a[1]),t=l.reduce((a,b)=>a+b[1],0);return [m[3],t?`Leading: ${l[0][0]} (${l[0][1]} of ${t})`:'No votes yet',t]});
+const votes=()=>DATA.MC.filter(m=>m[1]==='score'&&m[6]&&m[7]&&Date.now()<Date.parse(m[7]+'T23:59:00+06:00')+2592e5).map(m=>{const k=m[0].replace(/^mc\//,'').replace(/\.\w+$/,''),c=((LIVE.fanvotes||[]).find(v=>v.id===k)||{}).c||{};const l=Object.entries(c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),t=l.reduce((a,b)=>a+b[1],0);return [m[3],t?`Leading: ${l[0][0]} (${l[0][1]} of ${t})`:'No votes yet',t]});
 const chart=(r)=>{const w=WEEKS.map(x=>count(r.filter(m=>m[0]>=x[1]&&m[0]<=x[2]))),mx=Math.max(...w.map(x=>x.W+x.D+x.L),1);return `<div class="stack">${w.map((x,i)=>`<button class="col" style="--n:${i}" data-week="${i}" aria-label="${WEEKS[i][0]}: ${x.W} won, ${x.D} draw, ${x.L} lost">${['L','D','W'].map(k=>x[k]?`<u class="${k}" style="height:${x[k]/mx*170}px">${x[k]/mx>.1?x[k]:''}</u>`:'').join('')}</button>`).join('')}</div><div class="axis">${WEEKS.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="key"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--draw)"></i>Draw</span><span><i style="background:var(--loss)"></i>Lost</span></div><p class="tip" id="tip">Tap a bar for details</p>`};
 /* VIEWS */
 const V={
