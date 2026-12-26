@@ -58,7 +58,24 @@ def pitch(st):
         o+=ln([(.24,y(.012)),(.24,y(.15)),(.76,y(.15)),(.76,y(.012))])+ln([(.37,y(.012)),(.37,y(.062)),(.63,y(.062)),(.63,y(.012))])
     return f'<svg class=a width=1080 height=1350 style="left:0;top:0">{o}</svg>'
 ARG=[x for x in a[1:] if not x.startswith('--')];MONTH,OUT=ARG;import datetime;UPTO=datetime.date.today().strftime('%-d %b %Y') # the numbers are all-time totals, so say up to when
+TALL=1768 # poster height: team 1300 + the explanation panel
 ST={'A red':dict(bg='#fff',ink='#16161a',g=('#b3121a','#c51821'),plate='#16161a;color:#fff',hl='#D71920'),'B green':dict(bg='linear-gradient(180deg,#1a0305,#5a090e 30%,#120204)',ink='#fff',g=('#17703a','#1d8145'),plate='linear-gradient(100deg,#8d0810,#D71920);color:#fff',hl='#ff4a43')}
+def explain():
+    """everything a player could ask (Romel, 26 Dec 2026: "explain everything in poster, i dont want any one ask questions")"""
+    n=datetime.date.today();nx=(n.replace(day=1)+datetime.timedelta(days=32)).replace(day=28).strftime('%-d %B %Y')
+    mw=max(z['w'] for z in ALL);mm=max(z['mt'] for z in ALL)
+    row=lambda a,b:f'<div style="display:flex;gap:10px;padding:5px 0;border-top:1px solid #3a3b42"><b style="width:92px;flex:none">{a}</b><span style="color:#d5d6da">{b}</span></div>'
+    first=f"each player's first match → {UPTO}"
+    pt=lambda v,t,d:f'<div style="display:flex;gap:12px;margin-top:9px;align-items:flex-start"><div class=t style="width:52px;flex:none;background:#D71920;color:#fff;border-radius:8px;text-align:center;font-size:25px;line-height:38px">{v}</div><div style="line-height:1.27"><b style="font-size:17px">{t}</b><br><span style="color:#d5d6da">{d}</span></div></div>'
+    qa=lambda q,a_:f'<div style="width:492px"><span class=q>{q}</span><span style="color:#e4e5e8">{a_}</span></div>'
+    hd=lambda t:f'<div class=t style="font-size:25px;line-height:1.3;letter-spacing:.8px;margin-bottom:5px">{t}</div>'
+    return f'''<div class=a style="left:0;right:0;top:1301px;bottom:0;background:#1d1e22;border-top:5px solid #D71920;color:#fff;font:600 15.5px/1.3 I">
+<div class=a style="left:36px;top:13px;width:492px">{hd('From when to when?')}{row('COBEG',first)}{row('ECOB',first)}{row('EFOB',first)}{row('eKickHub',first)}{row('eFCOB',f'season 2025/26 → {UPTO}')}{row('GKEC',f'2026 ranking → {UPTO}')}</div>
+<div class=a style="left:552px;top:13px;width:492px">{hd('Points out of 100')}{pt(50,'Win rate','A draw is half a win. A few matches are not enough.')}{pt(25,'Number of wins',f'More wins, more points. Most in the club: {mw}.')}{pt(15,'Man of the Match awards',f'More MOTM, more points. Most in the club: {mm}.')}{pt(10,'Communities played','All 6 = 10 points. You need 5 matches in each.')}</div>
+<div class=a style="left:36px;top:253px;width:1008px;display:flex;flex-wrap:wrap;gap:9px 24px;border-top:2px solid #D71920;padding-top:11px;font-size:15px;line-height:1.28">
+{qa('I have more wins. Why am I on the bench?','Win rate counts double. 230 wins at 60% can beat 300 at 50%.')}{qa('What are the numbers under each name?','All wins, how many % of matches were won, and MOTM awards.')}
+{qa('Is this my real position?','No. Best scorers are in front, best defenders at the back.')}{qa('What is not counted?','PESBD, TTSBD and later matches. A clear photo is also needed.')}
+{qa('When is the next one?',f'{nx}. Play and win more, and you can come in.')}{qa('Is your number wrong?','Send Romel a screenshot from the community and we will check it.')}</div></div>'''
 def page(k):
     st=ST[k];lite=k[0]=='A'
     WMK=''.join(f'<img class=a src="{m.WM}" style="left:{x*300-165+(y%2)*150}px;top:{y*262-50}px;width:196px;opacity:{.6 if lite else 0};transform:rotate(-14deg)">' for y in range(0,5) for x in range(0,5))
@@ -69,18 +86,17 @@ def page(k):
     for i,z in enumerate(SUB):
         X=87+i*151;u,cx,ch,H=pic(z['n']);q=60/ch;c=(cx+150)/2
         bench+=f'''<div class=a style="left:{X-68}px;top:1140px;width:136px;height:104px;border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(160deg,#3a3b42,#1d1d22)"><img class=a src="{u}" style="left:{68-c*q:.1f}px;top:9px;width:{300*q:.1f}px"></div><div class=a style="left:{X-68}px;top:1244px;width:136px;text-align:center;border-radius:0 0 12px 12px;overflow:hidden"><div class=t style="background:#D71920;color:#fff;height:29px;display:grid;place-items:center"><span class=fit data-w=124 style="font-size:19px">{html.escape(MAP[z['n']][1])}</span></div><div style="background:#fff;color:#16161a;font:800 12px/20px I"><b style="color:#D71920">{z['w']}</b> wins · {z['mt']} MOTM</div></div><div class="a t" style="left:{X+26}px;top:1132px;background:#ffd75e;color:#16161a;border-radius:7px;font-size:16px;line-height:1;padding:4px 7px 5px">{z['s']:.1f}</div>'''
-    return m.FONT+f'''<style>body{{background:{st['bg']};color:{st['ink']}}}</style>{WMK}
+    return m.FONT+f'''<style>body{{background:{st['bg']};color:{st['ink']};height:{TALL}px!important;position:relative;overflow:hidden}}.q{{color:#ffd75e;font:800 17px/1.25 I;display:block;margin-bottom:1px}}</style>{WMK}
 {m.slab('800px 0,1080px 0,1080px 200px','linear-gradient(200deg,#f0232c,#a80d16)') if lite else ''}{m.slab('768px 0,784px 0,1080px 211px,1080px 222px','#16161a') if lite else ''}
 <div style="position:absolute;inset:0;filter:drop-shadow(0 -4px 22px rgba(60,0,6,.4))">{pitch(st)}</div><div class=a style="left:0;right:0;top:226px;bottom:0;background:radial-gradient(560px 620px at 50% 42%,rgba(255,255,255,.2),transparent 75%),linear-gradient(transparent 70%,rgba(20,0,4,.62))"></div>
 <img class=a src="{m.LOGO}" style="left:30px;top:26px;height:150px">
 <div class="a t" style="left:212px;top:18px;font-size:112px;line-height:1.16;letter-spacing:1px">WCG <span style="color:{st['hl']}">Best XI</span></div>
-<div class=a style="left:216px;top:150px;font:800 25px I;color:{'#4b4e56' if lite else '#f3c9cb'}">Career stats, not one month · up to {UPTO}</div>
+<div class=a style="left:216px;top:150px;font:800 25px I;color:{'#4b4e56' if lite else '#f3c9cb'}">Career totals, 6 communities · up to {UPTO}</div>
 <div class="a t" style="right:32px;top:26px;text-align:right;color:#fff;font-size:30px;line-height:1.25">4-3-3<br><span style="font-size:21px">{sum(x['w'] for x in T):,} wins</span></div>
-{who}<div class=a style="left:34px;top:962px;width:360px;color:#fff;font:700 14.5px/1.42 I;text-shadow:0 2px 6px rgba(0,0,0,.6)"><b style="font-size:17px">How they were picked</b><br>COBEG, eFCOB, GKEC, ECOB,<br>EFOB and eKickHub together.<br>Points: win rate 50, wins 25,<br>MOTM 15, communities 10</div>
-<div class=a style="right:34px;top:962px;width:300px;text-align:right;color:#fff;font:700 14.5px/1.42 I;text-shadow:0 2px 6px rgba(0,0,0,.6)"><b style="font-size:17px;color:#ffd75e">★ Captain: {MAP[top['n']][1]}</b><br>{top['w']} wins in {top['p']} matches<br>{top['mt']} MOTM awards in {top['k']} communities</div>
-<div class=a style="left:0;right:0;top:1092px;bottom:0;background:#141416;border-top:5px solid #D71920"></div><div class="a t" style="left:0;right:0;top:1099px;text-align:center;color:#fff;font-size:24px;letter-spacing:4px;line-height:32px">Substitutes</div>{bench}<div class=a style="left:36px;right:36px;bottom:11px;display:flex;justify-content:space-between;font:700 18px I;color:#fff"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'''
+{who}<div class=a style="right:34px;top:962px;width:300px;text-align:right;color:#fff;font:700 14.5px/1.42 I;text-shadow:0 2px 6px rgba(0,0,0,.6)"><b style="font-size:17px;color:#ffd75e">★ Captain: {MAP[top['n']][1]}</b><br>{top['w']} wins in {top['p']} matches<br>{top['mt']} MOTM awards in {top['k']} communities</div>
+<div class=a style="left:0;right:0;top:1092px;bottom:0;background:#141416;border-top:5px solid #D71920"></div><div class="a t" style="left:0;right:0;top:1099px;text-align:center;color:#fff;font-size:24px;letter-spacing:4px;line-height:32px">Substitutes</div>{bench}{explain()}<div class=a style="left:36px;right:36px;bottom:13px;display:flex;justify-content:space-between;font:700 18px I;color:#fff"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'''
 with sync_playwright() as p:
-    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);k='B green'
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':TALL},device_scale_factor=2);k='B green'
     g.set_content(page(k),wait_until='load');g.wait_for_timeout(400);g.evaluate("document.querySelectorAll('.fit').forEach(x=>{let z=parseFloat(getComputedStyle(x).fontSize);while(z>10&&x.offsetWidth>+x.dataset.w){z-=.5;x.style.fontSize=z+'px'}})")
     os.makedirs(os.path.dirname(OUT),exist_ok=True);g.screenshot(path=OUT,type='jpeg',quality=90);b.close()
 print('saved',OUT)
