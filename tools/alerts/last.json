@@ -1,5 +1,11 @@
 {
  "sent": [
+  "community/efob-2026-12-26.jpg",
+  "bestxi/2026-12.jpg",
+  "allstars/2026-12-25c.jpg",
+  "milestones/wall-2026-12-26.jpg",
+  "community/ekickhub-2026-12-25.jpg",
+  "bigwins/2026-12-25b.jpg",
   "news/features-reminders-vote.jpg",
   "news-rank-novdec.jpg?v=1",
   "potw/2026-12-21.jpg?v=7",
@@ -8,5 +14,19 @@
   "news-anniversary.jpg",
   "news-rewards.jpg"
  ],
- "log": []
+ "log": [
+  {
+   "date": "2026-12-26",
+   "title": "WCG Best XI of December is here! 🔥",
+   "text": "Are you in the team? See it in News, plus Big Wins, new milestone posters and our best on EFOB.",
+   "pictures": [
+    "community/efob-2026-12-26.jpg",
+    "bestxi/2026-12.jpg",
+    "allstars/2026-12-25c.jpg",
+    "milestones/wall-2026-12-26.jpg",
+    "community/ekickhub-2026-12-25.jpg",
+    "bigwins/2026-12-25b.jpg"
+   ]
+  }
+ ]
 }
