@@ -61,8 +61,8 @@ with sync_playwright() as p: # MOTM by community, as the site itself shows it
     b=p.chromium.launch();g=b.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost:8767' in r.request.url else r.abort());g.goto('http://localhost:8767/');g.wait_for_timeout(2500)
     mt=g.evaluate("n=>moTxt(wcgPlayerBuild(n).mo)",W['n']);g.unroute_all(behavior='ignoreErrors');b.close();sv.terminate()
 assert sum(int(x.rsplit(' ',1)[1]) for x in mt.split(' · '))==W['mt']
-rc=car(R);uno=f" COBEG's Career box also counts unofficial matches. With them he has {rc[1]} wins in {rc[0]} matches (yellow line)." if rc else ''
-ac=car(A);auno=f" With COBEG unofficial matches: {ac[1]} wins in {ac[0]}, {100*ac[1]/ac[0]:.1f}% (yellow line)." if ac else ''
+rc=car(R);uno=f" COBEG's Career box also counts unofficial matches. With them he has {rc[1]} wins in {rc[0]} matches (small line on the poster)." if rc else ''
+ac=car(A);auno=f" With COBEG unofficial matches: {ac[1]} wins in {ac[0]}, {100*ac[1]/ac[0]:.1f}% (small line on the poster)." if ac else ''
 fr=F['r']
 HOW=[['Which dates?',f"COBEG, ECOB, EFOB and eKickHub: all time, up to {UPTO}. eFCOB: season 2025/26. GKEC: 2026. Club Rank: {PER} only."],
 [f"Most wins: {nm(R)}, {R['w']}",f"We add his official wins from every community: {sm(R,1)} = {R['w']}. "+nx(WI,lambda t:t['w'])+uno],
@@ -73,7 +73,7 @@ HOW=[['Which dates?',f"COBEG, ECOB, EFOB and eKickHub: all time, up to {UPTO}. e
 ['Why is the big number lower than my COBEG Career number?',"COBEG shows two boxes. All-Time has official matches. Career has the same matches plus unofficial ones. We never add the two boxes together, because that would count the same match twice. Records use official matches so it is fair for everyone."],
 ['Not counted',"PESBD and TTSBD, because we can't read full player stats there."]]
 BN=[['কোন সময়ের হিসাব?',f"COBEG, ECOB, EFOB, eKickHub: শুরু থেকে {UPTO} পর্যন্ত। eFCOB: ২০২৫/২৬ সিজন। GKEC: ২০২৬। Club Rank: শুধু {PER}।"],
-[f"সবচেয়ে বেশি জয়: {nm(R)}, {R['w']}",f"সব কমিউনিটির অফিসিয়াল জয় যোগ করা হয়েছে: {sm(R,1)} = {R['w']}।"+(f" COBEG-এর আনঅফিসিয়াল ম্যাচসহ {rc[0]} ম্যাচে {rc[1]} জয় (হলুদ লাইন)।" if rc else '')],
+[f"সবচেয়ে বেশি জয়: {nm(R)}, {R['w']}",f"সব কমিউনিটির অফিসিয়াল জয় যোগ করা হয়েছে: {sm(R,1)} = {R['w']}।"+(f" COBEG-এর আনঅফিসিয়াল ম্যাচসহ {rc[0]} ম্যাচে {rc[1]} জয় (পোস্টারের ছোট লাইন)।" if rc else '')],
 [f"সবচেয়ে বেশি MOTM: {nm(W)}, {W['mt']}",f"সব MOTM যোগ করা হয়েছে: {mt.replace(' · ',' + ')} = {W['mt']}।"],
 [f"সেরা জয়ের হার: {nm(A)}, {pct(A)}",f"জয় ÷ ম্যাচ: {A['w']} ÷ {A['p']} = {pct(A)}। ড্র জয় হিসেবে ধরা হয় না। কমপক্ষে ১০০টি অফিসিয়াল ম্যাচ খেলতে হবে।"],
 [f"Best XI-এ সর্বোচ্চ স্কোর: {nm(P)}, {P['s']:.1f}",f"১০০-এর মধ্যে: জয়ের হার {P['q']:.1f}/50 + জয় {P['e']:.1f}/25 + MOTM {P['m']:.1f}/15 + কমিউনিটি {P['v']:.1f}/10।"],
