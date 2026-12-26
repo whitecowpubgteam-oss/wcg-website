@@ -6,3 +6,4 @@
 - `python3 tools/pages.py --check` must end with "all OK". `--force` writes all stories again from today's numbers (normally not needed: a story keeps the numbers of its own date).
 Rules: ONE <h1> on the home page (the club name in the top bar); slides use <h2>. The home page keeps the hreflang links en / bn / x-default. Never list players who left. New kind of poster: add a branch in story(), otherwise it gets a simple page.
 Mirror to the claude.ai artifact: also send the new files of news/, news/img/ and bn/.
+IndexNow (Bing, also used by Yahoo and DuckDuckGo): public key file 1e87867c59811bcfa1e3da4888485192.txt in the site root, keep it. After new pages go live, POST the new addresses to https://api.indexnow.org/indexnow (Composio workbench): {"host":"wcgefootball.com","key":"1e87867c59811bcfa1e3da4888485192","keyLocation":"https://wcgefootball.com/1e87867c59811bcfa1e3da4888485192.txt","urlList":[...]}. 200 or 202 = accepted.
