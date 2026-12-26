@@ -11,3 +11,5 @@ A player needs a cut-out in tools/milestone/players.json; if one is missing, tel
 Differences with Club Rank are normal: Club Rank is the PPD of one period, this is all communities together. ECOB shows no draws; PESBD and TTSBD have no player stats.
 
 MOTM includes COBEG's own total since 26 Dec 2026 (before that it was missing, so the first December poster showed too few).
+The numbers are career totals (COBEG, ECOB, EFOB, eKickHub all-time; eFCOB 2025/26 season; GKEC 2026), not one month. The poster says "up to <date>" (Romel asked, 26 Dec 2026).
+Redo of a poster in the same month: new file name (2026-12b.jpg), take the old News row out, and add the new picture to tools/alerts/last.json so no second alert goes out.

@@ -6,7 +6,8 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'));sys
 a=sys.argv;sys.argv=['x'];sp=importlib.util.spec_from_file_location('m','tools/milestone/make.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 from playwright.sync_api import sync_playwright
 import re
-ALL=json.load(open('tools/bestxi/now.json'));Z=ALL[:11];SUB=ALL[11:18];print('SUBS',[(z['n'],round(z['s'],1),z['w'],z['mt']) for z in SUB])
+m.PL.setdefault('Redoan Al Aziz Rafy',{'cut':'tools/stars/cut/redoanalazizrafy.webp','face':[150,0,150]})
+ALL=json.load(open('tools/bestxi/now.json'));NOPIC=[z['n'] for z in ALL[:18] if z['n'] not in m.PL];print('NO PHOTO, TELL ROMEL:',NOPIC);ALL=[z for z in ALL if z['n'] in m.PL];Z=ALL[:11];SUB=ALL[11:18];print('SUBS',[(z['n'],round(z['s'],1),z['w'],z['mt']) for z in SUB])
 SH={'Md. Raju':'Md. Raju','Md Yousuf Howlader':'Yousuf Howlader','Md Wahidur Zzaman':'Wahidur Zzaman','Abdullah AL Rafi':'Abdullah Rafi','Md Nipu Sheikh':'Nipu Sheikh','S M Taj Ahmed':'S M Taj Ahmed'}
 SH.update({'Al Vèè':'Alvee','Rakin Ahmed Zyan':'Rakin Zyan','Nizamul Islam Ramim':'Nizamul Ramim','Fa Him':'FaHim'});MAP={z['n']:(z['n'],SH.get(z['n'],z['n'])) for z in ALL[:18]}
 IX=m.IDX;gfs={}
@@ -56,7 +57,7 @@ def pitch(st):
         y=lambda v:v if not f else 1-v
         o+=ln([(.24,y(.012)),(.24,y(.15)),(.76,y(.15)),(.76,y(.012))])+ln([(.37,y(.012)),(.37,y(.062)),(.63,y(.062)),(.63,y(.012))])
     return f'<svg class=a width=1080 height=1350 style="left:0;top:0">{o}</svg>'
-ARG=[x for x in a[1:] if not x.startswith('--')];MONTH,OUT=ARG
+ARG=[x for x in a[1:] if not x.startswith('--')];MONTH,OUT=ARG;import datetime;UPTO=datetime.date.today().strftime('%-d %b %Y') # the numbers are all-time totals, so say up to when
 ST={'A red':dict(bg='#fff',ink='#16161a',g=('#b3121a','#c51821'),plate='#16161a;color:#fff',hl='#D71920'),'B green':dict(bg='linear-gradient(180deg,#1a0305,#5a090e 30%,#120204)',ink='#fff',g=('#17703a','#1d8145'),plate='linear-gradient(100deg,#8d0810,#D71920);color:#fff',hl='#ff4a43')}
 def page(k):
     st=ST[k];lite=k[0]=='A'
@@ -73,7 +74,7 @@ def page(k):
 <div style="position:absolute;inset:0;filter:drop-shadow(0 -4px 22px rgba(60,0,6,.4))">{pitch(st)}</div><div class=a style="left:0;right:0;top:226px;bottom:0;background:radial-gradient(560px 620px at 50% 42%,rgba(255,255,255,.2),transparent 75%),linear-gradient(transparent 70%,rgba(20,0,4,.62))"></div>
 <img class=a src="{m.LOGO}" style="left:30px;top:26px;height:150px">
 <div class="a t" style="left:212px;top:18px;font-size:112px;line-height:1.16;letter-spacing:1px">WCG <span style="color:{st['hl']}">Best XI</span></div>
-<div class=a style="left:216px;top:150px;font:800 25px I;color:{'#4b4e56' if lite else '#f3c9cb'}">All communities together · {MONTH}</div>
+<div class=a style="left:216px;top:150px;font:800 25px I;color:{'#4b4e56' if lite else '#f3c9cb'}">Career stats, not one month · up to {UPTO}</div>
 <div class="a t" style="right:32px;top:26px;text-align:right;color:#fff;font-size:30px;line-height:1.25">4-3-3<br><span style="font-size:21px">{sum(x['w'] for x in T):,} wins</span></div>
 {who}<div class=a style="left:34px;top:962px;width:360px;color:#fff;font:700 14.5px/1.42 I;text-shadow:0 2px 6px rgba(0,0,0,.6)"><b style="font-size:17px">How they were picked</b><br>COBEG, eFCOB, GKEC, ECOB,<br>EFOB and eKickHub together.<br>Points: win rate 50, wins 25,<br>MOTM 15, communities 10</div>
 <div class=a style="right:34px;top:962px;width:300px;text-align:right;color:#fff;font:700 14.5px/1.42 I;text-shadow:0 2px 6px rgba(0,0,0,.6)"><b style="font-size:17px;color:#ffd75e">★ Captain: {MAP[top['n']][1]}</b><br>{top['w']} wins in {top['p']} matches<br>{top['mt']} MOTM awards in {top['k']} communities</div>
@@ -88,9 +89,9 @@ if '--publish' in a:
     old=[x for x in N if x[3]=='Best XI']
     if len(old)>=3:N.remove(old[-1])
     nm=lambda z:MAP[z['n']][1];c=Z[0];alt=f"WCG Best XI, {MONTH}: "+', '.join(nm(z) for z in Z)+'. Subs: '+', '.join(nm(z) for z in SUB)
-    N.insert(0,[OUT,alt,MONTH,'Best XI',f'WCG Best XI: {MONTH}',f"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. Captain: {nm(c)}, {c['w']} wins and {c['mt']} MOTM awards. On the bench: "+', '.join(nm(z) for z in SUB)+'. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10.'])
+    N.insert(0,[OUT,alt,MONTH,'Best XI',f'WCG Best XI: {MONTH}',f"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to {UPTO}, not one month. Captain: {nm(c)}, {c['w']} wins and {c['mt']} MOTM awards. On the bench: "+', '.join(nm(z) for z in SUB)+'. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10.'])
     s=s[:mm.start(1)]+json.dumps(N,ensure_ascii=False)+s[mm.end(1):]
-    sl=f'<!--BESTXI-SLIDE--><a class="fsl on" href="#news" data-more="See all news" data-poster="{OUT}"><img fetchpriority="high" decoding="async" src="{OUT}" alt="{html.escape(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">WCG Best XI</span><h1>{html.escape(nm(c))} leads our best team</h1><span class="dt">All communities · {MONTH} · tap to see the full squad</span></div></a><!--/BESTXI-SLIDE-->'
+    sl=f'<!--BESTXI-SLIDE--><a class="fsl on" href="#news" data-more="See all news" data-poster="{OUT}"><img fetchpriority="high" decoding="async" src="{OUT}" alt="{html.escape(alt)}" style="object-position:50% 40%"><div class="fcap"><span class="kick">WCG Best XI</span><h1>{html.escape(nm(c))} leads our best team</h1><span class="dt">Career stats up to {UPTO} · tap to see the full squad</span></div></a><!--/BESTXI-SLIDE-->'
     s,n=re.subn(r'<!--BESTXI-SLIDE-->.*?<!--/BESTXI-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--MILE-SLIDE-->',sl+'\n<!--MILE-SLIDE-->',1)
     open('index.html','w',encoding='utf-8').write(s);x=s[s.find('id="fCar"'):];x=x[:x.find('</section>')];print('published; home slider slides:',x.count('class="fsl'))
