@@ -27,7 +27,7 @@ self.addEventListener('fetch',e=>{
    const old=c&&await c.match('/app-page').catch(()=>null);if(!old)return net;
    if(r.cache==='reload'||r.cache==='no-cache')return net.catch(()=>old);
    net.catch(()=>{});return Promise.race([net.catch(()=>old),new Promise(z=>setTimeout(()=>z(old),3000))])})());return}
- if(r.destination==='image'&&/\.(webp|png|jpe?g)$/.test(u.pathname)&&/^\/(p|lead|thumb|light|c)\/|^\/w[a-z]+\.(webp|png)$/.test(u.pathname))
+ if(r.destination==='image'&&/\.(webp|png|jpe?g)$/.test(u.pathname)&&/^\/(p|lead|thumb|light|sm|c)\/|^\/w[a-z]+\.(webp|png)$/.test(u.pathname))
   e.respondWith((async()=>{const c=await caches.open(PIX).catch(()=>null);if(!c)return fetch(r);const old=await c.match(r);
    const net=fetch(r).then(x=>{if(x.ok&&x.status===200)e.waitUntil(c.put(r,x.clone()).then(()=>trim(c,160)).catch(()=>{}));return x});
    if(old){e.waitUntil(net.catch(()=>{}));return old}return net})())
