@@ -12,7 +12,7 @@
 "match-reminders-and-fan-vote": "news/features-reminders-vote.jpg|213800",
 "club-rank-november-december-2026": "news-rank-novdec.jpg?v=1|253884",
 "players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484",
-"ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg|462640"
+"ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg?v=2|459147"
 },
 "st": {
 "record-holders-december-2026": {
@@ -390,7 +390,7 @@
 "mod": "2026-12-26"
 },
 "ecob-top-players-27-december-2026": {
-"src": "community/ecob-2026-12-27.jpg",
+"src": "community/ecob-2026-12-27.jpg?v=2",
 "alt": "WCG on ECOB poster, 27 December 2026: S M Taj Ahmed 1st, Antu 2nd, Protham Sarker 3rd, Fazle Rabby 4th, Md. Raju 5th, NH Rony 6th, Shojib Hossain 7th",
 "kick": "ECOB",
 "when": "27 December 2026",
@@ -407,7 +407,7 @@
 []
 ],
 "slug": "ecob-top-players-27-december-2026",
-"q": "9809af9b8657",
+"q": "1802c31b9f28",
 "mod": "2026-12-27"
 }
 },
@@ -855,7 +855,7 @@
 "2026-12-27"
 ],
 "ecob-top-players-27-december-2026": [
-"b2727f2da0f3",
+"07947590986d",
 "2026-12-27"
 ]
 }
