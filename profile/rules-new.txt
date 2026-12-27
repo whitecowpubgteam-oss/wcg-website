@@ -149,6 +149,48 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Matchday Check-In. The day is today's date in Bangladesh (UTC+6), like 2026-12-27
+    function bdToday() {
+      let b = request.time + duration.value(6, 'h');
+      return string(b.year()) + (b.month() < 10 ? '-0' : '-') + string(b.month())
+        + (b.day() < 10 ? '-0' : '-') + string(b.day());
+    }
+
+    // how many players are ready on one day: {n}. Everyone can see the number, nobody can see names here.
+    match /ready/{day} {
+      function mine() { return /databases/$(database)/documents/checkins/$(day + '_' + request.auth.uid); }
+      function inNow() { return !exists(mine()) && existsAfter(mine()); }
+      function outNow() { return exists(mine()) && !existsAfter(mine()); }
+      allow get: if true;
+      allow list, delete: if isAdmin();
+      allow create: if approved() && day == bdToday()
+                    && request.resource.data.keys().hasOnly(['n'])
+                    && request.resource.data.n == 1 && inNow();
+      allow update: if approved() && day == bdToday()
+                    && request.resource.data.keys().hasOnly(['n'])
+                    && ((request.resource.data.n == resource.data.n + 1 && inNow())
+                        || (request.resource.data.n == resource.data.n - 1 && outNow()));
+    }
+
+    // who is ready: a player can read, add and remove only his own check-in, only for today. The admin sees the list.
+    match /checkins/{id} {
+      function total() { return /databases/$(database)/documents/ready/$(bdToday()); }
+      function before() { return exists(total()) ? get(total()).data.n : 0; }
+      allow get: if isAdmin() || (signedIn() && id.matches('.*_' + request.auth.uid));
+      allow list: if isAdmin();
+      allow create: if approved()
+                    && id == bdToday() + '_' + request.auth.uid
+                    && request.resource.data.keys().hasOnly(['d','u','at'])
+                    && request.resource.data.d == bdToday()
+                    && request.resource.data.u == request.auth.uid
+                    && request.resource.data.at == request.time
+                    && getAfter(total()).data.n == before() + 1;
+      allow update: if false;
+      allow delete: if approved()
+                    && id == bdToday() + '_' + request.auth.uid
+                    && getAfter(total()).data.n == before() - 1;
+    }
+
     match /reactions/{uid} {
       allow read: if true;
       allow create, update: if signedIn() && request.auth.uid == uid

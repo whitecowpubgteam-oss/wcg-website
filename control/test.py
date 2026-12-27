@@ -2,13 +2,13 @@
 import sys
 from playwright.sync_api import sync_playwright
 D={'players':[{'id':'a','name':'Antu','status':'approved','efId':'AAAA-1'},{'id':'b','name':'New Boy','status':'pending','efId':'BBBB-22'},{'id':'c','name':'antu','status':'approved','efId':'zz'}],
- 'contacts':[{'id':'z','name':'<b>Zed</b>','email':'z@x.y'}],'clips':[],'fixtures':[],'changes':[],'votes':[{'id':'redoan-md2-realdominion','c':{'Nh Rony':1}}],
+ 'contacts':[{'id':'z','name':'<b>Zed</b>','email':'z@x.y'}],'clips':[],'checkins':[{'id':'x_a','d':'x','u':'a','at':{'seconds':1798360000}},{'id':'x_b','d':'x','u':'b','at':{'seconds':1798360100}}],'fixtures':[],'changes':[],'votes':[{'id':'redoan-md2-realdominion','c':{'Nh Rony':1}}],
  'feedback':[{'id':'f1','name':'Antu','kind':'idea','text':'<img src=x onerror=alert(1)> add sounds','at':{'seconds':1798185600}}]}
 def fake(u,ver='true'):
     import json
     return '''export const initializeApp=()=>({}),getAuth=()=>({}),getFirestore=()=>({}),collection=(d,n)=>n,signOut=async()=>window.__cb(null),signInWithPopup=async()=>{};
 export class GoogleAuthProvider{setCustomParameters(){}}
-const D=%s;export const getDocs=async n=>({forEach:f=>D[n].forEach(x=>f({id:x.id,data:()=>x}))});
+const D=%s;export const where=(a,o,v)=>v,query=(n,w)=>n;export const getDocs=async n=>({forEach:f=>D[n].forEach(x=>f({id:x.id,data:()=>x}))});
 export const onAuthStateChanged=(a,f)=>{window.__cb=f;f(%s)};'''%(json.dumps(D),'null' if not u else '{email:"%s",emailVerified:%s}'%(u,ver))
 out=sys.argv[1] if len(sys.argv)>1 else ''
 F="@font-face{font-family:'Barlow Condensed';font-weight:800;src:url(/tools/potw/barlowcondensed-800-normal.ttf.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(/tools/potw/inter-wght-normal.ttf.woff2)}"
