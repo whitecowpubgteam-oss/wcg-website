@@ -14,22 +14,31 @@ self.addEventListener('notificationclick',e=>{
  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(async cs=>{for(const c of cs){if('focus' in c){try{await c.focus();await c.navigate(url);return}catch(x){}}}return clients.openWindow(url)}));
 });
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('wcg-')&&k!==PIX&&k!==PAGE)await caches.delete(k);await self.clients.claim()})()));
-/* Faster app: pictures are kept on the phone (shown at once, renewed in the background). The app page comes from the internet;
-   if that takes longer than 3 seconds or there is no internet, the last saved page opens instead. The normal website is not touched. */
-const PIX='wcg-pix-1',PAGE='wcg-page-1';
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('wcg-')&&k!==PIX&&k!==BIG&&k!==PAGE)await caches.delete(k);await self.clients.claim()})()));
+/* Faster app (27 Dec 2026). The app page opens from the phone at once and is renewed in the background; the open app then changes to the new one by itself.
+   Pictures and fonts are kept on the phone: no second download. After one day a saved picture is still shown at once, and checked in the background.
+   The normal website page itself always comes from the internet. */
+const PIX='wcg-pix-2',BIG='wcg-big-1',PAGE='wcg-page-1',DAY=864e5;
+const age=x=>Date.now()-(Date.parse(x.headers.get('date')||'')||0);
 const trim=async(c,n)=>{const k=await c.keys();for(let i=0;i<k.length-n;i++)await c.delete(k[i])};
+const savePage=async(c,x)=>{if(c&&x.ok&&/text\/html/.test(x.headers.get('content-type')||''))await c.put('/app-page',x)};
+self.addEventListener('message',e=>{if(e.data==='wcg-save')e.waitUntil((async()=>{const c=await caches.open(PAGE);if(!await c.match('/app-page'))await savePage(c,await fetch('/?src=app'))})().catch(()=>{}))});
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('range'))return;
  if(r.mode==='navigate'){
   if((u.pathname!=='/'&&u.pathname!=='/index.html')||u.searchParams.get('src')!=='app')return;
-  e.respondWith((async()=>{const c=await caches.open(PAGE).catch(()=>null),net=fetch(r).then(x=>{if(x.ok&&c)e.waitUntil(c.put('/app-page',x.clone()).catch(()=>{}));return x});
-   const old=c&&await c.match('/app-page').catch(()=>null);if(!old)return net;
-   if(r.cache==='reload'||r.cache==='no-cache')return net.catch(()=>old);
-   net.catch(()=>{});return Promise.race([net.catch(()=>old),new Promise(z=>setTimeout(()=>z(old),3000))])})());return}
- if(r.destination==='image'&&/\.(webp|png|jpe?g)$/.test(u.pathname)&&/^\/(p|lead|thumb|light|sm|c)\/|^\/w[a-z]+\.(webp|png)$/.test(u.pathname))
-  e.respondWith((async()=>{const c=await caches.open(PIX).catch(()=>null);if(!c)return fetch(r);const old=await c.match(r);
-   const net=fetch(r).then(x=>{if(x.ok&&x.status===200)e.waitUntil(c.put(r,x.clone()).then(()=>trim(c,160)).catch(()=>{}));return x});
+  e.respondWith((async()=>{const c=await caches.open(PAGE).catch(()=>null),old=c&&await c.match('/app-page').catch(()=>null);
+   const again=r.cache==='reload'||r.cache==='no-cache';
+   const net=fetch(r).then(x=>{const y=x.clone();e.waitUntil(savePage(c,y).catch(()=>{}));return x});
+   if(!old)return net;
+   if(again)return net.catch(()=>old); /* reload and pull to refresh: the newest page */
+   if(age(old)>7*DAY){net.catch(()=>{});return Promise.race([net.catch(()=>old),new Promise(z=>setTimeout(()=>z(old),3000))])}
+   e.waitUntil(net.catch(()=>{}));return old})());return}
+ const small=/^\/(p|lead|thumb|light|sm|c|a|cut|feed|fonts|milestones\/s)\/|^\/(w[a-z]+|icon-\d+)\.(webp|png)$/.test(u.pathname),big=!small&&/^\/(mc|potw|stars|rank|milestones|records|community|bestxi|allstars|bigwins|news)[\/-]/.test(u.pathname);
+ if((r.destination==='image'&&/\.(webp|png|jpe?g)$/.test(u.pathname)||r.destination==='font')&&(small||big))
+  e.respondWith((async()=>{const c=await caches.open(big?BIG:PIX).catch(()=>null);if(!c)return fetch(r);const old=await c.match(r);
+   if(old&&age(old)<DAY)return old;
+   const net=fetch(r).then(x=>{if(x.ok&&x.status===200){const y=x.clone();e.waitUntil(c.put(r,y).then(()=>trim(c,big?30:320)).catch(()=>{}))}return x});
    if(old){e.waitUntil(net.catch(()=>{}));return old}return net})())
 });
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
