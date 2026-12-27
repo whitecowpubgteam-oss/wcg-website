@@ -10,7 +10,7 @@ def soft(m):return cv2.GaussianBlur(m.astype(np.float32),(0,0),1.6)
 def bevel(mask,wid,round_=True):
     m=(mask>.5).astype(np.uint8);d=cv2.distanceTransform(m,cv2.DIST_L2,5);t=np.clip(d/(wid*K),0,1)
     h=np.sqrt(1-(1-t)**2) if round_ else t
-    h=cv2.GaussianBlur(h*wid*K,(0,0),1.8*K/2)
+    h=cv2.GaussianBlur(h*wid*K,(0,0),3.2)
     gx=cv2.Sobel(h,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(h,cv2.CV_32F,0,1,ksize=3)/8
     n=np.sqrt(gx*gx+gy*gy+1);return -gx/n,-gy/n,1/n
 GOLD=([-1,-.7,-.42,-.15,0,.18,.4,.62,.8,1],[(38,20,4),(98,58,14),(150,98,30),(196,142,56),(222,172,82),(240,198,108),(255,236,170),(255,252,232),(232,184,92),(255,240,190)])
@@ -44,10 +44,10 @@ def make(T):
     # thick polished ring, runs past the crop edge
     ri,ro=T['ring'];m=soft((r>ri));t=(r-ri)/(ro-ri)
     ang=np.arctan2(yy-S/2,xx-S/2)
-    nr=np.where(r<ro,-np.cos(np.clip(t,0,1)*np.pi)*.95,.35);nx=nr*np.cos(ang);ny=nr*np.sin(ang)
+    nr=-np.cos(np.clip(t,0,1)*np.pi)*.95;nx=nr*np.cos(ang);ny=nr*np.sin(ang)
     ringc=shade((nx,ny,np.sqrt(np.clip(1-nr**2,0,1))),T['rm'],.5)
     sh=np.clip(1-(ri-r)/26,0,1)*(r<=ri);img*=(1-.75*sh**1.5)[...,None]
-    img=over(img,ringc,m)
+    img=over(img,ringc,m);img=over(img,np.array([6,5,4],np.float32),soft(r>ro))
     lip=soft(np.abs(r-(ri-7))<3.2);img=over(img,ringc*.9,lip)
     e=place(T['h'],T['y']).astype(np.float32);al=e[...,3]/255;rgb=e[...,:3]
     red=((rgb[...,0]>140)&(rgb[...,1]<90)&(al>.5));lum=rgb.mean(-1)
@@ -57,6 +57,7 @@ def make(T):
     for i in range(1,n):
         if sta[i,4]>200 and (edge&(lab==i)).any() :out|=(lab==i).astype(np.uint8)
     w=light&(1-out);w=cv2.morphologyEx(w,cv2.MORPH_CLOSE,np.ones((5,5)))
+    a0,a1=[round((T['y']+T['h']*f)*K) for f in (.226,.252)];w[a0:a1]=0
     # shadow + glow behind
     g=cv2.GaussianBlur(cv2.resize(al,(600,600)),(0,0),26);g=cv2.resize(g,(S,S));img=img+g[...,None]*np.array(T['glow'],np.float32)*(r<ri)[...,None]
     s=cv2.GaussianBlur(cv2.resize(np.roll(al,round(16*K),0),(600,600)),(0,0),7);img*=(1-.8*cv2.resize(s,(S,S)))[...,None]
@@ -64,8 +65,8 @@ def make(T):
     img=over(img,shade(bevel(red,9),T['red'],.2),soft(red))
     img=over(img,shade(bevel(out,8),T['om'],.3),soft(out))
     ws=np.roll(w,(5*2,3*2),(0,1));img*=(1-.45*soft(ws)*(1-soft(w)))[...,None]
-    inner=((lum<226)&(w>0)).astype(np.uint8);inner=cv2.morphologyEx(inner,cv2.MORPH_OPEN,np.ones((9,9)))
-    c=shade(bevel(w,12),T['wm'],.62);c=c*(1.10-.30*np.clip((yy/K-T['y'])/T['h'],0,1))[...,None];img=over(img,c,soft(w));img=over(img,shade(bevel(inner,5),T['wm'],.2)*.72,soft(inner)*.95)
+    inner=((lum<226)&(w>0)).astype(np.uint8);inner=cv2.morphologyEx(inner,cv2.MORPH_OPEN,np.ones((9,9)));inner[:a1+20]=0
+    c=shade(bevel(w,12),T['wm'],.42);c=c*(1.24-.30*np.clip((yy/K-T['y'])/T['h'],0,1))[...,None];img=over(img,c,soft(w));img=over(img,shade(bevel(inner,5),T['wm'],.2)*.72,soft(inner)*.95)
     q=tmask('EST. 2022',T['ts'],T['ty'],9);sh=np.roll(q,(8,4),(0,1));img*=(1-.8*cv2.GaussianBlur(sh,(0,0),5))[...,None]
     img=over(img,shade(bevel(q,6),T['tm'],.25),q)
     return Image.fromarray(np.clip(img,0,255).astype(np.uint8)).resize((1200,1200),Image.LANCZOS)
