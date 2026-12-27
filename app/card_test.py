@@ -7,7 +7,7 @@ with P() as p:
     J=g.evaluate("wcgTC.all().map(t=>[t.n,+t.s.toFixed(1)])");Pn={t['n']:round(t['s'],1) for t in json.load(open('/home/claude/wcg-website/tools/bestxi/now.json'))}
     print('scores',len(J),len(Pn),'differences',[(n,s,Pn.get(n)) for n,s in J if abs(s-Pn.get(n,-9))>.05])
     im=lambda n,s,q=0:Image.open(io.BytesIO(base64.b64decode(g.evaluate("async([n,s,q])=>(await wcgTC.make(n,'',s,q)).toDataURL('image/png')",[n,s,q]).split(',')[1])))
-    S=['game','white','ticket','bd','board','side'];N=['Protham Sarker','Shojib Hossain','Md. Raju','Romel Is Romeo','Nazmul Nayem','Limon']
+    S=['game','white','bd','side'];N=['Protham Sarker','Shojib Hossain','Md. Raju','Romel Is Romeo','Nazmul Nayem','Limon']
     N[5]=next(n for n,_ in J if 'imon' in n);W=Image.new('RGB',(6*300,2*450),'#23262c')
     for i,s in enumerate(S):
         for r,n in enumerate((N[i],'Romel Is Romeo' if i%2 else 'S M Taj Ahmed')):
