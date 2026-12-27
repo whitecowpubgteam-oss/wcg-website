@@ -6,3 +6,4 @@ app.html = the app's own screens; put.py installs them in index.html. phase1_tes
 - "#n in the club" only for the top 20; the others see COBEG goals on the game style.
 - Photos: cut-outs from tools/milestone/players.json. After adding one: `python3 tools/app/cuts.py`, then `python3 /home/claude/appbuild/put.py`, and commit `cut/` with index.html. Everyone else gets the normal photo in a round frame.
 - Match Check-In: preview shown, waiting for his yes on the database rule.
+- Extra cut-outs only for the app card: tools/app/extra_cuts.json (added 27 Dec 2026: Romel, Ridoy, Bandhan, Rafy, Ruhul Amin, Fahim Moon). `wide` in pics() = half-body photos whose shoulders touch the picture edge. Without a cut-out: the player's own profile photo in an arch; the 112px club photos stay round. Romel did not like the round frame.

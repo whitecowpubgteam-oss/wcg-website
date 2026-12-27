@@ -1,0 +1,26 @@
+{
+ "Romel Is Romeo": {
+  "key": "romel",
+  "cut": "tools/app/cut_src/romel.webp"
+ },
+ "RiFaT UL IsLaM RiDoY": {
+  "key": "ridoy",
+  "cut": "tools/app/cut_src/ridoy.webp"
+ },
+ "Bandhan Das": {
+  "key": "bandhan",
+  "cut": "tools/app/cut_src/bandhan.webp"
+ },
+ "Redoan Al Aziz Rafy": {
+  "key": "redoanalazizrafy",
+  "cut": "tools/stars/cut/redoanalazizrafy.webp"
+ },
+ "Ruhul Amin": {
+  "key": "ruhulamin",
+  "cut": "tools/stars/cut/ruhulamin.webp"
+ },
+ "Fahim Moon M": {
+  "key": "fahimmoon",
+  "cut": "tools/stars/cut/fahimmoon.webp"
+ }
+}

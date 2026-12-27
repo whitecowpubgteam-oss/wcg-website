@@ -2,7 +2,7 @@
 Run it again after a new cut-out was added to players.json, then tools/app/put.py (see README.md)."""
 import json,os,re
 from PIL import Image,ImageEnhance
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'));P=json.load(open('tools/milestone/players.json'));os.makedirs('cut',exist_ok=True)
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'));P={**json.load(open('tools/milestone/players.json')),**json.load(open('tools/app/extra_cuts.json'))};os.makedirs('cut',exist_ok=True)
 for n,v in P.items():
     f=f"cut/{v['key']}.webp";im=Image.open(v['cut']).convert('RGBA')
     if v.get('levels'):
