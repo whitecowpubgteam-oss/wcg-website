@@ -2162,7 +2162,7 @@ const FORMS=['4-2-1-3','4-3-3','4-1-2-3','4-2-2-2','4-3-1-2','3-2-3-2','5-2-1-2'
 const LINKRE=/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be|tiktok\.com)\//i,FBRE=/^https:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.com|fb\.me)\//i;
 const contentOf=p=>p.link!==undefined?p.link:LINKRE.test(p.yt||'')?p.yt:LINKRE.test(p.tiktok||'')?p.tiktok:'';/* players who saved before 27 Dec 2026 had separate links */
 const OLDK=['pos','favClub','favPlayer','tiktok','yt','ig'];/* old answers are taken off a profile the next time it is saved */
-const url1=v=>{v=String(v||'').trim();return v&&!/^[a-z]+:\/\//i.test(v)?'https://'+v:v.replace(/^http:/i,'https:')};
+const url1=v=>{v=String(v||'').trim().split(/\s+/)[0];return v&&!/^[a-z]+:\/\//i.test(v)?'https://'+v:v.replace(/^http:/i,'https:')};
 /* One form for the player (ids) and the admin edit view (names only). Sections: Basic Info, In-Game Profile, Contact & Bio */
 function pfForm(p,o){const ID={name:'pN',ign:'pIgn',efId:'pE',device:'pD',theme:'pTh',color:'pCol',div:'pDiv',style:'pSt',form:'pFm',avail:'pAvl',fb:'pFb',link:'pLk',bio:'pB'};
  const at=k=>`name="${k}"`+(o.adm?'':` id="${ID[k]}"`);
