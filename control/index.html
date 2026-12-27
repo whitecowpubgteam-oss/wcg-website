@@ -100,8 +100,8 @@ async function site(){
  for(let i=3;i>=0;i--){const a=addDays(TODAY,-dow-7*i),b=addDays(a,6);if(a>=old||!i)WEEKS.push([i?(a.slice(5,7)===b.slice(5,7)?+a.slice(8)+'–'+f(b):f(a)+' – '+f(b)):'This week',a,b])}
 }
 /* 2. PRIVATE DATA: only the admin account can read these */
-async function live(){const get=async n=>{try{const q=await F.getDocs(F.collection(DB,n)),l=[];q.forEach(d=>l.push({id:d.id,...d.data()}));return l}catch(e){LIVE.err=1;return null}};
- LIVE={};const [players,contacts,clips,feedback,fanvotes,fixtures,changes]=await Promise.all(['players','contacts','clips','feedback','votes','fixtures','changes'].map(get));Object.assign(LIVE,{players,contacts,clips,feedback:feedback&&feedback.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0)),fanvotes,fixtures,changes})}
+async function live(){const get=async(n,w)=>{try{const q=await F.getDocs(w?F.query(F.collection(DB,n),w):F.collection(DB,n)),l=[];q.forEach(d=>l.push({id:d.id,...d.data()}));return l}catch(e){LIVE.err=1;return null}};
+ LIVE={};const [players,contacts,clips,feedback,fanvotes,fixtures,changes]=await Promise.all(['players','contacts','clips','feedback','votes','fixtures','changes'].map(n=>get(n)));LIVE.checkins=await get('checkins',F.where('d','==',TODAY));Object.assign(LIVE,{players,contacts,clips,feedback:feedback&&feedback.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0)),fanvotes,fixtures,changes})}
 /* HELPERS */
 const day=d=>d?new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'No date yet';
 const res=m=>m[4]==='W'||m[4]==='L'?m[4]:m[4]>m[5]?'W':m[4]<m[5]?'L':'D',score=m=>m[5]==='O'?'Walkover':m[4]+'–'+m[5];
@@ -123,10 +123,15 @@ function jobs(){const o=[],ps=LIVE.players||[],pend=ps.filter(p=>p.status==='pen
  return o}
 const votes=()=>DATA.MC.filter(m=>m[1]==='score'&&m[6]&&m[7]&&Date.now()<Date.parse(m[7]+'T23:59:00+06:00')+2592e5).map(m=>{const k=m[0].replace(/^mc\//,'').replace(/\.\w+$/,''),c=((LIVE.fanvotes||[]).find(v=>v.id===k)||{}).c||{};const l=Object.entries(c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),t=l.reduce((a,b)=>a+b[1],0);return [m[3],t?`Leading: ${l[0][0]} (${l[0][1]} of ${t})`:'No votes yet',t]});
 const chart=(r)=>{const w=WEEKS.map(x=>count(r.filter(m=>m[0]>=x[1]&&m[0]<=x[2]))),mx=Math.max(...w.map(x=>x.W+x.D+x.L),1);return `<div class="stack">${w.map((x,i)=>`<button class="col" style="--n:${i}" data-week="${i}" aria-label="${WEEKS[i][0]}: ${x.W} won, ${x.D} draw, ${x.L} lost">${['L','D','W'].map(k=>x[k]?`<u class="${k}" style="height:${x[k]/mx*170}px">${x[k]/mx>.1?x[k]:''}</u>`:'').join('')}</button>`).join('')}</div><div class="axis">${WEEKS.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="key"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--draw)"></i>Draw</span><span><i style="background:var(--loss)"></i>Lost</span></div><p class="tip" id="tip">Tap a bar for details</p>`};
+/* who tapped "Check-In: Ready" in the app today (Bangladesh date) */
+const ready=()=>(LIVE.checkins||[]).map(c=>{const p=(LIVE.players||[]).find(p=>p.id===c.u);if(!p||p.status!=='approved')return null;const n=DATA.sq(p.name||''),q=DATA.P.find(x=>x[0]===n);return {n,t:c.at&&c.at.seconds?new Date(c.at.seconds*1000):null,p:q||[n,0,0,0,0,0,0,0,/^https:|^data:image\//.test(p.photo||'')?p.photo:'']}}).filter(Boolean).sort((a,b)=>(a.t||0)-(b.t||0));
+const hm=t=>t?t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dhaka'})+' BD time':'';
+const checkCard=()=>{const l=ready(),m=DATA.U.filter(isT);if(!m.length&&!l.length)return '';return card([12,12,12],`<h2>Matchday Check-Ins</h2><small>${m.length} match${m.length===1?'':'es'} today · starts new every day</small>`+(LIVE.checkins?l.length?`<div class="num">${l.length} ready</div>`+l.map(x=>row(x.n,'Ready since '+hm(x.t),tag('Ready','W'),pic(x.p))).join('')+'<button class="btn" data-copyready="1" style="margin-top:10px">Copy list for the captains</button>':empty('Nobody is ready yet','Players tap Check-In on the Home screen of the app.'):empty('Could not load the list','Check your internet and tap Refresh.')),'first')};
 /* VIEWS */
 const V={
 overview(){const r=results(),tw=WEEKS[WEEKS.length-1],wk=r.filter(m=>m[0]>=WEEKS[0][1]),lw=r.filter(m=>m[0]>=tw[1]),c=count(lw),n=next(),tl=n.filter(isT),o=jobs(),best=RATES.map(x=>[+x[3].match(/\d+/)[0],x[0]]).sort((a,b)=>a[0]-b[0])[0],ap=(LIVE.players||[]).filter(p=>p.status==='approved').length,vt=votes();
  return chips(COMS)+`<div class="grid">${kpi('Matches today',tl.length,tl.length?'on '+[...new Set(tl.map(m=>m[1]))].join(', '):'nothing today')}${kpi('Won this week',lw.length?`${c.W} of ${lw.length}`:'–',lw.length?`${c.D} draw, ${c.L} lost`:'no results yet')}${kpi('Club members',DATA.P.length,ap+' have a profile')}${kpi('Best club rank','#'+best[0],best[1])}
+ ${S.com==='All'?checkCard():''}
  ${card([5,12,12],'<h2>Win rate by community</h2><small>All-time club record, best first</small>'+bars(RATES.map(x=>[x[0],x[1]/x[2],(x[1]/x[2]*100).toFixed(1)+'%',x[3]]),'56px','80px'))}
  ${card([3,6,12],'<h2>Results by week</h2><small>Monday to Sunday</small>'+(wk.length?chart(r):empty('No results yet','No scores from '+S.com+' in these weeks.')))}
  ${card([4,6,12],'<h2>Needs you</h2>'+(o.length?o.slice(0,4).map(t=>row(...t)).join('')+(o.length>4?goV(`See all ${o.length}`,'todo'):''):empty('All done','Nothing is waiting for you.')),'first')}
@@ -149,6 +154,7 @@ const go=v=>{S.view=v;S.more=false;if(location.hash!=='#'+v)location.hash=v;scro
 /* EVENTS */
 const isDark=()=>document.documentElement.dataset.theme!=='light',themeText=()=>$('theme').textContent=isDark()?'Light':'Dark';
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.copyready){const l=ready(),t=`WCG ready for today (${day(TODAY)}): ${l.length}\n`+l.map((x,i)=>`${i+1}. ${x.n}`).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Copied. Paste it in the group.',()=>b.textContent='Could not copy');return}
  if(d.go)go(d.go);else if(d.com){S.com=d.com;draw()}else if(d.tab){S.tab=d.tab;draw()}else if(d.more){S.more=true;plist()}else if(d.clear){S.q=$('q').value='';plist();$('q').focus()}
  else if(d.week){const x=WEEKS[d.week],c=count(results().filter(m=>m[0]>=x[1]&&m[0]<=x[2]));$('tip').textContent=`${x[0]}: ${c.W} won, ${c.D} draw, ${c.L} lost`}
  else if(d.read){store.set('read',(LIVE.feedback||[]).map(f=>f.id));draw()}else if(d.del){const n=store.get('notes',[]);n.splice(+d.del,1);store.set('notes',n);draw()}
