@@ -245,6 +245,7 @@ let cdZ=0;const cdTick=()=>A.querySelectorAll('[data-cd]').forEach(b=>{const v=c
  checkins/{day}_{uid} = {d,u,at}: only the player and the admin can read it. ready/{day} = {n}: how many are ready, everybody can read it.
  Both are written together and the database rule checks the count. The day is the Bangladesh date, so every match day starts at 0 */
 const CI={day:'',n:null,on:false,uid:null,busy:false,off:null};
+try{const k=JSON.parse(get('wcgCi')||'null');if(k&&k.d===day()){CI.n=k.n;CI.on=!!k.on}}catch(x){} /* last known state at once, no jump when the app opens */
 const ciLoad=async()=>{const d=day(),u=((window.wcgMe||{}).user||{}).uid||'';if(!fx().some(x=>x.today))return;
  if(CI.day!==d){if(CI.off)CI.off();Object.assign(CI,{day:d,n:null,on:false,uid:null,off:null});let k=null;try{k=JSON.parse(get('wcgCi')||'null')}catch(x){}if(k&&k.d===d){CI.n=k.n;CI.on=!!k.on}
   CI.off=()=>{};try{const {fs,DB}=await wcgFb();if(CI.day!==d)return;CI.off=fs.onSnapshot(fs.doc(DB,'ready',d),s=>{CI.n=s.exists()?Math.max(0,s.data().n||0):0;ciShow()},()=>{CI.off=null;CI.day=''})}catch(x){CI.off=null;CI.day='';return}}
