@@ -1,9 +1,9 @@
-import subprocess,sys;subprocess.run([sys.executable,'tools/light.py'],check=True);subprocess.run([sys.executable,'tools/pages.py'],check=True);subprocess.run([sys.executable,'tools/photo/build.py'],check=True) # light posters, then story pages + Bangla page + sitemap
+import subprocess,sys;subprocess.run([sys.executable,'tools/light.py'],check=True);subprocess.run([sys.executable,'tools/pages.py'],check=True) # light posters, then story pages + Bangla page + sitemap
 from playwright.sync_api import sync_playwright
 import re,glob,os,json
 with sync_playwright() as p:
   b=p.chromium.launch()
-  pages=['index.html']+sorted(glob.glob('*.html'))+sorted(glob.glob('news/*.html'))+['bn/index.html','photo/index.html']
+  pages=['index.html']+sorted(glob.glob('*.html'))+sorted(glob.glob('news/*.html'))+['bn/index.html']
   for f in dict.fromkeys(pages):
     for w,h in((412,915),(1366,850)):
       pg=b.new_page(viewport={'width':w,'height':h});bad=[]
