@@ -70,7 +70,27 @@ for f in os.listdir('sm'):
     if 'sm/'+f not in SM:os.remove('sm/'+f)
 for f in os.listdir('light'):
     if f[:4] in('h400','h640','h900') and 'light/'+f not in HERO:os.remove('light/'+f)
-s=re.sub(r'/\*LT-START\*/.*?/\*LT-END\*/',lambda _:'/*LT-START*/window.LT='+json.dumps(L,ensure_ascii=False)+';/*LT-END*/',s,flags=re.S)
+# --- feed/ (27 Dec 2026): the pictures of the app's lists. Scorecards and posters 720 px, download cards 480 px; a tap opens the original.
+# window.FD = {original: [height / width, short content mark]}: the app knows the shape before the picture is there, and a changed picture gets a new address
+import hashlib
+os.makedirs('feed',exist_ok=True);FD={}
+def feed(p,w,q):
+    f=p.split('?')[0]
+    if not os.path.exists(f) or f in FD:return
+    g='feed/'+re.sub(r'\.\w+$','',f).replace('/','-')+'.webp';im=Image.open(f)
+    if not os.path.exists(g) or os.path.getmtime(g)<os.path.getmtime(f):
+        x=im.convert('RGB')
+        if x.width>w:x=x.resize((w,round(x.height*w/x.width)),Image.LANCZOS)
+        x.save(g,quality=q,method=6)
+    FD[f]=[round(im.height/im.width,3),hashlib.md5(open(g,'rb').read()).hexdigest()[:4]]
+for p in P+re.findall(r'^\["(mc/[^"]+)"',s,re.M):feed(p,720,78)
+for k in ('STARP','POTWP','RANKP'):
+    m=re.search(r'window\.'+k+r'=(\[.*?\]);',s,re.S)
+    for p in re.findall(r'"([\w/.-]+\.jpg)(?:\?[^"]*)?"',m[1] if m else ''):feed(p,480,80)
+FN={'feed/'+re.sub(r'\.\w+$','',f).replace('/','-')+'.webp' for f in FD}
+for f in os.listdir('feed'):
+    if 'feed/'+f not in FN:os.remove('feed/'+f)
+s=re.sub(r'/\*LT-START\*/.*?/\*LT-END\*/',lambda _:'/*LT-START*/window.LT='+json.dumps(L,ensure_ascii=False)+';window.FD='+json.dumps(FD,ensure_ascii=False,separators=(',',':'))+';/*LT-END*/',s,flags=re.S)
 if s!=o:open('index.html','w',encoding='utf-8').write(s)
 # small pictures (380 px) for the lists in the app: thumb/<name>.webp for every News picture, poster and Match Centre card
 os.makedirs('thumb',exist_ok=True);T=set()
@@ -83,3 +103,4 @@ for p in P+re.findall(r'^\["(mc/[^"]+)"',s,re.M):
 for f in os.listdir('thumb'):
     if 'thumb/'+f not in T:os.remove('thumb/'+f)
 print('light posters',len(L),'|',sum(os.path.getsize(p.split('?')[0]) for p in L)//1024,'KB ->',sum(os.path.getsize(p.split('?')[0]) for p in L.values())//1024,'KB')
+print('feed pictures',len(FD),'|',sum(os.path.getsize(f) for f in FD)//1024,'KB ->',sum(os.path.getsize(f) for f in FN)//1024,'KB')

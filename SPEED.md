@@ -6,3 +6,8 @@
 - New styles for the website go in <head> (before </head>), not between the sections. App styles stay in tools/app/app.html.
 - Fonts are our own small files in fonts/ (Latin letters). No text under 11 px; tap areas 24 px or more.
 - Commit light/ sm/ thumb/ fonts/ together with index.html.
+
+# App speed (27 Dec 2026). Please keep.
+- `feed/` = list copies (720 px, cards 480 px) made by tools/light.py; `window.FD` holds each picture's shape and mark. In the app use `FI(path,alt,now)` for big pictures, `TH(path)` for small ones, `wcgFeed(path)` elsewhere. Tap and Download use the original. Commit `feed/` with index.html (the pre-commit hook adds it).
+- Service worker (firebase-messaging-sw.js): saved app page first, new one in the background; pictures and fonts kept, checked again after 1 day. GitHub Pages headers are fixed at 10 minutes, so this is our own caching.
+- `wcgSoft()` = quiet change to a newer version, same tab and same place. Tests: `tools/app/speed_test.py`, measure: `tools/app/speed_measure.py --sw` (test server must cut `importScripts` out of the worker).
