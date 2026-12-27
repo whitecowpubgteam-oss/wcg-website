@@ -1,4 +1,4 @@
-import base64,json,io
+import base64,json,io,datetime,os;os.chdir("/tmp/lg");DAY=(datetime.datetime.utcnow()+datetime.timedelta(hours=6)).strftime("%-d %B %Y")
 from PIL import Image
 from playwright.sync_api import sync_playwright
 R='/home/claude/wcg-website/';b=lambda f:base64.b64encode(open(f,'rb').read()).decode();D=json.load(open('wall.json'))
@@ -18,7 +18,7 @@ section{{display:flex;border-radius:20px;background:#fff;box-shadow:0 2px 9px #0
 .hw{{background:#17191d;color:#e6e8ec;border-radius:18px;margin-top:10px;padding:10px 20px;font-size:18.5px;line-height:1.35;font-weight:500}}.hw b{{color:#ffcf3d;font-size:24px;letter-spacing:.5px}}.hw p{{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#aeb3bc}}.hw p b{{font-size:27px;color:#fff}}</style>
 <div class="hd"><img src="data:image/png;base64,{b('emblem.png')}"><div><h1>WCG <span>WINS WALL</span></h1><p>Every player with 50 wins or more for WCG</p></div><div class="dt">{len(D)}<small>players</small></div></div>
 <div class="t">{''.join(row(k) for k in top)}</div>{''.join(row(k,'six' if len(C[k]) in(6,12) else 's%d'%len(C[k])) for k in rest)}
-<div class="hw"><b>HOW WE COUNTED:</b> wins from 6 communities added together. COBEG, ECOB, EFOB, eKickHub: all matches. eFCOB: 2025/26 season. GKEC: 2026. In every club: most wins first.<p><span>Data: 27 December 2026</span><b>wcgefootball.com</b></p></div>'''
+<div class="hw"><b>HOW WE COUNTED:</b> wins from 6 communities added together. COBEG, ECOB, EFOB, eKickHub: all matches. eFCOB: 2025/26 season. GKEC: 2026. In every club: most wins first.<p><span>Data: {DAY}</span><b>wcgefootball.com</b></p></div>'''
 with sync_playwright() as p:
     br=p.chromium.launch();g=br.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.set_content(html);g.evaluate("Promise.all([document.fonts.load('800 50px BC'),document.fonts.load('600 20px IN')])");g.wait_for_timeout(600);print(g.evaluate("[document.querySelector('.hw').getBoundingClientRect().bottom,0,[...document.querySelectorAll('.a b')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent)]"));g.screenshot(path='wall.png');br.close()
 i=Image.open('wall.png').convert('RGB');i.save('/home/claude/out/WCG wins wall.jpg',quality=93);i.resize((1080,1350)).save('wall-s.png');print({k:len(v) for k,v in C.items()})

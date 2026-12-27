@@ -1,4 +1,4 @@
-import base64,json,io,sys
+import base64,json,io,sys,datetime,os;os.chdir("/tmp/lg");DAY=(datetime.datetime.utcnow()+datetime.timedelta(hours=6)).strftime("%-d %B %Y")
 from PIL import Image
 from playwright.sync_api import sync_playwright
 R='/home/claude/wcg-website/';b=lambda f:base64.b64encode(open(f,'rb').read()).decode();D=json.load(open('club.json'));K=json.load(open(R+'tools/milestone/players.json'))
@@ -35,7 +35,7 @@ def poster(k,idx):
 .ft{{display:flex;align-items:center;gap:20px;margin-top:14px}}.ft p{{flex:1;font-size:18.5px;line-height:1.35;font-weight:500;color:#e8d5d6}}.ft div{{background:{mg};color:#17191d;border-radius:14px;padding:10px 20px;font:800 30px/1 BC;text-align:center;white-space:nowrap}}.ft div small{{display:block;font:700 16px IN;margin-bottom:3px}}</style>
 <div class="hd"><img src="data:image/png;base64,{b('emblem.png')}"><div><b>WCG eFOOTBALL CLUB</b><small>Wins from 6 communities together</small></div><em>PART {idx+1} OF {len(L)}</em></div>
 <div class="ti"><h1>{k}</h1><div>WINS<br>CLUB<br><span>{n} player{"s" if n>1 else ""} · {rng}</span></div></div><div class="g">{H}</div>
-<div class="ft"><p>COBEG, ECOB, EFOB, eKickHub: all matches. eFCOB: 2025/26 season. GKEC: 2026.<br>Data: 27 December 2026 · wcgefootball.com</p><div><small>{"NEXT" if nx else "WELL DONE"}</small>{f"{nx} WINS CLUB" if nx else "ALL 40 PLAYERS"}</div></div>'''
+<div class="ft"><p>COBEG, ECOB, EFOB, eKickHub: all matches. eFCOB: 2025/26 season. GKEC: 2026.<br>Data: {DAY} · wcgefootball.com</p><div><small>{"NEXT" if nx else "WELL DONE"}</small>{f"{nx} WINS CLUB" if nx else "ALL 40 PLAYERS"}</div></div>'''
 with sync_playwright() as p:
     B=p.chromium.launch();g=B.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)
     for i,k in enumerate(L):
