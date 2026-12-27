@@ -1,0 +1,8 @@
+# WCG app screens
+app.html = the app's own screens; put.py installs them in index.html. phase1_test.py, phase2_test.py, t2.py, card_test.py = tests (need the local server on 8765, started from the repo root).
+## WCG card (27 Dec 2026, Romel's choice: styles game, white, ticket, bd, board, side; game first)
+- `window.wcgTC` in app.html. Shown in Awards > My cards and in My profile (app only); a player sees only his own card.
+- Score = tools/bestxi/points.py formula, worked out live from the page's numbers, for everybody from the first match (Romel: "C all"). If that formula ever changes, change both.
+- "#n in the club" only for the top 20; the others see COBEG goals on the game style.
+- Photos: cut-outs from tools/milestone/players.json. After adding one: `python3 tools/app/cuts.py`, then `python3 /home/claude/appbuild/put.py`, and commit `cut/` with index.html. Everyone else gets the normal photo in a round frame.
+- Match Check-In: preview shown, waiting for his yes on the database rule.
