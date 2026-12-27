@@ -14,6 +14,6 @@ cat > .git/hooks/pre-commit <<'H'
 [ "$(git symbolic-ref --short HEAD 2>/dev/null)" = main ] || exit 0
 git diff --cached --name-only | grep -qx index.html || exit 0
 ( unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX; [ -f tools/pages.py ] && timeout 150 python3 tools/pages.py ) || echo "!! tools/pages.py failed: run it by hand"
-git add index.html news bn sitemap.xml feed light sm thumb photo 2>/dev/null; exit 0
+git add index.html news bn sitemap.xml feed light sm thumb 2>/dev/null; exit 0
 H
 chmod +x .git/hooks/post-commit .git/hooks/pre-commit; echo "tools ready"
