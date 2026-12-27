@@ -35,10 +35,13 @@ def carbon(tint,spot):
 def text(s,size,y,ls):
     import base64
     return s,size,y,ls
-def tmask(s,size,y,ls):
-    f=ImageFont.truetype('/tmp/bc800.ttf',round(size*K));im=Image.new('L',(S,S));d=ImageDraw.Draw(im)
-    w=sum(f.getlength(c) for c in s)+ls*K*(len(s)-1);x=(S-w)/2
-    for c in s:d.text((x,y*K),c,font=f,fill=255,anchor='ls');x+=f.getlength(c)+ls*K
+def tmask(s,size,R,ls):  # curved along the bottom, letters upright
+    f=ImageFont.truetype('/tmp/bc800.ttf',round(size*K));im=Image.new('L',(S,S));r=R*K
+    adv=[f.getlength(c)+ls*K for c in s];tot=sum(adv)-ls*K;p=-tot/2
+    for c,v in zip(s,adv):
+        th=(p+(v-ls*K)/2)/(r-size*K*.3);p+=v;q=round(size*K*1.6)*2
+        g=Image.new('L',(q,q));ImageDraw.Draw(g).text((q/2,q/2),c,font=f,fill=255,anchor='ms');g=g.rotate(np.degrees(th),Image.BICUBIC)
+        x=S/2+r*np.sin(th);y=S/2+r*np.cos(th);im.paste(255,(round(x-q/2),round(y-q/2)),g)
     return np.array(im,np.float32)/255
 def make(T):
     img=carbon(T['tint'],T['spot'])
@@ -75,14 +78,14 @@ def make(T):
 if __name__=='__main__':
     from fontTools.ttLib import TTFont
     f=TTFont('../potw/barlowcondensed-800-normal.ttf.woff2');f.flavor=None;f.save('/tmp/bc800.ttf')
-    B=dict(h=680,y=138,ring=(420,520),ts=112,ty=922)
+    B=dict(h=640,y=242.2,ring=(424,520),ts=84,ty=386)
     TH={'R1':dict(B,tint=(2.6,.22,.26),spot=(120,6,10),rm=LUX,red=RED,om=LUX,wm=STEEL,tm=LUX,glow=(70,6,8)),
     'R2':dict(B,tint=(1,1,1),spot=(30,28,25),rm=LUX,red=RED,om=LUX,wm=STEEL,tm=LUX,glow=(110,12,12)),
     'R3':dict(B,tint=(2.6,.22,.26),spot=(120,6,10),rm=DARK,red=RED,om=STEEL,wm=STEEL,tm=STEEL,glow=(70,6,8))}
     O='/home/claude/out/WCG Main group photo '
     for k,T in TH.items():make(T).save(O+k+'.png')
     def crop(a,s):
-        N=a.width;x,y,q=102/1189*N,113/1189*N,952/1189*N
+        N=a.width;x,y,q=.1*N,.1*N,.8*N
         c=a.crop((round(x),round(y),round(x+q),round(y+q))).resize((s,s),Image.LANCZOS)
         m=Image.new('L',(s*4,s*4));ImageDraw.Draw(m).ellipse((0,0,s*4-1,s*4-1),fill=255);return c,m.resize((s,s))
     fb=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
