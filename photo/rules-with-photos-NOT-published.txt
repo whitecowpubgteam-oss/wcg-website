@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'whitecowpubgteam@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function signedIn() { return request.auth != null; }
+    function str(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    function link(d, k) {
+      return !(k in d) || d[k] == ''
+        || (d[k] is string && d[k].size() <= 200 && d[k].matches('https://.*'));
+    }
+    function okPhoto(d) {
+      return !('photo' in d) || d.photo == ''
+        || (d.photo is string && d.photo.size() <= 45000
+            && (d.photo.matches('https://[a-z0-9]+[.]googleusercontent[.]com/.*') || d.photo.matches('data:image/jpeg;base64,.*')));
+    }
+    function okPlayer(d) {
+      return d.keys().hasOnly(['name','efId','platform','device','fb','bio','photo','status',
+                               'createdAt','updatedAt','avail','availTimes','pos','form','style',
+                               'favClub','favPlayer','color','theme','tiktok','yt','ig','pin',
+                               'ign','div','link','role'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && str(d,'efId',40) && str(d,'platform',20) && str(d,'device',60)
+        && link(d,'fb') && str(d,'bio',300) && okPhoto(d)
+        && (!('avail' in d) || d.avail is bool)
+        && str(d,'availTimes',80) && str(d,'pos',10) && str(d,'form',12) && str(d,'style',30)
+        && str(d,'favClub',40) && str(d,'favPlayer',40) && str(d,'color',12) && str(d,'theme',10)
+        && link(d,'tiktok') && link(d,'yt') && link(d,'ig') && str(d,'pin',60)
+        && str(d,'ign',40) && str(d,'div',20) && link(d,'link');
+    }
+    // an approved player can't change name or photo alone: that goes to /changes and waits for the admin
+    function sameFace(n, o) {
+      return o.status != 'approved'
+        || (n.name == o.name
+            && (n.get('photo','') == o.get('photo','') || n.get('photo','') == ''));
+    }
+    function approved() {
+      return signedIn()
+        && get(/databases/$(database)/documents/players/$(request.auth.uid)).data.status == 'approved';
+    }
+    function okClip(d) {
+      return d.keys().hasOnly(['uid','player','url','kind','vid','game','community',
+                               'tournament','opponent','status','at'])
+        && d.url is string && d.url.size() <= 500
+        && str(d,'player',80) && str(d,'kind',10) && str(d,'vid',500) && str(d,'game',40)
+        && str(d,'community',60) && str(d,'tournament',80) && str(d,'opponent',80);
+    }
+
+    match /players/{uid} {
+      allow read: if resource.data.status == 'approved'
+                  || isAdmin()
+                  || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.status == 'pending'
+                    && !('role' in request.resource.data)
+                    && okPlayer(request.resource.data);
+      allow update: if isAdmin()
+                    || (signedIn() && request.auth.uid == uid
+                        && request.resource.data.status == resource.data.status
+                        && request.resource.data.get('role','') == resource.data.get('role','')
+                        && sameFace(request.resource.data, resource.data)
+                        && okPlayer(request.resource.data));
+      allow delete: if isAdmin();
+    }
+
+    match /changes/{uid} {
+      allow read, delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if approved() && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['name','photo','at'])
+                            && request.resource.data.keys().hasAny(['name','photo'])
+                            && (!('name' in request.resource.data)
+                                || (request.resource.data.name is string && request.resource.data.name.size() > 0
+                                    && request.resource.data.name.size() <= 60))
+                            && (!('photo' in request.resource.data)
+                                || (request.resource.data.photo is string && request.resource.data.photo.size() <= 45000
+                                    && request.resource.data.photo.matches('data:image/jpeg;base64,.*')))
+                            && request.resource.data.at == request.time;
+    }
+
+    match /contacts/{uid} {
+      allow read, delete: if isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['email','name','at'])
+                            && request.resource.data.email == request.auth.token.email
+                            && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 60));
+    }
+
+    match /clips/{id} {
+      allow read: if resource.data.status == 'approved'
+                  || isAdmin()
+                  || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && okClip(request.resource.data)
+                    && get(/databases/$(database)/documents/players/$(request.auth.uid)).data.status == 'approved';
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // old votes (before 26 Dec 2026): kept for the admin only
+    match /fanvotes/{id} {
+      allow read, delete: if isAdmin();
+    }
+
+    // vote totals of one match: {close, c: {player: votes}}. Everyone can see the totals.
+    match /votes/{m} {
+      function ballot() { return /databases/$(database)/documents/ballots/$(m + '_' + request.auth.uid); }
+      function oneMore(p) {
+        return request.resource.data.c.diff(resource.data.c).affectedKeys().hasOnly([p])
+          && request.resource.data.c[p] == resource.data.c[p] + 1;
+      }
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // the admin can fix the player list or closing time, never a number of votes
+      allow update: if (isAdmin()
+                        && request.resource.data.keys().hasOnly(['close','c'])
+                        && request.resource.data.c.diff(resource.data.c).changedKeys().size() == 0)
+                    || (signedIn()
+                        && request.time < resource.data.close
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['c'])
+                        && !exists(ballot())
+                        && existsAfter(ballot())
+                        && oneMore(getAfter(ballot()).data.p));
+    }
+
+    // who voted for whom: only the voter and the admin can read it
+    match /ballots/{id} {
+      function vote() { return /databases/$(database)/documents/votes/$(request.resource.data.m); }
+      allow get: if isAdmin() || (signedIn() && id.matches('.*_' + request.auth.uid));
+      allow list, delete: if isAdmin();
+      allow create: if (isAdmin() && request.resource.data.u != request.auth.uid)
+                    || (isAdmin() && exists(/databases/$(database)/documents/fanvotes/$(id)))
+                    || (approved()
+                        && id == request.resource.data.m + '_' + request.auth.uid
+                        && request.resource.data.keys().hasOnly(['m','u','p','at'])
+                        && request.resource.data.u == request.auth.uid
+                        && request.resource.data.m is string && request.resource.data.m.size() <= 80
+                        && request.resource.data.p is string && request.resource.data.p.size() <= 60
+                        && request.resource.data.at == request.time
+                        && request.time < get(vote()).data.close
+                        && request.resource.data.p in get(vote()).data.c
+                        && getAfter(vote()).data.c[request.resource.data.p]
+                           == get(vote()).data.c[request.resource.data.p] + 1);
+      allow update: if false;
+    }
+
+    match /reactions/{uid} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['n','m','at'])
+                            && request.resource.data.m is map
+                            && request.resource.data.m.size() <= 400
+                            && request.resource.data.m.values().hasOnly(['l','h','a','w','f','c'])
+                            && request.resource.data.m.keys().join('').size() <= 30000
+                            && request.resource.data.at == request.time
+                            && get(/databases/$(database)/documents/players/$(request.auth.uid)).data.status == 'approved'
+                            && request.resource.data.n == get(/databases/$(database)/documents/players/$(request.auth.uid)).data.name;
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /feedback/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['uid','name','kind','text','at'])
+                    && request.resource.data.uid == request.auth.uid
+                    && str(request.resource.data,'name',60)
+                    && request.resource.data.kind in ['like','problem','idea']
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() <= 600
+                    && request.resource.data.at == request.time;
+      allow update: if false;
+    }
+
+    // photos sent from wcgefootball.com/photo (no login): anyone can add one, only the admin can see or delete them.
+    // at most 3 waiting per name slot, and nobody can change one after sending
+    match /photos/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if id.matches('^p[0-9]{1,3}-[1-3]$')
+                    && request.resource.data.keys().hasOnly(['name','ids','photo'])
+                    && request.resource.data.keys().hasAll(['name','photo'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+                    && str(request.resource.data,'ids',600)
+                    && request.resource.data.photo is string
+                    && request.resource.data.photo.size() <= 900000
+                    && request.resource.data.photo[0:23] == 'data:image/jpeg;base64,';
+      allow update: if false;
+    }
+
+    match /fixtures/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+                            && request.resource.data.keys().hasOnly(['c','t','h','a','comp','at'])
+                            && str(request.resource.data,'c',10) && str(request.resource.data,'t',30)
+                            && str(request.resource.data,'h',60) && str(request.resource.data,'a',60)
+                            && str(request.resource.data,'comp',80);
+      allow delete: if isAdmin();
+    }
+  }
+}
