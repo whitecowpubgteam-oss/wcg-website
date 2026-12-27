@@ -4,7 +4,7 @@ self.addEventListener('push',e=>{
  let p={};try{p=e.data.json()}catch(x){return}
  const n=p.notification||{},d=p.data||{},t=n.title||d.title;if(!t)return;
  e.stopImmediatePropagation();
- const o={body:n.body||d.body||'New in News',icon:'/icon-192.png',badge:'/badge-96.png',tag:p.fcmMessageId||t,data:{url:d.link||(p.fcmOptions&&p.fcmOptions.link)||'/#news'}};
+ const o={body:n.body||d.body||'New in News',icon:'/icon-192.png',badge:'/badge-w.png',tag:p.fcmMessageId||t,data:{url:d.link||(p.fcmOptions&&p.fcmOptions.link)||'/#news'}};
  if(n.image)o.image=n.image;
  e.waitUntil(self.registration.showNotification(t,o));
 });
