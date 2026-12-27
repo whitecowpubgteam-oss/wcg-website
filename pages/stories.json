@@ -13,7 +13,8 @@
 "club-rank-november-december-2026": "news-rank-novdec.jpg?v=1|253884",
 "players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484",
 "ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg?v=2|459147",
-"50-wins-club-27-december-2026": "wins/50-2026-12-27.jpg|772721"
+"50-wins-club-27-december-2026": "wins/50-2026-12-27.jpg|772721",
+"your-wcg-player-card-in-4-styles-2026": "news/player-card-styles.jpg|804008"
 },
 "st": {
 "record-holders-december-2026": {
@@ -441,6 +442,26 @@
 ],
 "slug": "50-wins-club-27-december-2026",
 "q": "22ddf29ccaf2",
+"mod": "2026-12-27"
+},
+"your-wcg-player-card-in-4-styles-2026": {
+"src": "news/player-card-styles.jpg",
+"alt": "WCG player card in 4 styles: Game (S M Taj Ahmed), White (Shojib Hossain), Bangladesh (Romel Is Romeo) and Side stats (Protham Sarker), with the steps to get your own card",
+"kick": "Player card",
+"when": "27 December 2026",
+"date": "2026-12-27",
+"title": "Your WCG player card, in 4 styles",
+"desc": "Every approved WCG player has his own card with his real matches, wins, win rate, MOTM and WCG score. Choose Game, White, Bangladesh or Side stats. In the…",
+"intro": [
+"Every approved WCG player has his own card with his real matches, wins, win rate, MOTM and WCG score. Choose Game, White, Bangladesh or Side stats. In the app: Awards, then My cards. On the website: My profile. Then download or share it, free."
+],
+"sec": [],
+"bn": [
+"Your WCG player card, in 4 styles",
+[]
+],
+"slug": "your-wcg-player-card-in-4-styles-2026",
+"q": "b1dfaf8ce926",
 "mod": "2026-12-27"
 }
 },
@@ -880,11 +901,11 @@
 "2026-12-26"
 ],
 "news/": [
-"18d66c1f623c",
+"4150a14b8f5d",
 "2026-12-27"
 ],
 "bn/": [
-"cbb3cc3b5425",
+"2784a59ec41a",
 "2026-12-27"
 ],
 "ecob-top-players-27-december-2026": [
@@ -897,6 +918,10 @@
 ],
 "50-wins-club-27-december-2026": [
 "6fa6014fc6c1",
+"2026-12-27"
+],
+"your-wcg-player-card-in-4-styles-2026": [
+"d8eaeddc084e",
 "2026-12-27"
 ]
 }
