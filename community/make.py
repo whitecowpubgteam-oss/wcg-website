@@ -17,7 +17,7 @@ CF={'COBEG':('red','All-time player ranking',False,'#',lambda x:f'{f0(x[3])} win
 'eFCOB':('white','Top WCG players<br>Season points, 2025/26',True,'points',lambda x:f'{x[1]} points',lambda x:f'{x[3]} wins in {x[2]} matches',lambda x:f'{x[3]} wins in {x[2]}'),
 'GKEC':('dark','World ranking 2026',False,'#',lambda x:f'{x[4]} points',lambda x:f'{x[3]} wins in {x[2]} matches',lambda x:f'{x[3]} wins in {x[2]}'),
 'EFOB':('red','Player ranking',False,'#',lambda x:f'{x[4]} points',lambda x:f'{x[3]} wins in {x[2]} matches',lambda x:f'{x[3]} wins in {x[2]}'),
-'ECOB':('white','Top WCG players<br>Most wins',True,'wins',lambda x:f'{x[1]} wins',lambda x:f'{x[2]} matches, {x[5]}% won',lambda x:f'{x[2]} matches, {x[5]}%'),
+'ECOB':('white','Top WCG players<br>Most wins, all time',True,'wins',lambda x:f'{x[1]} wins',lambda x:f'{x[2]} matches, {x[5]}% won',lambda x:f'{x[2]} matches, {x[5]}%'),
 'eKickHub':('dark','All-time player ranking',False,'#',lambda x:f'{x[4]} points',lambda x:f'{x[3]} wins in {x[2]} matches',lambda x:f'{x[3]} wins in {x[2]}')}
 JS={'COBEG':"d.a&&[+String(d.a[8]).replace(/[^0-9]/g,'')||0,d.a[3],d.a[4],d.a[6],d.a[7]]",'eFCOB':"d.ef&&[+d.ef[6],d.ef[0],d.ef[2],d.ef[1],d.ef[5]]",'GKEC':"d.gk&&[d.gk.rk,d.gk.p,d.gk.w,d.gk.pts,d.gk.win]",'EFOB':"d.eb&&[d.eb.rk,d.eb.p,d.eb.w,d.eb.pts,d.eb.win]",'ECOB':"d.ec&&[d.ec.w,d.ec.p,d.ec.w,d.ec.motm,d.ec.win]",'eKickHub':"d.ek&&[d.ek.rk,d.ek.p,d.ek.w,d.ek.pts,d.ek.win]"}
 TH={'dark':dict(bg='background:#0f0f12',glow='radial-gradient(640px 620px at 50% 40%,rgba(215,25,32,.75),transparent 72%)',ink='#fff',one='linear-gradient(#e5222a,#a90f16)',top='#ff6a5e',num='#ffd34d',two='linear-gradient(#34353c,#1b1c21)',t2='#5a5c66',strip='#fff',sink='#141416',shead='#dcd8cf',snum='#D71920',sd='rgba(0,0,0,.55)'),

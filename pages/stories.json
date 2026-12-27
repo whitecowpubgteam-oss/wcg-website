@@ -11,7 +11,8 @@
 "nazmul-nayem-reaches-200-wins": "a/8.jpg?v=2|116453",
 "match-reminders-and-fan-vote": "news/features-reminders-vote.jpg|213800",
 "club-rank-november-december-2026": "news-rank-novdec.jpg?v=1|253884",
-"players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484"
+"players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484",
+"ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg|462640"
 },
 "st": {
 "record-holders-december-2026": {
@@ -387,6 +388,27 @@
 "slug": "stars-of-november-december-2026",
 "q": "acdc382f32a7",
 "mod": "2026-12-26"
+},
+"ecob-top-players-27-december-2026": {
+"src": "community/ecob-2026-12-27.jpg",
+"alt": "WCG on ECOB poster, 27 December 2026: S M Taj Ahmed 1st, Antu 2nd, Protham Sarker 3rd, Fazle Rabby 4th, Md. Raju 5th, NH Rony 6th, Shojib Hossain 7th",
+"kick": "ECOB",
+"when": "27 December 2026",
+"date": "2026-12-27",
+"title": "WCG on ECOB: S M Taj Ahmed leads WCG on ECOB",
+"desc": "S M Taj Ahmed is first in the club with 23 wins, 33 matches, 69.7% won. Also on the poster: Antu (20 wins), Protham Sarker (19 wins), Fazle Rabby (19…",
+"intro": [
+"S M Taj Ahmed is first in the club with 23 wins, 33 matches, 69.7% won. Also on the poster: Antu (20 wins), Protham Sarker (19 wins), Fazle Rabby (19 wins), Md. Raju (19 wins), NH Rony (18 wins), Shojib Hossain (17 wins).",
+"These are the seven WCG players shown on our ECOB poster of 27 December 2026, with their place in the ECOB player ranking on that day."
+],
+"sec": [],
+"bn": [
+"ECOB-এ WCG: সেরা খেলোয়াড়রা",
+[]
+],
+"slug": "ecob-top-players-27-december-2026",
+"q": "9809af9b8657",
+"mod": "2026-12-27"
 }
 },
 "res": {
@@ -825,11 +847,15 @@
 "2026-12-26"
 ],
 "news/": [
-"17e9fda0b1d0",
+"958f1ead8b24",
 "2026-12-27"
 ],
 "bn/": [
-"012011953054",
+"08eb1e61cc75",
+"2026-12-27"
+],
+"ecob-top-players-27-december-2026": [
+"5ddc5905f463",
 "2026-12-27"
 ]
 }
