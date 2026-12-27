@@ -1,5 +1,6 @@
 {
  "sent": [
+  "wins/50-2026-12-27.jpg",
   "community/ecob-2026-12-27.jpg?v=2",
   "records/2026-12.jpg",
   "community/ecob-2026-12-27.jpg",
@@ -40,6 +41,14 @@
    "pictures": [
     "community/ecob-2026-12-27.jpg?v=2",
     "records/2026-12.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "title": "🏅 50 Wins Club is out!",
+   "text": "12 WCG players are in it. See who is in it, in News. Tomorrow: the 100 Wins Club.",
+   "pictures": [
+    "wins/50-2026-12-27.jpg"
    ]
   }
  ]
