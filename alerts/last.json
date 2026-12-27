@@ -1,5 +1,8 @@
 {
  "sent": [
+  "community/ecob-2026-12-27.jpg?v=2",
+  "records/2026-12.jpg",
+  "community/ecob-2026-12-27.jpg",
   "bestxi/2026-12c.jpg",
   "bestxi/2026-12b.jpg",
   "community/efob-2026-12-26.jpg",
@@ -28,6 +31,15 @@
     "milestones/wall-2026-12-26.jpg",
     "community/ekickhub-2026-12-25.jpg",
     "bigwins/2026-12-25b.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "title": "WCG Record Holders are here! 🏆",
+   "text": "Md. Raju leads with 454 wins, and S M Taj Ahmed is first in the club on ECOB. See both in News.",
+   "pictures": [
+    "community/ecob-2026-12-27.jpg?v=2",
+    "records/2026-12.jpg"
    ]
   }
  ]
