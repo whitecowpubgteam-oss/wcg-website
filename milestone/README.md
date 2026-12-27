@@ -17,6 +17,6 @@ One poster per player for the highest COBEG win milestone he has reached: 50, 10
 One club a day: 27 Dec 50, 100, 150, 200, 250, 300, 350, 3 Jan 450, 4 Jan the Wins Wall (everybody).
 1. Refresh the player numbers (COBEG is read in the 08:50 job; eKickHub: tools/ekickhub/README.md; eFCOB: only if the club has a new match with a score).
 2. Repo served on :8765. `python3 tools/milestone/wins_club_data.py` (writes /tmp/lg/club.json), then `wins_club.py` (draws all 8 in /home/claude/out, date is automatic; needs emblem.png in /tmp/lg).
-3. Look at the poster, then `python3 tools/milestone/wins_club_publish.py <club>` (News + explanation in English and Bangla; no slider).
+3. Look at the poster, then `python3 tools/milestone/wins_club_publish.py <club>` (News + explanation in English and Bangla + ONE home slider slide, first, replaced every day: Romel wants it in both).
 4. `tools/health.py` takes over 2 minutes: run it in the background and wait. Commit, push, check the live site.
 5. ONE app alert (tools/alerts/README.md), then write it in tools/alerts/last.json. No emails, no poster or caption to Romel.

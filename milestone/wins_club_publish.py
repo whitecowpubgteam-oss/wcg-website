@@ -1,6 +1,6 @@
-"""Wins Club series: put today's club poster first in News (website + app) with the full explanation. No slider.
+"""Wins Club series: put today's club poster first in News (website + app) with the full explanation, and first in the home slider.
   python3 tools/milestone/wins_club_publish.py 50        (after wins_club_data.py and wins_club.py; repo served on :8765)"""
-import re,json,sys,os,datetime,shutil
+import re,json,sys,os,datetime,html
 from PIL import Image
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 K=int(sys.argv[1]);now=datetime.datetime.utcnow()+datetime.timedelta(hours=6);day=now.strftime('%Y-%m-%d');nice=now.strftime('%-d %B %Y')
@@ -27,4 +27,10 @@ item=[f,f'WCG {K} Wins Club, {nice}: '+', '.join(f'{nm(r)} {r[1]} wins' for r in
 s=open('index.html',encoding='utf-8').read()
 m=re.search(r'^const N=(\[.*?\]);$',s,re.M);N=[x for x in json.loads(m[1]) if x[0].split('?')[0]!=f];N.insert(0,item);s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
 m=re.search(r'/\*HOW-START\*/window\.NHOW=(\{.*?\});?/\*HOW-END\*/',s,re.S);H=json.loads(m[1]);H={f:{'en':en,'bn':bn},**{k:v for k,v in H.items() if k!=f}};s=s[:m.start(1)]+json.dumps(H,ensure_ascii=False)+s[m.end(1):]
+# home slider (Romel, 27 Dec 2026: "I want this in both"): one Wins Club slide, first in the slider, replaced every day. No other slide is removed.
+e=html.escape
+sl=(f'<!--WINS-SLIDE--><a class="fsl on" href="#news" data-more="See all news" data-poster="{f}"><img loading="lazy" decoding="async" src="{f}" alt="{e(item[1])}" style="object-position:50% 20%">'
+ f'<div class="fcap"><span class="kick">Wins Club · {L.index(K)+1} of {len(L)}</span><h2>{K} Wins Club: {who}</h2><span class="dt">{nice} · tap to see the full poster</span></div></a><!--/WINS-SLIDE-->')
+s=re.sub(r'<!--WINS-SLIDE-->.*?<!--/WINS-SLIDE-->\n?','',s,flags=re.S);a=s.find('id="fCar"');b=s.find('</section>',a);car=s[a:b].replace('class="fsl on','class="fsl');q=re.search(r'(<!--[A-Z]+-SLIDE-->)?<a class="fsl',car).start()
+s=s[:a]+car[:q]+sl+'\n'+car[q:]+s[b:];print('slides:',(car[:q]+sl+car[q:]).count('class="fsl'))
 open('index.html','w',encoding='utf-8').write(s);print('News:',f,'|',item[5])
