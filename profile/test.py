@@ -37,7 +37,7 @@ with P() as p:
         h=g.evaluate("document.getElementById('acct').scrollHeight");g.set_viewport_size({'width':g.viewport_size['width'],'height':min(5000,h)});g.wait_for_timeout(300);g.screenshot(path=f);g.set_viewport_size({'width':g.viewport_size['width'],'height':800})
     g=page(b,pl,data());op(g);g.click('.myedit summary');g.wait_for_timeout(700)
     print('floating hidden while editing',g.evaluate("getComputedStyle(document.getElementById('langB')).display"),'overflow',g.evaluate("acct.scrollWidth-acct.clientWidth"))
-    print('prefill',g.evaluate("['pPl','pSt','pFm','pLk','pAvl'].map(i=>i==='pAvl'?document.getElementById(i).checked:document.getElementById(i).value)"),g.locator('.ptm small').inner_text())
+    print('prefill',g.evaluate("['pSt','pFm','pLk','pAvl'].map(i=>i==='pAvl'?document.getElementById(i).checked:document.getElementById(i).value)"),g.locator('.ptm small').inner_text())
     shot(g,'/tmp/c/pf1.png')
     g.fill('#pIgn','WCG Naz');g.select_option('#pDiv','Division 1');g.select_option('#pFm','3-2-3-2');g.click('[data-tm=Evening]');g.click('[data-tm="Late Night"]');g.click('.psw');g.fill('#pLk','instagram.com/x');g.click('#pF [type=submit]');g.wait_for_timeout(400);print('bad link:',g.locator('#acMsg').inner_text())
     g.fill('#pLk','www.tiktok.com/@naz');g.click('#pF [type=submit]');g.wait_for_timeout(700);print('save:',g.locator('#acMsg').inner_text(),g.errs);print(g.evaluate("JSON.stringify(__D.players.u1,(k,v)=>k==='photo'?'..':v)"));print('chips',g.locator('.pchips').first.inner_text().replace('\n',' '),'|',g.locator('.psoc').first.inner_text())
