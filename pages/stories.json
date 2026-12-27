@@ -759,13 +759,22 @@
 3,
 5,
 "WCG"
+],
+"PESBD|2026-12-25|dedicated-warriors-fc|wcg|pesbd-summer-slam": [
+"PESBD",
+"2026-12-25",
+"PESBD Summer Slam",
+"Dedicated Warriors FC",
+2,
+7,
+"WCG"
 ]
 }
 },
 "mod": {
 "results-december-2026": [
-"682d0ed7575c",
-"2026-12-26"
+"e02345e0e4f8",
+"2026-12-27"
 ],
 "win-milestones-december-2026": [
 "24508005b3db",
@@ -816,12 +825,12 @@
 "2026-12-26"
 ],
 "news/": [
-"5b238ba54419",
-"2026-12-26"
+"17e9fda0b1d0",
+"2026-12-27"
 ],
 "bn/": [
-"94ab9ad2eb9f",
-"2026-12-26"
+"55cb6938ef5e",
+"2026-12-27"
 ]
 }
 }
