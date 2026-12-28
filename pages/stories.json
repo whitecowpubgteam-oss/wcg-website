@@ -844,13 +844,22 @@
 2,
 7,
 "WCG"
+],
+"PESBD|2026-12-26|ng-thunder-elite-fc|wcg|pesbd-ligue-1": [
+"PESBD",
+"2026-12-26",
+"PESBD Ligue 1",
+"NG Thunder Elite FC",
+4,
+8,
+"WCG"
 ]
 }
 },
 "mod": {
 "results-december-2026": [
-"e02345e0e4f8",
-"2026-12-27"
+"131a8b941e02",
+"2026-12-28"
 ],
 "win-milestones-december-2026": [
 "24508005b3db",
@@ -901,12 +910,12 @@
 "2026-12-26"
 ],
 "news/": [
-"4150a14b8f5d",
-"2026-12-27"
+"f4b17c959ec6",
+"2026-12-28"
 ],
 "bn/": [
-"6616c45fa998",
-"2026-12-27"
+"fc073b012194",
+"2026-12-28"
 ],
 "ecob-top-players-27-december-2026": [
 "2ffbd753067d",
