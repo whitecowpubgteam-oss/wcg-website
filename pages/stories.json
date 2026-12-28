@@ -14,7 +14,8 @@
 "players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484",
 "ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg?v=2|459147",
 "50-wins-club-27-december-2026": "wins/50-2026-12-27.jpg|772721",
-"your-wcg-player-card-in-4-styles-2026": "news/player-card-styles.jpg|804008"
+"your-wcg-player-card-in-4-styles-2026": "news/player-card-styles.jpg|804008",
+"players-of-the-week-27-december-2026": "potw/2026-12-28.jpg|432184"
 },
 "st": {
 "record-holders-december-2026": {
@@ -463,6 +464,35 @@
 "slug": "your-wcg-player-card-in-4-styles-2026",
 "q": "b1dfaf8ce926",
 "mod": "2026-12-27"
+},
+"players-of-the-week-27-december-2026": {
+"src": "potw/2026-12-28.jpg",
+"alt": "WCG Players of the Week poster, 22 – 27 Dec 2026: NH Rony, Nazmul Nayem, Redoan Al Aziz Rafy, S M Taj Ahmed, Rifat Hossain, Protham Sarker, Al Vèè, Ruhul Amin, Abdullah AL Rafi, Khan Arif, Dewan Mehetesham, Antu",
+"kick": "Players of the week",
+"when": "22 – 27 Dec 2026",
+"date": "2026-12-27",
+"title": "WCG Players of the Week, 22 – 27 Dec 2026: NH Rony is number 1",
+"desc": "NH Rony tops the week with 34 points (5W · 2D · 24 goals · 1 MOTM). Also on the poster: Nazmul Nayem, Redoan Al Aziz Rafy, S M Taj Ahmed and more.",
+"intro": [
+"NH Rony tops the week with 34 points (5W · 2D · 24 goals · 1 MOTM). Also on the poster: Nazmul Nayem, Redoan Al Aziz Rafy, S M Taj Ahmed and more.",
+"Players of the Week uses only real matches of that week, from every community where the player scores could be read."
+],
+"sec": [
+[
+"The ranking of the week",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th><th scope=\"col\">Matches, goals and awards</th></tr></thead><tbody><tr><td>1</td><td><b>NH Rony</b></td><td>34</td><td>7P · 5W 2D 0L · 24 goals · 1 MOTM</td></tr><tr><td>2</td><td><b>Nazmul Nayem</b></td><td>27.5</td><td>4P · 3W 0D 1L · 17 goals · 2 MOTM</td></tr><tr><td>3</td><td><b>Redoan Al Aziz Rafy</b></td><td>26.5</td><td>5P · 4W 1D 0L · 17 goals · 1 MOTM</td></tr><tr><td>4</td><td><b>S M Taj Ahmed</b></td><td>21.5</td><td>6P · 5W 1D 0L · 11 goals</td></tr><tr><td>5</td><td><b>Rifat Hossain</b></td><td>21.5</td><td>5P · 2W 0D 2L · 11 goals · 2 MOTM</td></tr><tr><td>6</td><td><b>Protham Sarker</b></td><td>21</td><td>6P · 4W 0D 2L · 18 goals</td></tr><tr><td>7</td><td><b>Al Vèè</b></td><td>19</td><td>6P · 4W 1D 0L · 12 goals</td></tr><tr><td>8</td><td><b>Ruhul Amin</b></td><td>18.5</td><td>3P · 2W 1D 0L · 13 goals · 1 MOTM</td></tr><tr><td>9</td><td><b>Abdullah AL Rafi</b></td><td>17.5</td><td>5P · 3W 0D 2L · 17 goals</td></tr><tr><td>10</td><td><b>Khan Arif</b></td><td>16</td><td>4P · 3W 0D 1L · 14 goals</td></tr><tr><td>11</td><td><b>Dewan Mehetesham</b></td><td>15.5</td><td>6P · 3W 0D 3L · 13 goals</td></tr><tr><td>12</td><td><b>Antu</b></td><td>14.5</td><td>7P · 2W 3D 1L · 11 goals</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG সপ্তাহের সেরা খেলোয়াড়: NH Rony",
+[
+"NH Rony ৩৪ পয়েন্ট নিয়ে সপ্তাহের সেরা।",
+"আরও আছেন: Nazmul Nayem, Redoan Al Aziz Rafy, S M Taj Ahmed, Rifat Hossain, Protham Sarker, Al Vèè, Ruhul Amin, Abdullah AL Rafi, Khan Arif, Dewan Mehetesham, Antu।"
+]
+],
+"slug": "players-of-the-week-27-december-2026",
+"q": "3d57ce1d1615",
+"mod": "2026-12-28"
 }
 },
 "res": {
@@ -910,11 +940,11 @@
 "2026-12-26"
 ],
 "news/": [
-"f4b17c959ec6",
+"8b45fbc7235e",
 "2026-12-28"
 ],
 "bn/": [
-"e5e3f68f37d1",
+"49a3df454bd2",
 "2026-12-28"
 ],
 "ecob-top-players-27-december-2026": [
@@ -932,6 +962,10 @@
 "your-wcg-player-card-in-4-styles-2026": [
 "d8eaeddc084e",
 "2026-12-27"
+],
+"players-of-the-week-27-december-2026": [
+"33e6b34800f9",
+"2026-12-28"
 ]
 }
 }

@@ -1,0 +1,177 @@
+{
+ "week": "22 – 27 Dec 2026",
+ "style": "D",
+ "out": "potw/2026-12-28.jpg",
+ "players": [
+  {
+   "n": "NH Rony",
+   "ph": "p/36.webp?v=2",
+   "pts": 34,
+   "line": "5W · 2D · 24 goals · 1 MOTM",
+   "played": 7,
+   "w": 5,
+   "g": 24,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Nazmul Nayem",
+   "ph": "sm/lead-nazmul.webp?v=2",
+   "pts": 27.5,
+   "line": "3W · 1L · 17 goals · 2 MOTM",
+   "played": 4,
+   "w": 3,
+   "g": 17,
+   "src": [
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Redoan Al Aziz Rafy",
+   "ph": "p/rafy.webp",
+   "pts": 26.5,
+   "line": "4W · 1D · 17 goals · 1 MOTM",
+   "played": 5,
+   "w": 4,
+   "g": 17,
+   "src": [
+    "ECOB",
+    "COBEG"
+   ]
+  },
+  {
+   "n": "S M Taj Ahmed",
+   "ph": "p/09.webp?v=2",
+   "pts": 21.5,
+   "line": "5W · 1D · 11 goals",
+   "played": 6,
+   "w": 5,
+   "g": 11,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Rifat Hossain",
+   "ph": "p/rifathossain.webp",
+   "pts": 21.5,
+   "line": "2W · 2L · 11 goals · 2 MOTM",
+   "played": 5,
+   "w": 2,
+   "g": 11,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Protham Sarker",
+   "ph": "p/40.webp?v=3",
+   "pts": 21,
+   "line": "4W · 2L · 18 goals",
+   "played": 6,
+   "w": 4,
+   "g": 18,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "EFOB"
+   ]
+  },
+  {
+   "n": "Al Vèè",
+   "ph": "sm/lead-alvee.webp?v=2",
+   "pts": 19,
+   "line": "4W · 1D · 12 goals",
+   "played": 6,
+   "w": 4,
+   "g": 12,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Ruhul Amin",
+   "ph": "p/ruhulamin.webp",
+   "pts": 18.5,
+   "line": "2W · 1D · 13 goals · 1 MOTM",
+   "played": 3,
+   "w": 2,
+   "g": 13,
+   "src": [
+    "COBEG",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Abdullah AL Rafi",
+   "ph": "p/04.webp?v=2",
+   "pts": 17.5,
+   "line": "3W · 2L · 17 goals",
+   "played": 5,
+   "w": 3,
+   "g": 17,
+   "src": [
+    "COBEG",
+    "EFOB"
+   ]
+  },
+  {
+   "n": "Khan Arif",
+   "ph": "p/06.webp",
+   "pts": 16,
+   "line": "3W · 1L · 14 goals",
+   "played": 4,
+   "w": 3,
+   "g": 14,
+   "src": [
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Dewan Mehetesham",
+   "ph": "p/18.webp",
+   "pts": 15.5,
+   "line": "3W · 3L · 13 goals",
+   "played": 6,
+   "w": 3,
+   "g": 13,
+   "src": [
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  },
+  {
+   "n": "Antu",
+   "ph": "sm/lead-antu.webp?v=2",
+   "pts": 14.5,
+   "line": "2W · 3D · 1L · 11 goals",
+   "played": 7,
+   "w": 2,
+   "g": 11,
+   "src": [
+    "ECOB",
+    "COBEG",
+    "EFOB",
+    "PESBD"
+   ]
+  }
+ ],
+ "srcs": "COBEG · PESBD · EFOB · ECOB"
+}

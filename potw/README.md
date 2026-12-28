@@ -33,3 +33,7 @@ After publishing, also make the teaser and a Facebook text that does NOT give aw
 
 ## COBEG MOTM (26 Dec 2026)
 The site total `mt` now includes COBEG's own all-time MOTM (`mo.cb`). week.py takes it out again: a week's COBEG MOTMs come only from the scorecards (extra file), so nothing is counted twice.
+
+## MOTM sources (28 Dec 2026)
+week.py compares only ef+gk+ec+eb MOTM between snapshots. eKickHub (`ek`), COBEG (`cb`) and scorecard (`sc`) MOTMs are left out of the snapshot difference; give them as `motm` in the extra file.
+Match results known only as text with player scores (tools/scorecard/*.json) also go in the extra file.

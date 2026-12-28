@@ -14,12 +14,16 @@ def img(p):
     return 'file://'+f if f and os.path.exists(f) else ''
 def pic(p):
     u=img(p);ini=''.join(w[0] for w in p['n'].split()[:2]).upper()
+    if u and st=='D':                       # tiny photo (under 300 px): small and sharp in a circle, never stretched
+        from PIL import Image
+        if min(Image.open(u[7:]).size)<300:return f'<i class="ini lo"><b style="background-image:url({u})"></b></i>'
     return f'<img src="{u}">' if u else f'<i class="ini">{E(ini)}</i>'
 emb='file://'+os.path.join(R,'tools/potw/emblem.png')
 anton='file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
 head=f'''<!doctype html><html><head><meta charset="utf-8"><style>@font-face{{font-family:A;src:url({anton})}}
 *{{box-sizing:border-box;margin:0}}body{{width:1200px;height:900px;font-family:Inter,sans-serif;overflow:hidden;position:relative}}
 .ini{{position:absolute;inset:0;display:grid;place-items:center;font:400 64px A;color:rgba(255,255,255,.35);font-style:normal;background:linear-gradient(160deg,#3a1418,#141518)}}'''
+head+='.ini.lo{background:linear-gradient(160deg,#3a1418,#141518)!important}.ini.lo b{width:124px;height:124px;border-radius:50%;background-size:cover;background-position:50% 25%;border:3px solid #ffd24a;margin-top:-14px}'
 cols=6 if N>6 else max(N,3)
 def grid_cards(cls=''):
     o=''

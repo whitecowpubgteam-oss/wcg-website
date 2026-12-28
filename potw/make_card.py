@@ -50,14 +50,18 @@ def card(p, i):
     else:
         inner = (f'<img src="file://{ph}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:10px solid #06140f">' if ph else
                  f'<div style="width:100%;height:100%;border-radius:50%;border:10px solid #06140f;background:#0d2a21;display:grid;place-items:center;font:800 190px B;color:{T}">{H.escape(ini)}</div>')
-        pic = (f'<div style="position:absolute;right:60px;top:430px;width:470px;height:470px;border-radius:50%;padding:10px;'
+        z = 470
+        if ph:
+            from PIL import Image as _I
+            if min(_I.open(ph).size) < 300: z = 270      # tiny photo: smaller circle, not stretched
+        pic = (f'<div style="position:absolute;right:{60+(470-z)//2}px;top:{430+(470-z)//2}px;width:{z}px;height:{z}px;border-radius:50%;padding:10px;'
                f'background:conic-gradient({T},#D71920,{T})">{inner}</div>')
     stats = [(str(played), 'Played'), (f'{w}–{d}–{l}', 'W–D–L'), (str(goals), 'Goals'), (str(mo), 'MOTM')]
     sh = ''.join(f'<div style="display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:2px solid rgba(62,230,196,.25)">'
                  f'<span style="font:800 58px/1 B;min-width:120px">{v}</span><span style="font:700 20px I;letter-spacing:4px;text-transform:uppercase;color:{T}">{lb}</span></div>'
                  for v, lb in stats)
     name = p['n']; fs = int(min(150, 930 / (0.47 * max(len(name), 1))))
-    src = ' + '.join(p.get('src', [])[:2])
+    src = ' + '.join(p.get('src', []))
     big = f'#{rank}'
     h = f'''<!doctype html><html><head><meta charset="utf-8"><base href="file://{D}/"><style>{FONTS}</style></head><body>
 <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 68% 48%,rgba(62,230,196,.30),transparent 70%),linear-gradient(180deg,#071a14,#03100b)"></div>

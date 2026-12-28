@@ -50,7 +50,8 @@ def parts(d):
     for k,lab in (('gk','GKEC'),('eb','EFOB'),('ec','ECOB')):
         x=d.get(k)
         if x:s[lab]=(x.get('p') or 0,x.get('w') or 0,x.get('d') or 0,x.get('gf') or 0)
-    return s,(d.get('mt') or 0)-((d.get('mo') or {}).get('cb') or 0)   # COBEG MOTM comes from the week's scorecards (extra), never from the all-time COBEG total
+    mo=d.get('mo') or {}
+    return s,sum(mo.get(k) or 0 for k in ('ef','gk','ec','eb'))   # only the four sources in every snapshot; COBEG, eKickHub and scorecard MOTMs come from the week's scorecards (extra), so nothing is counted twice
 def pick(old,new,week,style,out,extra=None):
     O=json.load(open(old));N=json.load(open(new));rows=[]
     # extra: per-match results read from that week's scorecards (COBEG, PESBD...), not in any snapshot source.
