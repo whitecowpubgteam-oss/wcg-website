@@ -1,5 +1,6 @@
 {
  "sent": [
+  "wins/100-2026-12-28.jpg",
   "potw/2026-12-28.jpg",
   "news/player-card-styles.jpg",
   "wins/50-2026-12-27.jpg",
@@ -60,6 +61,14 @@
    "pictures": [
     "potw/2026-12-28.jpg",
     "news/player-card-styles.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "title": "🏅 100 Wins Club is out!",
+   "text": "7 WCG players are in it. See who is in it, in News. Tomorrow: the 150 Wins Club.",
+   "pictures": [
+    "wins/100-2026-12-28.jpg"
    ]
   }
  ]
