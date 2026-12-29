@@ -16,7 +16,8 @@
 "50-wins-club-27-december-2026": "wins/50-2026-12-27.jpg|772721",
 "your-wcg-player-card-in-4-styles-2026": "news/player-card-styles.jpg|804008",
 "players-of-the-week-27-december-2026": "potw/2026-12-28.jpg|432184",
-"100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284"
+"100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284",
+"cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879"
 },
 "st": {
 "record-holders-december-2026": {
@@ -526,6 +527,35 @@
 "slug": "100-wins-club-28-december-2026",
 "q": "6ba4e67ba5a9",
 "mod": "2026-12-28"
+},
+"cobeg-top-players-29-december-2026": {
+"src": "community/cobeg-2026-12-29.jpg",
+"alt": "WCG on COBEG poster, 29 December 2026: Md. Raju #190, Rakin Ahmed Zyan #325, Nazmul Nayem #378, S M Taj Ahmed #395, Shojib Hossain #421, Al Vèè #455, Fazle Rabby #523",
+"kick": "COBEG",
+"when": "29 December 2026",
+"date": "2026-12-29",
+"title": "WCG on COBEG: Md. Raju is ranked #190",
+"desc": "Md. Raju is ranked #190 with 316 wins, 1,287 goals in 615 matches. Also on the poster: Rakin Ahmed Zyan (#325), Nazmul Nayem (#378), S M Taj Ahmed (#395)…",
+"intro": [
+"Md. Raju is ranked #190 with 316 wins, 1,287 goals in 615 matches. Also on the poster: Rakin Ahmed Zyan (#325), Nazmul Nayem (#378), S M Taj Ahmed (#395), Shojib Hossain (#421), Al Vèè (#455), Fazle Rabby (#523).",
+"These are the seven WCG players shown on our COBEG poster of 29 December 2026, with their place in the COBEG player ranking on that day."
+],
+"sec": [
+[
+"WCG players in the COBEG ranking, 29 December 2026",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>#190</td><td><b>Md. Raju</b></td><td>316 wins</td></tr><tr><td>#325</td><td><b>Rakin Ahmed Zyan</b></td><td>211 wins</td></tr><tr><td>#378</td><td><b>Nazmul Nayem</b></td><td>202 wins</td></tr><tr><td>#395</td><td><b>S M Taj Ahmed</b></td><td>193 wins</td></tr><tr><td>#421</td><td><b>Shojib Hossain</b></td><td>198 wins</td></tr><tr><td>#455</td><td><b>Al Vèè</b></td><td>205 wins</td></tr><tr><td>#523</td><td><b>Fazle Rabby</b></td><td>169 wins</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"COBEG-এ WCG: Md. Raju এখন #১৯০",
+[
+"২৯ ডিসেম্বর ২০২৬ তারিখের COBEG প্লেয়ার র‍্যাঙ্কিংয়ে WCG-র সেরা অবস্থান Md. Raju-এর, #১৯০।",
+"পোস্টারে আরও আছেন: Rakin Ahmed Zyan (#৩২৫), Nazmul Nayem (#৩৭৮), S M Taj Ahmed (#৩৯৫), Shojib Hossain (#৪২১), Al Vèè (#৪৫৫), Fazle Rabby (#৫২৩)।"
+]
+],
+"slug": "cobeg-top-players-29-december-2026",
+"q": "924b4b22195b",
+"mod": "2026-12-29"
 }
 },
 "res": {
@@ -982,11 +1012,11 @@
 "2026-12-26"
 ],
 "news/": [
-"0aba742d5821",
-"2026-12-28"
+"f665aa4153a9",
+"2026-12-29"
 ],
 "bn/": [
-"ddedbde80801",
+"56ed769153f4",
 "2026-12-29"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1012,6 +1042,10 @@
 "100-wins-club-28-december-2026": [
 "92d8abd7793e",
 "2026-12-28"
+],
+"cobeg-top-players-29-december-2026": [
+"8975dee8941d",
+"2026-12-29"
 ]
 }
 }
