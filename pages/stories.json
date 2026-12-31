@@ -17,7 +17,8 @@
 "your-wcg-player-card-in-4-styles-2026": "news/player-card-styles.jpg|804008",
 "players-of-the-week-27-december-2026": "potw/2026-12-28.jpg|432184",
 "100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284",
-"cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879"
+"cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879",
+"wcg-club-anniversary-2027": "events/club-anniversary-2027.jpg|180231"
 },
 "st": {
 "record-holders-december-2026": {
@@ -556,6 +557,34 @@
 "slug": "cobeg-top-players-29-december-2026",
 "q": "924b4b22195b",
 "mod": "2026-12-29"
+},
+"wcg-club-anniversary-2027": {
+"src": "events/club-anniversary-2027.jpg",
+"alt": "WCG Club Anniversary poster: stadium scoreboard with the date 1 February 2027 and the text ...K??? coins, once again",
+"kick": "Upcoming event",
+"when": "1 February 2027",
+"date": "2026-12-31",
+"title": "WCG Club Anniversary starts on 1 February 2027",
+"desc": "One more celebration, with ...K??? coins once again this year. The event starts on 1 February 2027, midnight Bangladesh time. The countdown is running on…",
+"intro": [
+"One more celebration, with ...K??? coins once again this year. The event starts on 1 February 2027, midnight Bangladesh time. The countdown is running on our home page."
+],
+"sec": [
+[
+"What we know now",
+"<div class=\"card\"><b>When does it start?</b><br>1 February 2027, 12:00 AM Bangladesh time.</div><div class=\"card\"><b>How many coins?</b><br>That is still a surprise. The number will be shown here and on our home page.</div><div class=\"card\"><b>How can I follow it?</b><br>Open wcgefootball.com to see the live countdown. Tap &quot;Remind me&quot; to save the date in your phone calendar.</div>"
+]
+],
+"bn": [
+"WCG ক্লাব বর্ষপূর্তি শুরু ১ ফেব্রুয়ারি ২০২৭",
+[
+"আরও একটি উদযাপন, এ বছর আবারও ...K??? কয়েন। ইভেন্ট শুরু ১ ফেব্রুয়ারি ২০২৭, বাংলাদেশ সময় রাত ১২টায়।",
+"কত কয়েন, সেটা এখনও চমক। wcgefootball.com-এ লাইভ কাউন্টডাউন দেখুন।"
+]
+],
+"slug": "wcg-club-anniversary-2027",
+"q": "73567c298b21",
+"mod": "2026-12-31"
 }
 },
 "res": {
@@ -1165,11 +1194,11 @@
 "2026-12-26"
 ],
 "news/": [
-"3b7b38bb5693",
+"965a6dcea2f1",
 "2026-12-31"
 ],
 "bn/": [
-"ebc61379740a",
+"c5aff9fc8b86",
 "2026-12-31"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1199,6 +1228,10 @@
 "cobeg-top-players-29-december-2026": [
 "8975dee8941d",
 "2026-12-29"
+],
+"wcg-club-anniversary-2027": [
+"4f300d1cdfe4",
+"2026-12-31"
 ]
 }
 }

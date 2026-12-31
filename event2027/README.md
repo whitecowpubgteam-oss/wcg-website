@@ -1,0 +1,4 @@
+# WCG Club Anniversary (starts 1 Feb 2027 00:00 Bangladesh time)
+Live since 31 Dec 2026: scoreboard section between EVENT-START/EVENT-END in index.html (style #evcss, countdown in tick()), first News item, events/club-anniversary-2027.jpg (poster.py), page news/wcg-club-anniversary-2027.html, app News > Club.
+patch.py was a ONE-TIME patch: do not run again. Old December section: tools/section-anniversary.html.
+When Romel tells the coin amount: replace every "...K???" (section, News item, Bangla words, poster.py, tools/pages.py) and make the poster again with a new file name.
