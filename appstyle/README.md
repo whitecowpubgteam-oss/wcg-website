@@ -15,3 +15,6 @@ Style names already used elsewhere (do not reuse in the app): st, ch, mc, mcs.
 Name WCG eFOOTBALL CLUB; outlined words PLAYERS OF THE WEEK + date behind the 3 players (.wkt opens the potw poster, each player opens his page). hometop.py is a one-time patch, later small changes were made straight in index.html: do not run it again. Test: home_test.py. New photo cut = NEW file name in cut/ (nhrony2...) and change CUT, so phones do not keep the old picture.
 
 Home players are sized by head (HDS + headFit in index.html). After adding or renaming a cut-out: python3 tools/appstyle/heads.py, check /tmp/heads.png, copy the first 3 numbers of the new player into HDS.
+
+## News page (31 Dec 2026)
+Front page A + own look per tab. newspage.py = one-time patch (later small fixes straight in index.html, do not run again). Everything comes from wcgNews: folder of the poster picks colour and group (NTH), names in the poster alt text pick the cut-outs (cutsIn), numbers come from the first text ('with N points', 'ranked #N', 'most wins (N)'). Keep that wording in new news items. A new poster folder = add it to NTH. Test: news_test.py -> /tmp/N.png
