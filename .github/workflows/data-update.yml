@@ -1,0 +1,98 @@
+name: WCG data update
+
+# Runs by itself every Sunday, Monday, Wednesday and Friday at 8:17 PM UK time (summer and winter time are handled).
+# For an extra run on a matchday: GitHub app or website > Actions > WCG data update > Run workflow.
+on:
+  schedule:
+    - cron: '17 20 * * 0,1,3,5'
+      timezone: 'Europe/London'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Test only: show what would change, save nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # save the new numbers
+  issues: write     # tell the owner when something looks wrong
+  pages: write      # ask GitHub Pages to publish the new version
+
+concurrency:
+  group: wcg-data-update
+  cancel-in-progress: false
+
+env:
+  DRY: ${{ (inputs.dry_run || github.ref_name != github.event.repository.default_branch) && '1' || '' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Page builder (branch "work")
+        uses: actions/checkout@v4
+        with:
+          ref: work
+          path: tools
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser for the two sites that need one
+        run: pip install --quiet playwright==1.49.1 pillow && playwright install --with-deps --only-shell chromium
+
+      - name: Count of failed tries per site
+        uses: actions/cache/restore@v4
+        with:
+          path: .run
+          key: skips-${{ github.run_id }}
+          restore-keys: skips-
+
+      - name: Safety checks of the updater itself
+        run: python3 .github/scripts/test_update.py
+
+      - name: Read the 7 community sites
+        run: |
+          mkdir -p .run
+          [ -n "$DRY" ] && export OUT_PAGE="$PWD/index.html"   # test run: this throwaway copy only, never saved
+          RUN_REPORT="$PWD/.run/report.json" python3 .github/scripts/update_data.py ${DRY:+--dry-run}
+
+      - name: Rebuild news, Bangla page and calendars, then check the site
+        id: build
+        run: |
+          git diff --quiet -- index.html && { echo "No new data: nothing to build."; exit 0; }
+          if [ -f tools/dress.py ]; then python3 tools/pages.py && python3 tools/pages.py --check
+          else echo "- The page builder on branch \"work\" is an older version: the Bangla page and calendars were left as they are." >> "$GITHUB_STEP_SUMMARY"; fi
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          [ -f tools/dress.py ] && python3 tools/cal/make_cal.py
+          python3 .github/scripts/check_site.py
+          [ -f tools/control/test.py ] && python3 tools/control/test.py > .run/control.txt || { tail -5 .run/control.txt; exit 1; }   # WCG Control must still read the page
+          echo "ready=1" >> "$GITHUB_OUTPUT"
+
+      - name: Save and publish
+        if: steps.build.outputs.ready == '1' && env.DRY == ''
+        run: |
+          git config user.name 'WCG data update'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html bn news cal sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Automatic data update: $(TZ=Asia/Dhaka date '+%-d %b %Y, %H:%M') BD time"
+          for n in 1 2 3; do git pull --rebase --quiet && git push --quiet && break; [ $n = 3 ] && exit 1; sleep 10; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent && echo "- Published: the website shows it in a few minutes." >> "$GITHUB_STEP_SUMMARY" || echo "- Saved, but GitHub did not confirm the publish. Check wcgefootball.com in 10 minutes." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue only when it matters
+        if: ${{ !cancelled() }}
+        env:
+          JOB: ${{ job.status }}
+        run: python3 .github/scripts/alert.py
+
+      - name: Remember failed tries
+        if: ${{ !cancelled() && env.DRY == '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .run
+          key: skips-${{ github.run_id }}

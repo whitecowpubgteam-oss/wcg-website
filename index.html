@@ -1576,7 +1576,7 @@ function draw(){
  const res=GK.res.map(r=>{const wh=W(r[1]),us=wh?r[2]:r[3],th=wh?r[3]:r[2],cl=us>th?'w':us<th?'l':'d';return '<div class="mrow '+cl+'"><div class="a"><b>'+e(r[1])+'</b></div><div class="m">'+r[2]+'-'+r[3]+'</div><div><b>'+e(r[4])+'</b></div><small>'+dt(r[0])+(r[5]?' · '+e(r[5]):'')+' · WCG '+(cl==='w'?'win':cl==='l'?'loss':'draw')+'</small></div>'}).join('');
  const up=GK.fx.map(f=>'<div class="mrow d"><div class="a"><b>'+e(f[1])+'</b></div><div class="m">vs</div><div><b>'+e(f[2])+'</b></div><small>'+dt(f[0])+' · '+e(f[3])+'</small></div>').join('');
  fx.innerHTML='<h3 style="font-size:22px;margin:0 0 8px;color:#fff">Upcoming fixtures</h3><div class="mlist">'+up+'</div><h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3><div class="mlist">'+res+'</div>';
- document.querySelectorAll('.gkUpd').forEach(x=>x.textContent=GK.upd);{const n=document.getElementById('gkCnt');if(n)n.textContent=GK.pl.length}
+ document.querySelectorAll('.gkUpd').forEach(x=>x.textContent=GK.upd+' (BD time)');{const n=document.getElementById('gkCnt');if(n)n.textContent=GK.pl.length}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
@@ -1665,7 +1665,7 @@ function draw(){
  const res=EC.res.map(r=>{const wh=W(r[1]),us=wh?r[2]:r[3],th=wh?r[3]:r[2],cl=us>th?'w':us<th?'l':'d';return '<div class="mrow '+cl+'"><div class="a"><b>'+e(r[1])+'</b></div><div class="m">'+r[2]+'-'+r[3]+'</div><div><b>'+e(r[4])+'</b></div><small>'+dt(r[0])+(r[5]?' · '+e(r[5]):'')+' · WCG '+(cl==='w'?'win':cl==='l'?'loss':'draw')+'</small></div>'}).join('');
  const up=EC.fx.map(f=>'<div class="mrow d"><div class="a"><b>'+e(f[1])+'</b></div><div class="m">vs</div><div><b>'+e(f[2])+'</b></div><small>'+dt(f[0])+' · '+e(f[3])+'</small></div>').join('');
  fx.innerHTML='<h3 style="font-size:22px;margin:0 0 8px;color:#fff">Upcoming fixtures</h3><div class="mlist">'+(up||'<p style="color:#aab0ba">No fixtures announced yet.</p>')+'</div><h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3><div class="mlist">'+res+'</div>';
- document.querySelectorAll('.ecUpd').forEach(x=>x.textContent=EC.upd);
+ document.querySelectorAll('.ecUpd').forEach(x=>x.textContent=EC.upd+' (BD time)');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
@@ -1782,7 +1782,7 @@ function draw(){const rk=document.getElementById('rkEkBody'),pl=document.getElem
  rk.innerHTML=EK.club.map(t=>'<div class="ttov"><div class="ttrk"><div><b>#'+t.rk+'</b><small>OF '+t.of+'</small></div></div><div><h3>'+e(t.t)+'</h3><div class="ttnums"><span class="p"><b>'+t.pts+'</b>pts</span><span><b>'+t.p+'</b>played</span><span class="w"><b>'+t.w+'</b>W</span><span><b>'+t.d+'</b>D</span><span class="l"><b>'+t.l+'</b>L</span><span><b>'+(t.p?Math.round(t.w/t.p*1000)/10:0)+'%</b>win</span><span><b>'+(t.gf>t.ga?'+':'')+(t.gf-t.ga)+'</b>GD</span><span><b>'+t.motm+'</b>MOTM</span><span><b>'+t.sq+'</b>players</span></div></div></div>').join('');
  pl.innerHTML=EK.pl.map(a=>'<li><span class="gkr">#'+a[1]+'</span><button type="button" class="gkn" data-n="'+e(a[0])+'">'+e(a[0])+'<small>'+(a[6]?'★'+a[6]+' MOTM':'WCG eFootball Club')+'</small></button><span class="gkp"><b>'+a[7]+'</b> pts</span><span class="gks">'+a[3]+'-'+a[4]+'-'+a[5]+' · '+(Math.round(a[3]/a[2]*1000)/10)+'%</span></li>').join('');
  pl.onclick=ev=>{const b=ev.target.closest('.gkn');if(b&&window.wcgOpenPlayer)wcgOpenPlayer(b.dataset.n,b)};
- document.getElementById('ekUpd').textContent=EK.upd}
+ document.getElementById('ekUpd').textContent=EK.upd+' (BD time)'}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
 /*CBC-START*/window.CBCLUB={upd:"27 December 2026",rk:17,p:567,w:365,d:38,l:164};/*CBC-END*/
@@ -1811,7 +1811,7 @@ function draw(){
  const res=EB.res.map(r=>{const wh=W(r[1]),us=wh?r[2]:r[3],th=wh?r[3]:r[2],cl=us>th?'w':us<th?'l':'d';return '<div class="mrow '+cl+'"><div class="a"><b>'+e(r[1])+'</b></div><div class="m">'+r[2]+'-'+r[3]+'</div><div><b>'+e(r[4])+'</b></div><small>'+dt(r[0])+(r[5]?' · '+e(r[5]):'')+' · WCG '+(cl==='w'?'win':cl==='l'?'loss':'draw')+'</small></div>'}).join('');
  const tdB=new Date(Date.now()+6*3600e3).toISOString().slice(0,10),FL=EB.fx.filter(f=>!f[0]||f[0]>=tdB),up=FL.map((f,i)=>(i===8?'<details class="ebAll"><summary style="cursor:pointer;padding:12px;text-align:center;font-weight:700;color:#fff;border:1px solid #2e333b;border-radius:12px">Show all '+FL.length+' matches</summary><div class="mlist" style="margin-top:8px">':'')+'<div class="mrow '+(f[4]?'l':'d')+'"><div class="a"><b>'+e(f[1])+'</b></div><div class="m">'+(f[4]?'W/O':'vs')+'</div><div><b>'+e(f[2])+'</b></div><small>'+dt(f[0])+' · '+e(f[3])+(f[4]?' · '+e(f[4]):'')+'</small></div>').join('')+(FL.length>8?'</div></details>':'');
  fx.innerHTML='<h3 style="font-size:22px;margin:0 0 8px;color:#fff">Upcoming fixtures</h3><div class="mlist">'+(up||'<p style="color:#aab0ba">No fixtures announced yet.</p>')+'</div>'+(res?'<h3 style="font-size:22px;margin:24px 0 8px;color:#fff">Recent results</h3><div class="mlist">'+res+'</div>':'');
- document.querySelectorAll('.ebUpd').forEach(x=>x.textContent=EB.upd);
+ document.querySelectorAll('.ebUpd').forEach(x=>x.textContent=EB.upd+' (BD time)');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
 })();
@@ -1907,7 +1907,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    <div class="mrow w"><div class="a"><b>WCG Academy</b></div> <div class="m">11-1-9</div> <div><b>21 played</b></div> <small>Won 11 · drew 1 · lost 9 · captain Nazmul Nayem</small></div>
    <div class="mrow d"><div class="a"><b>WCG Youth</b></div> <div class="m">0-0-0</div> <div><b>0 played</b></div> <small>No matches yet</small></div>
   </div>
-  <p style="font-size:13px;color:#8f949c;margin-top:14px">Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901" style="color:#d3d6db">WCG on ttsbd.xyz</a>. Updated 18 December 2026.</p>
+  <p style="font-size:13px;color:#8f949c;margin-top:14px">Match-by-match TTSBD fixtures and results are coming soon. Until then, see every match on <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901" style="color:#d3d6db">WCG on ttsbd.xyz</a>. Updated 18 December 2026 (BD time).</p>
 </div>
  <div id="pGk" hidden>
   <p style="color:#d3d6db;margin:0 0 16px">WCG's fixtures and results on GKEC, the Glorious Knights eFootball Community of Bangladesh.</p>
@@ -1984,7 +1984,7 @@ window.MC=[
   <div><b>Mahbubur Rahmn</b> <span>Manager</span></div>
   <div><b>Nazmul Nayem</b> <span>Captain · Vice-captain Al Vèè</span></div>
  </div>
-<p class="ttsrc">From <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a> club page. Updated 24 December 2026.</p>
+<p class="ttsrc">From <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a> club page. Updated 24 December 2026 (BD time).</p>
 </div>
 <div id="rkPCb" hidden>
 <div class="club" id="cbTop"></div>
@@ -1999,7 +1999,7 @@ window.MC=[
 <div class="ttt"><div class="n">Academy</div> <div class="r">#10</div> <div class="s">11W 1D 9L · <em>52.4%</em></div> <div class="c">315 pts · Capt. Nazmul Nayem</div></div>
 <div class="ttt"><div class="n">Youth</div> <div class="r">#118</div> <div class="s">No matches yet</div> <div class="c">Foundation</div></div>
 </div>
-<p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 18 December 2026.</p>
+<p class="ttsrc">From <a href="https://www.ttsbd.xyz/club-ranking?clubId=a26ea437-578d-453a-9102-eda06021d901">TTSBD</a> club page. Updated 18 December 2026 (BD time).</p>
 </div>
 <div id="rkPGk" hidden>
 <p class="ttsrc" style="margin:0 0 8px">GKEC club power standings · 2 WCG teams · <span id="gkCnt">40</span> players</p>
@@ -2109,7 +2109,7 @@ window.MC=[
  <div class="mohd"><h2 id="motmT">Man of the Match</h2> <div class="mosum" id="moSum"></div></div>
  <div class="mosl" id="moSl" tabindex="0" aria-label="Man of the Match slideshow" aria-roledescription="carousel"></div>
  <div class="monav"><div class="dots" id="moDots"></div></div>
- <p class="mosrc">From official match cards on <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a>. <span id="moUpd">Updated 24 December 2026.</span></p>
+ <p class="mosrc">From official match cards on <a href="https://www.efcob.com/club/zofox49hx7drt6eeyanurbk8">eFCOB</a>. <span id="moUpd">Updated 24 December 2026 (BD time).</span></p>
 </div></section>
 <section id="stars"><div class="wrap">
  <h2>Stars of November–December</h2>
