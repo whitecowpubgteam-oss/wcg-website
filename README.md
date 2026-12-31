@@ -4,3 +4,8 @@ Moved off `main` on 26 Dec 2026 so visitors can't open them. In the clone they s
 A commit on main also saves and pushes tools/ by itself (post-commit hook). By hand: `bash tools/save.sh`.
 The branch is still public on GitHub: write nothing private here.
 Google pages (stories, Bangla, sitemap): tools/pages.py, see tools/pages/README.md.
+
+## Phone fixes in index.html (31 Dec 2026, style block `mfix`)
+- Ticker: the label says LIVE only while the match on screen is being played (2 hours from kick-off), otherwise LATEST.
+- tawk.to turns its green circle back on by itself. The class `tkoff` on `<html>` hides it until the visitor opens the chat. Website only, not the app.
+- The December coins countdown ends at `2027-01-01T00:00:00+06:00` (midnight BD time). Always write the +06:00.
