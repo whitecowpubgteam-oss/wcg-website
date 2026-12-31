@@ -75,15 +75,15 @@ with sync_playwright() as p: # MOTM by community, as the site itself shows it
     b=p.chromium.launch();g=b.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost:8767' in r.request.url else r.abort());g.goto('http://localhost:8767/');g.wait_for_timeout(2500)
     mt=g.evaluate("n=>moTxt(wcgPlayerBuild(n).mo)",W['n']);g.unroute_all(behavior='ignoreErrors');b.close();sv.terminate()
 assert sum(int(x.rsplit(' ',1)[1]) for x in mt.split(' · '))==W['mt']
-rc=car(R);uno=f" COBEG's Career box also counts unofficial matches. With them he has {rc[1]} wins in {rc[0]} matches (small line on the poster)." if rc else ''
+rc=car(R);uno=f" COBEG's Career box also counts unofficial matches. With them the total is {rc[1]} wins in {rc[0]} matches (small line on the poster)." if rc else ''
 ac=car(A);auno=f" With COBEG unofficial matches: {ac[1]} wins in {ac[0]}, {100*ac[1]/ac[0]:.1f}% (small line on the poster)." if ac else ''
 fr=F['r']
 HOW=[['Which dates?',f"COBEG, ECOB, EFOB and eKickHub: all time, up to {UPTO}. eFCOB: season 2025/26. GKEC: 2026. Club Rank: {PER} only."],
-[f"Most wins: {nm(R)}, {R['w']}",f"We add his official wins from every community: {sm(R,1)} = {R['w']}. "+nx(WI,lambda t:t['w'])+uno],
+[f"Most wins: {nm(R)}, {R['w']}",f"We add the official wins from every community: {sm(R,1)} = {R['w']}. "+nx(WI,lambda t:t['w'])+uno],
 [f"Most Man of the Match: {nm(W)}, {W['mt']}",f"We add every MOTM award: {mt.replace(' · ',' + ')} = {W['mt']}. "+nx(MO,lambda t:t['mt'])],
 [f"Best win rate: {nm(A)}, {pct(A)}",f"Wins divided by matches: {A['w']} ÷ {A['p']} = {pct(A)}. A draw is not a win. Only players with 100 or more official matches can take this record, so a few lucky games are not enough. "+nx(WR,pct)+auno],
 [f"Top score in Best XI: {nm(P)}, {P['s']:.1f} of 100",f"Win rate {P['q']:.1f} of 50 + wins {P['e']:.1f} of 25 + MOTM {P['m']:.1f} of 15 + communities {P['v']:.1f} of 10 = {P['s']:.1f}. Here a draw counts as half a win (ECOB does not show draws), and the win rate part is adjusted so a few lucky games are not enough. "+nx(XI,lambda t:f"{t['s']:.1f}")],
-[f"Number 1 in Club Rank: {nm(F)}, {fr['pts']:.2f} points",f"The points come from our club sheet (Player Performance Database). In {PER} he played {fr['p']} matches: {fr['w']} wins, {fr['d']} draws, {fr['l']} losses. "+nx(CR,lambda t:f"{t['r']['pts']:.2f}")],
+[f"Number 1 in Club Rank: {nm(F)}, {fr['pts']:.2f} points",f"The points come from our club sheet (Player Performance Database). {PER}: {fr['p']} matches, {fr['w']} wins, {fr['d']} draws, {fr['l']} losses. "+nx(CR,lambda t:f"{t['r']['pts']:.2f}")],
 ['Why is the big number lower than my COBEG Career number?',"COBEG shows two boxes. All-Time has official matches. Career has the same matches plus unofficial ones. We never add the two boxes together, because that would count the same match twice. Records use official matches so it is fair for everyone."],
 ['Not counted',"PESBD and TTSBD, because we can't read full player stats there."]]
 BN=[['কোন সময়ের হিসাব?',f"COBEG, ECOB, EFOB, eKickHub: শুরু থেকে {UPTO} পর্যন্ত। eFCOB: ২০২৫/২৬ সিজন। GKEC: ২০২৬। Club Rank: শুধু {PER}।"],

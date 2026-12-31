@@ -1,13 +1,13 @@
 {
 "pics": {
 "win-milestones-december-2026": "milestones/wall-2026-12-26.jpg|1063524",
-"record-holders-december-2026": "records/2026-12.jpg|813895",
+"record-holders-december-2026": "records/2026-12b.jpg|797440",
 "efob-top-players-26-december-2026": "community/efob-2026-12-26.jpg|504328",
 "best-xi-december-2026": "bestxi/2026-12d.jpg|1147127",
 "one-club-stars-25-december-2026": "allstars/2026-12-25c.jpg|800501",
 "ekickhub-top-players-25-december-2026": "community/ekickhub-2026-12-25.jpg|486302",
 "big-wins-25-december-2026": "bigwins/2026-12-25b.jpg|672914",
-"stars-of-november-december-2026": "news-stars-novdec.jpg?v=8|234371",
+"stars-of-november-december-2026": "news-stars-novdec.jpg?v=9|234440",
 "nazmul-nayem-reaches-200-wins": "a/8.jpg?v=2|116453",
 "match-reminders-and-fan-vote": "news/features-reminders-vote.jpg|213800",
 "club-rank-november-december-2026": "news-rank-novdec.jpg?v=2|270798",
@@ -21,37 +21,37 @@
 },
 "st": {
 "record-holders-december-2026": {
-"src": "records/2026-12.jpg",
-"alt": "WCG Record Holders up to 26 Dec 2026: Md. Raju most wins 454, Wahidur Zzaman most man of the match 40, Abdullah Rafi best win rate 68%, Protham Sarker top score in wcg best xi 86.8, FaHim number 1 in club rank 166",
+"src": "records/2026-12b.jpg",
+"alt": "WCG Record Holders up to 31 Dec 2026: Md. Raju most wins 462, Wahidur Zzaman most man of the match 40, Abdullah Rafi best win rate 68%, Protham Sarker top score in wcg best xi 87.5, Protham Sarker number 1 in club rank 221",
 "kick": "Records",
-"when": "26 Dec 2026",
+"when": "31 Dec 2026",
 "date": "2026-12-26",
-"title": "WCG Record Holders, December 2026: Md. Raju leads with 454 wins",
-"desc": "Md. Raju has the most wins (454). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best…",
+"title": "WCG Record Holders, December 2026: Md. Raju leads with 462 wins",
+"desc": "Md. Raju has the most wins (462). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best…",
 "intro": [
-"Md. Raju has the most wins (454). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best XI score (86.8). FaHim is number 1 in Club Rank.",
+"Md. Raju has the most wins (462). Wahidur Zzaman has the most MOTM awards (40). Abdullah Rafi has the best win rate (68%). Protham Sarker has the top Best XI score (87.5). Protham Sarker is number 1 in Club Rank.",
 "Every number is a real, official result from the communities WCG plays in. This is how each record was calculated."
 ],
 "sec": [
 [
 "How we calculated each record",
-"<div class=\"card\"><b>Which dates?</b><br>COBEG, ECOB, EFOB and eKickHub: all time, up to 26 Dec 2026. eFCOB: season 2025/26. GKEC: 2026. Club Rank: November → December 2026 only.</div><div class=\"card\"><b>Most wins: Md. Raju, 454</b><br>We add his official wins from every community: COBEG 315 + eFCOB 44 + GKEC 20 + ECOB 19 + EFOB 44 + eKickHub 12 = 454. Next: Shojib Hossain 352, S M Taj Ahmed 311. COBEG&#x27;s Career box also counts unofficial matches. With them he has 483 wins in 925 matches (small line on the poster).</div><div class=\"card\"><b>Most Man of the Match: Wahidur Zzaman, 40</b><br>We add every MOTM award: COBEG 31 + eFCOB 3 + GKEC 3 + ECOB 3 = 40. Next: Yousuf Howlader 35, Rakin Zyan 35.</div><div class=\"card\"><b>Best win rate: Abdullah Rafi, 68.3%</b><br>Wins divided by matches: 114 ÷ 167 = 68.3%. A draw is not a win. Only players with 100 or more official matches can take this record, so a few lucky games are not enough. Next: Raiyan Zaman 64.9%, Protham Sarker 61.0%. With COBEG unofficial matches: 153 wins in 223, 68.6% (small line on the poster).</div><div class=\"card\"><b>Top score in Best XI: Protham Sarker, 86.8 of 100</b><br>Win rate 44.4 of 50 + wins 18.8 of 25 + MOTM 13.6 of 15 + communities 10.0 of 10 = 86.8. Here a draw counts as half a win (ECOB does not show draws), and the win rate part is adjusted so a few lucky games are not enough. Next: S M Taj Ahmed 85.2, Yousuf Howlader 82.5.</div><div class=\"card\"><b>Number 1 in Club Rank: FaHim, 165.73 points</b><br>The points come from our club sheet (Player Performance Database). In November → December 2026 he played 85 matches: 52 wins, 9 draws, 24 losses. Next: Abdullah Rafi 152.21, Nazmul Nayem 150.18.</div><div class=\"card\"><b>Why is the big number lower than my COBEG Career number?</b><br>COBEG shows two boxes. All-Time has official matches. Career has the same matches plus unofficial ones. We never add the two boxes together, because that would count the same match twice. Records use official matches so it is fair for everyone.</div><div class=\"card\"><b>Not counted</b><br>PESBD and TTSBD, because we can&#x27;t read full player stats there.</div>"
+"<div class=\"card\"><b>Which dates?</b><br>COBEG, ECOB, EFOB and eKickHub: all time, up to 31 Dec 2026. eFCOB: season 2025/26. GKEC: 2026. Club Rank: November → December 2026 only.</div><div class=\"card\"><b>Most wins: Md. Raju, 462</b><br>We add the official wins from every community: COBEG 316 + eFCOB 45 + GKEC 26 + ECOB 19 + EFOB 44 + eKickHub 12 = 462. Next: Shojib Hossain 356, S M Taj Ahmed 319. COBEG&#x27;s Career box also counts unofficial matches. With them the total is 492 wins in 943 matches (small line on the poster).</div><div class=\"card\"><b>Most Man of the Match: Wahidur Zzaman, 40</b><br>We add every MOTM award: COBEG 31 + eFCOB 3 + GKEC 3 + ECOB 3 = 40. Next: Protham Sarker 36, Yousuf Howlader 35.</div><div class=\"card\"><b>Best win rate: Abdullah Rafi, 68.4%</b><br>Wins divided by matches: 119 ÷ 174 = 68.4%. A draw is not a win. Only players with 100 or more official matches can take this record, so a few lucky games are not enough. Next: Raiyan Zaman 64.0%, Protham Sarker 61.1%. With COBEG unofficial matches: 161 wins in 233, 69.1% (small line on the poster).</div><div class=\"card\"><b>Top score in Best XI: Protham Sarker, 87.5 of 100</b><br>Win rate 44.3 of 50 + wins 18.9 of 25 + MOTM 14.2 of 15 + communities 10.0 of 10 = 87.5. Here a draw counts as half a win (ECOB does not show draws), and the win rate part is adjusted so a few lucky games are not enough. Next: S M Taj Ahmed 85.3, Yousuf Howlader 82.3.</div><div class=\"card\"><b>Number 1 in Club Rank: Protham Sarker, 220.88 points</b><br>The points come from our club sheet (Player Performance Database). November → December 2026: 106 matches, 69 wins, 13 draws, 24 losses. Next: Antu 198.54, Alvee 188.52.</div><div class=\"card\"><b>Why is the big number lower than my COBEG Career number?</b><br>COBEG shows two boxes. All-Time has official matches. Career has the same matches plus unofficial ones. We never add the two boxes together, because that would count the same match twice. Records use official matches so it is fair for everyone.</div><div class=\"card\"><b>Not counted</b><br>PESBD and TTSBD, because we can&#x27;t read full player stats there.</div>"
 ]
 ],
 "bn": [
 "WCG রেকর্ড হোল্ডারস, ডিসেম্বর ২০২৬",
 [
-"কোন সময়ের হিসাব?: COBEG, ECOB, EFOB, eKickHub: শুরু থেকে 26 Dec 2026 পর্যন্ত। eFCOB: ২০২৫/২৬ সিজন। GKEC: ২০২৬। Club Rank: শুধু November → December 2026।",
-"সবচেয়ে বেশি জয়: Md. Raju, 454: সব কমিউনিটির অফিসিয়াল জয় যোগ করা হয়েছে: COBEG 315 + eFCOB 44 + GKEC 20 + ECOB 19 + EFOB 44 + eKickHub 12 = 454। COBEG-এর আনঅফিসিয়াল ম্যাচসহ 925 ম্যাচে 483 জয় (পোস্টারের ছোট লাইন)।",
+"কোন সময়ের হিসাব?: COBEG, ECOB, EFOB, eKickHub: শুরু থেকে 31 Dec 2026 পর্যন্ত। eFCOB: ২০২৫/২৬ সিজন। GKEC: ২০২৬। Club Rank: শুধু November → December 2026।",
+"সবচেয়ে বেশি জয়: Md. Raju, 462: সব কমিউনিটির অফিসিয়াল জয় যোগ করা হয়েছে: COBEG 316 + eFCOB 45 + GKEC 26 + ECOB 19 + EFOB 44 + eKickHub 12 = 462। COBEG-এর আনঅফিসিয়াল ম্যাচসহ 943 ম্যাচে 492 জয় (পোস্টারের ছোট লাইন)।",
 "সবচেয়ে বেশি MOTM: Wahidur Zzaman, 40: সব MOTM যোগ করা হয়েছে: COBEG 31 + eFCOB 3 + GKEC 3 + ECOB 3 = 40।",
-"সেরা জয়ের হার: Abdullah Rafi, 68.3%: জয় ÷ ম্যাচ: 114 ÷ 167 = 68.3%। ড্র জয় হিসেবে ধরা হয় না। কমপক্ষে ১০০টি অফিসিয়াল ম্যাচ খেলতে হবে।",
-"Best XI-এ সর্বোচ্চ স্কোর: Protham Sarker, 86.8: ১০০-এর মধ্যে: জয়ের হার 44.4/50 + জয় 18.8/25 + MOTM 13.6/15 + কমিউনিটি 10.0/10।",
-"Club Rank-এ ১ নম্বর: FaHim, 165.73: আমাদের ক্লাব শিটের পয়েন্ট। November → December 2026: 85 ম্যাচ, 52 জয়, 9 ড্র, 24 হার।"
+"সেরা জয়ের হার: Abdullah Rafi, 68.4%: জয় ÷ ম্যাচ: 119 ÷ 174 = 68.4%। ড্র জয় হিসেবে ধরা হয় না। কমপক্ষে ১০০টি অফিসিয়াল ম্যাচ খেলতে হবে।",
+"Best XI-এ সর্বোচ্চ স্কোর: Protham Sarker, 87.5: ১০০-এর মধ্যে: জয়ের হার 44.3/50 + জয় 18.9/25 + MOTM 14.2/15 + কমিউনিটি 10.0/10।",
+"Club Rank-এ ১ নম্বর: Protham Sarker, 220.88: আমাদের ক্লাব শিটের পয়েন্ট। November → December 2026: 106 ম্যাচ, 69 জয়, 13 ড্র, 24 হার।"
 ]
 ],
 "slug": "record-holders-december-2026",
-"q": "206cd9fe1387",
-"mod": "2026-12-26"
+"q": "0a854e515f93",
+"mod": "2026-12-31"
 },
 "efob-top-players-26-december-2026": {
 "src": "community/efob-2026-12-26.jpg",
@@ -368,7 +368,7 @@
 "mod": "2026-12-26"
 },
 "stars-of-november-december-2026": {
-"src": "news-stars-novdec.jpg?v=8",
+"src": "news-stars-novdec.jpg?v=9",
 "alt": "Stars of November–December 2026 poster with Protham Sarker, Md Wahidur Zzaman, Abdullah Al Rafi and Md. Raju",
 "kick": "Stars",
 "when": "31 December 2026",
@@ -376,7 +376,7 @@
 "title": "WCG Stars of November–December 2026: Protham Sarker, Md Wahidur Zzaman and more",
 "desc": "Protham Sarker tops the rankings and the scoring charts with 311 goals. Abdullah Al Rafi takes best win rate: 71%, level with Protham Sarker and other…",
 "intro": [
-"Protham Sarker tops the rankings and the scoring charts with 311 goals. Abdullah Al Rafi takes best win rate: 71%, level with Protham Sarker and other players, but with the best goal difference (+125). Md Wahidur Zzaman is our Man of the Match king with 40 all-time awards, and Md. Raju leads for clean sheets (140 on COBEG)."
+"Protham Sarker tops the rankings and the scoring charts with 311 goals. Abdullah Al Rafi takes best win rate: 71%, level with Protham Sarker and other players, but with the best goal difference (+125). Md Wahidur Zzaman is our Man of the Match king with 40 all-time awards, and Md. Raju leads for clean sheets (141 on COBEG)."
 ],
 "sec": [
 [
@@ -391,7 +391,7 @@
 ]
 ],
 "slug": "stars-of-november-december-2026",
-"q": "92c227fb1cf0",
+"q": "58baf577baf4",
 "mod": "2026-12-31"
 },
 "ecob-top-players-27-december-2026": {
@@ -1121,15 +1121,15 @@
 "2026-12-26"
 ],
 "record-holders-december-2026": [
-"2de2b48e2545",
-"2026-12-26"
+"f2fc07726009",
+"2026-12-31"
 ],
 "efob-top-players-26-december-2026": [
 "d203d510f5c8",
 "2026-12-26"
 ],
 "best-xi-december-2026": [
-"e772dbd8e051",
+"ab5c227caced",
 "2026-12-31"
 ],
 "one-club-stars-25-december-2026": [
@@ -1145,7 +1145,7 @@
 "2026-12-26"
 ],
 "stars-of-november-december-2026": [
-"f71e7aa2bcac",
+"d558a7b2401d",
 "2026-12-31"
 ],
 "nazmul-nayem-reaches-200-wins": [
@@ -1157,7 +1157,7 @@
 "2026-12-26"
 ],
 "club-rank-november-december-2026": [
-"1900ccb29177",
+"3fdc05afa309",
 "2026-12-31"
 ],
 "players-of-the-week-21-december-2026": [
@@ -1165,7 +1165,7 @@
 "2026-12-26"
 ],
 "news/": [
-"2c69df3b1135",
+"3b7b38bb5693",
 "2026-12-31"
 ],
 "bn/": [

@@ -89,7 +89,7 @@ def story(n,D):
     o=dict(src=src,alt=alt,kick=tag,when=date,date=d,title=t,desc=p,intro=[p],sec=[],bn=[t,[]],slug='')
     if f.startswith('records/'):
         h=D['HOW'].get(f,{'en':[],'bn':[]});g=re.findall(r'(?:: |, )([^,:]+?) (most|best|top|number)([^,]*?) ([\d.]+%?)(?=,|$)',alt)
-        o.update(slug='record-holders-'+slugify(my),title=f'WCG Record Holders, {my}: Md. Raju leads with 454 wins' if 'Md. Raju has the most wins (454)' in p else f'WCG Record Holders, {my}',intro=[p,'Every number is a real, official result from the communities WCG plays in. This is how each record was calculated.'],sec=[['How we calculated each record',qa(h['en'])]] if h['en'] else [],
+        o.update(slug='record-holders-'+slugify(my),title=(lambda w:f'WCG Record Holders, {my}: {w[1]} leads with {w[2]} wins' if w else f'WCG Record Holders, {my}')(re.match(r'(.+?) has the most wins \((\d+)\)',p)),intro=[p,'Every number is a real, official result from the communities WCG plays in. This is how each record was calculated.'],sec=[['How we calculated each record',qa(h['en'])]] if h['en'] else [],
           bn=[f'WCG রেকর্ড হোল্ডারস, {mb}',[f'{a}: {c}' for a,c in h['bn'][:6]]])
     elif f.startswith('community/'):
         c=tag;L=ranks(alt);ws=re.search(r'(\d+) wins in (\d+) matches',p);last=json.load(open('tools/community/last.json')) if os.path.exists('tools/community/last.json') else {}
