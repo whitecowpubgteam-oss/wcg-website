@@ -3,3 +3,4 @@ Live since 31 Dec 2026: scoreboard section between EVENT-START/EVENT-END in inde
 patch.py was a ONE-TIME patch: do not run again. Old December section: tools/section-anniversary.html.
 When Romel tells the coin amount: replace every "...K???" (section, News item, Bangla words, poster.py, tools/pages.py) and make the poster again with a new file name.
 Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Club est. February 2022. Never mix them.
+December 2026 event = WhiteCow Gaming anniversary (2020); 1 February = WCG Club Anniversary (2022).

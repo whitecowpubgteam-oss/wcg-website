@@ -152,7 +152,7 @@ def story(n,D):
         if w:o['title']=f'{w[1]} reaches {w[2]} wins on COBEG';o['bn']=[f'{w[1]}: COBEG-এ {BN(w[2])} জয়',[f'{BN(a[1])} ম্যাচে {BN(a[2])} জয় ও {BN(a[3])} গোল, সর্বকালের র‍্যাঙ্ক #{BN(a[4])}। অভিনন্দন!'] if a else []]
         if a:o['sec']=[['All-time numbers on COBEG',table(['Matches','Wins','Goals','All-time rank'],[[a[1],a[2],a[3],'#'+a[4]]])]]
     o['desc']=cut(o['desc'] if len(o['desc'])>70 else o['desc']+' '+o['title']);o['date']=o['date'] or TODAY;return o
-OLD=[dict(slug='anniversary-2026',title='WCG anniversary: 70,000+ eFootball coins for club players',date='2026-12-01',mod='2026-12-31',thumb='news-anniversary.jpg',kick='Anniversary',bn=['WCG বার্ষিকী: ৭০,০০০+ eFootball কয়েন',[]]),
+OLD=[dict(slug='anniversary-2026',title='WhiteCow Gaming anniversary: 70,000+ eFootball coins for club players',date='2026-12-01',mod='2026-12-31',thumb='news-anniversary.jpg',kick='Anniversary',bn=['WhiteCow Gaming বার্ষিকী: ৭০,০০০+ eFootball কয়েন',[]]),
      dict(slug='player-milestones-2026',title='Md. Raju passes 300 wins as WCG players hit new milestones',date='2026-11-21',mod='2026-12-26',thumb='a/5.jpg',kick='Milestones',bn=['WCG খেলোয়াড়দের মাইলফলক ২০২৬',[]])]
 def art(o,url,imgs,mod):
     return [{'@context':'https://schema.org','@type':'NewsArticle','headline':cut(o['title'],110),'description':o['desc'],'image':imgs,'datePublished':o['date'],'dateModified':mod,'inLanguage':'en','author':{'@type':'Organization','name':'WCG eFootball Club','url':U},'publisher':ORG,'about':{'@id':U+'#team'},'mainEntityOfPage':url},
