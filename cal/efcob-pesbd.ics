@@ -9,9 +9,54 @@ X-WR-CALDESC:WCG eFootball Club fixtures from wcgefootball.com
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e6b0910c4a510350b9de@wcgefootball.com
-DTSTAMP:20261231T071452Z
-DTSTART:20270201T120000Z
+UID:f76e3141621a237f9053@wcgefootball.com
+DTSTAMP:20261231T080452Z
+DTSTART:20270104T120000Z
+DURATION:PT1H
+SUMMARY:WCG vs Anonymous FC (eFCOB)
+DESCRIPTION:Battle of Help Zone · Round 1 · Matchday 13 · Group C\nComm
+ unity: eFCOB\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Anonymous FC (eFCOB)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a5bbd5040a750dc2cb90@wcgefootball.com
+DTSTAMP:20261231T080452Z
+DTSTART:20270106T120000Z
+DURATION:PT1H
+SUMMARY:Goal 4 Revenge vs WCG (eFCOB)
+DESCRIPTION:Prestigious League · Matchday 14\nCommunity: eFCOB\nAll WCG m
+ atches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Goal 4 Revenge vs WCG (eFCOB)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0c30ec6857e965b27d45@wcgefootball.com
+DTSTAMP:20261231T080452Z
+DTSTART:20270107T120000Z
+DURATION:PT1H
+SUMMARY:WCG vs Rangpur Riot Starters (eFCOB)
+DESCRIPTION:Phoenix Force Elite League · Round 2 · Matchday 1 · Group D
+ \nCommunity: eFCOB\nAll WCG matches: https://wcgefootball.com/#allFx
+URL:https://wcgefootball.com/#allFx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:WCG vs Rangpur Riot Starters (eFCOB)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b4ea9174e5aa4062046d@wcgefootball.com
+DTSTAMP:20261231T080452Z
+DTSTART:20270114T120000Z
 DURATION:PT1H
 SUMMARY:WCG vs Universal (eFCOB)
 DESCRIPTION:NextGen Super League · Round 1 · Matchday 5 · Group B\nComm
