@@ -14,14 +14,14 @@ DTSTAMP:20261231T080452Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 TRANSP:TRANSPARENT
-SUMMARY:WCG Academy vs Forca Barca efootball Club Academy (COBEG)
+SUMMARY:WCG Academy vs Forca Barca eFootball Club Academy (COBEG)
 DESCRIPTION:eFootball League Division 11 · Round 15\nCommunity: COBEG\nKi
  ck-off time not announced yet.\nAll WCG matches: https://wcgefootball.com
  /#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:WCG Academy vs Forca Barca efootball Club Academy (COBEG)
+DESCRIPTION:WCG Academy vs Forca Barca eFootball Club Academy (COBEG)
 TRIGGER:PT10H
 END:VALARM
 END:VEVENT
@@ -47,14 +47,14 @@ DTSTAMP:20261231T080452Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 TRANSP:TRANSPARENT
-SUMMARY:Black Storm Fc vs WCG (COBEG)
+SUMMARY:Black Storm FC vs WCG (COBEG)
 DESCRIPTION:Redoan Sarder Birthday Special Cup · Matchday 4\nCommunity: C
  OBEG\nKick-off time not announced yet.\nAll WCG matches: https://wcgefoot
  ball.com/#allFx
 URL:https://wcgefootball.com/#allFx
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Black Storm Fc vs WCG (COBEG)
+DESCRIPTION:Black Storm FC vs WCG (COBEG)
 TRIGGER:PT10H
 END:VALARM
 END:VEVENT
