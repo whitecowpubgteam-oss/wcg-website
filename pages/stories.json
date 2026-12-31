@@ -1,7 +1,7 @@
 {
 "pics": {
 "win-milestones-december-2026": "milestones/wall-2026-12-26.jpg|1063524",
-"record-holders-december-2026": "records/2026-12b.jpg|797440",
+"record-holders-december-2026": "records/2026-12c.jpg|802644",
 "efob-top-players-26-december-2026": "community/efob-2026-12-26.jpg|504328",
 "best-xi-december-2026": "bestxi/2026-12d.jpg|1147127",
 "one-club-stars-25-december-2026": "allstars/2026-12-25c.jpg|800501",
@@ -21,7 +21,7 @@
 },
 "st": {
 "record-holders-december-2026": {
-"src": "records/2026-12b.jpg",
+"src": "records/2026-12c.jpg",
 "alt": "WCG Record Holders up to 31 Dec 2026: Md. Raju most wins 462, Wahidur Zzaman most man of the match 40, Abdullah Rafi best win rate 68%, Protham Sarker top score in wcg best xi 87.5, Protham Sarker number 1 in club rank 221",
 "kick": "Records",
 "when": "31 Dec 2026",
@@ -50,7 +50,7 @@
 ]
 ],
 "slug": "record-holders-december-2026",
-"q": "0a854e515f93",
+"q": "f2722d892b34",
 "mod": "2026-12-31"
 },
 "efob-top-players-26-december-2026": {
@@ -1121,7 +1121,7 @@
 "2026-12-26"
 ],
 "record-holders-december-2026": [
-"f2fc07726009",
+"b0ba10d5e202",
 "2026-12-31"
 ],
 "efob-top-players-26-december-2026": [
@@ -1145,7 +1145,7 @@
 "2026-12-26"
 ],
 "stars-of-november-december-2026": [
-"d558a7b2401d",
+"4e922fb0a2df",
 "2026-12-31"
 ],
 "nazmul-nayem-reaches-200-wins": [
