@@ -1,1 +1,5 @@
-Style A "Stadium" for the app, demo of 31 Dec 2026. proto.py patches a private copy of index.html (/tmp/proto.html), shots.py/film.py show it. NOT live: waits for Romel's yes.
+App style A "Stadium": LIVE since 31 Dec 2026 (Romel said yes). Look = `<style id="stad">` at the end of the app block in index.html (dark + light look, small phones <=350px).
+Old look: git tag `app-before-stadium` (main). To go back: take the app block of index.html from that tag, keep today's data and the CUT/PH photo lists.
+Home top: the 3 newest Players of the Week that have a cut-out (`wcgCut` = CUT list), filled up with fixed names. New cut-out: cut/<name>.webp 760 px high with see-through background + a line in CUT; round photo p/<name>.webp 224 px + PH list.
+proto.py = the one-time patch that made it (do not run again). look.py/st.py/cd.py = pictures of every section, match day/live/no match, cards.
+Photos of 21 players came from their own public community profiles (COBEG, eFCOB, EFOB) on 31 Dec. No good photo yet: Leon, Al Easin, Jibon Minhaz, Inzamul, M. M. Hasan, Abir, Minhaj, Twfik, Shahadat, Rifat Chowdhury, Zihadul (other club's jersey), Ifte, Alamin, Ragib, Asif (close-ups, round photo only).
