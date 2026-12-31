@@ -19,7 +19,7 @@ with sync_playwright() as p:
             for k in ('befc','des','eight','five'):
                 g.click(f'#trophies [data-tk={k}]');g.wait_for_timeout(1300);g.screenshot(path=f'an/v_{n}_{k}.png');ok(f'{n} {k} opens',g.locator('.tkS').count()==1)
                 if k=='befc':
-                    g.click('.tkS [data-tki]');g.wait_for_timeout(500);ok('photo opens',g.locator('.tkV img').evaluate('i=>i.naturalWidth')>800);g.click('.tkV button');ok('photo closes, page stays',g.locator('.tkV').count()==0 and g.locator('.tkS').count()==1);g.go_back();g.wait_for_timeout(400)
+                    g.click('.tkS [data-tki]');g.wait_for_timeout(500);ok('photo opens',g.locator('.tkV img').evaluate('i=>i.naturalWidth')>800);g.click('.tkV button');ok('photo closes, page stays',g.locator('.tkV').count()==0 and g.locator('.tkS').count()==1);g.wait_for_timeout(350);g.go_back();g.wait_for_timeout(500)
                 else: g.click('.tkS .x');g.wait_for_timeout(400)
                 ok('closed',g.locator('.tkS').count()==0 and 'localhost:8765' in g.url)
             g.evaluate("scrollTo(0,0)");g.wait_for_timeout(500);ok('paused off screen',g.evaluate("document.querySelector('#trophies .tk').classList.contains('off')"))

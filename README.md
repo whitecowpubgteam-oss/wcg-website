@@ -14,3 +14,6 @@ Google pages (stories, Bangla, sitemap): tools/pages.py, see tools/pages/README.
 - index.html: section `#trophies` (between TROPHY-START/END), style `tkcss`, script `tkjs` (between TKJS-START/END). Pictures in `trophies/`. App: Awards > Trophies uses the same HTML (`wcgTro.html()`).
 - New title: draw a cup (tools/trophies/t3.c, go3.py, cut.py), add it to the section, a line to `C` in `tkjs`, the Bangla words to `B`, and change "4 times champions". Test: tools/trophies/test.py (needs the local server).
 - Yasin Mahmud left the club. His name is allowed ONLY here, as leader of the DES 2025 title. Nowhere else.
+
+## Back button on the website (31 Dec 2026, script `backjs` in index.html)
+The phone's Back closes the open window first (pictures .plb, .tkV, trophy .tkS, player .pcd, vote .fvo, dialogs). A new kind of window: add its selector to `Q`. Test: tools/test_back.py. The app has its own Back (`layer`). The profile page (#acct) is not included (login flow).
