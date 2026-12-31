@@ -5,3 +5,5 @@ proto.py = the one-time patch that made it (do not run again). look.py/st.py/cd.
 Photos of 21 players came from their own public community profiles (COBEG, eFCOB, EFOB) on 31 Dec. No good photo yet: Leon, Al Easin, Jibon Minhaz, Inzamul, M. M. Hasan, Abir, Minhaj, Twfik, Shahadat, Rifat Chowdhury, Zihadul (other club's jersey), Ifte, Alamin, Ragib, Asif (close-ups, round photo only).
 
 Milestones (Awards) = design B "Wins clubs", wins() in the app block, live 31 Dec 2026. All from CBALL, nothing to edit by hand. Opens on the logged-in player own club. miles_test.py = pictures of every club.
+
+More = the player own page (more() in the app block, live 31 Dec 2026): photo on stage, score, COBEG wins to the next club, My collection (drawn small in CSS, a tap opens the real card; new cards appear by themselves from myCards()), all buttons, language and look switches. Admin only: Feedback inbox. morepage.py = the one-time patch, more_test.py = pictures.
