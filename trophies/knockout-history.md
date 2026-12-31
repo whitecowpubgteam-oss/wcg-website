@@ -15,3 +15,6 @@ Quarter-finals lost: Revolutionary Cup (COBEG, 16 Feb 2026, 5-6 Forca Barca), eF
 eFCOB club record says 1 cup win in season 2025-26: ask Romel which one. Not counted: EFOOTBANGLA (5-player rounds, not clear), solo cups.
 Missing: COBEG before Sep 2024, eFCOB older cups, PESBD, TTSBD, EFOB, eKickHub, and cups outside the communities (BEFC, DES, CUFL).
 Sources: cobegbd.com/api/club/mirror?id=1163&matches=1 (fixtures[].round, achievements), efcob.com/api/tournaments/<id> (matches[].roundName), ecob27.xyz/club/fixture.php?club_id=19.
+
+eFCOB cup, looked up 31 Dec 2026: real (only 7 of its 30 top clubs have a cup win; Warriors of PBOC 4, Hala Madrid 2). Season 2025-26, won before the move to the new site (clubs were created there 28-29 Mar 2026; only the NUMBER was brought over, no name). 19 of today's WCG players carry it: Protham, Shojib, Raju, Fazle Rabby, Antu, Wahidur, Taj, Yousuf, Nipu, Mahbubur, Alvee, NH Rony, Mohammad Nayem Uddin, Ferdous, Ramim, Tanvir, Rifat Hossain, Nazmul Nayem, Rakin. Name not found on the site, the web or the web archive. Romel can ask eFCOB. Do not count it as a title before he confirms.
+Design shown: cuphist_mock.py (waiting for his yes).
