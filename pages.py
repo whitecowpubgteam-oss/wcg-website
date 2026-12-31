@@ -71,7 +71,9 @@ def page(path,title,desc,body,kind='article',img='og.jpg?v=2',size=(1200,630),al
 <footer><div class="w">{foot}</div></footer>
 </body></html>
 '''
+sys.path.insert(0,os.path.join(R,'tools'));from dress import dress
 def put(f,t):
+    if f.endswith('.html') and f!='index.html':t=dress(t)
     os.makedirs(os.path.dirname(f) or '.',exist_ok=True)
     if not os.path.exists(f) or open(f,encoding='utf-8').read()!=t:open(f,'w',encoding='utf-8').write(t);print('  wrote',f)
 NM={'Fa Him':'FaHim','Mahbubur Rahmn':'Mahbubur Rahman'}
@@ -222,7 +224,7 @@ def build():
         t=o['thumb'];q=f'news/img/{o["slug"]}-s.webp'
         if not os.path.exists(q):x=Image.open(t).convert('RGB');k=min(x.size);x=x.crop(((x.width-k)//2,0,(x.width+k)//2,k));x.thumbnail((190,190),Image.LANCZOS);x.save(q,quality=80)
     ALL=sorted(ST+OLD+MP,key=lambda s:(s.get('mod',s['date']) if s in MP else s['date'],s['slug']),reverse=True);mod=modified('news/',sig([[s['slug'],s['title']] for s in ALL]))
-    put('news/index.html',page('news/index.html','WCG news: posters, results and player stories',f'All WCG eFootball Club news on one page: match results, Players of the Week, Best XI, records, win milestones and community rankings from Bangladesh eFootball.','<nav class="crumb" aria-label="You are here"><a href="../">Home</a> › News</nav><h1>WCG news</h1><p>Results, player awards, records and community rankings of WCG eFootball Club, newest first.</p>'+''.join(li(s) for s in ALL),kind='website',ld=[{'@context':'https://schema.org','@type':'CollectionPage','name':'WCG news','url':U+'news/','inLanguage':'en','about':{'@id':U+'#team'},'publisher':ORG}]))
+    put('news/index.html',page('news/index.html','WhiteCow Gaming (WCG) news: posters, results, player stories',f'All WCG eFootball Club (WhiteCow Gaming) news on one page: match results, Players of the Week, Best XI, records, win milestones and community rankings from Bangladesh eFootball.','<nav class="crumb" aria-label="You are here"><a href="../">Home</a> › News</nav><h1>WCG news</h1><p>Results, player awards, records and community rankings of WCG eFootball Club, newest first.</p>'+''.join(li(s) for s in ALL),kind='website',ld=[{'@context':'https://schema.org','@type':'CollectionPage','name':'WCG news','url':U+'news/','inLanguage':'en','about':{'@id':U+'#team'},'publisher':ORG}]))
     # ---------- Bangla page
     HL=f'<link rel="alternate" hreflang="en" href="{U}"><link rel="alternate" hreflang="bn" href="{U}bn/"><link rel="alternate" hreflang="x-default" href="{U}">'
     W={r[0]:r for r in D['CB']};top=sorted((r for r in D['CB'] if not left.search(r[0])),key=lambda r:-r[3])[:10];ef=D['ef'];eg=S[S.find('On eFCOB it is ranked'):][:200];x=re.search(r'ranked #(\d+) of (\d+) clubs, with ([\d,]+) wins from ([\d,]+) matches',re.sub('<[^>]+>','',eg));g=D['GK']['club'][0];c=D['EC']['club'][0];b=D['EB']['club'][0];cb=D['CBC'];rk=[]

@@ -635,7 +635,7 @@
 "COBEG|2026-12-26|wcg-b|legacy-lions-club|hexagon-heros-matc": [
 "COBEG",
 "2026-12-26",
-"Hexagon Heros · Matchday 7",
+"Hexagon Heroes · Matchday 7",
 "WCG B",
 4,
 0,
@@ -680,7 +680,7 @@
 "COBEG|2026-12-22|wcg-b|crown-legacy|hexagon-heros-matc": [
 "COBEG",
 "2026-12-22",
-"Hexagon Heros · Matchday 6",
+"Hexagon Heroes · Matchday 6",
 "WCG B",
 6,
 0,
@@ -689,7 +689,7 @@
 "COBEG|2026-12-22|wcg-d|thrill-seekers|hexagon-heros-matc": [
 "COBEG",
 "2026-12-22",
-"Hexagon Heros · Matchday 6",
+"Hexagon Heroes · Matchday 6",
 "WCG D",
 4,
 2,
@@ -806,7 +806,7 @@
 "COBEG|2026-12-10|pythagoras-fc-a|wcg-d|hexagon-heros-matc": [
 "COBEG",
 "2026-12-10",
-"Hexagon Heros · Matchday 5",
+"Hexagon Heroes · Matchday 5",
 "Pythagoras FC A",
 2,
 4,
@@ -815,7 +815,7 @@
 "COBEG|2026-12-10|wcg-b|visca-brothers|hexagon-heros-matc": [
 "COBEG",
 "2026-12-10",
-"Hexagon Heros · Matchday 5",
+"Hexagon Heroes · Matchday 5",
 "WCG B",
 1,
 4,
@@ -955,13 +955,58 @@
 6,
 3,
 "Dream Efc United"
+],
+"COBEG|2026-12-26|wcg-b|legacy-lions-club|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-26",
+"Hexagon Heroes · Matchday 7",
+"WCG B",
+4,
+0,
+"Legacy Lions Club"
+],
+"COBEG|2026-12-22|wcg-b|crown-legacy|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-22",
+"Hexagon Heroes · Matchday 6",
+"WCG B",
+6,
+0,
+"Crown Legacy"
+],
+"COBEG|2026-12-22|wcg-d|thrill-seekers|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-22",
+"Hexagon Heroes · Matchday 6",
+"WCG D",
+4,
+2,
+"Thrill Seekers"
+],
+"COBEG|2026-12-10|pythagoras-fc-a|wcg-d|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-10",
+"Hexagon Heroes · Matchday 5",
+"Pythagoras FC A",
+2,
+4,
+"WCG D"
+],
+"COBEG|2026-12-10|wcg-b|visca-brothers|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-10",
+"Hexagon Heroes · Matchday 5",
+"WCG B",
+1,
+4,
+"Visca Brothers"
 ]
 }
 },
 "mod": {
 "results-december-2026": [
-"7e2fc0e3a1f7",
-"2026-12-28"
+"fb6be80f842c",
+"2026-12-31"
 ],
 "win-milestones-december-2026": [
 "24508005b3db",
@@ -1012,12 +1057,12 @@
 "2026-12-26"
 ],
 "news/": [
-"f665aa4153a9",
-"2026-12-29"
+"81a270ce2ffe",
+"2026-12-31"
 ],
 "bn/": [
-"56ed769153f4",
-"2026-12-29"
+"35b3c9282567",
+"2026-12-31"
 ],
 "ecob-top-players-27-december-2026": [
 "2ffbd753067d",
