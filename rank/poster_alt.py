@@ -72,7 +72,7 @@ elif STY == 'C':  # equal grid
     body += f'<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:700 18px I;color:#dde">🎉 Congratulations! Download your Club Rank card on your profile at <b style="color:#fff">wcgefootball.com</b></div>'
 else:  # D line-up + scoreboard
     body = ('<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#fff,#dfe0e3 70%)"></div>'
-            f'<div style="position:absolute;left:0;right:0;top:330px;height:640px;background:linear-gradient(180deg,{MAR},#4a0609)"></div><img src="emblem.png" style="position:absolute;left:300px;top:300px;height:480px;opacity:.12">'
+            f'<div style="position:absolute;left:0;right:0;top:330px;height:655px;background:linear-gradient(180deg,{MAR},#4a0609)"></div><img src="emblem.png" style="position:absolute;left:300px;top:300px;height:480px;opacity:.12">'
             f'<div style="position:absolute;top:36px;left:0;right:0;text-align:center">{brand.format(c="#111")}<div style="font:800 100px/.92 B;color:#111;margin-top:10px">WCG <span style="color:{RED}">CLUB RANK</span></div>'
             f'<div style="display:inline-block;margin-top:10px;background:#111;color:#fff;font:800 28px/1 B;letter-spacing:4px;padding:9px 24px;border-radius:99px;border:3px solid {RED}">TOP 8 · {H.escape(PER)}</div></div>')
     import numpy as np

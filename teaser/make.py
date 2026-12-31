@@ -1,6 +1,6 @@
 """Facebook teaser for a WCG poster: shows the numbers, hides the players (black shadows with "?"), sends people to the website.
 Usage (repo root, local server on port 8765), after the real poster is on the site:
-  python3 tools/teaser/make.py bigwins|potw|stars|rank|community <out.png>
+  python3 tools/teaser/make.py bigwins|potw|stars|rank|community|bestxi <out.png>
 Reads the newest data from index.html. Never put the teaser on the website: Romel posts it on Facebook instead of the full poster."""
 import sys,os,re,json,unicodedata
 from playwright.sync_api import sync_playwright
@@ -11,11 +11,13 @@ num=lambda x:str(int(float(x))) if float(x)==int(float(x)) else str(x)
 s=open(os.path.join(R,'index.html'),encoding='utf-8').read()
 with sync_playwright() as pw:
     b=pw.chromium.launch();g=b.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort());g.goto('http://localhost:8765/',wait_until='domcontentloaded');g.wait_for_timeout(1200)
-    A=g.evaluate("k=>window[k]||[]",{'potw':'POTWP','stars':'STARP','rank':'RANKP','bigwins':'MC','community':'MC'}[kind])
+    A=g.evaluate("k=>window[k]||[]",{'potw':'POTWP','stars':'STARP','rank':'RANKP','bigwins':'MC','community':'MC','bestxi':'MC'}[kind])
     if kind=='bigwins':
         N=[x for x in json.loads(re.search(r'^const N=(\[.*?\]);$',s,re.M).group(1)) if x[3]=='Big Wins'][0]
         W=re.findall(r'(?:: |, )([^:,]+?) (\d+–\d+)(?=,|$)',N[1]);top=W[0][1]
         H,S,C,foot=f'Who won<br>{top}?',f'Our {len(W)} biggest wins this week. Can you guess the players?',[(n,v,'') for n,v in W[1:5]],f'See all {len(W)} players on'
+    elif kind=='bestxi':   # the team published last by tools/bestxi/make.py
+        J=json.load(open(os.path.join(R,'tools/bestxi/last.json')))[:4];H,S,C,foot='Who is in<br>our Best XI?','11 players, 7 subs, 6 communities. Can you guess the team?',[(z['n'],str(z['w']),'wins') for z in J],'See the full team on'
     elif kind=='community':   # the poster published last by tools/community/make.py
         J=json.load(open(os.path.join(R,'tools/community/last.json')));T=J['top'];one=T[0][1]=='#1'
         H=('Who is<br>number 1?' if one else 'Our best<br>on <span style="text-transform:none">%s?</span>'%J['comm']);S=f"WCG on {J['comm']}. Can you guess our top players?";C=[(n,v,l) for n,v,l in T[:4]];foot=f'See our top {len(T)} on'

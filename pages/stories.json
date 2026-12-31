@@ -3,14 +3,14 @@
 "win-milestones-december-2026": "milestones/wall-2026-12-26.jpg|1063524",
 "record-holders-december-2026": "records/2026-12.jpg|813895",
 "efob-top-players-26-december-2026": "community/efob-2026-12-26.jpg|504328",
-"best-xi-december-2026": "bestxi/2026-12c.jpg|1149486",
+"best-xi-december-2026": "bestxi/2026-12d.jpg|1147127",
 "one-club-stars-25-december-2026": "allstars/2026-12-25c.jpg|800501",
 "ekickhub-top-players-25-december-2026": "community/ekickhub-2026-12-25.jpg|486302",
 "big-wins-25-december-2026": "bigwins/2026-12-25b.jpg|672914",
-"stars-of-november-december-2026": "news-stars-novdec.jpg?v=7|235192",
+"stars-of-november-december-2026": "news-stars-novdec.jpg?v=8|234371",
 "nazmul-nayem-reaches-200-wins": "a/8.jpg?v=2|116453",
 "match-reminders-and-fan-vote": "news/features-reminders-vote.jpg|213800",
-"club-rank-november-december-2026": "news-rank-novdec.jpg?v=1|253884",
+"club-rank-november-december-2026": "news-rank-novdec.jpg?v=2|270798",
 "players-of-the-week-21-december-2026": "potw/2026-12-21.jpg?v=7|414484",
 "ecob-top-players-27-december-2026": "community/ecob-2026-12-27.jpg?v=2|459147",
 "50-wins-club-27-december-2026": "wins/50-2026-12-27.jpg|772721",
@@ -83,24 +83,24 @@
 "mod": "2026-12-26"
 },
 "best-xi-december-2026": {
-"src": "bestxi/2026-12c.jpg",
-"alt": "WCG Best XI, December 2026: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, Shojib Hossain, NH Rony, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh. Subs: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy",
+"src": "bestxi/2026-12d.jpg",
+"alt": "WCG Best XI, December 2026: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, NH Rony, Shojib Hossain, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh. Subs: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy",
 "kick": "Best XI",
 "when": "December 2026",
 "date": "2026-12-26",
 "title": "WCG Best XI, December 2026: Protham Sarker is captain",
-"desc": "Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 26 Dec 2026, not one month. Captain: Protham Sarker…",
+"desc": "Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 31 Dec 2026, not one month. Captain: Protham Sarker…",
 "intro": [
-"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 26 Dec 2026, not one month. Captain: Protham Sarker, 258 wins and 33 MOTM awards. On the bench: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10."
+"Our best team from COBEG, eFCOB, GKEC, ECOB, EFOB and eKickHub together. It uses career totals up to 31 Dec 2026, not one month. Captain: Protham Sarker, 264 wins and 36 MOTM awards. On the bench: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy. Points out of 100: win rate 50, wins 25, MOTM 15, number of communities 10."
 ],
 "sec": [
 [
 "The first eleven",
-"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>Protham Sarker</b></td><td>258</td><td>61%</td><td>33</td><td>86.8</td></tr><tr><td>2</td><td><b>S M Taj Ahmed</b></td><td>311</td><td>59%</td><td>29</td><td>85.2</td></tr><tr><td>3</td><td><b>Yousuf Howlader</b></td><td>288</td><td>56%</td><td>35</td><td>82.5</td></tr><tr><td>4</td><td><b>Md. Raju</b></td><td>454</td><td>52%</td><td>28</td><td>81.4</td></tr><tr><td>5</td><td><b>Wahidur Zzaman</b></td><td>293</td><td>55%</td><td>40</td><td>81.4</td></tr><tr><td>6</td><td><b>Shojib Hossain</b></td><td>352</td><td>54%</td><td>33</td><td>80.2</td></tr><tr><td>7</td><td><b>NH Rony</b></td><td>205</td><td>59%</td><td>22</td><td>80.1</td></tr><tr><td>8</td><td><b>Fazle Rabby</b></td><td>279</td><td>55%</td><td>20</td><td>78.2</td></tr><tr><td>9</td><td><b>Abdullah Rafi</b></td><td>114</td><td>68%</td><td>15</td><td>76.8</td></tr><tr><td>10</td><td><b>Rakin Zyan</b></td><td>249</td><td>57%</td><td>35</td><td>76.1</td></tr><tr><td>11</td><td><b>Nipu Sheikh</b></td><td>231</td><td>60%</td><td>17</td><td>74.5</td></tr></tbody></table></div>"
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>Protham Sarker</b></td><td>264</td><td>61%</td><td>36</td><td>87.5</td></tr><tr><td>2</td><td><b>S M Taj Ahmed</b></td><td>319</td><td>59%</td><td>30</td><td>85.3</td></tr><tr><td>3</td><td><b>Yousuf Howlader</b></td><td>288</td><td>56%</td><td>35</td><td>82.3</td></tr><tr><td>4</td><td><b>Md. Raju</b></td><td>462</td><td>52%</td><td>28</td><td>81.0</td></tr><tr><td>5</td><td><b>Wahidur Zzaman</b></td><td>294</td><td>55%</td><td>40</td><td>80.8</td></tr><tr><td>6</td><td><b>NH Rony</b></td><td>209</td><td>59%</td><td>22</td><td>80.3</td></tr><tr><td>7</td><td><b>Shojib Hossain</b></td><td>356</td><td>53%</td><td>33</td><td>79.8</td></tr><tr><td>8</td><td><b>Fazle Rabby</b></td><td>282</td><td>54%</td><td>20</td><td>77.7</td></tr><tr><td>9</td><td><b>Abdullah Rafi</b></td><td>119</td><td>68%</td><td>15</td><td>77.1</td></tr><tr><td>10</td><td><b>Rakin Zyan</b></td><td>250</td><td>57%</td><td>35</td><td>75.8</td></tr><tr><td>11</td><td><b>Nipu Sheikh</b></td><td>234</td><td>60%</td><td>17</td><td>74.7</td></tr></tbody></table></div>"
 ],
 [
 "On the bench",
-"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>12</td><td><b>Alvee</b></td><td>308</td><td>50%</td><td>24</td><td>73.0</td></tr><tr><td>13</td><td><b>Antu</b></td><td>276</td><td>51%</td><td>20</td><td>71.9</td></tr><tr><td>14</td><td><b>Nazmul Nayem</b></td><td>248</td><td>53%</td><td>21</td><td>69.5</td></tr><tr><td>15</td><td><b>Rifat Hossain</b></td><td>207</td><td>53%</td><td>23</td><td>69.1</td></tr><tr><td>16</td><td><b>Nizamul Ramim</b></td><td>170</td><td>58%</td><td>17</td><td>68.8</td></tr><tr><td>17</td><td><b>FaHim</b></td><td>237</td><td>50%</td><td>28</td><td>67.3</td></tr><tr><td>18</td><td><b>Redoan Al Aziz Rafy</b></td><td>70</td><td>56%</td><td>8</td><td>63.1</td></tr></tbody></table></div>"
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th><th scope=\"col\">Won</th><th scope=\"col\">MOTM</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>12</td><td><b>Alvee</b></td><td>315</td><td>50%</td><td>24</td><td>73.0</td></tr><tr><td>13</td><td><b>Antu</b></td><td>280</td><td>51%</td><td>21</td><td>72.1</td></tr><tr><td>14</td><td><b>Nazmul Nayem</b></td><td>250</td><td>52%</td><td>23</td><td>69.3</td></tr><tr><td>15</td><td><b>Rifat Hossain</b></td><td>209</td><td>53%</td><td>24</td><td>69.1</td></tr><tr><td>16</td><td><b>Nizamul Ramim</b></td><td>170</td><td>57%</td><td>17</td><td>68.0</td></tr><tr><td>17</td><td><b>FaHim</b></td><td>241</td><td>50%</td><td>28</td><td>67.2</td></tr><tr><td>18</td><td><b>Redoan Al Aziz Rafy</b></td><td>73</td><td>56%</td><td>8</td><td>62.8</td></tr></tbody></table></div>"
 ],
 [
 "How the points work",
@@ -111,14 +111,14 @@
 "WCG সেরা একাদশ, ডিসেম্বর ২০২৬",
 [
 "ছয়টি কমিউনিটির (COBEG, eFCOB, GKEC, ECOB, EFOB, eKickHub) মোট পরিসংখ্যান মিলিয়ে আমাদের সেরা দল। অধিনায়ক Protham Sarker।",
-"একাদশ: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, Shojib Hossain, NH Rony, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh।",
+"একাদশ: Protham Sarker, S M Taj Ahmed, Yousuf Howlader, Md. Raju, Wahidur Zzaman, NH Rony, Shojib Hossain, Fazle Rabby, Abdullah Rafi, Rakin Zyan, Nipu Sheikh।",
 "বেঞ্চ: Alvee, Antu, Nazmul Nayem, Rifat Hossain, Nizamul Ramim, FaHim, Redoan Al Aziz Rafy।",
 "১০০ পয়েন্টের হিসাব: জয়ের হার ৫০, জয় ২৫, ম্যান অব দ্য ম্যাচ ১৫, কমিউনিটির সংখ্যা ১০।"
 ]
 ],
 "slug": "best-xi-december-2026",
-"q": "c96efd0cbcca",
-"mod": "2026-12-26"
+"q": "3b0fc9287e31",
+"mod": "2026-12-31"
 },
 "one-club-stars-25-december-2026": {
 "src": "allstars/2026-12-25c.jpg",
@@ -283,33 +283,33 @@
 "mod": "2026-12-26"
 },
 "club-rank-november-december-2026": {
-"src": "news-rank-novdec.jpg?v=1",
-"alt": "WCG Club Rank top 8 poster, November–December 2026: FaHim, Abdullah AL Rafi, NazMul, Protham Sarker, Shojib Hossain, Antu, Fazle Rabby and Alvee",
+"src": "news-rank-novdec.jpg?v=2",
+"alt": "WCG Club Rank top 8 poster, November–December 2026: Protham Sarker, Antu, Alvee, NazMul, Abdullah AL Rafi, Shojib Hossain, FaHim and Fazle Rabby",
 "kick": "Club Rank",
-"when": "23 December 2026",
+"when": "31 December 2026",
 "date": "2026-12-23",
-"title": "WCG Club Rank, November to December 2026: FaHim is number 1",
-"desc": "FaHim is #1 with 165.73 points, ahead of Abdullah AL Rafi (152.21) and NazMul (150.18), out of 58 players in the Player Performance Database 3.0. The top 8…",
+"title": "WCG Club Rank, November to December 2026: Protham Sarker is number 1",
+"desc": "Protham Sarker is #1 with 220.88 points, ahead of Antu (198.54) and Alvee (188.52), out of 60 players in the Player Performance Database 3.0. These are the…",
 "intro": [
-"FaHim is #1 with 165.73 points, ahead of Abdullah AL Rafi (152.21) and NazMul (150.18), out of 58 players in the Player Performance Database 3.0. The top 8 can download their personal Club Rank card on their profile.",
+"Protham Sarker is #1 with 220.88 points, ahead of Antu (198.54) and Alvee (188.52), out of 60 players in the Player Performance Database 3.0. These are the final numbers of the cycle. The top 8 can download their personal Club Rank card on their profile.",
 "WCG Club Rank follows the club's own Player Performance Database. It counts the club matches of the period."
 ],
 "sec": [
 [
-"Top 8 of 58 players",
-"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>FaHim</b></td><td>165.73</td></tr><tr><td>2</td><td><b>Abdullah AL Rafi</b></td><td>152.21</td></tr><tr><td>3</td><td><b>NazMul</b></td><td>150.18</td></tr><tr><td>4</td><td><b>Protham Sarker</b></td><td>147.65</td></tr><tr><td>5</td><td><b>Shojib Hossain</b></td><td>147.44</td></tr><tr><td>6</td><td><b>Antu</b></td><td>145.55</td></tr><tr><td>7</td><td><b>Fazle Rabby</b></td><td>143.37</td></tr><tr><td>8</td><td><b>Alvee</b></td><td>133.73</td></tr></tbody></table></div>"
+"Top 8 of 60 players",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><td>1</td><td><b>Protham Sarker</b></td><td>220.88</td></tr><tr><td>2</td><td><b>Antu</b></td><td>198.54</td></tr><tr><td>3</td><td><b>Alvee</b></td><td>188.52</td></tr><tr><td>4</td><td><b>NazMul</b></td><td>188.18</td></tr><tr><td>5</td><td><b>Abdullah AL Rafi</b></td><td>185.17</td></tr><tr><td>6</td><td><b>Shojib Hossain</b></td><td>180.38</td></tr><tr><td>7</td><td><b>FaHim</b></td><td>168.59</td></tr><tr><td>8</td><td><b>Fazle Rabby</b></td><td>160.21</td></tr></tbody></table></div>"
 ]
 ],
 "bn": [
-"WCG ক্লাব র‍্যাঙ্ক: FaHim এক নম্বরে",
+"WCG ক্লাব র‍্যাঙ্ক: Protham Sarker এক নম্বরে",
 [
-"৫৮ জন খেলোয়াড়ের মধ্যে FaHim ১৬৫.৭৩ পয়েন্ট নিয়ে প্রথম।",
-"সেরা আট: FaHim, Abdullah AL Rafi, NazMul, Protham Sarker, Shojib Hossain, Antu, Fazle Rabby, Alvee।"
+"৬০ জন খেলোয়াড়ের মধ্যে Protham Sarker ২২০.৮৮ পয়েন্ট নিয়ে প্রথম।",
+"সেরা আট: Protham Sarker, Antu, Alvee, NazMul, Abdullah AL Rafi, Shojib Hossain, FaHim, Fazle Rabby।"
 ]
 ],
 "slug": "club-rank-november-december-2026",
-"q": "63fa0a1e9965",
-"mod": "2026-12-26"
+"q": "e02c5cce7297",
+"mod": "2026-12-31"
 },
 "players-of-the-week-21-december-2026": {
 "src": "potw/2026-12-21.jpg?v=7",
@@ -368,31 +368,31 @@
 "mod": "2026-12-26"
 },
 "stars-of-november-december-2026": {
-"src": "news-stars-novdec.jpg?v=7",
-"alt": "Stars of November–December 2026 poster with FaHim, Shojib Hossain, Abdullah Al Rafi and Md. Raju",
+"src": "news-stars-novdec.jpg?v=8",
+"alt": "Stars of November–December 2026 poster with Protham Sarker, Md Wahidur Zzaman, Abdullah Al Rafi and Md. Raju",
 "kick": "Stars",
-"when": "23 December 2026",
+"when": "31 December 2026",
 "date": "2026-12-23",
-"title": "WCG Stars of November–December 2026: FaHim, Shojib Hossain and more",
-"desc": "FaHim tops the rankings and the scoring charts, Shojib Hossain is our Man of the Match king, Abdullah Al Rafi has the best win rate and Md. Raju leads for…",
+"title": "WCG Stars of November–December 2026: Protham Sarker, Md Wahidur Zzaman and more",
+"desc": "Protham Sarker tops the rankings and the scoring charts with 311 goals. Abdullah Al Rafi takes best win rate: 71%, level with Protham Sarker and other…",
 "intro": [
-"FaHim tops the rankings and the scoring charts, Shojib Hossain is our Man of the Match king, Abdullah Al Rafi has the best win rate and Md. Raju leads for clean sheets."
+"Protham Sarker tops the rankings and the scoring charts with 311 goals. Abdullah Al Rafi takes best win rate: 71%, level with Protham Sarker and other players, but with the best goal difference (+125). Md Wahidur Zzaman is our Man of the Match king with 40 all-time awards, and Md. Raju leads for clean sheets (140 on COBEG)."
 ],
 "sec": [
 [
 "The stars and why they were chosen",
-"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Award</th></tr></thead><tbody><tr><td><b>FaHim</b></td><td>No.1 ranked · Top scorer</td></tr><tr><td><b>Shojib Hossain</b></td><td>Man of the Match king</td></tr><tr><td><b>Abdullah AL Rafi</b></td><td>Best win rate</td></tr><tr><td><b>Md. Raju</b></td><td>Most clean sheets</td></tr></tbody></table></div>"
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Award</th></tr></thead><tbody><tr><td><b>Protham Sarker</b></td><td>No.1 ranked · Top scorer</td></tr><tr><td><b>Md Wahidur Zzaman</b></td><td>Man of the Match king</td></tr><tr><td><b>Abdullah AL Rafi</b></td><td>Best win rate</td></tr><tr><td><b>Md. Raju</b></td><td>Most clean sheets</td></tr></tbody></table></div>"
 ]
 ],
 "bn": [
 "WCG তারকা খেলোয়াড়",
 [
-"November–December 2026-এর তারকারা: FaHim, Shojib Hossain, Abdullah AL Rafi, Md. Raju।"
+"November–December 2026-এর তারকারা: Protham Sarker, Md Wahidur Zzaman, Abdullah AL Rafi, Md. Raju।"
 ]
 ],
 "slug": "stars-of-november-december-2026",
-"q": "acdc382f32a7",
-"mod": "2026-12-26"
+"q": "92c227fb1cf0",
+"mod": "2026-12-31"
 },
 "ecob-top-players-27-december-2026": {
 "src": "community/ecob-2026-12-27.jpg?v=2",
@@ -1129,8 +1129,8 @@
 "2026-12-26"
 ],
 "best-xi-december-2026": [
-"cdc73bdaeb71",
-"2026-12-26"
+"e772dbd8e051",
+"2026-12-31"
 ],
 "one-club-stars-25-december-2026": [
 "7ec63ecc99a7",
@@ -1145,8 +1145,8 @@
 "2026-12-26"
 ],
 "stars-of-november-december-2026": [
-"04b0122bb50e",
-"2026-12-26"
+"f71e7aa2bcac",
+"2026-12-31"
 ],
 "nazmul-nayem-reaches-200-wins": [
 "d1fa1525b87f",
@@ -1157,15 +1157,15 @@
 "2026-12-26"
 ],
 "club-rank-november-december-2026": [
-"3ca5e63c0698",
-"2026-12-26"
+"1900ccb29177",
+"2026-12-31"
 ],
 "players-of-the-week-21-december-2026": [
 "4cd89e34ba68",
 "2026-12-26"
 ],
 "news/": [
-"d0a74106dfba",
+"2c69df3b1135",
 "2026-12-31"
 ],
 "bn/": [

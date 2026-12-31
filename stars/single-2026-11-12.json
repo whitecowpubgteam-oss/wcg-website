@@ -1,61 +1,26 @@
 [
  {
-  "key": "fahim",
-  "name": "FaHim",
-  "period": "November – December 2026",
+  "key": "prothamsarker",
+  "name": "Protham Sarker",
   "awards": [
    "No.1 ranked",
    "Top scorer"
   ],
   "stats": [
    [
-    "165.73",
+    "220.88",
     "rank points"
    ],
    [
-    "52",
+    "69",
     "wins"
    ],
    [
-    "253",
+    "311",
     "goals"
    ],
    [
-    "66%",
-    "win rate"
-   ]
-  ],
-  "comms": [
-   "COBEG",
-   "GKEC",
-   "ECOB",
-   "EFOB"
-  ],
-  "photo": "p/fahim.webp",
-  "out": "stars/2026-11-12/fahim.jpg"
- },
- {
-  "key": "shojibhossain",
-  "name": "Shojib Hossain",
-  "period": "November – December 2026",
-  "awards": [
-   "Man of the Match king"
-  ],
-  "stats": [
-   [
-    "13",
-    "MOTM awards"
-   ],
-   [
-    "45",
-    "wins"
-   ],
-   [
-    "147.44",
-    "rank points"
-   ],
-   [
-    "62%",
+    "71%",
     "win rate"
    ]
   ],
@@ -67,31 +32,67 @@
    "EFOB",
    "eKickHub"
   ],
-  "photo": "p/50.webp",
-  "out": "stars/2026-11-12/shojibhossain.jpg"
+  "period": "November – December 2026",
+  "photo": "",
+  "out": "stars/2026-11-12/prothamsarker.jpg"
+ },
+ {
+  "key": "mdwahidurzzaman",
+  "name": "Md Wahidur Zzaman",
+  "awards": [
+   "Man of the Match king"
+  ],
+  "stats": [
+   [
+    "40",
+    "MOTM all-time"
+   ],
+   [
+    "16",
+    "wins"
+   ],
+   [
+    "88",
+    "goals"
+   ],
+   [
+    "51%",
+    "win rate"
+   ]
+  ],
+  "comms": [
+   "eFCOB",
+   "COBEG",
+   "GKEC",
+   "ECOB",
+   "EFOB",
+   "eKickHub"
+  ],
+  "period": "November – December 2026",
+  "photo": "",
+  "out": "stars/2026-11-12/mdwahidurzzaman.jpg"
  },
  {
   "key": "abdullahalrafi",
   "name": "Abdullah Al Rafi",
-  "period": "November – December 2026",
   "awards": [
    "Best win rate"
   ],
   "stats": [
    [
-    "73%",
+    "71%",
     "win rate"
    ],
    [
-    "48",
+    "58",
     "wins"
    ],
    [
-    "+102",
+    "+125",
     "goal diff"
    ],
    [
-    "152.21",
+    "185.17",
     "rank points"
    ]
   ],
@@ -101,13 +102,13 @@
    "EFOB",
    "eKickHub"
   ],
-  "photo": "p/04.webp",
+  "period": "November – December 2026",
+  "photo": "",
   "out": "stars/2026-11-12/abdullahalrafi.jpg"
  },
  {
   "key": "mdraju",
   "name": "Md. Raju",
-  "period": "November – December 2026",
   "awards": [
    "Most clean sheets"
   ],
@@ -117,15 +118,15 @@
     "clean sheets"
    ],
    [
-    "303",
+    "316",
     "COBEG wins"
    ],
    [
-    "1,231",
+    "1,287",
     "COBEG goals"
    ],
    [
-    "#151",
+    "#195",
     "COBEG rank"
    ]
   ],
@@ -137,7 +138,8 @@
    "EFOB",
    "eKickHub"
   ],
-  "photo": "p/31.webp",
+  "period": "November – December 2026",
+  "photo": "",
   "out": "stars/2026-11-12/mdraju.jpg"
  }
 ]
