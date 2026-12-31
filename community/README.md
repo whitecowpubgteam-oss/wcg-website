@@ -1,5 +1,7 @@
 # WCG on <community>: one poster a day (Romel, 25 Dec 2026)
 
+> **ON AGAIN since 31 Dec 2026 (Romel).** Tue, Wed, Thu, Sat, Sun 09:10 UK. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
+
 | Dhaka day | Poster |
 |---|---|
 | Mon | Players of the Week (own job) |

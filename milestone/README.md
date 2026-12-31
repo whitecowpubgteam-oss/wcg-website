@@ -1,5 +1,7 @@
 # Win milestone posters (design K, chosen by Romel on 25 Dec 2026)
 
+> **ON AGAIN since 31 Dec 2026 (Romel).** Wins Club: 09:40 UK, 1 Jan 150, 2 Jan 200, 3 Jan 250, 4 Jan 300, 5 Jan 350, 6 Jan 450, 7 Jan Wins Wall; then Thursdays, only when somebody moved up. The alert is sent by the 10:15 job. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
+
 One poster per player for the highest COBEG win milestone he has reached: 50, 100, 150, 200, 250, 300 ...
 - `python3 tools/milestone/make.py --publish` makes the missing ones (from CBALL) and puts them on the profiles (window.MILEP), website and app.
   tools/cobeg/update.py runs it by itself after every COBEG refresh (Mondays). Old milestone posters stay on the profile too.

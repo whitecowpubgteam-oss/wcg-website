@@ -1,5 +1,7 @@
 # News alerts to players' phones (Romel, 25 Dec 2026: "all players get notification about all news")
 
+> **ON AGAIN since 31 Dec 2026 (Romel).** Every day 10:15 UK, one alert at most, after the posters. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
+
 Players turn alerts on themselves (card "Get WCG alerts", News > button, app > More > News alerts). Nobody can be signed up without their own tap.
 Sending is free with Firebase Cloud Messaging: https://console.firebase.google.com/project/wcg-efootball/messaging (cloud browser, club Google account).
 
