@@ -7,3 +7,6 @@ Photos of 21 players came from their own public community profiles (COBEG, eFCOB
 Milestones (Awards) = design B "Wins clubs", wins() in the app block, live 31 Dec 2026. All from CBALL, nothing to edit by hand. Opens on the logged-in player own club. miles_test.py = pictures of every club.
 
 More = the player own page (more() in the app block, live 31 Dec 2026): photo on stage, score, COBEG wins to the next club, My collection (drawn small in CSS, a tap opens the real card; new cards appear by themselves from myCards()), all buttons, language and look switches. Admin only: Feedback inbox. morepage.py = the one-time patch, more_test.py = pictures.
+
+Rankings (Awards), live 31 Dec 2026: Players = podium() + "The chase" (chase(): gap to the player above, points / places / wins by community), Our club = clubRace() from wcgAppClubs() (bar = share of clubs behind WCG; no club total = no bar; a tap opens that community in Players). All live data. rankpage.py = one-time patch, rank_test.py = pictures.
+Style names already used elsewhere (do not reuse in the app): st, ch, mc, mcs.
