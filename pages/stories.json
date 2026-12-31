@@ -1000,12 +1000,120 @@
 1,
 4,
 "Visca Brothers"
+],
+"eFCOB|2026-12-29|universal-efootball-club|wcg|prestigious-league": [
+"eFCOB",
+"2026-12-29",
+"Prestigious League",
+"Universal eFootball Club",
+5,
+26,
+"WCG"
+],
+"eFCOB|2026-12-28|wcg|mafia-pes-club|nextgen-super-leag": [
+"eFCOB",
+"2026-12-28",
+"NextGen Super League",
+"WCG",
+17,
+14,
+"Mafia Pes Club"
+],
+"COBEG|2026-12-30|wcg|thrill-seekers|redoan-sarder-birt": [
+"COBEG",
+"2026-12-30",
+"Redoan Sarder Birthday Special Cup · Matchday 3",
+"WCG",
+7,
+3,
+"Thrill Seekers"
+],
+"COBEG|2026-12-29|wcg|sylhet-rolling-thunder|efootball-league-d": [
+"COBEG",
+"2026-12-29",
+"eFootball League Division 1 · Round 13",
+"WCG",
+2,
+7,
+"Sylhet Rolling Thunder"
+],
+"COBEG|2026-12-29|wcg-c|htm-avengers-united|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-29",
+"Hexagon Heroes · Matchday 7",
+"WCG C",
+2,
+4,
+"Htm Avengers United"
+],
+"COBEG|2026-12-12|wcg|saints-of-the-pitch|legends-cup-s2-grp": [
+"COBEG",
+"2026-12-12",
+"Legends Cup S2 · GRP8-R15",
+"WCG",
+3,
+6,
+"Saints Of The Pitch"
+],
+"COBEG|2026-12-09|mohammedan-efootball-club-academy|wcg-academy|synthwave-strikers": [
+"COBEG",
+"2026-12-09",
+"Synthwave Strikers · Round of 64",
+"Mohammedan Efootball Club Academy",
+4,
+7,
+"WCG Academy"
+],
+"COBEG|2026-12-08|wcg-a|stringy-strikers|hexagon-heroes-mat": [
+"COBEG",
+"2026-12-08",
+"Hexagon Heroes · Matchday 4",
+"WCG A",
+2,
+4,
+"Stringy Strikers"
+],
+"COBEG|2026-12-08|the-enigmatic-elite|wcg|cr7-legacy-cup-mat": [
+"COBEG",
+"2026-12-08",
+"CR7 Legacy Cup · Matchday 5",
+"The Enigmatic Elite",
+9,
+2,
+"WCG"
+],
+"COBEG|2026-12-07|sylhety-fighters-fc|wcg-academy|nextgen-cup-round-": [
+"COBEG",
+"2026-12-07",
+"NEXTGEN Cup · Round 10",
+"Sylhety Fighters Fc",
+2,
+7,
+"WCG Academy"
+],
+"GKEC|2026-12-10|cyber-warriors|wcg-titans|gkec-pro-champions": [
+"GKEC",
+"2026-12-10",
+"GKEC Pro Championship · Round of 16",
+"Cyber Warriors",
+24,
+12,
+"WCG Titans"
+],
+"GKEC|2026-12-07|phoenix-force-efootball-club|wcg-titans|gkec-pro-champions": [
+"GKEC",
+"2026-12-07",
+"GKEC Pro Championship · Round of 32",
+"Phoenix Force Efootball Club",
+15,
+18,
+"WCG Titans"
 ]
 }
 },
 "mod": {
 "results-december-2026": [
-"fb6be80f842c",
+"b8bf8c179c3c",
 "2026-12-31"
 ],
 "win-milestones-december-2026": [
@@ -1057,11 +1165,11 @@
 "2026-12-26"
 ],
 "news/": [
-"81a270ce2ffe",
+"d0a74106dfba",
 "2026-12-31"
 ],
 "bn/": [
-"35b3c9282567",
+"cf4b61e39b8f",
 "2026-12-31"
 ],
 "ecob-top-players-27-december-2026": [
