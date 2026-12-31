@@ -1,6 +1,6 @@
 import sys,json,subprocess,os
 from playwright.sync_api import sync_playwright
-H=open('film.html',encoding='utf-8').read().replace('__HD__',open('heads.json').read()).replace('w/__LOGO__','logo.png').replace('__ICON__','icon-512.png');open('f.html','w',encoding='utf-8').write(H)
+H=open('film.html',encoding='utf-8').read().replace('__HD__',open('heads.json').read()).replace('w/__LOGO__','logo.png').replace('__ICON__','icon-512.png');G=json.load(open('grid.json'));H=H.replace('__U__',str(G['U'])).replace('__BB__',str(G['BB'])).replace('__OFF__',str(G['OFF'])).replace('__END__',str(G['END']));open('f.html','w',encoding='utf-8').write(H)
 FPS=30
 def page(p):
     b=p.chromium.launch(args=['--allow-file-access-from-files']);g=b.new_page(viewport=dict(width=1920,height=1080));g.on('pageerror',lambda e:print('ERR',str(e)[:300]));g.on('requestfailed',lambda r:print('FAIL',r.url[-60:]));g.goto('file:///home/claude/launch/f.html');g.evaluate('window.ready');return b,g
