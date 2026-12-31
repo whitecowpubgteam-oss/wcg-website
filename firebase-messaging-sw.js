@@ -19,6 +19,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
    Pictures and fonts are kept on the phone: no second download. After one day a saved picture is still shown at once, and checked in the background.
    The normal website page itself always comes from the internet. */
 const PIX='wcg-pix-2',BIG='wcg-big-1',PAGE='wcg-page-1',DAY=864e5;
+/* shown on the website when there is no internet */
+const OFF='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You are offline | WCG eFootball Club</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;background:radial-gradient(60% 50% at 50% 0,rgba(214,28,42,.25),transparent),#070B12;color:#B0B8C5;font:17px/1.6 system-ui,sans-serif}h1{color:#fff;margin:14px 0 6px}b{color:#fff;letter-spacing:.04em}button{margin-top:16px;background:#D61C2A;color:#fff;border:0;border-radius:9px;padding:14px 26px;font:700 16px system-ui}</style><main><img src="/wmark.png" alt="" width="62" height="80"><br><b>WHITECOW GAMING</b><br>WCG eFOOTBALL CLUB<h1>You are offline</h1><p>Check your internet, then try again.</p><p lang="bn">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p><button onclick="location.reload()">Try again</button></main></html>';
 const age=x=>Date.now()-(Date.parse(x.headers.get('date')||'')||0);
 const trim=async(c,n)=>{const k=await c.keys();for(let i=0;i<k.length-n;i++)await c.delete(k[i])};
 const savePage=async(c,x)=>{if(c&&x.ok&&/text\/html/.test(x.headers.get('content-type')||''))await c.put('/app-page',x)};
@@ -26,7 +28,7 @@ self.addEventListener('message',e=>{if(e.data==='wcg-save')e.waitUntil((async()=
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('range'))return;
  if(r.mode==='navigate'){
-  if((u.pathname!=='/'&&u.pathname!=='/index.html')||u.searchParams.get('src')!=='app')return;
+  if((u.pathname!=='/'&&u.pathname!=='/index.html')||u.searchParams.get('src')!=='app'){e.respondWith(fetch(r).catch(()=>new Response(OFF,{status:503,headers:{'content-type':'text/html; charset=utf-8'}})));return} /* website without internet: a clear message instead of the browser's error page */
   e.respondWith((async()=>{const c=await caches.open(PAGE).catch(()=>null),old=c&&await c.match('/app-page').catch(()=>null);
    const again=r.cache==='reload'||r.cache==='no-cache';
    const net=fetch(r).then(x=>{const y=x.clone();e.waitUntil(savePage(c,y).catch(()=>{}));return x});

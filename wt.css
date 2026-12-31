@@ -1,0 +1,20 @@
+/* WCG website: header name, light/dark button and the dark look for the news, Bangla, privacy, account and 404 pages. See wt.js */
+#wtB{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:none;color:#F5B041;display:grid;place-items:center;padding:0;cursor:pointer;align-self:center}#wtB.fl{position:fixed;right:14px;top:14px}
+#wtB:focus-visible{outline:3px solid #22D3EE;outline-offset:2px}html[data-wt=light] #wtB{color:#fff}
+.lk{display:grid;gap:3px;text-align:left}.lk b{font:800 21px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap}.lk small{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.05em;color:#C3CAD6;white-space:nowrap}
+@media(max-width:400px){header nav{gap:10px!important}header .lk b{font-size:18px}header .lk small{font-size:9.5px}}
+html[data-wt=dark]{color-scheme:dark;background:#070B12;--red:#D61C2A;--ink:#fff;--soft:#A5AFBE;--line:rgba(255,255,255,.1)}
+html[data-wt=dark] body{color:#C3CAD6;background:radial-gradient(70% 520px at 90% 0,rgba(214,28,42,.13),transparent 70%),radial-gradient(70% 700px at 0 620px,rgba(0,212,255,.07),transparent 70%),#070B12}
+html[data-wt=dark] :is(h1,h2,h3){color:#fff}html[data-wt=dark] main a:not(.btn):not(.li):not(.r):not(.o){color:#5FDDF3}html[data-wt=dark] :is(.crumb a,time,.cap,.upd){color:#A5AFBE!important}
+html[data-wt=dark] header{background:#090E18;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,rgba(0,212,255,.7),rgba(225,29,72,.8)) 1}
+html[data-wt=dark] :is(.card,.li,.tb,.st div){background:#101724;border:1px solid rgba(255,255,255,.09)}html[data-wt=dark] .card b,html[data-wt=dark] .grid .card strong{color:#F5B041}html[data-wt=dark] .li b{color:#fff}html[data-wt=dark] .li small,html[data-wt=dark] .card small,html[data-wt=dark] .st div{color:#A5AFBE}
+html[data-wt=dark] .li:hover,html[data-wt=dark] a.card:hover{border-color:rgba(34,211,238,.55);box-shadow:0 0 20px rgba(0,212,255,.15)}
+html[data-wt=dark] :is(.bnb,.bn){background:#141D2D;border:1px solid rgba(129,140,248,.35);color:#D5DBE5}html[data-wt=dark] :is(.hero,.li img){background:#141D2D}
+html[data-wt=dark] :is(th,td){border-color:rgba(255,255,255,.09)}html[data-wt=dark] th{background:#141D2D;color:#fff}html[data-wt=dark] td b{color:#fff}
+html[data-wt=dark] .btn{background:#D61C2A;color:#fff;box-shadow:0 0 16px rgba(225,29,72,.28)}html[data-wt=dark] .btn.o{background:rgba(255,255,255,.06);color:#fff;border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+html[data-wt=dark] footer{background:#05080E;color:#A5AFBE;border-top:1px solid rgba(255,255,255,.09)}html[data-wt=dark] footer a{color:#D5DBE5}
+html[data-wt=dark] :is(input,select,textarea){background:#0B111C;color:#fff;border-color:rgba(255,255,255,.2)}
+/* 404 */
+html[data-wt=dark] body.e4{border-top-color:#D61C2A}html[data-wt=dark] .e4 .n{color:#E11D48;text-shadow:0 0 34px rgba(225,29,72,.5)}html[data-wt=dark] .e4 main .s a{color:#F5B041!important}
+html[data-wt=light] body.e4{background:#FBFAF7;color:#1b1d21}html[data-wt=light] .e4 p{color:#4b5058}html[data-wt=light] .e4 a.o{color:#1b1d21}html[data-wt=light] .e4 a.r{color:#fff}html[data-wt=light] .e4 .s a{color:#A3121F}html[data-wt=light] .e4 #wtB{color:#1b1d21;border-color:#c9cbd0}
+header a{white-space:nowrap}header .w>#wtB{margin-left:auto}.res i:not(.w1):not(.l1){background:#5B6472}@media(max-width:560px){header .w>a+a{font-size:13px!important}}

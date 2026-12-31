@@ -8,37 +8,4 @@ X-WR-TIMEZONE:Asia/Dhaka
 X-WR-CALDESC:WCG eFootball Club fixtures from wcgefootball.com
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:34d713585e9c7554f610@wcgefootball.com
-DTSTAMP:20261228T200131Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-TRANSP:TRANSPARENT
-SUMMARY:WCG C vs Htm Avengers United (COBEG)
-DESCRIPTION:Hexagon Heros · Matchday 7\nCommunity: COBEG\nKick-off time n
- ot announced yet.\nAll WCG matches: https://wcgefootball.com/#allFx
-URL:https://wcgefootball.com/#allFx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:WCG C vs Htm Avengers United (COBEG)
-TRIGGER:PT10H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:4cf830c6ffb8f8997820@wcgefootball.com
-DTSTAMP:20261228T200131Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-TRANSP:TRANSPARENT
-SUMMARY:WCG vs Sylhet Rolling Thunder (COBEG)
-DESCRIPTION:eFootball League Division 1 · Round 13\nCommunity: COBEG\nKic
- k-off time not announced yet.\nAll WCG matches: https://wcgefootball.com/
- #allFx
-URL:https://wcgefootball.com/#allFx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:WCG vs Sylhet Rolling Thunder (COBEG)
-TRIGGER:PT10H
-END:VALARM
-END:VEVENT
 END:VCALENDAR
