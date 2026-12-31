@@ -1600,7 +1600,8 @@ window.EFM={upd:"31 December 2026",pl:[
 ["Md Raju",1],
 ["Md. Yousuf Howlader",1],
 ["Md Nipu Sheikh",0],
-["NH Rony",0]
+["NH Rony",0],
+["Mohammad Nayem Uddin",1]
 ]};
 /*EFM-END*/
 (function(){const kk=x=>{const y=String(x).toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');return y||String(x).trim()};
@@ -1889,7 +1890,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  sl.forEach(a=>a.addEventListener('click',e=>{if(c._sw){e.preventDefault();return}const p=a.dataset.poster;if(!p)return;e.preventDefault();const o=document.createElement('div');o.className='plb';o.innerHTML='<div><img src="'+p+'" alt="'+a.querySelector('img').alt.replace(/"/g,'&quot;')+'"><div class="row"><a href="'+(a.getAttribute('href')||'#news')+'">'+(a.dataset.more||'See the stars')+'</a> <button type="button">Close</button></div></div>';const hw=window.howHTML?howHTML(p):'';if(hw){o.classList.add('plbn');o.querySelector('.row').insertAdjacentHTML('beforebegin',hw)}o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON'||ev.target.tagName==='A')o.remove()};document.body.append(o)}));
 })();
 </script>
- <div class="club4" aria-label="Club stats"><div><b id="clubN">68</b> <span>Club members</span></div> <div><b>#11</b> <span>eFCOB club ranking</span></div> <div><b>769</b> <span>eFCOB wins</span></div> <div><b>2022</b> <span>Founded</span></div></div>
+ <div class="club4" aria-label="Club stats"><div><b id="clubN">69</b> <span>Club members</span></div> <div><b>#11</b> <span>eFCOB club ranking</span></div> <div><b>769</b> <span>eFCOB wins</span></div> <div><b>2022</b> <span>Founded</span></div></div>
  <div class="shead"><h2>Latest milestones</h2> <a href="#progress">View all →</a></div>
  <div class="mrow4">
   <a class="mcard" href="#progress"><span class="ph"><img src="sm/a-8.webp?v=2" data-full="a/8.jpg?v=2" alt="Nazmul Nayem stats card" width="400" height="500" loading="lazy" decoding="async"></span> <span class="kt">Achievement</span> <b>Nazmul Nayem reaches 200 wins</b></a>
@@ -2814,68 +2815,70 @@ const outc=r=>{if(isWO(r))return (r[3]==='W/O')===(r[2]==='WCG')?'w':'l';const w
 const OUT={w:['Win','#1f9d55'],l:['Loss','var(--red)'],d:['Draw','#6b7280']};
 const fmtK=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' BD time'+wcgLocal(new Date(iso).getTime());
 // name|points|win%|P|W|D|L|GF|GA|new
-const RAW=`FaHim|165.73|66|85|52|9|24|253|167
-Abdullah AL Rafi|152.21|73|71|48|7|16|226|124
-NazMul|150.18|72|72|47|9|16|164|135
-Protham Sarker|147.65|68|74|46|9|19|199|132
-Shojib Hossain|147.44|62|82|45|12|25|220|159
-Antu|145.55|67|75|45|10|20|190|129
-Fazle Rabby|143.37|62|79|45|8|26|188|133
-Alvee|133.73|66|70|40|13|17|171|103
-Md Yousuf Howlader|123.09|61|70|38|9|23|152|123
-Nizamul Islam Ramim|116.73|72|55|37|5|13|123|70
-Mir Raiyan Zaman|110.70|70|54|34|8|12|155|105
-S M Taj Ahmed|95.16|58|57|29|8|20|127|98
-Md Zihadul Islam Sohel|93.93|56|58|29|7|22|95|77
-Khan Arif|86.23|63|48|26|8|14|105|80
-Muhammad Limon|84.77|67|44|25|9|10|113|69|1
-Md Raju|79.67|52|55|23|11|21|130|127
-Md Rahat Khan|77.81|52|53|23|9|21|118|107
-Montasir Masud Sajal|77.53|70|38|24|5|9|113|84
-Rakin Ahmed Zyan|75.82|65|39|24|3|12|111|67
-Ruhul Amin|68.49|59|41|21|6|14|80|87
-Muhammad Sabid|66.58|53|45|19|10|16|96|99
-Touhidul Islam Roudra|65.22|61|36|21|2|13|79|58
-Tanvir Ahmed Tanin|56.67|48|43|16|9|18|81|77
-Tasriq Alam|54.57|48|42|15|10|17|90|91
-Mahim Hossain|52.42|44|45|13|14|18|87|95
+const RAW=`Protham Sarker|220.88|71|106|69|13|24|311|194
+Antu|198.54|67|102|61|15|26|255|174
+Alvee|188.52|66|99|57|17|25|224|148
+NazMul|188.18|70|92|59|11|22|221|182
+Abdullah AL Rafi|185.17|71|89|58|10|21|283|158
+Shojib Hossain|180.38|62|101|54|18|29|265|198
+FaHim|168.59|64|90|53|9|28|259|178
+Fazle Rabby|160.21|60|92|50|10|32|207|156
+S M Taj Ahmed|152.42|65|81|47|11|23|188|131
+Md Yousuf Howlader|139.14|63|76|43|10|23|159|125
+Nizamul Islam Ramim|138.04|69|68|44|6|18|147|126
+Mir Raiyan Zaman|129.76|71|63|40|9|14|174|112
+Khan Arif|107.20|62|60|33|8|19|139|108
+Md Zihadul Islam Sohel|101.80|54|66|31|9|26|102|89
+Md Raju|101.55|52|69|30|12|27|155|159
+Muhammad Limon|96.82|66|51|29|9|13|130|75|1
+Montasir Masud Sajal|89.44|71|43|28|5|10|130|101
+Rakin Ahmed Zyan|87.80|64|46|28|3|15|130|78
+Md Rahat Khan|83.71|51|58|25|9|24|124|117
+Redoan Al Aziz Rafy|80.67|63|45|23|11|11|123|82
+Tanvir Ahmed Tanin|79.79|50|57|23|11|23|117|106
+Ruhul Amin|78.52|57|48|24|7|17|93|99
+Touhidul Islam Roudra|77.40|65|40|25|2|13|90|61
+Muhammad Sabid|75.27|47|59|21|13|25|122|140
+Dewan Mehetesham|74.84|47|56|22|9|25|111|95|1
+Mahim Hossain|67.34|42|59|18|14|27|119|131
+Md Nipu Sheikh|66.50|49|48|20|7|21|103|106
+Tasriq Alam|62.48|46|50|17|12|21|108|113
+Tahsinul Islam|55.17|63|30|17|4|9|55|41
+Md Wahidur Zzaman|51.74|51|35|16|4|15|88|82
+Wasif Sabab|51.00|46|39|16|4|19|86|106|1
 Mahbubur Rahmn|50.22|63|27|16|2|9|72|57
-Tahsinul Islam|47.48|70|23|15|2|6|44|27
-Md Nipu Sheikh|43.61|50|31|13|5|13|69|68
-Md Wahidur Zzaman|41.00|54|26|13|2|11|68|57
-Rifat Chowdhury|40.47|50|30|11|8|11|63|68
-Wasif Sabab|37.79|41|33|12|3|18|72|94|1
-Dewan Mehetesham|36.00|45|29|10|6|13|52|39|1
-Redoan Al Aziz Rafy|34.21|52|24|9|7|8|60|47
-Mahdin Hasan Ifte|32.60|48|25|9|6|10|58|58
-Mahadi Hassan Leon|26.43|48|21|7|6|8|47|51|1
-Syham Muhammad Ragib|25.59|43|22|8|3|11|36|56
-Md Ferdous Hossen|21.39|35|23|7|2|14|39|62
-Inzamul Hassan|20.94|42|18|7|1|10|41|50|1
-Ruhul Talukder|20.46|54|13|6|2|5|45|34
+NH Rony|49.68|61|28|15|4|9|71|43
+Mahadi Hassan Leon|48.32|46|38|14|7|17|86|95|1
+Rifat Chowdhury|46.43|47|37|12|11|14|77|84
+Mahdin Hasan Ifte|32.20|40|30|9|6|15|61|70
+Syham Muhammad Ragib|31.64|41|28|10|3|15|47|70|1
+Md Tamzid Hossain|30.35|48|23|9|4|10|45|50
+Inzamul Hassan|29.78|39|27|10|1|16|54|71|1
+Md Ferdous Hossen|25.58|37|26|8|3|15|49|71
+Rifat Hossain|25.40|45|20|8|2|10|42|44
+Noor Al Sajid|25.06|50|18|7|4|7|33|25|1
+Asif Ahmed|20.75|47|16|6|3|7|44|41|1
+Ruhul Talukder|20.21|50|14|6|2|6|47|38
+Sanin Saadat|18.95|34|22|5|5|12|32|43
+Alamin Hossain|18.89|72|9|5|3|1|29|20|1
+Arafat Ahmed|18.58|54|12|6|1|5|24|24
+Shikto Malvin|18.46|50|13|6|1|6|24|25
 Robius Sami|18.45|59|11|5|3|3|21|13
-Asif Ahmed|18.30|60|10|6|0|4|32|25|1
 Shahadat Sikdar|16.83|50|12|6|0|6|25|33
-Noor Al Sajid|15.73|40|15|4|4|7|26|23|1
-Arafat Ahmed|15.45|50|11|5|1|5|23|24
-Shikto Malvin|15.33|46|12|5|1|6|23|25
-Md Tamzid Hossain|14.93|40|15|4|4|7|28|37
 Redwanul Islam|14.20|37|15|4|3|8|35|39
 Md Abir Hasan|13.55|45|11|4|2|5|21|21
-Rifat Hossain|9.00|60|5|3|0|2|12|10
-Sanin Saadat|8.88|26|17|2|5|10|23|49
-Alamin Hossain|7.00|67|3|2|0|1|13|9|1
-Abdullah Al Sakib|6.22|33|9|2|2|5|11|22
+Abdullah Al Sakib|7.09|32|11|2|3|6|12|27
 Showroar Islam Shajib|5.67|67|3|2|0|1|7|7|1
-NH Rony|5.33|33|6|2|0|4|9|9
 Nit Romeo|5.11|28|9|1|3|5|14|17
-Yasir Hamid|-0.63|13|8|0|2|6|7|22
-Md Asadujjaman Asif|-2.00|0|1|0|0|1|5|6|1
-Rifat Islam|-2.00|0|2|0|0|2|0|2`;
+Al Easin|3.67|33|6|2|0|4|18|28
+Yasir Hamid|2.78|22|9|1|2|6|8|22
+Rifat Islam|-2.00|0|2|0|0|2|0|2
+Md Asadujjaman Asif|-3.00|0|1|0|0|1|5|7|1
+Fahim Moon M|-4.00|0|1|0|0|1|3|6|1`;
 const R=RAW.split('\n').filter(x=>!wcgLeft(x.split('|')[0])).map(x=>{const a=x.split('|'),[pts,win,p,w,d,lo,gf,ga]=a.slice(1,9).map(Number);return{n:a[0],pts,win,p,w,d,l:lo,gf,ga,gd:gf-ga,nw:a[9]==='1'}});
 R.forEach((r,i)=>{r.rk=i&&r.pts===R[i-1].pts?R[i-1].rk:i+1});
 const ADM=new Set(["Bandhan Das","RiFaT UL IsLaM RiDoY","Mahbubur Rahmn","Al Vèè","Romel Is Romeo"]);
-const SQ=["Bandhan Das","RiFaT UL IsLaM RiDoY","Mahbubur Rahmn","Al Vèè","Romel Is Romeo","MD Omor","Md Rahat Khan","Montasir Masud Sajal","Abdullah AL Rafi","Fazle Rabby","Khan Arif","Md Wahidur Zzaman","Ruhul Amin","S M Taj Ahmed","Yasir Hamid","Abdullah Al Sakib","Al Easin","Alamin Hossain","Antu","Arafat Ahmed","Chowdhury Jibon Minhaz","Dewan Mehetesham","Fa Him","Fahim Moon M","Inzamul Hassan","M. M. Hasan","Mahadi Hassan Leon","Mahdin Hasan Ifte","Mahim Hossain","Md Abir Hasan","Md Ferdous Hossen","Md Nipu Sheikh","Md Tamzid Hossen","Md Yousuf Howlader","Md Zihadul Islam Sohel","Md. Raju","Mohammad Minhaj","Muhammad Limon","Muhammad Sabid","Nazmul Nayem","NH Rony","Nit Romeo","Nizamul Islam Ramim","Noor Alam Sajid","Protham Sarker","Raiyan Zaman","Rakin Ahmed Zyan","Redoan Al Aziz Rafy","Redwanul Islam","Rifat Chowdhury","Rifat Hossain","Rifat Islam","Ruhul Talukder","Sanin Saadat","Shahadat Sikdar","Shikto Malvin","Shojib Hossain","Showroar Islam Shajib","Syham Muhammad Ragib","Tahsinul Islam","Tasriq Alam","Touhidul Islam Roudra","Twfik Rahman","Tanvir Ahmed","আসিফ আহমেদ","ওয়াসিফ সাবাব","Robius Sami","Md Asadujjaman Asif"];
+const SQ=["Bandhan Das","RiFaT UL IsLaM RiDoY","Mahbubur Rahmn","Al Vèè","Romel Is Romeo","MD Omor","Md Rahat Khan","Montasir Masud Sajal","Abdullah AL Rafi","Fazle Rabby","Khan Arif","Md Wahidur Zzaman","Ruhul Amin","S M Taj Ahmed","Yasir Hamid","Abdullah Al Sakib","Al Easin","Alamin Hossain","Antu","Arafat Ahmed","Chowdhury Jibon Minhaz","Dewan Mehetesham","Fa Him","Fahim Moon M","Inzamul Hassan","M. M. Hasan","Mahadi Hassan Leon","Mahdin Hasan Ifte","Mahim Hossain","Md Abir Hasan","Md Ferdous Hossen","Md Nipu Sheikh","Md Tamzid Hossen","Md Yousuf Howlader","Md Zihadul Islam Sohel","Md. Raju","Mohammad Minhaj","Mohammad Nayem Uddin","Muhammad Limon","Muhammad Sabid","Nazmul Nayem","NH Rony","Nit Romeo","Nizamul Islam Ramim","Noor Alam Sajid","Protham Sarker","Raiyan Zaman","Rakin Ahmed Zyan","Redoan Al Aziz Rafy","Redwanul Islam","Rifat Chowdhury","Rifat Hossain","Rifat Islam","Ruhul Talukder","Sanin Saadat","Shahadat Sikdar","Shikto Malvin","Shojib Hossain","Showroar Islam Shajib","Syham Muhammad Ragib","Tahsinul Islam","Tasriq Alam","Touhidul Islam Roudra","Twfik Rahman","Tanvir Ahmed","আসিফ আহমেদ","ওয়াসিফ সাবাব","Robius Sami","Md Asadujjaman Asif"];
 const PH={"Tanvir Ahmed":"sm/lead-tanin.webp?v=2","Romel Is Romeo":"sm/lead-romel.webp?v=2","Fa Him":"p/fahim.webp?v=2","Bandhan Das": "sm/lead-bandhan.webp?v=2", "MD Omor": "sm/lead-omor.webp?v=2", "Md Rahat Khan": "p/02.webp", "Montasir Masud Sajal": "p/03.webp", "Abdullah AL Rafi": "p/04.webp?v=2", "Fazle Rabby": "p/05.webp?v=2", "Khan Arif": "p/06.webp", "Mahbubur Rahmn": "sm/lead-mahbubur.webp?v=2", "Md Wahidur Zzaman": "p/08.webp?v=2", "S M Taj Ahmed": "p/09.webp?v=2", "Yasir Hamid": "p/10.webp", "Abdullah Al Sakib": "p/11.webp", "Al Easin": "p/12.webp", "Al Vèè": "sm/lead-alvee.webp?v=2", "Alamin Hossain": "p/14.webp", "Antu": "sm/lead-antu.webp?v=2", "Arafat Ahmed": "p/16.webp", "Chowdhury Jibon Minhaz": "p/17.webp", "Dewan Mehetesham": "p/18.webp", "Fahim Moon M": "p/fahimmoon.webp", "Inzamul Hassan": "p/20.webp", "M. M. Hasan": "p/21.webp", "Mahadi Hassan Leon": "p/22.webp", "Mahdin Hasan Ifte": "p/23.webp", "Mahim Hossain": "p/24.webp", "Md Abir Hasan": "p/25.webp", "Md Ferdous Hossen": "p/26.webp", "Md Nipu Sheikh": "p/27.webp?v=2", "Md Tamzid Hossen": "p/28.webp", "Md Yousuf Howlader": "p/29.webp?v=2", "Md Zihadul Islam Sohel": "p/30.webp", "Md. Raju": "p/31.webp?v=2", "Mohammad Minhaj": "p/32.webp", "Muhammad Limon": "p/33.webp", "Muhammad Sabid": "sm/lead-sabid-face.webp", "Nazmul Nayem": "sm/lead-nazmul.webp?v=2", "NH Rony": "p/36.webp?v=2", "Nit Romeo": "p/37.webp", "Nizamul Islam Ramim": "sm/lead-ramim.webp?v=2", "Noor Alam Sajid": "p/39.webp", "Rifat Hossain": "p/rifathossain.webp", "Protham Sarker": "p/40.webp?v=3", "Raiyan Zaman": "p/41.webp", "Rakin Ahmed Zyan": "sm/lead-rakin.webp?v=2", "Redoan Al Aziz Rafy": "p/rafy.webp", "Redwanul Islam": "p/44.webp", "Rifat Chowdhury": "p/45.webp", "Rifat Islam": "p/46.webp", "Ruhul Amin": "p/ruhulamin.webp", "Ruhul Talukder": "p/47.webp", "Shahadat Sikdar": "p/48.webp", "Shikto Malvin": "p/49.webp", "Shojib Hossain": "p/50.webp?v=2", "Showroar Islam Shajib": "p/51.webp", "Syham Muhammad Ragib": "p/52.webp", "Tasriq Alam": "p/tasriq2.webp", "Touhidul Islam Roudra": "p/54.webp", "Twfik Rahman": "p/55.webp", "আসিফ আহমেদ": "p/56.webp", "ওয়াসিফ সাবাব": "p/57.webp", "RiFaT UL IsLaM RiDoY": "sm/lead-ridoy.webp?v=2"};
 const ini=n=>{const w=n.replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/);return (w[0]?.[0]||'')+(w.length>1?w[w.length-1][0]:'')};
 let sqAll=false;const SQLIM=8;
@@ -2891,7 +2894,7 @@ const findR=n=>{if(PAL[n]){const x=R.find(r=>r.n===PAL[n]);if(x)return x}const a
 /*CBALL-START*/ /* COBEG all-time per player (public stats from cobegbd.com WCG squad, 31 Dec 2026): [squad name, district, played, wins, goals, win %, all-time rank, MOTM] */
 const CBALL=window.CBALL=[["Md. Raju","Narayanganj",616,316,1287,"59.8%","#195",21],["Rakin Ahmed Zyan","Dhaka",373,211,920,"62.5%","#330",30],["Al Vèè","Gazipur",421,205,830,"58.9%","#466",16],["Nazmul Nayem","Barishal",385,202,945,"59.4%","#384",16],["Md Yousuf Howlader","Dhaka",369,200,751,"64.1%","#537",25],["Shojib Hossain","Dhaka",404,198,942,"57.2%","#428",20],["Md Zihadul Islam Sohel","Chittagong",455,197,704,"53.7%","#753",6],["Md Wahidur Zzaman","",357,196,905,"62.2%","#546",31],["S M Taj Ahmed","Gopalganj",342,194,804,"63.9%","#395",19],["Fazle Rabby","",323,170,698,"63.6%","#520",17],["Md Nipu Sheikh","Gopalganj",288,164,642,"61.8%","#714",12],["Antu","Jhenaidah",342,163,743,"56.3%","#715",12],["Fa Him","",308,153,662,"55.7%","#978",25],["Protham Sarker","Tangail",243,144,656,"65.8%","#561",23],["ওয়াসিফ সাবাব","Naogaon",294,142,629,"54.3%","#1317",14],["Rifat Hossain","Khulna",266,140,608,"59.2%","#1717",19],["Nizamul Islam Ramim","Dhaka",227,130,466,"61.2%","#956",14],["Dewan Mehetesham","Naogaon",276,119,572,"52.7%","#1445",5],["NH Rony","",207,117,464,"66.7%","#905",14],["Muhammad Sabid","Gazipur",258,117,556,"52.7%","#1409",9],["Mahadi Hassan Leon","Bagerhat",266,113,602,"50.8%","#1580",15],["Tasriq Alam","Jhenaidah",205,109,484,"61.5%","#1028",11],["Mahbubur Rahmn","Mymensingh",241,106,464,"51.7%","#1854",4],["Nit Romeo","Dhaka",233,101,470,"53.2%","#2078",13],["Tanvir Ahmed","Magura",222,99,411,"54.7%","#1785",8],["Muhammad Limon","Khulna",177,96,416,"61.9%","#1525",10],["Montasir Masud Sajal","",192,92,437,"55.2%","#2040",5],["Abdullah AL Rafi","",134,90,433,"72%","#873",11],["Shahadat Sikdar","Chandpur",220,89,421,"47.3%","#2995",5],["Md Tamzid Hossen","Natore",174,88,402,"58%","#1692",7],["Mahim Hossain","",207,85,392,"50%","#4266",3],["Arafat Ahmed","Gopalganj",162,78,368,"55.2%","#2140",8],["Khan Arif","Chandpur",145,73,310,"60.3%","#1642",5],["Md Ferdous Hossen","Barisal",137,68,278,"56.2%","#2513",7],["Raiyan Zaman","Tangail",105,67,305,"70.5%","#1464",10],["Md Rahat Khan","",138,66,296,"56.5%","#2167",4],["MD Omor","",129,65,288,"56.6%","#3912",6],["Touhidul Islam Roudra","",124,54,248,"49.6%","#3717",3],["Rifat Chowdhury","Dhaka",100,51,271,"58%","#2474",9],["Redwanul Islam","Cumilla",97,46,217,"55.2%","#3506",3],["Redoan Al Aziz Rafy","",79,44,201,"65.8%","#2521",8],["Syham Muhammad Ragib","Chittagong",87,39,180,"52.3%","#3926",5],["Ruhul Talukder","",93,30,199,"46.2%","#5889",5],["Tahsinul Islam","Dhaka",46,26,89,"59.8%","#4854",1],["Romel Is Romeo","",40,20,64,"62.5%","#5817",1],["Ruhul Amin","Shariatpur",61,20,115,"41.8%","#7852",3],["Mahdin Hasan Ifte","Habiganj",69,20,132,"39.9%","#8470",1],["Twfik Rahman","",33,16,72,"59.1%","#6083",1],["RiFaT UL IsLaM RiDoY","Mymensingh",40,14,55,"48.8%","#11051",1],["Alamin Hossain","Chandpur",29,13,66,"53.4%","#6720",1],["Rifat Islam","",52,13,80,"33.7%","#24543",1],["Sanin Saadat","Sirajganj",32,9,59,"29.7%","#27671",1],["Abdullah Al Sakib","Jamalpur",24,7,30,"43.8%","#10963",0],["Shikto Malvin","",11,5,30,"45.5%","#10597",0],["Sajjad Hosain","Pabna",7,4,12,"57.1%","#12270",0],["আসিফ আহমেদ","",9,4,32,"55.6%","#9617",0],["Noor Alam Sajid","Dhaka",7,1,8,"21.4%","#25190",0],["Showroar Islam Shajib","Dhaka",6,1,7,"16.7%","#25978",0]];/*CBALL-END*/
 const findA=n=>{const m=AC.find(a=>k(a[0])===k(n));const c=CBALL.find(x=>x[0]===n)||CBALL.find(x=>k(x[0])&&k(x[0])===k(n));if(c)return [c[0],m?m[1]:'',c[1]||(m?m[2]:''),c[2],c[3],m?m[5]:0,c[4],c[5],c[6]];return m};
-const EF={"alvee":[57,79,36,4,17,"63.2%",192],"antu":[55,81,35,6,14,"63.6%",292],"fazlerabby":[66,102,48,3,15,"72.7%",376],"prothamsarker":[60,118,44,8,8,"73.3%",530],"mdnipusheikh":[35,44,27,3,5,"77.1%",205],"mdraju":[69,89,45,9,15,"65.2%",378],"mdwahidurzzaman":[59,103,39,5,15,"66.1%",278],"mdyousufhowlader":[38,41,28,2,8,"73.7%",218],"nhrony":[33,27,27,0,6,"81.8%",164],"shojibhossain":[75,148,51,10,14,"68%",484],"dewanmehetesham":[6,3,3,1,2,"50%",41],"muhammadsabid":[27,47,18,2,7,"66.7%",139],"fahim":[69,113,43,10,16,"62.3%",290],"mahbuburrahmn":[49,84,36,2,11,"73.5%",201],"mahimhossain":[11,20,4,1,6,"36.4%",57],"mdferdoushossen":[36,30,27,1,8,"75%",131],"rifathossain":[26,22,19,2,5,"73.1%",100],"mdtamzidhossen":[29,25,17,2,10,"58.6%",22],"mdzihadulislamsohel":[48,47,20,11,17,"41.7%",146],"nazmulnayem":[32,45,20,2,10,"62.5%",85],"nitromeo":[25,27,18,1,6,"72%",60],"nizamulislamramim":[16,18,14,2,0,"87.5%",126],"rakinahmedzyan":[12,7,11,1,0,"91.7%",4],"redoanalazizrafy":[26,40,19,3,4,"73.1%",220],"ruhultalukder":[12,2,10,0,2,"83.3%",0],"smtajahmed":[42,57,31,4,7,"73.8%",256],"saninsaadat":[19,34,9,4,6,"47.4%",55],"tanvirahmed":[32,27,25,0,7,"78.1%",103],"touhidulislamroudra":[18,11,14,0,4,"77.8%",80],"yasirhamid":[1,2,0,0,1,"0%",0]};
+const EF={"alvee":[57,79,36,4,17,"63.2%",192],"antu":[55,81,35,6,14,"63.6%",292],"fazlerabby":[66,102,48,3,15,"72.7%",376],"prothamsarker":[60,118,44,8,8,"73.3%",530],"mdnipusheikh":[35,44,27,3,5,"77.1%",205],"mdraju":[69,89,45,9,15,"65.2%",378],"mdwahidurzzaman":[59,103,39,5,15,"66.1%",278],"mdyousufhowlader":[38,41,28,2,8,"73.7%",218],"nhrony":[33,27,27,0,6,"81.8%",164],"shojibhossain":[75,148,51,10,14,"68%",484],"dewanmehetesham":[6,3,3,1,2,"50%",41],"muhammadsabid":[27,47,18,2,7,"66.7%",139],"fahim":[69,113,43,10,16,"62.3%",290],"mahbuburrahmn":[49,84,36,2,11,"73.5%",201],"mahimhossain":[11,20,4,1,6,"36.4%",57],"mdferdoushossen":[36,30,27,1,8,"75%",131],"rifathossain":[26,22,19,2,5,"73.1%",100],"mdtamzidhossen":[29,25,17,2,10,"58.6%",22],"mdzihadulislamsohel":[48,47,20,11,17,"41.7%",146],"nazmulnayem":[32,45,20,2,10,"62.5%",85],"nitromeo":[25,27,18,1,6,"72%",60],"nizamulislamramim":[16,18,14,2,0,"87.5%",126],"rakinahmedzyan":[12,7,11,1,0,"91.7%",4],"redoanalazizrafy":[26,40,19,3,4,"73.1%",220],"ruhultalukder":[12,2,10,0,2,"83.3%",0],"smtajahmed":[42,57,31,4,7,"73.8%",256],"saninsaadat":[19,34,9,4,6,"47.4%",55],"tanvirahmed":[32,27,25,0,7,"78.1%",103],"touhidulislamroudra":[18,11,14,0,4,"77.8%",80],"yasirhamid":[1,2,0,0,1,"0%",0],"mohammadnayemuddin":[19,37,13,2,4,"68.4%",162],"nooralamsajid":[1,1,1,0,0,"100%",47]};
 
 const ROLE={"Romel Is Romeo":"Founder","Mahbubur Rahmn":"Manager","Bandhan Das":"Founding member","RiFaT UL IsLaM RiDoY":"Founding member","MD Omor":"Founding member","Tanvir Ahmed":"Founding member"};
 const capOf=n=>CP.find(c=>k(c[0])===k(n)||(k(n)==='alvee'&&k(c[0])==='alvee')||(k(n)==='mahbuburrahmn'&&k(c[0])==='mahbuburrahman'));
@@ -2961,7 +2964,7 @@ window.wcgMileOf=n=>{const q=k(window.wcgSqName(n));return (window.MILEP||[]).fi
 window.wcgMileHtml=(n,mine)=>{const L=window.wcgMileOf(n).slice(0,4);if(!L.length)return '';const fn=x=>'WCG-'+x[1]+'-wins-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar pmile"><h4>🏅 '+(mine?'My ':'')+'Win milestone poster'+(L.length>1?'s':'')+'</h4> <div class="pstl">'+L.map(x=>'<figure><a href="'+x[2]+'" target="_blank" rel="noopener"><img src="'+x[3]+'" alt="WCG '+x[1]+' wins milestone poster" loading="lazy"></a><figcaption><b>'+x[1]+' wins club</b><br><span style="opacity:.8;font-size:12px">COBEG, all time</span><br><a class="btn sm fill" href="'+x[2]+'" download="'+fn(x)+'">'+wcgDl+'Download poster</a></figcaption></figure>').join('')+'</div></div>'};
 /*RANKP-START*/ /* WCG Club Rank cards (top of the PPD), current period only: [ppd name, period, rank, of, points, image] */
-window.RANKP=[["FaHim", "November to December 2026", 1, 58, 165.73, "rank/november-to-december-2026/fahim.jpg?v=1798098721"], ["Abdullah AL Rafi", "November to December 2026", 2, 58, 152.21, "rank/november-to-december-2026/abdullahalrafi.jpg?v=1798098722"], ["NazMul", "November to December 2026", 3, 58, 150.18, "rank/november-to-december-2026/nazmul.jpg?v=1798098724"], ["Protham Sarker", "November to December 2026", 4, 58, 147.65, "rank/november-to-december-2026/prothamsarker.jpg?v=1798098725"], ["Shojib Hossain", "November to December 2026", 5, 58, 147.44, "rank/november-to-december-2026/shojibhossain.jpg?v=1798098726"], ["Antu", "November to December 2026", 6, 58, 145.55, "rank/november-to-december-2026/antu.jpg?v=1798098727"], ["Fazle Rabby", "November to December 2026", 7, 58, 143.37, "rank/november-to-december-2026/fazlerabby.jpg?v=1798098728"], ["Alvee", "November to December 2026", 8, 58, 133.73, "rank/november-to-december-2026/alvee.jpg?v=1798098729"]];/*RANKP-END*/
+window.RANKP=[["Protham Sarker", "November to December 2026", 1, 60, 220.88, "rank/november-to-december-2026/prothamsarker.jpg?v=1798705337"], ["Antu", "November to December 2026", 2, 60, 198.54, "rank/november-to-december-2026/antu.jpg?v=1798705340"], ["Alvee", "November to December 2026", 3, 60, 188.52, "rank/november-to-december-2026/alvee.jpg?v=1798705342"], ["NazMul", "November to December 2026", 4, 60, 188.18, "rank/november-to-december-2026/nazmul.jpg?v=1798705344"], ["Abdullah AL Rafi", "November to December 2026", 5, 60, 185.17, "rank/november-to-december-2026/abdullahalrafi.jpg?v=1798705346"], ["Shojib Hossain", "November to December 2026", 6, 60, 180.38, "rank/november-to-december-2026/shojibhossain.jpg?v=1798705348"], ["FaHim", "November to December 2026", 7, 60, 168.59, "rank/november-to-december-2026/fahim.jpg?v=1798705350"], ["Fazle Rabby", "November to December 2026", 8, 60, 160.21, "rank/november-to-december-2026/fazlerabby.jpg?v=1798705352"]];/*RANKP-END*/
 window.wcgRankOf=n=>{const q=k(window.wcgSqName(n));return (window.RANKP||[]).filter(x=>k(window.wcgSqName(x[0]))===q||k(x[0])===q)};
 window.wcgRankHtml=(n,mine)=>{const L=window.wcgRankOf(n).slice(0,1);if(!L.length)return '';const x=L[0];const fn='WCG-Club-Rank-'+x[2]+'-'+String(n).replace(/[^A-Za-z0-9]+/g,'-')+'-'+x[1].replace(/[^A-Za-z0-9]+/g,'-')+'.jpg';
  return '<div class="pstar prank"><h4>🏆 '+(mine?'My ':'')+'WCG Club Rank card</h4> <div class="pstl"><figure><a href="'+x[5]+'" target="_blank" rel="noopener"><img src="'+wcgFeed(x[5])+'" onerror="this.onerror=null;this.src=this.parentNode.href" decoding="async" alt="WCG Club Rank card, #'+x[2]+'" loading="lazy"></a><figcaption><b>#'+x[2]+' of '+x[3]+'</b> · '+(+x[4]).toFixed(2)+' rank points<br><span style="opacity:.8;font-size:12px">Player Performance Database 3.0 · '+x[1]+'</span><br><a class="btn sm fill" href="'+x[5]+'" download="'+fn+'">'+wcgDl+'Download card</a></figcaption></figure></div></div>'};
