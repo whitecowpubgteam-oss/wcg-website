@@ -326,7 +326,7 @@ const parts=(...a)=>'<span class="pts">'+a.filter(Boolean).join(' · ').split(' 
 const mRow=x=>'<div class="cd mx"><span class="cs">'+crest(x.h)+crest(x.a)+'</span><div class="d"><em'+(x.live?' class="lv">LIVE':cc(x.c)+'>'+e(x.c))+'</em><b>'+e(x.h)+' vs '+e(x.a)+'</b><small>'+parts(x.timed?tm(x):'',x.comp)+'</small></div>'+(x.day?'<a class="bl" href="'+e(cal(x))+'" target="_blank" rel="noopener" aria-label="'+e('Add '+x.h+' vs '+x.a+' to my calendar')+'">'+ic('bell',21)+'</a>':'')+'</div>';
 
 /* ---------- screens ---------- */
-const S={tab:'home',ms:get('wcgAppMs')||'',mt:'up',mc:'All',rc:'All',aw:'rank',rk:'pl',co:'WCG',nw:'All',all:false};
+const S={tab:'home',ms:get('wcgAppMs')||'',mt:'up',mc:'All',rc:'All',aw:'tro',rk:'pl',co:'WCG',nw:'All',all:false};
 const head=t=>'<div class="top"><h1>'+t+'</h1>'+icons()+'</div>';
 const icons=()=>B('web','wbt',ic('globe',15)+'<span>Website</span>',' aria-label="Open the WCG website"')+B('find','ib',ic('find'),' aria-label="Search"')+B('bell','ib',ic('bell')+(unread().length?'<i></i>':''),' aria-label="What\'s new"');
 const loginCard=()=>me?(me.ok?'':'<div class="cd"><div class="hd" style="margin-bottom:6px"><b>'+(me.prof==='pending'?'Your profile is waiting for approval':'Finish your player profile')+'</b></div><p class="nt" style="text-align:left;margin:0 0 12px">'+(me.prof==='pending'?'A WCG admin will check it soon. Then your stats and cards show here.':'Fill in your profile so your stats and cards show here.')+'</p>'+B('acct','btn2 r','Open my profile')+'</div>')
@@ -399,7 +399,8 @@ function lists(c){const o=[];const num=v=>+String(v).replace(/[^\d.]/g,'')||1e9;
  return o.filter(r=>!left(r[0]))}
 const CN={WCG:'Club sheet, '+(((window.RANKP||[])[0]||[])[1]||'').replace('November','Nov').replace('December','Dec').replace(' to ','–')+' · new one every month end',eFCOB:'eFCOB 2025/26 season · points',COBEG:'All-time rank on COBEG',GKEC:'World rank on GKEC',ECOB:'ECOB · most wins',EFOB:'Player rank on EFOB',eKickHub:'All-time rank on eKickHub'};
 
-function awards(){const seg=[['rank','Rankings'],['mile','Milestones'],['star','Stars'],['card','My cards']];let h=head('Awards')+'<div class="wr"><div class="seg">'+seg.map(([k,t])=>B('aw:'+k,S.aw===k?'on':'',t)).join('')+'</div>';
+function awards(){const seg=[['tro','Trophies'],['rank','Rankings'],['mile','Milestones'],['star','Stars'],['card','My cards']];let h=head('Awards')+'<div class="wr"><div class="seg">'+seg.map(([k,t])=>B('aw:'+k,S.aw===k?'on':'',t)).join('')+'</div>';
+ if(S.aw==='tro'&&window.wcgTro)h+=wcgTro.html();
  if(S.aw==='rank'){h+='<div class="sw">'+B('rk:pl',S.rk==='pl'?'on':'','Players')+B('rk:cl',S.rk==='cl'?'on':'','Our club')+'</div>';
   if(S.rk==='pl'){h+='<div class="seg c2">'+Object.keys(CN).map(c=>B('co:'+c,S.co===c?'on':'',c)).join('')+'</div>';const L=lists(S.co);h+='<p class="nt">'+CN[S.co]+' · '+L.length+' WCG players</p>';
    if(L.length>2)h+='<div class="pod">'+[1,0,2].map(i=>{const r=L[i];return B('player:'+r[0],(i?'':'g ')+(isMe(r[0])?'me':''),av(r[0])+'<b>'+e(r[0])+'</b><small>'+e(r[2])+(isMe(r[0])?' · You':'')+'</small>')}).join('')+'</div>';
@@ -448,7 +449,7 @@ const rows=()=>box.lastElementChild?[...box.lastElementChild.children]:[],spot=(
  toSpot=p=>{sc.scrollTop=p.y;const r=rows()[p.i];if(p.y<5||!r)return;for(let k=0;k<4;k++){const m=r.getBoundingClientRect().top-sc.getBoundingClientRect().top-p.d;if(Math.abs(m)<1)break;sc.scrollTop+=m}};
 function draw(keep){const y=keep?spot():0;let h;try{h=V[S.tab]()}catch(x){console.error('app screen',x);h=head('WCG')+'<div class="wr"><p class="nt">This page could not load.</p>'+B('web','btn2 r','Open the website')+'</div>'}
  if(keep&&h===lastH)return;lastH=h;
- const xs=[...box.querySelectorAll('.seg')].map(s=>s.scrollLeft);box.innerHTML=h;shown(box);box.querySelectorAll('[data-tc]').forEach(x=>{try{wcgTC.mount(x,x.dataset.tc,(((window.wcgMe||{}).mine)||{}).photo)}catch(q){console.error('card',q)}});fit();box.querySelectorAll('.seg').forEach((s,i)=>s.scrollLeft=keep?xs[i]||0:0);keep?toSpot(y):sc.scrollTop=0;cdTick();box.querySelectorAll('.seg').forEach(s=>{const o=s.querySelector('.on');if(o){const a=o.offsetLeft-s.offsetLeft,b=a+o.offsetWidth;if(b+16>s.scrollLeft+s.clientWidth)s.scrollLeft=b+16-s.clientWidth;else if(a-16<s.scrollLeft)s.scrollLeft=Math.max(0,a-16)}});
+ const xs=[...box.querySelectorAll('.seg')].map(s=>s.scrollLeft);box.innerHTML=h;shown(box);if(window.wcgTro)wcgTro.scan(box);box.querySelectorAll('[data-tc]').forEach(x=>{try{wcgTC.mount(x,x.dataset.tc,(((window.wcgMe||{}).mine)||{}).photo)}catch(q){console.error('card',q)}});fit();box.querySelectorAll('.seg').forEach((s,i)=>s.scrollLeft=keep?xs[i]||0:0);keep?toSpot(y):sc.scrollTop=0;cdTick();box.querySelectorAll('.seg').forEach(s=>{const o=s.querySelector('.on');if(o){const a=o.offsetLeft-s.offsetLeft,b=a+o.offsetWidth;if(b+16>s.scrollLeft+s.clientWidth)s.scrollLeft=b+16-s.clientWidth;else if(a-16<s.scrollLeft)s.scrollLeft=Math.max(0,a-16)}});
  A.querySelectorAll('.tab .aw').forEach(b=>{const on=b.dataset.a==='tab:'+S.tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});sput('wcgAppTab',S.tab)}
 
 /* phone Back button: closes the top page first, then goes to Home, then leaves */
@@ -483,7 +484,7 @@ const compare=a=>{const d=document.querySelector('.pcd'),p=page('Compare players
    +K.map(c=>{const x=ma.find(q=>q[0]===c),y=mb.find(q=>q[0]===c),z=x||y;return '<div class="cd"><div class="hd"><b>'+(c==='WCG'?'Our own club ranking':e(c))+'</b></div>'+z[2].map(([,l],i)=>row(l,x?x[2][i][0]:'–',y?y[2][i][0]:'–',/rank/i.test(l))).join('')+'</div>'}).join('')+'<button type="button" class="aw btn2 r" data-again>Compare with another player</button><p class="nt">★ = the better number</p><p class="nt">The rating shows after 5 matches</p></div>';shown(bx);bx.scrollTop=0;bx.querySelector('[data-again]').onclick=pick};
  pick()};
 /* full-screen viewer: pinch, double-tap, drag, save and share. Used for scorecards and every other picture in the app */
-const img=s=>{let o,off;const m=(window.MC||[]).find(x=>x[0]===s),nw=news().find(x=>x[0]===s),t=m?m[3]:nw?nw[4]:'',base=s.split('?')[0],rt=((window.FD||{})[base]||[])[0];
+const img=(s,tt)=>{let o,off;const m=(window.MC||[]).find(x=>x[0]===s),nw=news().find(x=>x[0]===s),t=tt||(m?m[3]:nw?nw[4]:''),base=s.split('?')[0],rt=((window.FD||{})[base]||[])[0];
  layer(()=>{o=document.createElement('div');o.className='plb zv';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t||'Picture');
   o.innerHTML='<div class="zvs"><img alt="'+e(t)+'" src="'+e(s)+'"'+(rt?' style="background-image:url('+e(wcgFeed(s))+')"':'')+'></div><div class="zvh"><b>'+e(t)+'</b><button type="button" data-x aria-label="Close">✕</button></div><div class="zvb"><p aria-live="polite">Pinch or double-tap to zoom</p><button type="button" data-sv>Save</button><button type="button" data-sh>Share</button></div>';
   const st=o.firstChild,im=st.firstChild,ms=o.querySelector('.zvb p');let k=1,x=0,y=0,w=0,h=0,W=0,Hh=0,r0=rt||1.4;
@@ -578,7 +579,8 @@ sc.addEventListener('touchstart',ev=>{py=sc.scrollTop<=0&&ev.touches.length===1&
 sc.addEventListener('touchmove',ev=>{if(py===null)return;const d=ev.touches[0].clientY-py;if(!pd&&(d<0||Math.abs(ev.touches[0].clientX-px)>Math.abs(d))){py=null;return}if(d<8&&!pd)return;if(ev.cancelable)ev.preventDefault();pd=Math.max(1,(d-8)*.6);pset(pd)},{passive:false});
 ['touchend','touchcancel'].forEach(k=>sc.addEventListener(k,()=>{if(py===null)return;py=null;if(!pd)return;const go=pd>=60&&k==='touchend';pd=0;go?refresh():pset(0,1)}));
 /* links like #matches from pop-ups, e-mails and alerts open the right app screen */
-const RT={allFx:'mt:up',matches:'mt:up',afRem:'rem',mcards:'mt:sc',news:'tab:news',rankings:'aw:rank',ttsbd:'clubs',progress:'aw:mile',stars:'aw:star',squad:'squad',videos:'videos',members:'members',leaders:'admins',top:'tab:home',motm:'aw:star'};
+if(window.wcgTro){wcgTro.layer=layer;wcgTro.img=img}
+const RT={trophies:'aw:tro',allFx:'mt:up',matches:'mt:up',afRem:'rem',mcards:'mt:sc',news:'tab:news',rankings:'aw:rank',ttsbd:'clubs',progress:'aw:mile',stars:'aw:star',squad:'squad',videos:'videos',members:'members',leaders:'admins',top:'tab:home',motm:'aw:star'};
 window.wcgAppGo=h=>{const id=String(h||'').replace(/^#/,'').split('?')[0];if(!id||!H.classList.contains('aui'))return false;closeAll(()=>{for(let i=0;i<3&&!$('acct').hidden;i++)$('acClose').click();RT[id]?act(RT[id]):$(id)&&showWebAt(id)});return true};
 document.addEventListener('click',ev=>{if(!H.classList.contains('aui'))return;const a=ev.target.closest('a[href^="#"]');if(!a||a.closest('#wapp .p2b')&&!RT[a.getAttribute('href').slice(1)])return;const id=a.getAttribute('href').slice(1);if(!id)return;ev.preventDefault();ev.stopPropagation();wcgAppGo(id)},true);
 /* club ranks come from the same numbers as the website's Club rankings section */

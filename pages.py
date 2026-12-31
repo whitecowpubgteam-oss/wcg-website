@@ -277,7 +277,8 @@ def check():
             if '${' in l or l.startswith('//') or "'" in l:continue
             p=os.path.normpath(l.lstrip('/') if l.startswith('/') else os.path.join(os.path.dirname(f),l)) if l not in('/',) else '.'
             if not os.path.exists(p):bad.append(f'{f}: dead link {l}')
-        if re.search(r'Mahmudul Islam|Shofiqul Islam|Yasin Mahmud|Jahidul Hossain Dihan',h):bad.append(f+': a player who left')
+        if re.search(r'Mahmudul Islam|Shofiqul Islam|Yasin Mahmud|Jahidul Hossain Dihan',re.sub(r'<!--(TROPHY|TKJS)-START-->.*?<!--\1-END-->','',h,flags=re.S)): # the Trophy Cabinet may name Yasin Mahmud as leader of the 2025 title (Romel, 31 Dec 2026)
+            bad.append(f+': a player who left')
     for f in('index.html','bn/index.html'):
         for l,u in(('en',''),('bn','bn/'),('x-default','')):
             if f'hreflang="{l}" href="{U}{u}"' not in open(f,encoding='utf-8').read():bad.append(f'{f}: hreflang {l}')

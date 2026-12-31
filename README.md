@@ -9,3 +9,8 @@ Google pages (stories, Bangla, sitemap): tools/pages.py, see tools/pages/README.
 - Ticker: the label says LIVE only while the match on screen is being played (2 hours from kick-off), otherwise LATEST.
 - tawk.to turns its green circle back on by itself. The class `tkoff` on `<html>` hides it until the visitor opens the chat. Website only, not the app.
 - The December coins countdown ends at `2027-01-01T00:00:00+06:00` (midnight BD time). Always write the +06:00.
+
+## Trophy Cabinet (31 Dec 2026)
+- index.html: section `#trophies` (between TROPHY-START/END), style `tkcss`, script `tkjs` (between TKJS-START/END). Pictures in `trophies/`. App: Awards > Trophies uses the same HTML (`wcgTro.html()`).
+- New title: draw a cup (tools/trophies/t3.c, go3.py, cut.py), add it to the section, a line to `C` in `tkjs`, the Bangla words to `B`, and change "4 times champions". Test: tools/trophies/test.py (needs the local server).
+- Yasin Mahmud left the club. His name is allowed ONLY here, as leader of the DES 2025 title. Nowhere else.
