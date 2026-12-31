@@ -18,3 +18,4 @@ Google pages (stories, Bangla, sitemap): tools/pages.py, see tools/pages/README.
 
 ## Back button on the website (31 Dec 2026, script `backjs` in index.html)
 The phone's Back closes the open window first (pictures .plb, .tkV, trophy .tkS, player .pcd, vote .fvo, dialogs). A new kind of window: add its selector to `Q`. Test: tools/test_back.py. The app has its own Back (`layer`). The profile page (#acct) too: Back does the same as its own arrow (Romel said yes, 31 Dec).
+Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Club est. February 2022. Never mix them on posters or pages.

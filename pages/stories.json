@@ -18,7 +18,7 @@
 "players-of-the-week-27-december-2026": "potw/2026-12-28.jpg|432184",
 "100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284",
 "cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879",
-"wcg-club-anniversary-2027": "events/club-anniversary-2027.jpg|180231"
+"wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147"
 },
 "st": {
 "record-holders-december-2026": {
@@ -559,7 +559,7 @@
 "mod": "2026-12-29"
 },
 "wcg-club-anniversary-2027": {
-"src": "events/club-anniversary-2027.jpg",
+"src": "events/club-anniversary-2027b.jpg",
 "alt": "WCG Club Anniversary poster: stadium scoreboard with the date 1 February 2027 and the text ...K??? coins, once again",
 "kick": "Upcoming event",
 "when": "1 February 2027",
@@ -583,7 +583,7 @@
 ]
 ],
 "slug": "wcg-club-anniversary-2027",
-"q": "73567c298b21",
+"q": "fb9a0bab88e4",
 "mod": "2026-12-31"
 }
 },
@@ -1230,7 +1230,7 @@
 "2026-12-29"
 ],
 "wcg-club-anniversary-2027": [
-"4f300d1cdfe4",
+"584e4edf45fc",
 "2026-12-31"
 ]
 }
