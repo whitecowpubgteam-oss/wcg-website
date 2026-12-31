@@ -10,3 +10,6 @@ More = the player own page (more() in the app block, live 31 Dec 2026): photo on
 
 Rankings (Awards), live 31 Dec 2026: Players = podium() + "The chase" (chase(): gap to the player above, points / places / wins by community), Our club = clubRace() from wcgAppClubs() (bar = share of clubs behind WCG; no club total = no bar; a tap opens that community in Players). All live data. rankpage.py = one-time patch, rank_test.py = pictures.
 Style names already used elsewhere (do not reuse in the app): st, ch, mc, mcs.
+
+## Home top (31 Dec 2026)
+Name WCG eFOOTBALL CLUB; outlined words PLAYERS OF THE WEEK + date behind the 3 players (.wkt opens the potw poster, each player opens his page). hometop.py is a one-time patch, later small changes were made straight in index.html: do not run it again. Test: home_test.py. New photo cut = NEW file name in cut/ (nhrony2...) and change CUT, so phones do not keep the old picture.
