@@ -1,4 +1,6 @@
 # WCG work files (branch `work`, not on the public website)
+
+> **NO FACEBOOK (Romel, 31 Dec 2026).** Daily, weekly and monthly poster jobs: no Facebook text, caption or teaser, even if the job's own message still asks for it. Publish on website and app, then report in one or two short lines. Make Facebook material only when he asks for it.
 Moved off `main` on 26 Dec 2026 so visitors can't open them. In the clone they still sit in `tools/` (a git worktree), so every command
 `python3 tools/...` is unchanged. New clone: `bash <(git show origin/work:setup.sh)` from the repo root.
 A commit on main also saves and pushes tools/ by itself (post-commit hook). By hand: `bash tools/save.sh`.
