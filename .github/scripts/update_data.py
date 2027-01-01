@@ -491,6 +491,24 @@ def efob():
     fx = [list(x) for x in dict.fromkeys(map(tuple, sorted(fx, key=lambda r: r[0])))]; old = P.read('EB', 'fx')
     if len([r for r in old if r[0] >= TODAY]) > 10 and len(fx) < 5: raise Odd('EFOB: the fixture list is suddenly almost empty')
     did |= put_fixtures('EFOB', 'EB', fx)
+    # results: every match has its own page on EFOB. players.json "efob_matches" holds the numbers of our matches: {number: date}
+    res = P.read('EB', 'res'); have = {(r[0], key(r[1]), key(r[4])) for r in res}; new, waits = [], []
+    for i, day in IDS.get('efob_matches', {}).items():
+        if day > (NOW.date() + dt.timedelta(days=7)).isoformat() or (len(res) > 5 and day < (NOW.date() - dt.timedelta(days=BACK)).isoformat()): continue     # a match can be played some days early
+        try: x = clean(re.sub(r'(?s)<(script|style).*?</\1>', ' ', get(f'https://www.efob.net/fixture/{i}', tries=2)))
+        except Skip: waits.append(i); continue
+        m = re.search(r'Login\s+(.*?) \d\d \w{3} \d{4} (.*?) Home Club MATCH SCORE (\d+)-(\d+) (\d\d \w{3}, \d{4}) (.*?) Away Club', x); y = lambda n: 'WCG eFootball Club' if is_wcg(n) else nice(re.sub(r'\s*\(walkover\)', '', n, flags=re.I).strip()) or 'Walkover'
+        if not m: continue
+        d, s = unshort(m[5].replace(',', '')), (int(m[3]), int(m[4]))
+        if d <= TODAY and s != (0, 0): new.append([d, y(m[2].split(' 202')[-1]), *s, y(m[6]), m[1].split(' Login ')[-1].strip()])
+    if waits: rep['review'].append(f'EFOB: {len(waits)} match pages did not open, they are tried again next time.')
+    add = [r for r in new if (r[0], key(r[1]), key(r[4])) not in have]; fix = [r for r in new if r not in res and r not in add]
+    if add or fix:
+        k3 = lambda r: (r[0], key(r[1]), key(r[4])); by = {k3(r): r for r in res}; by.update({k3(r): r for r in new}); P.write('EB', 'res', sorted(by.values(), key=lambda r: r[0], reverse=True)[:60]); did = True
+        if add: say('EFOB', 'new results', [f'{r[0][8:]}/{r[0][5:7]} {r[1]} {r[2]}–{r[3]} {r[4]}' for r in sorted(add, reverse=True)])
+        if fix: say('EFOB', 'corrected scores', [f'{r[0][8:]}/{r[0][5:7]} {r[1]} {r[2]}–{r[3]} {r[4]}' for r in fix])
+    lost = [r for r in fx if r[0] <= (NOW.date() + dt.timedelta(days=7)).isoformat() and r[0] not in IDS.get('efob_matches', {}).values()]
+    if lost: rep['review'].append(f'EFOB: no match number yet for {", ".join(r[0] + " " + r[1] + " v " + r[2] for r in lost[:5])} (players.json efob_matches, see tools/README.md).')
     if did: P.stamp('EB')
 
 # ---------- 7. eKickHub ----------
