@@ -120,9 +120,9 @@ def story(n,D):
     elif f.startswith('bigwins/'):
         L=re.findall(r'(?:: |, )([^,:]+?) (\d+)–(\d+)(?=,|$)',alt);k=lambda q:re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',q).lower());rows=[]
         for a,g1,g2 in L:
-            h=[m for m in D['MC'] if len(m)>6 and any(k(x[0])==k(a) and x[1]==int(g1) and x[2]==int(g2) for x in (m[6] or []))]
+            h=[m for m in D['MC'] if len(m)>6 and any((k(x[0])==k(a) or k(x[0]).endswith(k(a)) and len(k(a))>8) and x[1]==int(g1) and x[2]==int(g2) for x in (m[6] or []))]
             q=re.sub(r'^.*?\d+–\d+ ','',h[0][3]) if h and re.match(r'WCG',h[0][3]) else re.sub(r' \d+–\d+.*$','',h[0][3]) if h else '';rows.append([a,f'{g1}–{g2}',q,h[0][2] if h else ''])
-        o.update(slug='big-wins-'+slugify(nice(m and re.search(r'\d{4}-\d\d-\d\d',f)[0])),title=f'WCG Big Wins, {date}: {L[0][0]} wins {L[0][1]}–{L[0][2]}',intro=[p,'Big Wins shows the biggest individual wins of WCG players in one week, taken from the official match scorecards. Goal difference comes first, then goals scored.'],sec=[['The five biggest wins',table(['Player','Score','Against','Community'],rows)]],
+        o.update(slug='big-wins-'+slugify(nice(m and re.search(r'\d{4}-\d\d-\d\d',f)[0])),title=f'WCG Big Wins, {date}: {L[0][0]} wins {L[0][1]}–{L[0][2]}',intro=[p,'Big Wins shows the biggest individual wins of WCG players in one week, taken from the official match scorecards. Goal difference comes first, then goals scored.'],sec=[['The biggest wins',table(['Player','Score','Against','Community'],rows)]],
           bn=['WCG বিগ উইনস: সপ্তাহের বড় জয়',[f'সপ্তাহের সবচেয়ে বড় জয় {L[0][0]}-এর, {BN(L[0][1])}–{BN(L[0][2])}।','পোস্টারে আরও আছেন: '+', '.join(f'{a} ({BN(x)}–{BN(y)})' for a,x,y in L[1:])+'।']])
     elif f.startswith('potw/'):
         L=[x for x in D['POTW'] if x[1]==date] or [x for x in D['POTW'] if x[1]==D['POTW'][0][1]]
