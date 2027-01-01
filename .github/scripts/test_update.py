@@ -44,4 +44,7 @@ def free(d,stay):
     a=[list(x) for x in FR()];b=list(a[0]);b[5]+=d;b[6]+=d;u.put_free('GKEC','GK',[b],6,5,{5:'played'});n=FR();return len(n)==len(a) and n[1:]==a[1:] and n[0]==(a[0] if stay else b)
 t('free agent played one more match -> written',lambda:free(1,False))
 t('free agent numbers go down -> old numbers kept',lambda:free(-3,True))
-print(ok,'of 14 passed');sys.exit(ok!=14)
+pg=dict(p=10,w=5,d=2,g=20,rk=9,pts=100);nw=lambda p,w,g,q:(lambda r:(r['p'],r['w'],r['d'],r['g']))(u.newer(pg,dict(played=p,wins=w,goalsFor=g,points=q,rank=8)))
+t('COBEG squad list is newer: win, draw, loss counted right',lambda:nw(11,6,22,113)==(11,6,2,22) and nw(11,5,22,103)==(11,5,3,22) and nw(11,5,21,94)==(11,5,2,21))
+t('COBEG: two new matches, result not certain -> wait for the page',lambda:nw(12,6,22,110)==(10,5,2,20) and nw(10,5,20,100)==(10,5,2,20))
+print(ok,'of 16 passed');sys.exit(ok!=16)

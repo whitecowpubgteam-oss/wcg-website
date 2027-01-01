@@ -316,6 +316,13 @@ def efcob():
         say('eFCOB', f'club record: #{nrk} of {nof}, {nm} matches, {nw} wins, {npt} points')
 
 # ---------- 2. COBEG ----------
+def newer(x, s):
+    """COBEG's squad list counts a match some time before the player page does, but has no draws. Use the newer numbers when the result is certain:
+    only wins came on top, or one single match without a win (COBEG gives plus points for a draw and takes points for a loss)."""
+    p, w, q = s['played'] - x['p'], s['wins'] - x['w'], (s.get('points') or 0) - (x.get('pts') or 0)
+    if p < 1 or not 0 <= w <= p or s['goalsFor'] < x['g'] or not (w == p or (p == 1 and x.get('pts') and s.get('points') and q)): return x
+    return {**x, 'p': s['played'], 'w': s['wins'], 'd': x['d'] + (w < p and q > 0), 'g': s['goalsFor'], 'rk': s['rank'] or x['rk']}
+
 def cobeg():
     d = get('https://cobegbd.com/api/club/mirror?id=1163&matches=1', True); seo = get('https://cobegbd.com/club/1163/')
     old = P.read('', 'CBALL'); o = {key(r[0]): r for r in old}; ids = IDS['cobeg']; todo = {}
@@ -326,14 +333,15 @@ def cobeg():
         if not a or a[2] != s['played'] or a[3] != s['wins'] or a[4] != s['goalsFor'] or a[6] != f'#{s["rank"]}': todo[p['id']] = (n, a, s)
     def one(i):
         t = clean(re.sub(r'(?s)<(script|style).*?</\1>', ' ', get(f'https://cobegbd.com/player/{i}/')))
-        m = re.search(r'Ranked #([\d,]+) All-Time.*?across ([\d,]+) official matches \(([\d,]+) wins, ([\d,]+) draws', t); g = re.search(r'scoring ([\d,]+) goals', t); q = re.search(r'([\d,]+) MOTM', t); c = re.search(r'from ([A-Z][\w\' ]+?), Bangladesh', t)
+        m = re.search(r'Ranked #([\d,]+) All-Time.*?across ([\d,]+) official matches \(([\d,]+) wins, ([\d,]+) draws', t); k = re.search(r'All-Time with ([\d,]+) points', t); g = re.search(r'scoring ([\d,]+) goals', t); q = re.search(r'([\d,]+) MOTM', t); c = re.search(r'from ([A-Z][\w\' ]+?), Bangladesh', t)
         if not m or not g: return i, None
-        z = lambda x: int(x.replace(',', '')); return i, dict(rk=z(m[1]), p=z(m[2]), w=z(m[3]), d=z(m[4]), g=z(g[1]), mo=z(q[1]) if q else None, c=c[1].strip() if c else '')
+        z = lambda x: int(x.replace(',', '')); return i, dict(rk=z(m[1]), p=z(m[2]), w=z(m[3]), d=z(m[4]), g=z(g[1]), pts=z(k[1]) if k else None, mo=z(q[1]) if q else None, c=c[1].strip() if c else '')
     fails, new = [], []
     with cf.ThreadPoolExecutor(4) as ex:
         for i, x in ex.map(one, todo):
             n, a, s = todo[i]
             if not x: fails.append(n); continue
+            x = newer(x, s)
             r = [a[0] if a else n, (a[1] if a else '') or x['c'], x['p'], x['w'], x['g'], pct((x['w'] + x['d'] / 2) / x['p'] * 100), f'#{x["rk"]}']
             mo = x['mo'] if x['mo'] is not None else (a[7] if a and len(a) > 7 else 0); r.append(max(mo, a[7] if a and len(a) > 7 else 0)); new.append(r)
     if len(fails) > 5: raise Odd(f'COBEG: {len(fails)} player pages could not be read')
