@@ -38,4 +38,10 @@ def runall(d):
     with contextlib.redirect_stdout(io.StringIO()):u.main()
     return u.rep['odd'] and P.t!=S0 and 'boom' in str(u.rep['odd'])
 t('one broken site does not stop the others',lambda:runall(1))
-print(ok,'of 12 passed');sys.exit(ok!=12)
+import re
+FR=lambda:json.loads(re.search(r'^(\[\[.*\]\])(?=\.forEach\(x=>\{if\(!GK\.pl\.some)',P.t,re.M)[1])
+def free(d,stay):
+    a=[list(x) for x in FR()];b=list(a[0]);b[5]+=d;b[6]+=d;u.put_free('GKEC','GK',[b],6,5,{5:'played'});n=FR();return len(n)==len(a) and n[1:]==a[1:] and n[0]==(a[0] if stay else b)
+t('free agent played one more match -> written',lambda:free(1,False))
+t('free agent numbers go down -> old numbers kept',lambda:free(-3,True))
+print(ok,'of 14 passed');sys.exit(ok!=14)

@@ -146,6 +146,19 @@ def put_players(c, where, new, wins, played, cols, order, n='pl', keep=True):
     if sorted(map(str, new)) == sorted(map(str, old)): return False
     P.write(where, n, new); say(c, 'player totals', diff(old, new, cols)); return True
 
+def put_free(c, where, new, wins, played, cols):
+    """our players whom the site lists as free agents: their own list in index.html, outside the data block. Trouble here never stops the rest."""
+    try:
+        m = re.search(r'^(\[\[.*\]\])(?=\.forEach\(x=>\{if\(!' + where + r'\.pl\.some)', P.t, re.M)
+        old = json.loads(m[1]); by = once(new, f'{c} free agents'); out = [by.get(key(r[0]), r) for r in old]
+        check({key(r[0]): r for r in old}, {key(r[0]): r for r in out if r[played] >= 10}, f'{c} free agents', wins, played)
+        if any(a[played] > b[played] or a[wins] > b[wins] for a, b in zip(old, out)): raise Odd(f'{c} free agents: matches or wins went down')
+        if out == old: return False
+        P.t = P.t[:m.start()] + json.dumps(safe(out), ensure_ascii=False, separators=(',', ':')) + P.t[m.end():]
+        say(c, 'players listed as free agents', diff(old, out, cols)); return True
+    except Exception as e:
+        rep['review'].append(f'{c} free agents not updated, old numbers kept ({str(e)[:140]})'); return False
+
 def put_club(c, where, new):
     old = P.read(where, 'club'); o = {x['t']: x for x in old}; out = []
     for x in new:
@@ -407,6 +420,7 @@ def gkec():
         c = byname.get(key(o[0]), [])
         if not o[12] and key(o[0]) not in used and len(c) == 1 and c[0]['played'] >= o[5] and c[0]['win'] >= o[6]: out.append(row(c[0], o[0], o[1])[:12] + [''])
     did |= put_players('GKEC', 'GK', out, 6, 5, {5: 'played', 6: 'wins', 2: 'rank'}, lambda r: r[2])
+    did |= put_free('GKEC', 'GK', [row(p, IDS['gkec_free'][p['customId']], 'F')[:12] + [''] for p in g['playersRanking'] if p['customId'] in IDS['gkec_free']], 6, 5, {5: 'played', 6: 'wins', 2: 'rank'})
     M = [m for m in get('https://gkecbd.com/api_home_data.php', True)['matches'] if m['a'] in T or m['b'] in T]; res, fx = [], []; r0 = P.read('GK', 'res'); f0 = P.read('GK', 'fx')
     learn([x for r in r0 for x in (r[1], r[4])] + [x for r in f0 for x in r[1:3]] + ['GKEC Clubs Clash'])
     lab = lambda m: ' · '.join(x for x in (nice(m['event'], 1), m['round']) if x)
@@ -455,6 +469,10 @@ def efob():
         if len(R) < 20: break
     pl = [list(x) for x in dict.fromkeys(map(tuple, pl))]
     if not pl: raise Odd('EFOB: no WCG players found')
+    fr = []                                             # Rifat Hossain (EFOB ID 1013) is a free agent there: the namesakes have far fewer matches
+    try: fr = [['Rifat Hossain', int(r[0]), *map(int, r[2:8]), int(r[8]), int(r[10]), int(r[11])] for r in rows_of(get('https://www.efob.net/player-rankings?search=Rifat+Hossain')) if len(r) >= 12 and r[0].isdigit() and r[1].startswith('Rifat Hossain Free Agent') and int(r[2]) >= 60]
+    except Exception: pass
+    did |= bool(len(fr) == 1 and put_free('EFOB', 'EB', fr, 3, 2, {2: 'played', 3: 'wins', 1: 'rank'}))
     did |= put_players('EFOB', 'EB', pl, 3, 2, {2: 'played', 3: 'wins', 1: 'rank'}, lambda r: r[1]); fx = []; learn([x for r in P.read('EB', 'fx') for x in r[1:3]])
     for n in range(1, 21):
         C = re.split(r'<div class="match-card">', get(f'https://www.efob.net/match_schedule?search=WCG&page={n}'))[1:]
