@@ -55,7 +55,7 @@ jobs:
       - name: Safety checks of the updater itself
         run: python3 .github/scripts/test_update.py
 
-      - name: Read the 7 community sites
+      - name: Read the 8 community sites
         run: |
           mkdir -p .run
           [ -n "$DRY" ] && export OUT_PAGE="$PWD/index.html"   # test run: this throwaway copy only, never saved

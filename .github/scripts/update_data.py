@@ -530,12 +530,69 @@ def ekickhub():
     else: rep['review'].append('eKickHub: the club row could not be read, old club numbers kept.')
     if did: P.stamp('EK')
 
+# ---------- 8. PESBD (pesbdofficial.com) ----------
+def pesbd():
+    B = 'https://pesbdofficial.com/'; cells = lambda q: [clean(x) for x in re.findall(r'<t[dh].*?</t[dh]>', q, re.S)]; n0 = lambda x: int(re.sub(r'[^\d-]', '', x) or 0)
+    table = lambda u: [(r, cells(r)) for r in re.findall(r'<tr.*?</tr>', get(B + u), re.S)]
+    # club ranking: both teams together, then each on its own
+    clubs = []
+    for v, name in (('combined', 'WCG, main and academy together'), ('main', 'WCG main team'), ('academy', 'WCG Academy')):
+        T = [c for _, c in table(f'point_table.php?type=Club&filter=overall&view={v}') if len(c) >= 11 and c[0].startswith('#')]; w = next((c for c in T if 'WCG Efootball Club' in c[1]), None)
+        if w: clubs.append(dict(t=name, rk=n0(w[0]), of=len(T), pts=n0(w[2]), p=n0(w[3]), w=n0(w[4]), d=n0(w[5]), l=n0(w[6]), gf=n0(w[8]), ga=n0(w[9])))
+    if not clubs or clubs[0]['t'] != 'WCG, main and academy together': raise Skip('the PESBD club ranking did not show WCG')
+    if any(c['p'] != c['w'] + c['d'] + c['l'] for c in clubs): raise Odd('PESBD club: wins, draws and losses do not add up')
+    did = put_club('PESBD', 'PB', clubs)
+    # players
+    pl = []
+    for r, c in table('player_ranking.php?filter=overall&search=WCG'):
+        i = re.search(r'player\.php\?id=(\d+)', r)
+        if not i or len(c) < 12 or not re.search(r'\bWCG\b', c[1]): continue
+        n = IDS['pesbd'].get(i[1]); mp, w, d, l = map(n0, c[2:6])
+        if not n:
+            if mp: rep['review'].append(f'PESBD: {c[1].split(" WCG ")[0]} plays for WCG there but is not in .github/scripts/players.json (pesbd {i[1]}).')
+            continue
+        if mp != w + d + l: rep['review'].append(f'PESBD: {n}: {w}W {d}D {l}L is not {mp} matches, old numbers kept'); continue
+        if mp: pl.append([n, n0(c[0]), mp, w, d, l, n0(c[7]), n0(c[8]), n0(c[9]), 0, n0(c[11])])
+    if len(pl) < 20: raise Skip(f'PESBD showed only {len(pl)} of our players')
+    did |= put_players('PESBD', 'PB', pl, 3, 2, {2: 'played', 3: 'wins', 1: 'rank'}, lambda r: r[1])
+    # matches
+    def cup(x):
+        x = re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', clean(x))); return ' '.join(w if w in ('PESBD', 'FA') or not w.isupper() else w.capitalize() for w in x.split())
+    def rnd(x):
+        x = re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', clean(x))); x = re.sub(r'^GW\s*(\d+)', r'Game week \1', x); x = re.sub(r'^R\s*(\d+)', r'Round \1', x); x = re.sub(r'\(L(\d)\)', r'(Leg \1)', x); return x.capitalize() if x.isupper() else x
+    def cards(status, pages):
+        out = []
+        for n in range(1, pages + 1):
+            C = re.split(r'<div role="link"', get(B + f'fixtures.php?status={status}&search_club=WCG&page={n}'))[1:]
+            for c in C:
+                i = re.search(r'match_details\.php\?id=(\d+)', c); g = re.search(r'tournament_details[^>]*>(.*?)</a>\s*<span[^>]*>(.*?)</span>', c, re.S); d = re.search(r'fa-calendar[^>]*></i>\s*(\d{1,2}) ([A-Z][a-z]{2}), (\d\d)', c); t = re.findall(r'<h3[^>]*title="([^"]*)"', c)
+                if not (i and g and d and len(t) >= 2): continue
+                t = ['WCG' if is_wcg(html.unescape(x)) else nice(html.unescape(x)) for x in t[:2]]; s = re.search(r'gfix-score-plate.*?<span[^>]*>\s*(\d+)\s*</span>.*?<span[^>]*>\s*(\d+)\s*</span>', c, re.S)
+                if t.count('WCG') != 1: continue
+                out.append((i[1], f'20{d[3]}-{MON.index(d[2]) + 1:02}-{int(d[1]):02}', *t, ' · '.join(x for x in (cup(g[1]), rnd(g[2])) if x), (int(s[1]), int(s[2])) if s else None))
+            if len(C) < 30: break
+        return out
+    old = P.read('PB', 'res'); by = {r[6]: r for r in old}; learn([x for r in old for x in (r[1], r[4]) if x != 'WCG'])
+    done = cards('completed', 1 if old else 4); add, fix = [], []
+    for i, d, h, a, c, s in done:
+        if not s or s == (0, 0) or d > TODAY or 'friendly' in c.lower(): continue
+        r = [d, h, s[0], s[1], a, c, i]
+        if i not in by: add.append(r)
+        elif by[i][2:4] != r[2:4]: fix.append(f'{h} {by[i][2]}–{by[i][3]} → {s[0]}–{s[1]} {a}')
+        by[i] = r if i not in by or by[i][2:4] != r[2:4] else by[i]
+    res = sorted(by.values(), key=lambda r: (r[0], int(r[6])), reverse=True)[:60]
+    if res != old:
+        P.write('PB', 'res', res); did = True
+        if add: say('PESBD', 'new results', [f'{r[0][8:]}/{r[0][5:7]} {r[1]} {r[2]}–{r[3]} {r[4]}' for r in add])
+        if fix: say('PESBD', 'corrected scores', fix)
+    did |= put_fixtures('PESBD', 'PB', sorted([[d, h, a, c, ''] for i, d, h, a, c, s in cards('upcoming', 3) if d >= TODAY and 'friendly' not in c.lower()]))
+
 # ---------- run ----------
-JOBS = [('eFCOB', efcob), ('COBEG', cobeg), ('TTSBD', ttsbd), ('GKEC', gkec), ('ECOB', ecob), ('EFOB', efob), ('eKickHub', ekickhub)]
+JOBS = [('eFCOB', efcob), ('COBEG', cobeg), ('TTSBD', ttsbd), ('GKEC', gkec), ('ECOB', ecob), ('EFOB', efob), ('eKickHub', ekickhub), ('PESBD', pesbd)]
 def checked(name):
     """this community was read today: its "Updated" date says so, also when nothing was new (players took an old date for old numbers)"""
     d = long(TODAY) + ' (BD time)'
-    for b in {'eFCOB': ['EFM'], 'COBEG': ['CBC'], 'GKEC': ['GK'], 'ECOB': ['EC'], 'EFOB': ['EB'], 'eKickHub': ['EK']}.get(name, []): P.stamp(b)
+    for b in {'eFCOB': ['EFM'], 'COBEG': ['CBC'], 'GKEC': ['GK'], 'ECOB': ['EC'], 'EFOB': ['EB'], 'eKickHub': ['EK'], 'PESBD': ['PB']}.get(name, []): P.stamp(b)
     if name == 'eFCOB':
         P.t = re.sub(r'(eFCOB</a> club page\. Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
         P.t = re.sub(r'(<span id="moUpd">Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
