@@ -535,7 +535,7 @@ JOBS = [('eFCOB', efcob), ('COBEG', cobeg), ('TTSBD', ttsbd), ('GKEC', gkec), ('
 def checked(name):
     """this community was read today: its "Updated" date says so, also when nothing was new (players took an old date for old numbers)"""
     d = long(TODAY) + ' (BD time)'
-    for b in {'COBEG': ['CBC'], 'GKEC': ['GK'], 'ECOB': ['EC'], 'EFOB': ['EB'], 'eKickHub': ['EK']}.get(name, []): P.stamp(b)
+    for b in {'eFCOB': ['EFM'], 'COBEG': ['CBC'], 'GKEC': ['GK'], 'ECOB': ['EC'], 'EFOB': ['EB'], 'eKickHub': ['EK']}.get(name, []): P.stamp(b)
     if name == 'eFCOB':
         P.t = re.sub(r'(eFCOB</a> club page\. Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
         P.t = re.sub(r'(<span id="moUpd">Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
