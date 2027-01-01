@@ -21,3 +21,10 @@ Google pages (stories, Bangla, sitemap): tools/pages.py, see tools/pages/README.
 ## Back button on the website (31 Dec 2026, script `backjs` in index.html)
 The phone's Back closes the open window first (pictures .plb, .tkV, trophy .tkS, player .pcd, vote .fvo, dialogs). A new kind of window: add its selector to `Q`. Test: tools/test_back.py. The app has its own Back (`layer`). The profile page (#acct) too: Back does the same as its own arrow (Romel said yes, 31 Dec).
 Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Club est. February 2022. Never mix them on posters or pages.
+
+## PESBD and EFOB results (added 1 Jan 2027)
+- PESBD = pesbdofficial.com, public, read by `.github/scripts/update_data.py` (`pesbd()`): club ranking (main + academy together first), players (`players.json` "pesbd": {PESBD player id: our name}), results and fixtures. Data block `PB` in index.html (same shape as EB; res has the PESBD match number as 7th value). A new WCG player there: the report asks for him, add his id.
+- EFOB results: every match has a page https://www.efob.net/fixture/<number>. There is no list, so our match numbers are in `players.json` "efob_matches" {number: date} (season until 4 Apr 2027: all 85, found with one slow search). New cup or season: the report says "no match number yet"; look up the range (same cup = steps of 29 to 31 for the next match day), check `WCG` on the page, add the numbers.
+- App score: same formula as before, PESBD counts in matches, wins, draws and MOTM; the "Communities" part is full at 6 communities.
+- Wins Club posters still count six communities until the series is finished; the home page "Club wins" counts seven.
+- Player by player check after an update: tools/playercheck/check.py

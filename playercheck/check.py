@@ -97,11 +97,21 @@ if E:
         if r[1].startswith('Rifat Hossain Free Agent') and int(r[2])>=60: live[K('Rifat Hossain')]=['Rifat Hossain',*map(int,r[2:7])]
     cmp('EFOB',{K(r[0]):[r[0],r[2],r[3],r[4],r[5],r[6]] for r in R},live,['played','W','D','L','MOTM'])
 else: down.append('EFOB')
+# PESBD
+t=G('https://pesbdofficial.com/player_ranking.php?filter=overall&search=WCG')
+if t:
+    R=blk('PB','pl');twice('PESBD',R);wdl('PESBD',R,2,3,4,5);live={};z=lambda x:int(re.sub(r'[^\d-]','',x) or 0)
+    for q in re.findall(r'(?s)<tr.*?</tr>',t):
+        i=re.search(r'player\.php\?id=(\d+)',q);c=[cl(x) for x in re.findall(r'(?s)<td.*?</td>',q)]
+        if not i or len(c)<12 or not z(c[2]): continue
+        n=IDS['pesbd'].get(i[1],c[1].split(' WCG ')[0]);w,dd,l=z(c[3]),z(c[4]),z(c[5]);live[K(n)]=[n,z(c[2]) if abs(z(c[2])-w-dd-l)!=1 else w+dd+l,w,dd,l,z(c[7]),z(c[8])]
+    cmp('PESBD',{K(r[0]):[r[0],r[2],r[3],r[4],r[5],r[6],r[7]] for r in R},live,['played','W','D','L','MOTM','goals'])
+else: down.append('PESBD')
 # eKickHub fills in only in a real browser: here only our own sums and doubles
 R=blk('EK','pl');twice('eKickHub',R);wdl('eKickHub',R,2,3,4,5);ok['eKickHub']=f'{len(R)} players, our sums are right (the update itself reads their page)'
 # squad list and results standing twice
 SQ=json.loads(re.search(r'(?m)^const SQ=(\[.*?\]);',T)[1]);twice('Squad',[[n] for n in SQ])
-for c,L,f in (('eFCOB',arr(T,r'const RS='),lambda r:(r[1],K(r[2]),K(r[5]),r[0])),('COBEG',arr(T,r'const CB='),lambda r:(r[1],K(r[2]),K(r[5]),r[0])),('GKEC',blk('GK','res'),lambda r:(r[0],K(r[1]),K(r[4]),r[5])),('ECOB',blk('EC','res'),lambda r:(r[0],K(r[1]),K(r[4]),r[5]))):
+for c,L,f in (('eFCOB',arr(T,r'const RS='),lambda r:(r[1],K(r[2]),K(r[5]),r[0])),('COBEG',arr(T,r'const CB='),lambda r:(r[1],K(r[2]),K(r[5]),r[0])),('GKEC',blk('GK','res'),lambda r:(r[0],K(r[1]),K(r[4]),r[5])),('ECOB',blk('EC','res'),lambda r:(r[0],K(r[1]),K(r[4]),r[5])),('EFOB',blk('EB','res'),lambda r:(r[0],K(r[1]),K(r[4]),r[5])),('PESBD',blk('PB','res'),lambda r:r[6])):
     s=set()
     for r in L:
         if f(r) in s: bad.append(f'{c} result stands twice: {r}')
