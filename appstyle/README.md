@@ -18,3 +18,7 @@ Home players are sized by head (HDS + headFit in index.html). After adding or re
 
 ## News page (31 Dec 2026)
 Front page A + own look per tab. newspage.py = one-time patch (later small fixes straight in index.html, do not run again). Everything comes from wcgNews: folder of the poster picks colour and group (NTH), names in the poster alt text pick the cut-outs (cutsIn), numbers come from the first text ('with N points', 'ranked #N', 'most wins (N)'). Keep that wording in new news items. A new poster folder = add it to NTH. Test: news_test.py -> /tmp/N.png
+
+
+## WCG today (website home, Romel 2 Jan 2027)
+Script `/* WCG today` in index.html: match, last result, next milestone (3 closest take turns), player of the day. Automatic, all communities incl. PESBD. Player order = order of CUT, so put new players at the END of CUT. HDS now lives in the WCG card script next to CUT (website and app share it). It replaced "Latest milestones" and the two fixed rows beside the slider.
