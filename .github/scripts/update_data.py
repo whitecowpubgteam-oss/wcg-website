@@ -532,12 +532,20 @@ def ekickhub():
 
 # ---------- run ----------
 JOBS = [('eFCOB', efcob), ('COBEG', cobeg), ('TTSBD', ttsbd), ('GKEC', gkec), ('ECOB', ecob), ('EFOB', efob), ('eKickHub', ekickhub)]
+def checked(name):
+    """this community was read today: its "Updated" date says so, also when nothing was new (players took an old date for old numbers)"""
+    d = long(TODAY) + ' (BD time)'
+    for b in {'COBEG': ['CBC'], 'GKEC': ['GK'], 'ECOB': ['EC'], 'EFOB': ['EB'], 'eKickHub': ['EK']}.get(name, []): P.stamp(b)
+    if name == 'eFCOB':
+        P.t = re.sub(r'(eFCOB</a> club page\. Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
+        P.t = re.sub(r'(<span id="moUpd">Updated )[^<]*?(?=[.,])', lambda m: m[1] + d, P.t)
+
 def main():
     start = P.t
     for name, job in JOBS:
         before, n = P.t, len(rep['changes']); ms = len(rep['milestones'])
         try:
-            job(); rep['ok'].append(f'{name}: read'); None if len(rep['changes']) > n else rep['same'].append(name)
+            job(); checked(name); rep['ok'].append(f'{name}: read'); None if len(rep['changes']) > n else rep['same'].append(name)
         except Exception as e:                      # one community in trouble: put back its old numbers, go on with the next
             P.t = before; del rep['changes'][n:]; del rep['milestones'][ms:]; KNOWN.clear()
             (rep['skipped'] if isinstance(e, Skip) else rep['odd']).append((name, str(e) if isinstance(e, (Skip, Odd)) else f'the page looks different now ({type(e).__name__}: {str(e)[:120]})'))

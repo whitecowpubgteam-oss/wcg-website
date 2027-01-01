@@ -47,4 +47,8 @@ t('free agent numbers go down -> old numbers kept',lambda:free(-3,True))
 pg=dict(p=10,w=5,d=2,g=20,rk=9,pts=100);nw=lambda p,w,g,q:(lambda r:(r['p'],r['w'],r['d'],r['g']))(u.newer(pg,dict(played=p,wins=w,goalsFor=g,points=q,rank=8)))
 t('COBEG squad list is newer: win, draw, loss counted right',lambda:nw(11,6,22,113)==(11,6,2,22) and nw(11,5,22,103)==(11,5,3,22) and nw(11,5,21,94)==(11,5,2,21))
 t('COBEG: two new matches, result not certain -> wait for the page',lambda:nw(12,6,22,110)==(10,5,2,20) and nw(10,5,20,100)==(10,5,2,20))
-print(ok,'of 16 passed');sys.exit(ok!=16)
+def dates():
+    for n in ('eFCOB','COBEG','GKEC','ECOB','EFOB','eKickHub'):u.checked(n)
+    d=u.long(u.TODAY);return all(f'upd:"{d}"' in P.t[slice(*P.block(b))] for b in ('CBC','GK','EC','EB','EK')) and P.t.count(d+' (BD time)')>=2 and P.read('EC','pl')==base
+t('community read, nothing new -> only its date is new',dates)
+print(ok,'of 17 passed');sys.exit(ok!=17)
