@@ -1529,6 +1529,41 @@
 "motm": 0
 }
 },
+"Mohammad Nayem Uddin": {
+"photo": "",
+"mt": 1,
+"mo": {
+"ef": 1,
+"gk": 0,
+"ec": 0,
+"eb": 0,
+"ek": 0,
+"cb": 0,
+"sc": 0
+},
+"ef": [
+19,
+37,
+13,
+2,
+4,
+"68.4%",
+162
+],
+"a": null,
+"gk": {
+"rk": 143,
+"pts": 279,
+"p": 37,
+"w": 21,
+"d": 7,
+"l": 9,
+"gd": 16,
+"motm": 0
+},
+"ec": null,
+"eb": null
+},
 "Touhidul Islam Roudra": {
 "photo": "p/touhidulislamroudra.webp",
 "mt": 4,
@@ -2078,32 +2113,6 @@
 "gd": -12,
 "motm": 0
 },
-"ec": null,
-"eb": null
-},
-"Mohammad Nayem Uddin": {
-"photo": "",
-"mt": 1,
-"mo": {
-"ef": 1,
-"gk": 0,
-"ec": 0,
-"eb": 0,
-"ek": 0,
-"cb": 0,
-"sc": 0
-},
-"ef": [
-19,
-37,
-13,
-2,
-4,
-"68.4%",
-162
-],
-"a": null,
-"gk": null,
 "ec": null,
 "eb": null
 },
