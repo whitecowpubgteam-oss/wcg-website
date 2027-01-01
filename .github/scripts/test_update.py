@@ -1,7 +1,7 @@
 """safety tests on fake data: nothing touches the network or index.html"""
 import sys,os,json,io,contextlib;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.argv=['x','--dry-run']
 for k in ('GITHUB_STEP_SUMMARY','RUN_REPORT','OUT_PAGE'):os.environ.pop(k,None)
-import update_data as u;P=u.P;S0=P.t;ok=0
+import update_data as u,re;P=u.P;a,b=P.block('EC');P.t=P.t[:a]+re.sub(r'upd:"[^"]*"','upd:"1 December 2026"',P.t[a:b],count=1)+P.t[b:];S0=P.t;ok=0   # an old ECOB date, so that a new one always shows
 def t(name,f,want=None):
     global ok
     P.t=S0;u.rep.update({k:[] for k in u.rep})
