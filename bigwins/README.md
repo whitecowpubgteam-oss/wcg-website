@@ -1,5 +1,7 @@
 # WCG Big Wins (every FRIDAY, in News and the home slider; Romel, 25 Dec 2026)
 
+> Since 1 Jan 2027: style N (Neon Esports Dark) is the default, 7 players (5, 4 or 3 on quiet weeks), all cut-outs from cut/ + HDS. After --publish run `python3 tools/light.py` and `python3 tools/pages.py`. No Facebook text or teaser.
+
 The five biggest individual wins of the week, read from the Match Centre scorecards (`window.MC`). Our own idea and look; never copy
 COBEG's "Top Performance" name or design. Romel approved design D (line-up) with B (tiles) as the backup, 25 Dec 2026.
 

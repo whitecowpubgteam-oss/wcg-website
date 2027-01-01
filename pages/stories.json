@@ -18,7 +18,8 @@
 "players-of-the-week-27-december-2026": "potw/2026-12-28.jpg|432184",
 "100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284",
 "cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879",
-"wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147"
+"wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147",
+"big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938"
 },
 "st": {
 "record-holders-december-2026": {
@@ -585,6 +586,35 @@
 "slug": "wcg-club-anniversary-2027",
 "q": "fb9a0bab88e4",
 "mod": "2026-12-31"
+},
+"big-wins-1-january-2027": {
+"src": "bigwins/2027-01-01.jpg",
+"alt": "WCG Big Wins poster, 25 – 31 Dec 2026: Nazmul Nayem 7–1, Rifat Hossain 6–1, Raiyan Zaman 4–0, Protham Sarker 4–1, Md Ferdous Hossen 4–1, Touhidul Islam Roudra 4–1, Nizamul Islam Ramim 3–0",
+"kick": "Big Wins",
+"when": "25 – 31 Dec 2026",
+"date": "2026-12-31",
+"title": "WCG Big Wins, 25 – 31 Dec 2026: Nazmul Nayem wins 7–1",
+"desc": "Nazmul Nayem had the biggest win of the week, 7–1 against NG Thunder Elite FC. Also on the poster: Rifat Hossain (6–1), Raiyan Zaman (4–0), Protham Sarker…",
+"intro": [
+"Nazmul Nayem had the biggest win of the week, 7–1 against NG Thunder Elite FC. Also on the poster: Rifat Hossain (6–1), Raiyan Zaman (4–0), Protham Sarker (4–1), Md Ferdous Hossen (4–1), Touhidul Islam Roudra (4–1), Nizamul Islam Ramim (3–0).",
+"Big Wins shows the biggest individual wins of WCG players in one week, taken from the official match scorecards. Goal difference comes first, then goals scored."
+],
+"sec": [
+[
+"The five biggest wins",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Score</th><th scope=\"col\">Against</th><th scope=\"col\">Community</th></tr></thead><tbody><tr><td><b>Nazmul Nayem</b></td><td>7–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Rifat Hossain</b></td><td>6–1</td><td>Dedicated Warriors FC</td><td>PESBD</td></tr><tr><td><b>Raiyan Zaman</b></td><td>4–0</td><td></td><td></td></tr><tr><td><b>Protham Sarker</b></td><td>4–1</td><td>Dream Efc United</td><td>COBEG</td></tr><tr><td><b>Md Ferdous Hossen</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Touhidul Islam Roudra</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Nizamul Islam Ramim</b></td><td>3–0</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"WCG বিগ উইনস: সপ্তাহের বড় জয়",
+[
+"সপ্তাহের সবচেয়ে বড় জয় Nazmul Nayem-এর, ৭–১।",
+"পোস্টারে আরও আছেন: Rifat Hossain (৬–১), Raiyan Zaman (৪–০), Protham Sarker (৪–১), Md Ferdous Hossen (৪–১), Touhidul Islam Roudra (৪–১), Nizamul Islam Ramim (৩–০)।"
+]
+],
+"slug": "big-wins-1-january-2027",
+"q": "e0e1d6fdf685",
+"mod": "2027-01-01"
 }
 },
 "res": {
@@ -1194,12 +1224,12 @@
 "2026-12-26"
 ],
 "news/": [
-"a51410f3407d",
-"2026-12-31"
+"56721b40eff8",
+"2027-01-01"
 ],
 "bn/": [
-"c5aff9fc8b86",
-"2026-12-31"
+"d3d02132c44d",
+"2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
 "2ffbd753067d",
@@ -1232,6 +1262,10 @@
 "wcg-club-anniversary-2027": [
 "584e4edf45fc",
 "2026-12-31"
+],
+"big-wins-1-january-2027": [
+"73bfdcc30731",
+"2027-01-01"
 ]
 }
 }

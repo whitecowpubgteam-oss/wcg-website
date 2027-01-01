@@ -33,11 +33,13 @@ with sync_playwright() as pw:
             if gf-ga<2:continue
             w=dict(n=n,g=gf,o=ga,opp=opp,w=f"{m[2]} · {f1(d)}",k=(gf-ga,gf,m[7]))
             if n not in best or w['k']>best[n]['k']:best[n]=w
-    L=sorted(best.values(),key=lambda w:w['k'],reverse=True);P=L[:5]
+    L=sorted(best.values(),key=lambda w:w['k'],reverse=True);old5='--style' in sys.argv;P=L[:5] if old5 else L[:next((n for n in(7,5,4,3) if len(L)>=n),0)]
     for i,w in enumerate(L[:9]):print(i+1,w['n'],f"{w['g']}–{w['o']}",'v',w['opp'],w['w'],'cut' if cut(w['n']) else 'NO CUT-OUT')
     if len(P)<3:print('NO POSTER: fewer than 3 players with a win by 2 or more');sys.exit()
+    HT=open(os.path.join(R,'index.html'),encoding='utf-8').read();HD0=json.loads(re.sub(r'(?<=[{,])([A-Za-z0-9_]+):',r'"\1":',re.search(r'HDS=(\{.*?\})',HT,re.S).group(1)));_a=br.new_page(viewport=dict(width=411,height=900));_a.goto(U+'?apptest',wait_until='load');_a.wait_for_timeout(2500);CT=_a.evaluate('wcgCut');_a.close()
     style='E' if len(P)==5 and all(cut(p['n']) for p in P) else 'D' if len(P)==5 and all(cut(p['n']) for p in P[1:]) else 'B'
     if '--style' in sys.argv:style=sys.argv[sys.argv.index('--style')+1]
+    else:style='N'
     size=g.evaluate("async L=>Object.fromEntries(await Promise.all(L.map(u=>new Promise(r=>{const i=new Image;i.onload=()=>r([u,i.height/i.width]);i.onerror=()=>r([u,1.5]);i.src='tools/'+u}))))",list(FACE))
     def body(n,cx,top,head,floor=None,z=1):
         f=cut(n);x,t,c=FACE[f];s=head/(c-t);h=300*s*size[f];y=top-t*s
@@ -54,7 +56,25 @@ with sync_playwright() as pw:
     FIT="document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})"
     foot='<div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font:700 22px I;z-index:9999"><span>WCG eFootball Club</span><span>wcgefootball.com</span></div>'
     t0=P[0];big=f"{t0['g']}–{t0['o']}"
-    if style=='E':
+    if style=='N':
+        # Neon Esports Dark (1 Jan 2027): winner on top, the others in a grid (2, 3, 4 or 6), every player as a cut-out from cut/ with the head position from HDS
+        norm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+        def fig(n,w,x,y):
+            k=CT.get(n) or next((v for a,v in CT.items() if norm(a)==norm(n)),None);q=HD0.get(k) if k else None
+            if not q:print('NO CUT-OUT, round photo used:',n);return rnd(n,int(w*1.5),f'position:absolute;left:{x-w*.75:.0f}px;top:{y}px;border:5px solid #E5A93B')
+            hh=w/q[1];return f'<img src="{U}cut/{k}.webp" style="position:absolute;height:{hh:.0f}px;left:{x-q[0]*hh:.0f}px;top:{y-q[2]*hh:.0f}px">'
+        k=len(P)-1;co=3 if k in(3,6) else 2;ro=2 if k>3 else 1;gw=(1000-16*(co-1))/co;gh=(596-16*(ro-1))/ro;cd=''
+        for i,p in enumerate(P[1:]):
+            x=40+(i%co)*(gw+16);y=628+(i//co)*(gh+16);hw=92 if ro==2 else 150
+            cd+=(f'<div style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{gw:.0f}px;height:{gh:.0f}px;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#1b2740,#101724 60%);border:2px solid #24405a">'
+              f'<div style="position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#00D4FF40,transparent 70%)"></div>{fig(p["n"],hw,gw*.72,24)}<div style="position:absolute;inset:0;background:linear-gradient(transparent 42%,#0b111cf2 70%)"></div>'
+              f'<div class=s style="position:absolute;left:18px;top:8px;font-size:{92 if ro==2 else 130}px;line-height:1;color:#00D4FF;text-shadow:0 2px 14px #000">{p["g"]}–{p["o"]}</div><div style="position:absolute;left:18px;right:14px;bottom:14px"><b class=fit data-w={gw-36:.0f} style="display:block;width:{gw-36:.0f}px;font-size:38px">{e(p["n"])}</b><p class=fit data-w={gw-36:.0f} style="width:{gw-36:.0f}px;font:600 19px/1.35 I;color:#dbe3ee;margin-top:4px">beat {e(p["opp"])}</p><p style="font:600 17px/1.35 I;color:#E5A93B">{e(p["w"])}</p></div></div>')
+        H=f"""<style>{CSS}body{{background:#070B12;color:#fff}}</style><div style="position:absolute;inset:0;background:radial-gradient(700px 420px at 78% 24%,#D61C2A66,transparent),radial-gradient(600px 400px at 0 0,#00D4FF22,transparent)"></div>
+<img src="{U}wsplash.webp" style="position:absolute;left:44px;top:32px;height:104px"><div style="position:absolute;left:136px;top:44px;font:800 46px/1 B">WHITECOW GAMING<div style="font:700 21px I;color:#aeb9c9;margin-top:7px">WCG eFootball Club</div></div><div style="position:absolute;right:44px;top:50px;text-align:right;font:700 24px/1.4 I;color:#dbe3ee">This week<br><span style="color:#E5A93B">{full}</span></div>
+<div style="position:absolute;left:40px;top:160px;width:1000px;height:452px;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#101724 30%,#6d0f19);border:3px solid #D61C2A;box-shadow:0 0 50px #D61C2A66">{fig(t0['n'],178,760,26)}<div style="position:absolute;inset:0;background:linear-gradient(90deg,#101724 32%,#10172400 62%),linear-gradient(transparent 76%,#0b111ccc)"></div>
+<h1 style="position:absolute;left:34px;top:22px;font-size:92px;line-height:1;text-transform:uppercase">Big <span style="color:#ff3344">wins</span></h1><div style="position:absolute;left:36px;top:122px;background:#E5A93B;color:#14100a;border-radius:10px;padding:8px 16px;font:800 20px I">BIGGEST WIN OF THE WEEK</div><div class=s style="position:absolute;left:30px;top:150px;font-size:210px;line-height:1;text-shadow:0 0 40px #D61C2A">{big}</div><b class=fit data-w=520 style="position:absolute;left:36px;top:352px;width:520px;font-size:56px">{e(t0['n'])}</b><p style="position:absolute;left:37px;bottom:16px;font:600 21px I;color:#dbe3ee">beat {e(t0['opp'])} · {e(t0['w'])}</p></div>{cd}
+<div style="position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font:600 18px/1.4 I;color:#aeb9c9"><span>How we count: single games from WCG scorecards this week.<br>Biggest goal difference first, then most goals. One win per player.</span><span style="font:800 24px I;color:#fff">wcgefootball.com</span></div>"""
+    elif style=='E':
         # places: 2nd and 3rd inside, 4th and 5th outside, winner in the middle
         CX=[540,276,804,112,968];HD=[285,222,222,208,208];TP=[212,318,318,548,548];Z=[60,20,20,40,40];FL=[1090,900,900,1090,1090]
         def fig(i,p):
@@ -108,11 +128,11 @@ if '--publish' in sys.argv:
     old=[x for x in N if x[3]=='Big Wins']
     if len(old)>=4:N.remove(old[-1])
     names=[p['n'] for p in P]
-    N.insert(1 if N and N[0][3]=='Players of the week' else 0,[out,f"WCG Big Wins poster, {week}: "+', '.join(f"{p['n']} {p['g']}–{p['o']}" for p in P),week,'Big Wins',f'Big Wins: {week}',f"{t0['n']} had the biggest win of the week, {big} against {t0['opp']}. Also on the poster: "+', '.join(f"{p['n']} ({p['g']}–{p['o']})" for p in P[1:])+'.'])
+    N.insert(next((i for i,x in enumerate(N) if not x[0].startswith(('events/','news-rewards'))),0),[out,f"WCG Big Wins poster, {week}: "+', '.join(f"{p['n']} {p['g']}–{p['o']}" for p in P),week,'Big Wins',f'Big Wins: {week}',f"{t0['n']} had the biggest win of the week, {big} against {t0['opp']}. Also on the poster: "+', '.join(f"{p['n']} ({p['g']}–{p['o']})" for p in P[1:])+'.'])
     s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
     # home slider (#fCar): one Big Wins slide, always replaced, in front of the Players of the Week slide
-    al=html.escape(N[0][1] if N[0][0]==out else N[1][1]);sl=(f'<!--BIGWINS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{al}" style="object-position:50% 40%">'
-        f'<div class="fcap"><span class="kick">WCG Big Wins</span><h2>{e(t0["n"])} wins <span style="white-space:nowrap">{big}</span></h2><span class="dt">{week} · tap to see the full poster</span></div></a><!--/BIGWINS-SLIDE-->')
+    al=html.escape(next(x[1] for x in N if x[0]==out));sl=(f'<!--BIGWINS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{al}" style="object-position:50% 40%">'
+        f'<div class="fcap"><span class="kick">WCG Big Wins</span><h2>{e(t0["n"])} wins&nbsp;{big}</h2><span class="dt">{week} · tap to see the full poster</span></div></a><!--/BIGWINS-SLIDE-->')
     s,n=re.subn(r'<!--BIGWINS-SLIDE-->.*?<!--/BIGWINS-SLIDE-->',lambda _:sl,s,count=1,flags=re.S)
     if not n:s=s.replace('<!--POTW-SLIDE-->',sl+'\n<!--POTW-SLIDE-->',1)
     c=s[s.find('id="fCar"'):];c=c[:c.find('</section>')];print('home slider slides:',c.count('class="fsl'),'(tell Romel when it reaches 8)')
