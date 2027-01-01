@@ -1274,6 +1274,17 @@
 18,
 "WCG Titans"
 ]
+},
+"2027-01": {
+"COBEG|2027-01-01|wcg|elite-eleven|cr7-legacy-cup-mat": [
+"COBEG",
+"2027-01-01",
+"CR7 Legacy Cup · Matchday 15",
+"WCG",
+6,
+4,
+"Elite Eleven"
+]
 }
 },
 "mod": {
@@ -1330,11 +1341,11 @@
 "2026-12-26"
 ],
 "news/": [
-"5981482c9f15",
+"edd64b871815",
 "2027-01-01"
 ],
 "bn/": [
-"5f60f028f091",
+"bcd3d3b89a19",
 "2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1383,6 +1394,10 @@
 ],
 "new-signings-1-january-2027": [
 "5bb9904aa864",
+"2027-01-01"
+],
+"results-january-2027": [
+"ee6e91a8b2ed",
 "2027-01-01"
 ]
 }
