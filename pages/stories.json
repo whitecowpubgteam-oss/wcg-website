@@ -21,7 +21,8 @@
 "wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147",
 "big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938",
 "one-club-stars-1-january-2027": "allstars/2027-01-01.jpg|583024",
-"150-wins-club-1-january-2027": "wins/150-2027-01-01.jpg|645607"
+"150-wins-club-1-january-2027": "wins/150-2027-01-01.jpg|645607",
+"new-signings-1-january-2027": "signings/2027-01-01.jpg|580643"
 },
 "st": {
 "record-holders-december-2026": {
@@ -676,6 +677,50 @@
 "slug": "150-wins-club-1-january-2027",
 "q": "26ea9d3a30cb",
 "mod": "2027-01-01"
+},
+"new-signings-1-january-2027": {
+"src": "signings/2027-01-01.jpg",
+"alt": "WCG new signings, 1 January 2027: Alamin Hossain, Showroar Islam Shajib, Inzamul Hassan, Asif Ahmed, Fahim Moon M",
+"kick": "New signings",
+"when": "1 January 2027",
+"date": "2027-01-01",
+"title": "Five new players join WCG: Alamin Hossain, Showroar Islam Shajib and more",
+"desc": "Welcome to WCG eFootball Club: Alamin Hossain, Showroar Islam Shajib, Inzamul Hassan, Asif Ahmed and Fahim Moon M. Each player has his own signing poster…",
+"intro": [
+"Welcome to WCG eFootball Club: Alamin Hossain, Showroar Islam Shajib, Inzamul Hassan, Asif Ahmed and Fahim Moon M. Each player has his own signing poster. Open the full story to see and save all five."
+],
+"sec": [
+[
+"Alamin Hossain",
+"<a href=\"../signings/alamin-hossain.jpg\"><img src=\"../signings/alamin-hossain-640.webp\" alt=\"Alamin Hossain signs for WCG eFootball Club\" width=\"640\" height=\"800\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:14px;margin:6px 0 4px\"></a><p>Tap the poster to open it in full size, then press and hold to save it.</p>"
+],
+[
+"Showroar Islam Shajib",
+"<a href=\"../signings/showroar-islam-shajib.jpg\"><img src=\"../signings/showroar-islam-shajib-640.webp\" alt=\"Showroar Islam Shajib signs for WCG eFootball Club\" width=\"640\" height=\"800\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:14px;margin:6px 0 4px\"></a><p>Tap the poster to open it in full size, then press and hold to save it.</p>"
+],
+[
+"Inzamul Hassan",
+"<a href=\"../signings/inzamul-hassan.jpg\"><img src=\"../signings/inzamul-hassan-640.webp\" alt=\"Inzamul Hassan signs for WCG eFootball Club\" width=\"640\" height=\"800\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:14px;margin:6px 0 4px\"></a><p>Tap the poster to open it in full size, then press and hold to save it.</p>"
+],
+[
+"Asif Ahmed",
+"<a href=\"../signings/asif-ahmed.jpg\"><img src=\"../signings/asif-ahmed-640.webp\" alt=\"Asif Ahmed signs for WCG eFootball Club\" width=\"640\" height=\"800\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:14px;margin:6px 0 4px\"></a><p>Tap the poster to open it in full size, then press and hold to save it.</p>"
+],
+[
+"Fahim Moon M",
+"<a href=\"../signings/fahim-moon-m.jpg\"><img src=\"../signings/fahim-moon-m-640.webp\" alt=\"Fahim Moon M signs for WCG eFootball Club\" width=\"640\" height=\"800\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:14px;margin:6px 0 4px\"></a><p>Tap the poster to open it in full size, then press and hold to save it.</p>"
+]
+],
+"bn": [
+"WCG-তে নতুন খেলোয়াড়",
+[
+"১ জানুয়ারি ২০২৭: WCG eFootball Club-এ যোগ দিলেন ৫ জন নতুন খেলোয়াড়।",
+"নতুন খেলোয়াড়: Alamin Hossain, Showroar Islam Shajib, Inzamul Hassan, Asif Ahmed, Fahim Moon M। সবাইকে স্বাগতম!"
+]
+],
+"slug": "new-signings-1-january-2027",
+"q": "5113ab2039eb",
+"mod": "2027-01-01"
 }
 },
 "res": {
@@ -1285,11 +1330,11 @@
 "2026-12-26"
 ],
 "news/": [
-"6201f5d7e593",
+"5981482c9f15",
 "2027-01-01"
 ],
 "bn/": [
-"60a38c4474ba",
+"5f60f028f091",
 "2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1334,6 +1379,10 @@
 ],
 "150-wins-club-1-january-2027": [
 "b8cca269bee2",
+"2027-01-01"
+],
+"new-signings-1-january-2027": [
+"5bb9904aa864",
 "2027-01-01"
 ]
 }

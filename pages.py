@@ -111,6 +111,10 @@ def story(n,D):
         o.update(slug='one-club-stars-'+slugify(nice(day(sp[0]['date']) if sp else d)),title=f'One club, {["zero","one","two","three","four","five","six","seven","eight"][len(rows)]} stars: '+(rows[0][1]+' wins '+rows[0][2]),intro=[p],sec=[['The star of each community',table(['Community','WCG player','Score','Opponent','Date'],rows)]],
           bn=[f'এক ক্লাব, {BN(len(rows))} তারকা',['প্রতিটি কমিউনিটি থেকে WCG-র একজন করে তারকা: '+', '.join(f'{r[1]} ({r[0]}, {BN(r[2])})' for r in rows)+'।']])
         if sp:o['date']=day(sp[0]['date'])
+    elif f.startswith('signings/'): # new player posters, tools/signings/add.py (1 Jan 2027)
+        L=re.sub(r'^.*?: ','',alt).split(', ');im=lambda q:f'<a href="../signings/{slugify(q)}.jpg"><img src="../signings/{slugify(q)}-640.webp" alt="{E(q)} signs for WCG eFootball Club" width="640" height="800" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;margin:6px 0 4px"></a>'
+        o.update(slug='new-signings-'+slugify(nice(d)),title=f'{t}: {", ".join(L[:2])} and more',intro=[p],sec=[[q,im(q)+'<p>Tap the poster to open it in full size, then press and hold to save it.</p>'] for q in L],
+          bn=['WCG-তে নতুন খেলোয়াড়',[f'{nbn(d)}: WCG eFootball Club-এ যোগ দিলেন {BN(len(L))} জন নতুন খেলোয়াড়।','নতুন খেলোয়াড়: '+', '.join(L)+'। সবাইকে স্বাগতম!']])
     elif f.startswith('milestones/'):
         W={r[0]:r for r in D['CB']};lv=sorted({x[1] for x in D['MILEP']},reverse=True);nm=lambda q:q
         sec=[[f'{l} wins club',table(['Player','Wins','Matches','Goals','Win rate'],[[x[0],W[x[0]][3],W[x[0]][2],W[x[0]][4],W[x[0]][5]] for x in sorted([y for y in D['MILEP'] if y[1]==l and y[0] in W],key=lambda y:-W[y[0]][3])])] for l in lv];k=len(D['MILEP']);top=max((W[x[0]] for x in D['MILEP'] if x[0] in W),key=lambda r:r[3])
