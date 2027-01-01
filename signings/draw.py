@@ -7,20 +7,20 @@ FIT='''<script>document.fonts.ready.then(()=>document.querySelectorAll('[data-w]
 def Fd(p):
     a,b=p['n'];return F+'''.two{left:0;right:0;top:982px;text-align:center;line-height:1;text-transform:uppercase;filter:drop-shadow(0 8px 16px #000)}.two div{font-size:70px;letter-spacing:3px}.two b{display:block;font-weight:400;font-size:112px;letter-spacing:8px;color:#ff3347;margin-top:-2px}.bg{inset:0;background:url(stad.jpg)}.hal{left:90px;top:70px;width:900px;height:900px;background:radial-gradient(circle,#ff2a3f99,#d61c2a55 40%,#0000 68%)}
 .cr{left:200px;top:86px;width:680px;filter:drop-shadow(0 0 5px #fff8) drop-shadow(0 0 46px #ff2338)}.sh{inset:0;background:radial-gradient(430px 560px at 50% 60%,#0008,#0000)}
-.pl{filter:drop-shadow(0 0 1px #000) drop-shadow(-3px 0 5px #ff5a66aa) drop-shadow(3px 0 5px #ff5a66aa) drop-shadow(0 22px 40px #000d)}
+.pl{filter:drop-shadow(0 0 1px #000) drop-shadow(-3px 0 5px #ff5a66aa) drop-shadow(3px 0 5px #ff5a66aa) drop-shadow(0 22px 40px #000d)}.pl.hd{z-index:1;filter:drop-shadow(0 0 14px #ff3a4c99) drop-shadow(0 22px 40px #000c)}.hd~*{z-index:2}
 .dk{left:0;right:0;bottom:0;height:600px;background:linear-gradient(#07080c00,#07080ce6 44%,#07080c 66%)}.cf{inset:0;background:url(conf.png)}
 .of{left:0;right:0;top:924px;display:flex;align-items:center;justify-content:center;gap:20px;font:800 38px B;letter-spacing:11px;text-transform:uppercase}.of i{width:190px;height:5px;background:linear-gradient(90deg,#0000,#e3263b)}.of i:last-child{transform:scaleX(-1)}
 .nm{left:60px;top:988px;filter:drop-shadow(0 8px 16px #000)}.nm b{font-weight:400;color:#ff3347}
 .pl2{left:60px;right:60px;top:1196px;height:86px;display:flex;background:#e3263b;clip-path:polygon(0 0,100% 0,97.500% 100%,2.500% 100%);align-items:center;justify-content:center;font-size:42px;letter-spacing:3px}
-.ft{left:60px;right:60px;top:1299px;display:flex;justify-content:space-between;font:600 23px I;color:#c9ccd6}''',f'''<div class=bg></div><div class=hal></div><img class=cr src=crest.png><div class=sh></div><img class=pl src={p['s']} style="{p['F']}"><div class=dk></div><div class=cf></div>
+.ft{left:60px;right:60px;top:1299px;display:flex;justify-content:space-between;font:600 23px I;color:#c9ccd6}''',f'''<div class=bg></div><div class=hal></div><img class=cr src=crest.png><div class=sh></div><img class="pl{" hd" if p.get("hd") else ""}" src={p['s']} style="{p['F']}"><div class=dk></div><div class=cf{' style="z-index:0"' if p.get('hd') else ''}></div>
 <div style="left:54px;top:48px;font-size:38px;line-height:1.08;letter-spacing:1px;text-shadow:0 3px 10px #000">WCG<br><span style="font:800 27px B;letter-spacing:2px">eFOOTBALL CLUB</span></div><div class=of><i></i>Official signing<i></i></div>{f'<div class=two><div>{a}</div><b>{b}</b></div>' if p.get('two') else f'<div class="nm fit" data-w=960 data-h=176 style="font-size:160px">{a} <b>{b}</b></div>'}
 <div class=pl2>WELCOME TO WCG eFOOTBALL CLUB</div><div class=ft><span>Join The Revolution</span><span>wcgefootball.com</span></div>'''+FIT
 
 PL=[dict(k='alamin-hossain',s='p1.png',n=('Alamin','Hossain'),F='left:226px;top:204px;width:628px'),
 dict(k='showroar-islam-shajib',s='p2.png',n=('Md Showroar Islam','Shajib'),two=1,F='left:222px;top:196px;width:636px'),
 dict(k='inzamul-hassan',s='p3.png',n=('Inzamul','Hassan'),F='left:196px;top:196px;width:640px'),
-dict(k='asif-ahmed',s='p4.png',n=('Asif','Ahmed'),F='left:86px;top:196px;width:900px'),
-dict(k='fahim-moon-m',s='p5.png',n=('Fahim','Moon M'),F='left:168px;top:200px;width:770px')]
+dict(k='asif-ahmed',s='p4.png',n=('Asif','Ahmed'),hd=1,F='left:112px;top:232px;width:850px'),
+dict(k='fahim-moon-m',s='p5.png',n=('Fahim','Moon M'),hd=1,F='left:150px;top:196px;width:780px')]
 
 def TEAM():
     F0='';pos=[(3,'left:-150px;top:340px;width:600px;'+F0,1),(4,'left:668px;top:336px;width:520px',1),(1,'left:92px;top:318px;width:450px',2),(2,'left:566px;top:314px;width:470px;'+F0,2),(0,'left:290px;top:352px;width:500px',3)]

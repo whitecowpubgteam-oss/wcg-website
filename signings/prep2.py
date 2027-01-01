@@ -2,7 +2,10 @@ import numpy as np,cv2
 from PIL import Image
 B=lambda a,s:cv2.GaussianBlur(a,(0,0),s)
 cfg={2:dict(h=1030,bot=2048),3:dict(h=720,bot=1480),4:dict(h=240,bot=408),5:dict(h=300,bot=960)}
+import sys
+ONLY=[int(x) for x in sys.argv[1:]] or [2,3]   # 4 and 5: prep3.py
 for k,c in cfg.items():
+    if k not in ONLY:continue
     a=np.asarray(Image.open(f'c{k}.png')).copy();f=a.shape[1]/1536 if k!=4 else .4;al=a[...,3].astype(np.float32);b=(al>105).astype('uint8');e=max(3,int(7*f)|1)
     b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((e*3,e*3)));b[c['bot']-2:]=b[c['bot']-3];b[-1]=b[-2]
     pad=cv2.copyMakeBorder(b,0,2,0,0,cv2.BORDER_REPLICATE)
@@ -19,12 +22,9 @@ for k,c in cfg.items():
     w=.75;rgb[z]=rgb[z]*(1-w)+np.minimum(rgb[z],col[z]+10)*w;a[...,:3]=rgb.clip(0,255).astype('uint8');a[...,3]=A.astype('uint8')
     if k==3:
         o=np.asarray(Image.open('/mnt/user-data/uploads/b063c7fc-image.jpg').convert('RGB')).astype(np.float32);l=o.mean(2);bd=(cv2.dilate(s,np.ones((25,25)))>0)&(cv2.erode(s,np.ones((75,75)))==0);bd[640:]=False;bd[520:,:470]=False
-        sat=B(o.max(2)-o.min(2),2);bd&=~(cv2.dilate((sat>26).astype('uint8'),np.ones((9,9)))>0);ha=np.clip((172-l)/85,0,1)*255;A=np.where(bd,ha,A);q=bd&(l>58);o[q]=o[q]*(58/l[q])[:,None];rg=a[...,:3].astype(np.float32);rg[bd]=o[bd];a[...,:3]=rg.clip(0,255).astype('uint8');a[...,3]=A.astype('uint8')
+        sat=B(o.max(2)-o.min(2),2);bd&=~(cv2.dilate((sat>26).astype('uint8'),np.ones((9,9)))>0);ha=np.clip((172-l)/85,0,1)*255;A=np.where(bd,ha,A);rg=a[...,:3].astype(np.float32);rg[bd]=o[bd]
+        hr=np.zeros(l.shape,np.float32);hr[:640]=1;hr[:690,:470]=1;hr*=(cv2.dilate((cv2.morphologyEx(((sat>26)&(l>60)).astype('uint8'),cv2.MORPH_OPEN,np.ones((15,15)))),np.ones((13,13)))==0);hr=B(hr,5)[...,None];l3=rg.mean(2,keepdims=True);rg=rg*(1-hr)+rg*np.where(l3>42,42*(np.maximum(l3,1)/42)**.38/np.maximum(l3,1),1)*hr;a[...,:3]=rg.clip(0,255).astype('uint8');a[...,3]=A.astype('uint8')
     ys,xs=np.where(A[:c['bot']]>30);im=Image.fromarray(a).crop((xs.min(),ys.min(),xs.max(),c['bot']))
     if k==4:
         im=im.resize((im.width*3,im.height*3),3);q=np.asarray(im).astype(np.float32).copy();r=q[...,:3];r=cv2.bilateralFilter(r.astype(np.float32),7,14,5);q[...,:3]=(r*1.45-B(r,2.4)*.45).clip(0,255);im=Image.fromarray(q.astype('uint8'))
     im.save(f'p{k}.png');print(k,im.size)
-c=Image.new('RGB',(1900,800),'#9a1224');x=0
-for k in(2,3,4,5):
-    i=Image.open(f'p{k}.png');i.thumbnail((470,790));c.paste(i,(x,0),i);x+=475
-c.save('cuts.png')
