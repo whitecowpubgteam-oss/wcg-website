@@ -15,7 +15,14 @@ K=lambda n:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',str(n)).lower()) o
 RAW='https://raw.githubusercontent.com/whitecowpubgteam-oss/wcg-website/main/'
 T=G('https://wcgefootball.com/?check='+str(int(time.time())));IDS=G(RAW+'.github/scripts/players.json',True)
 def arr(s,rx):
-    m=re.search(rx,s);return json.loads(re.sub(r',\s*\]$',']',re.match(r'(?s)\[.*?\]\s*\](?=\s*[,;}.\n])',s[m.end():])[0]))
+    m=re.search(rx+r'(?=\[\s*\[)',s);d=0;q=False
+    for j in range(m.end(),len(s)):
+        c=s[j]
+        if c=='"' and s[j-1]!='\\': q=not q
+        elif not q and c in '[]':
+            d+=1 if c=='[' else -1
+            if not d: break
+    return json.loads(re.sub(r',\s*\]$',']',s[m.end():j+1]))
 def blk(b,n): return arr(T[T.find(f'/*{b}-START*/'):T.find(f'/*{b}-END*/')],rf'\b{n}:\s*')
 def free(b): return json.loads(re.search(r'(?m)^(\[\[.*\]\])(?=\.forEach\(x=>\{if\(!'+b+r'\.pl\.some)',T)[1])
 bad=[];ok={};new=[];down=[]
