@@ -1435,6 +1435,42 @@
 5,
 4,
 "Ironclad FC"
+],
+"EFOB|2026-12-27|wcg|darkscore-empire|efob-victory-cup": [
+"EFOB",
+"2026-12-27",
+"eFOB Victory Cup",
+"WCG",
+21,
+0,
+"Darkscore Empire"
+],
+"EFOB|2026-12-22|sylhet-thunder-united|wcg|efpl-premier-leagu": [
+"EFOB",
+"2026-12-22",
+"EFPL premier league",
+"Sylhet Thunder United",
+0,
+21,
+"WCG"
+],
+"EFOB|2026-12-19|pes-superstarz|wcg|efpl-premier-leagu": [
+"EFOB",
+"2026-12-19",
+"EFPL premier league",
+"PES Superstarz",
+20,
+14,
+"WCG"
+],
+"EFOB|2026-12-13|wcg|walkover|efpl-premier-leagu": [
+"EFOB",
+"2026-12-13",
+"EFPL premier league",
+"WCG",
+21,
+0,
+"Walkover"
 ]
 },
 "2027-01": {
@@ -1460,7 +1496,7 @@
 },
 "mod": {
 "results-december-2026": [
-"af14b7a5d7bb",
+"72c8df305a7c",
 "2027-01-01"
 ],
 "win-milestones-december-2026": [
@@ -1512,7 +1548,7 @@
 "2026-12-26"
 ],
 "news/": [
-"02e455387742",
+"aaaafe8352b5",
 "2027-01-01"
 ],
 "bn/": [
