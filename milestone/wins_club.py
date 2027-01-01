@@ -36,12 +36,38 @@ def poster(k,idx):
 <div class="hd"><img src="data:image/png;base64,{b('emblem.png')}"><div><b>WCG eFOOTBALL CLUB</b><small>Wins from 6 communities together</small></div><em>PART {idx+1} OF {len(L)}</em></div>
 <div class="ti"><h1>{k}</h1><div>WINS<br>CLUB<br><span>{n} player{"s" if n>1 else ""} · {rng}</span></div></div><div class="g">{H}</div>
 <div class="ft"><p>COBEG, ECOB, EFOB, eKickHub: all matches. eFCOB: 2025/26 season. GKEC: 2026.<br>Data: {DAY} · wcgefootball.com</p><div><small>{"NEXT" if nx else "WELL DONE"}</small>{f"{nx} WINS CLUB" if nx else "ALL 40 PLAYERS"}</div></div>'''
+# Style N, Neon Esports Dark (since 1 Jan 2027; poster() above is the old red design). Any number of players: first card is wide when the number is odd, 3 columns from 9 players.
+import re,unicodedata
+IDX=open(R+'index.html',encoding='utf-8').read();norm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+HD0=json.loads(re.sub(r'(?<=[{,])([A-Za-z0-9_]+):',r'"\1":',re.search(r'HDS=(\{.*?\})',IDX,re.S).group(1)));CT={};U='http://localhost:8765/'
+def fig(r,w,x,y):
+    n=r[0];k=CT.get(n) or (norm(n) and next((v for a,v in CT.items() if norm(a)==norm(n)),None));q=HD0.get(k) if k else None
+    if not q:print('NO CUT-OUT, round photo used:',n);return f'<img src="{ph(r[3])}" style="position:absolute;width:{w*1.45:.0f}px;height:{w*1.45:.0f}px;border-radius:50%;left:{x-w*.72:.0f}px;top:{y}px;border:4px solid #E5A93B">'
+    h=w/q[1];return f'<img src="{U}cut/{k}.webp" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:{y-q[2]*h:.0f}px">'
+def neon(k,idx):
+    P=C[k];n=len(P);co=1 if n==1 else 3 if n>8 else 2;wide=co==2 and n%2 or n==1;rows=-(-(n+(1 if co==2 and wide else 0))//co);T0=372;G=14;H=(1228-T0-G*(rows-1))/rows;cd='';slot=0
+    for i,r in enumerate(P):
+        big=wide and i==0;W=1000 if big else (1000-G*(co-1))/co;x=40+(slot%co)*((1000-G*(co-1))/co+G);y=T0+slot//co*(H+G);slot+=co if big else 1
+        hw=min(H*.34,W*.27,230) if n>2 else 300 if n==1 else 215;sm=H<260;sh=' '.join(f'<q>{a} <u>{v}</u></q>' for a,v in r[4].items() if v);f=max(.62,min(1,H/400,W/490));num=(150*f if H>260 else H*.34) if not big else min(200,H*.5)
+        tw=W*(.94 if H>330 else .62)
+        cd+=(f'<div class=c style="left:{x:.0f}px;top:{y:.0f}px;width:{W:.0f}px;height:{H:.0f}px;{"border-color:#D61C2A;box-shadow:0 0 40px #D61C2A55" if i==0 else ""}"><div class=gl></div>{fig(r,hw,W*(.76 if W<700 else .8 if n>1 else .68),H*.07)}'
+          +(f'<div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,#0b111cf5 72%)"></div>' if H>330 else f'<div style="position:absolute;inset:0;background:linear-gradient(90deg,#101724 34%,#10172400 66%)"></div>')
+          +f'<div class=nu style="font-size:{num:.0f}px">{r[1]}<small style="font-size:{15 if sm else max(17,24*f):.0f}px">wins in {r[2]} matches</small></div><div class=tx style="width:{tw:.0f}px"><b class=fit data-w={tw-20:.0f} style="width:{tw-20:.0f}px;font-size:{30 if sm else max(30,52*f):.0f}px">{SH.get(r[0],r[0])}</b><p style="font-size:{12.5 if sm else max(13.5,20*f):.1f}px;{"margin-top:4px;gap:3px 4px" if sm else ""}">{sh}</p></div></div>')
+    nx=L[idx+1] if idx+1<len(L) else None
+    return f"""<!doctype html><meta charset=utf-8><style>@font-face{{font-family:BC;font-weight:800;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:IN;font-weight:100 900;src:url({U}tools/potw/inter-wght-normal.ttf.woff2)}}
+*{{box-sizing:border-box;margin:0}}q{{quotes:none}}u{{text-decoration:none;color:#fff;font-weight:800}}body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:IN;color:#fff;background:radial-gradient(800px 460px at 80% 14%,#D61C2A55,transparent),radial-gradient(600px 400px at 0 0,#00D4FF22,transparent),#070B12}}
+.fit{{white-space:nowrap}}.c{{position:absolute;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#1b2740,#101724 60%);border:2px solid #24405a}}.gl{{position:absolute;right:-40px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#00D4FF3d,transparent 70%)}}
+.nu{{position:absolute;left:20px;top:10px;font-family:BC;font-weight:800;line-height:.98;color:#00D4FF;text-shadow:0 2px 16px #000}}.nu small{{display:block;font-family:IN;font-weight:600;color:#dbe3ee;line-height:1.25}}.tx{{position:absolute;left:20px;bottom:14px}}.tx b{{display:block;font-family:BC;font-weight:800;text-transform:uppercase;line-height:1.02}}.tx p{{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:8px}}.tx q{{background:#0b1220e0;border:1px solid #2b4560;border-radius:8px;padding:3px 8px;font-weight:600;color:#E5A93B;white-space:nowrap}}</style>
+<img src="{U}wsplash.webp" style="position:absolute;left:44px;top:32px;height:104px"><div style="position:absolute;left:136px;top:44px;font:800 46px/1 BC">WHITECOW GAMING<div style="font:700 21px IN;color:#aeb9c9;margin-top:7px">WCG eFootball Club</div></div><div style="position:absolute;right:44px;top:50px;text-align:right;font:700 24px/1.4 IN;color:#dbe3ee">Wins Club {idx+1} of {len(L)}<br><span style="color:#E5A93B">Up to {DAY}</span></div>
+<div style="position:absolute;left:40px;top:146px;display:flex;gap:26px"><div style="font:800 232px/.94 BC;background:linear-gradient(160deg,#fff3c0,#E5A93B 45%,#a06d12);-webkit-background-clip:text;color:transparent">{k}</div><div style="padding-top:24px;font:800 92px/.92 BC">WINS<br><span style="color:#ff3344">CLUB</span></div></div>
+<div style="position:absolute;right:44px;top:186px;width:400px;text-align:right;font:600 24px/1.42 IN;color:#dbe3ee"><b style="display:inline-block;background:#E5A93B;color:#14100a;border-radius:10px;padding:7px 16px;font:800 24px IN;margin-bottom:10px">{n} player{"s" if n>1 else ""}</b><br>Everyone who has {k} to {k+49} wins<br>for WCG, six communities together</div>{cd}
+<div style="position:absolute;left:40px;right:40px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:600 16.5px/1.42 IN;color:#aeb9c9"><span>How we count: official wins added together. COBEG, ECOB, EFOB, eKickHub: all matches.<br>eFCOB: 2025/26 season. GKEC: 2026. A draw is not a win. PESBD and TTSBD: not counted.</span><span style="font:800 23px/1.3 IN;color:#fff;text-align:right">wcgefootball.com{f'<br><span style="font-size:17px;color:#E5A93B">Next: {nx} Wins Club</span>' if nx else ""}</span></div>"""
+os.makedirs('/home/claude/out',exist_ok=True)
 with sync_playwright() as p:
-    B=p.chromium.launch();g=B.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2)
+    B=p.chromium.launch();a=B.new_page(viewport=dict(width=411,height=900));a.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort());a.goto(U+'?apptest',wait_until='load');a.wait_for_timeout(2500);CT.update(a.evaluate('wcgCut'));a.close()
+    g=B.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.goto(U+'robots.txt')
     for i,k in enumerate(L):
-        g.set_content(poster(k,i));g.evaluate("Promise.all([document.fonts.load('800 50px BC'),document.fonts.load('600 20px IN')])");g.wait_for_timeout(500);print(k,len(C[k]),g.evaluate("[document.querySelector('.ft').getBoundingClientRect().bottom,[...document.querySelectorAll('.c')].filter(x=>x.scrollHeight>x.clientHeight+1).length,[...document.querySelectorAll('.c b')].filter(x=>x.scrollWidth>x.parentNode.clientWidth-8).map(x=>x.textContent)]"));g.screenshot(path=f'c{k}.png');Image.open(f'c{k}.png').convert('RGB').save(f'/home/claude/out/WCG {k} wins club.jpg',quality=92)
+        if len(sys.argv)>1 and str(k) not in sys.argv[1:]:continue
+        g.set_content(neon(k,i),wait_until='load');g.wait_for_timeout(600);g.evaluate("document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})")
+        print(k,len(C[k]),'overlaps:',g.evaluate("[...document.querySelectorAll('.c')].filter(c=>c.querySelector('.nu').getBoundingClientRect().bottom>c.querySelector('.tx').getBoundingClientRect().top).length"));g.screenshot(path=f'c{k}.png');Image.open(f'c{k}.png').convert('RGB').save(f'/home/claude/out/WCG {k} wins club.jpg',quality=92)
     B.close()
-for nm,ks in(('s1',L[:4]),('s2',L[4:])):
-    S=Image.new('RGB',(1640,2050),'#888')
-    for i,k in enumerate(ks):S.paste(Image.open(f'c{k}.png').convert('RGB').resize((810,1012)),((i%2)*820+5,(i//2)*1022+5))
-    S.save(nm+'.png')

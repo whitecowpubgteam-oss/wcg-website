@@ -20,7 +20,8 @@
 "cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879",
 "wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147",
 "big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938",
-"one-club-stars-1-january-2027": "allstars/2027-01-01.jpg|583024"
+"one-club-stars-1-january-2027": "allstars/2027-01-01.jpg|583024",
+"150-wins-club-1-january-2027": "wins/150-2027-01-01.jpg|645607"
 },
 "st": {
 "record-holders-december-2026": {
@@ -643,6 +644,38 @@
 "slug": "one-club-stars-1-january-2027",
 "q": "b4161a4a9f58",
 "mod": "2027-01-01"
+},
+"150-wins-club-1-january-2027": {
+"src": "wins/150-2027-01-01.jpg",
+"alt": "WCG 150 Wins Club, 1 January 2027: Nizamul Islam Ramim 170 wins, Tanvir Ahmed Tanin 158 wins, Muhammad Sabid 154 wins, Wasif Sabab 152 wins",
+"kick": "Milestones",
+"when": "1 January 2027",
+"date": "2027-01-01",
+"title": "WCG 150 Wins Club: 4 players with 150 to 199 wins",
+"desc": "4 players have 150 to 199 wins for WCG. Nizamul Islam Ramim is first with 170. Also in the club: Tanvir Ahmed Tanin (158), Muhammad Sabid (154), Wasif…",
+"intro": [
+"4 players have 150 to 199 wins for WCG. Nizamul Islam Ramim is first with 170. Also in the club: Tanvir Ahmed Tanin (158), Muhammad Sabid (154), Wasif Sabab (152). Next poster: the 200 Wins Club."
+],
+"sec": [
+[
+"Players in the 150 Wins Club, 1 January 2027",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th></tr></thead><tbody><tr><td>1</td><td><b>Nizamul Islam Ramim</b></td><td>170</td></tr><tr><td>2</td><td><b>Tanvir Ahmed Tanin</b></td><td>158</td></tr><tr><td>3</td><td><b>Muhammad Sabid</b></td><td>154</td></tr><tr><td>4</td><td><b>Wasif Sabab</b></td><td>152</td></tr></tbody></table></div>"
+],
+[
+"How we counted",
+"<div class=\"card\"><b>Who is in it?</b><br>Every WCG player who has 150 to 199 wins today. The player with the most wins comes first.</div><div class=\"card\"><b>How do we count the wins?</b><br>We add his official wins from six communities: COBEG, ECOB, EFOB and eKickHub (all matches), eFCOB (2025/26 season) and GKEC (2026). A draw is not a win.</div><div class=\"card\"><b>Each player, community by community</b><br>Nizamul Islam Ramim: COBEG 130 + eFCOB 14 + EFOB 12 + GKEC 14 = 170 wins in 297 matches · Tanvir Ahmed Tanin: COBEG 99 + eFCOB 25 + EFOB 19 + GKEC 13 + ECOB 2 = 158 wins in 318 matches · Muhammad Sabid: COBEG 117 + eFCOB 18 + GKEC 7 + ECOB 9 + eKickHub 3 = 154 wins in 322 matches · Wasif Sabab: COBEG 142 + EFOB 8 + GKEC 2 = 152 wins in 315 matches.</div><div class=\"card\"><b>Why is my number different on COBEG?</b><br>COBEG shows two boxes. All-Time is official matches. Career is the same matches plus unofficial ones. We count only official matches, so no match is counted twice.</div><div class=\"card\"><b>What is not counted?</b><br>PESBD and TTSBD, because full player numbers cannot be read there.</div><div class=\"card\"><b>I am not in it. Why?</b><br>You may be in another Wins Club, or not at 50 wins yet. When you reach the next number, you move up. Numbers are from 1 January 2027.</div>"
+]
+],
+"bn": [
+"WCG ১৫০ Wins Club: ৪ জন খেলোয়াড়",
+[
+"১৫০ থেকে ১৯৯ জয় আছে এমন WCG খেলোয়াড়: Nizamul Islam Ramim (১৭০), Tanvir Ahmed Tanin (১৫৮), Muhammad Sabid (১৫৪), Wasif Sabab (১৫২)।",
+"ছয়টি কমিউনিটির অফিসিয়াল জয় একসঙ্গে যোগ করা হয়েছে।"
+]
+],
+"slug": "150-wins-club-1-january-2027",
+"q": "26ea9d3a30cb",
+"mod": "2027-01-01"
 }
 },
 "res": {
@@ -1252,11 +1285,11 @@
 "2026-12-26"
 ],
 "news/": [
-"1ad65c1de743",
+"6201f5d7e593",
 "2027-01-01"
 ],
 "bn/": [
-"f26e133cffc8",
+"60a38c4474ba",
 "2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1297,6 +1330,10 @@
 ],
 "one-club-stars-1-january-2027": [
 "e1313bca06c1",
+"2027-01-01"
+],
+"150-wins-club-1-january-2027": [
+"b8cca269bee2",
 "2027-01-01"
 ]
 }

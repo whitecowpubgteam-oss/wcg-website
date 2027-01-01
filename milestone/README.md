@@ -18,8 +18,8 @@ One poster per player for the highest COBEG win milestone he has reached: 50, 10
 
 ## Wins Club series (Romel, 27 Dec 2026, every day 7pm Bangladesh time)
 One club a day: 27 Dec 50, 100, 150, 200, 250, 300, 350, 3 Jan 450, 4 Jan the Wins Wall (everybody).
-1. Refresh the player numbers (COBEG is read in the 08:50 job; eKickHub: tools/ekickhub/README.md; eFCOB: only if the club has a new match with a score).
-2. Repo served on :8765. `python3 tools/milestone/wins_club_data.py` (writes /tmp/lg/club.json), then `wins_club.py` (draws all 8 in /home/claude/out, date is automatic; needs emblem.png in /tmp/lg).
-3. Look at the poster, then `python3 tools/milestone/wins_club_publish.py <club>` (News + explanation in English and Bangla + ONE home slider slide, first, replaced every day: Romel wants it in both).
+1. Numbers come from live main (GitHub Actions). Do not scrape.
+2. Repo served on :8765, `mkdir -p /tmp/lg`. `python3 tools/milestone/wins_club_data.py` (writes /tmp/lg/club.json), then `python3 tools/milestone/wins_club.py 200` (style N, Neon Esports Dark, cut-outs from cut/ + HDS, any number of players; without a number it draws all clubs; "overlaps" must be 0; round photo for players without a cut-out).
+3. Look at the poster, then `python3 tools/milestone/wins_club_publish.py <club>` (News after the event items + explanation in English and Bangla + ONE home slider slide, replaced every day), then `python3 tools/light.py` and `python3 tools/pages.py`.
 4. `tools/health.py` takes over 2 minutes: run it in the background and wait. Commit, push, check the live site.
-5. ONE app alert (tools/alerts/README.md), then write it in tools/alerts/last.json. No emails, no poster or caption to Romel.
+5. The 10:15 job sends the alert. No emails, no Facebook text, no poster file to Romel. Report in 1-2 short lines.

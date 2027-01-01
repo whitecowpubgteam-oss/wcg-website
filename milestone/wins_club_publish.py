@@ -25,7 +25,7 @@ bn=[['কারা আছেন?',f'আজ পর্যন্ত যে WCG খ�
 item=[f,f'WCG {K} Wins Club, {nice}: '+', '.join(f'{nm(r)} {r[1]} wins' for r in P),nice,'Milestones',f'WCG {K} Wins Club',
  (f'{nm(P[0])} is the only WCG player with {K} to {K+49} wins: {P[0][1]} wins in {P[0][2]} matches.' if one else f'{who} have {K} to {K+49} wins for WCG. {nm(P[0])} is first with {P[0][1]}. Also in the club: '+', '.join(f'{nm(r)} ({r[1]})' for r in P[1:])+'.')+(f' Next poster: the {nx} Wins Club.' if nx else '')]
 s=open('index.html',encoding='utf-8').read()
-m=re.search(r'^const N=(\[.*?\]);$',s,re.M);N=[x for x in json.loads(m[1]) if x[0].split('?')[0]!=f];N.insert(0,item);s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
+m=re.search(r'^const N=(\[.*?\]);$',s,re.M);N=[x for x in json.loads(m[1]) if x[0].split('?')[0]!=f];N.insert(next((i for i,x in enumerate(N) if not x[0].startswith(('events/','news-rewards'))),0),item);s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
 m=re.search(r'/\*HOW-START\*/window\.NHOW=(\{.*?\});?/\*HOW-END\*/',s,re.S);H=json.loads(m[1]);H={f:{'en':en,'bn':bn},**{k:v for k,v in H.items() if k!=f}};s=s[:m.start(1)]+json.dumps(H,ensure_ascii=False)+s[m.end(1):]
 # home slider (Romel, 27 Dec 2026: "I want this in both"): one Wins Club slide, first in the slider, replaced every day. No other slide is removed.
 e=html.escape
