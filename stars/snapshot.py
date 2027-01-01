@@ -10,7 +10,8 @@ with sync_playwright() as p:
     data=pg.evaluate("""(()=>{const out={};(window.wcgSquadNames?wcgSquadNames():[]).forEach(n=>{let d;try{d=wcgPlayerBuild(n)}catch(e){}if(!d)return;
       out[n]={photo:(window.wcgPhoto?wcgPhoto(n):'')||'',mt:d.mt||0,mo:d.mo||{},ef:d.ef||null,a:d.a||null,
       gk:d.gk?{rk:d.gk.rk,pts:d.gk.pts,p:d.gk.p,w:d.gk.w,d:d.gk.d,l:d.gk.l,gd:d.gk.gd,motm:d.gk.motm}:null,
-      ec:d.ec?{p:d.ec.p,w:d.ec.w,motm:d.ec.motm}:null,eb:d.eb?{rk:d.eb.rk,p:d.eb.p,w:d.eb.w,d:d.eb.d,l:d.eb.l,gf:d.eb.gf,ga:d.eb.ga,pts:d.eb.pts,motm:d.eb.motm}:null}});return out})()""")
+      ec:d.ec?{p:d.ec.p,w:d.ec.w,motm:d.ec.motm}:null,eb:d.eb?{rk:d.eb.rk,p:d.eb.p,w:d.eb.w,d:d.eb.d,l:d.eb.l,gf:d.eb.gf,ga:d.eb.ga,pts:d.eb.pts,motm:d.eb.motm}:null,
+      pb:d.pb?{rk:d.pb.rk,p:d.pb.p,w:d.pb.w,d:d.pb.d,l:d.pb.l,gf:d.pb.gf,ga:d.pb.ga,pts:d.pb.pts,motm:d.pb.motm}:null}});return out})()""")
     b.close()
 json.dump(data,open(os.path.join(D,'snapshots',sys.argv[1]+'.json'),'w'),ensure_ascii=False,indent=0)
 print(len(data),'players saved')
