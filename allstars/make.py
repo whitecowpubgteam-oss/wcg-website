@@ -17,7 +17,7 @@ def cutof(nm):
 P=[(*p[:6],cutof(p[1])) for p in S['players']]
 assert 4<=len(P)<=8 and len({p[1] for p in P})==len(P) and len({p[0] for p in P})==len(P),'4-8 players, every player and community once'
 for p in P:
-    if not p[6]:print('NO CUT-OUT:',p[1],'(round photo used)' if p[1] in PH else '(initials used)')
+    if 0:print('NO CUT-OUT:',p[1],'(round photo used)' if p[1] in PH else '(initials used)')
 def figure(nm,cut,hd):
     if cut:
         x,t,ce=FACE[cut];s=hd/(ce-t)
@@ -43,8 +43,29 @@ for i,q in enumerate(P):
 <div class=a style="left:22px;right:18px;bottom:14px"><b class=fit data-w={455 if rows<4 else 285} style="display:block;width:{455 if rows<4 else 285}px;font-size:48px">{e(q[1])}</b><p class=fit data-w=455 style="width:455px;font:700 20px/1.35 I;margin-top:4px">beat {e(q[3])}</p><p class=fit data-w=455 style="width:455px;font:600 17px/1.35 I;color:#ffcfca">{e(q[4])} · {q[5]}</p></div></div>'''
 A1+=foot('#141416')
 D=A1
+# Style N, Neon Esports Dark (1 Jan 2027; the only style used now): best win on top, the others in a grid; cut-outs from cut/ with the head position from HDS
+norm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+HD0=json.loads(re.sub(r'(?<=[{,])([A-Za-z0-9_]+):',r'"\1":',re.search(r'HDS=(\{.*?\})',IDX,re.S).group(1)))
+def neon(CT):
+    def fig(n,w,x,y):
+        k=CT.get(n) or next((v for a,v in CT.items() if norm(a)==norm(n)),None);q=HD0.get(k) if k else None
+        if not q:
+            print('NO CUT-OUT, round photo used:',n);return f'<img src="{U}{PH[n]}" class=a style="width:{w*1.5:.0f}px;height:{w*1.5:.0f}px;border-radius:50%;object-fit:cover;left:{x-w*.75:.0f}px;top:{y}px;border:5px solid #E5A93B">'
+        hh=w/q[1];return f'<img src="{U}cut/{k}.webp" class=a style="height:{hh:.0f}px;left:{x-q[0]*hh:.0f}px;top:{y-q[2]*hh:.0f}px">'
+    k=n-1;co=3 if k in(3,5,6) else 2 if k<7 else 4;ro=1 if k<4 else 2;gh=(596-16*(ro-1))/ro;cd='';t=P[0]
+    for i,p in enumerate(P[1:]):
+        r=i//co;m=min(co,k-r*co);gw=(1000-16*(m-1))/m;x=40+(i-r*co)*(gw+16);y=628+r*(gh+16);hw=92 if ro==2 else 150
+        cd+=(f'<div class=a style="left:{x:.0f}px;top:{y:.0f}px;width:{gw:.0f}px;height:{gh:.0f}px;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#1b2740,#101724 60%);border:2px solid #24405a">'
+          f'<div class=a style="right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#00D4FF40,transparent 70%)"></div>{fig(p[1],hw,gw*.74,24)}<div class=a style="inset:0;background:linear-gradient(transparent 42%,#0b111cf2 70%)"></div>'
+          f'<div class=a style="left:18px;top:16px;background:#E5A93B;color:#14100a;border-radius:9px;padding:6px 14px;font:800 20px I">{e(p[0])}</div><div class=s style="position:absolute;left:18px;top:52px;font-size:{92 if ro==2 else 124}px;line-height:1;color:#00D4FF;text-shadow:0 2px 14px #000">{p[2]}</div>'
+          f'<div class=a style="left:18px;right:14px;bottom:13px"><b class=fit data-w={gw-36:.0f} style="display:block;width:{gw-36:.0f}px;font-size:38px">{e(p[1])}</b><p class=fit data-w={gw-36:.0f} style="width:{gw-36:.0f}px;font:600 19px/1.35 I;color:#dbe3ee;margin-top:4px">beat {e(p[3])}</p><p class=fit data-w={gw-36:.0f} style="width:{gw-36:.0f}px;font:600 17px/1.35 I;color:#E5A93B">{e(p[4])} · {p[5]}</p></div></div>')
+    return CSS+f"""<style>body{{background:#070B12;color:#fff}}</style><div class=a style="inset:0;background:radial-gradient(700px 420px at 78% 24%,#D61C2A66,transparent),radial-gradient(600px 400px at 0 0,#00D4FF22,transparent)"></div>
+<img src="{U}wsplash.webp" class=a style="left:44px;top:32px;height:104px"><div class=a style="left:136px;top:44px;font:800 46px/1 B">WHITECOW GAMING<div style="font:700 21px I;color:#aeb9c9;margin-top:7px">WCG eFootball Club</div></div><div class=a style="right:44px;top:50px;text-align:right;font:700 24px/1.4 I;color:#dbe3ee">One star from each community<br><span style="color:#E5A93B">{week}</span></div>
+<div class=a style="left:40px;top:160px;width:1000px;height:452px;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#101724 30%,#6d0f19);border:3px solid #D61C2A;box-shadow:0 0 50px #D61C2A66">{fig(t[1],178,800,26)}<div class=a style="inset:0;background:linear-gradient(90deg,#101724 32%,#10172400 66%),linear-gradient(transparent 76%,#0b111ccc)"></div>
+<h1 class=a style="left:34px;top:22px;font-size:84px;line-height:1;white-space:nowrap">One club <span style="color:#ff3344">{W} stars</span></h1><div class=a style="left:36px;top:118px;background:#E5A93B;color:#14100a;border-radius:10px;padding:8px 18px;font:800 22px I">{e(t[0])} · BEST WIN</div><div class=s style="position:absolute;left:30px;top:150px;font-size:210px;line-height:1;text-shadow:0 0 40px #D61C2A">{t[2]}</div><b class="a fit" data-w=560 style="left:36px;top:352px;width:560px;font-size:56px">{e(t[1])}</b><p class=a style="left:37px;bottom:16px;font:600 21px I;color:#dbe3ee">beat {e(t[3])} · {e(t[4])} · {t[5]}</p></div>{cd}
+<div class=a style="left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font:600 18px/1.4 I;color:#aeb9c9"><span>How we choose: a player's biggest single-game win in each community.<br>One place per player. Only communities with results we could read.</span><span style="font:800 24px I;color:#fff">wcgefootball.com</span></div>"""
 with sync_playwright() as p:
-    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.goto(U+'robots.txt');g.set_content(D,wait_until='load');g.wait_for_timeout(600)
+    b=p.chromium.launch();_a=b.new_page(viewport=dict(width=411,height=900));_a.goto(U+'?apptest',wait_until='load');_a.wait_for_timeout(2500);D=neon(_a.evaluate('wcgCut'));_a.close();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=2);g.goto(U+'robots.txt');g.set_content(D,wait_until='load');g.wait_for_timeout(600)
     g.evaluate("document.querySelectorAll('.fit').forEach(x=>{let s=parseFloat(getComputedStyle(x).fontSize);while(s>10&&x.scrollWidth>+x.dataset.w){s-=.5;x.style.fontSize=s+'px'}})")
     os.makedirs(os.path.dirname(R+out),exist_ok=True);g.screenshot(path=R+out,type='jpeg',quality=90);b.close()
 print('saved',out)
@@ -53,7 +74,7 @@ if '--publish' in sys.argv:
     old=[x for x in N if x[3]=='All communities']
     if len(old)>=4:N.remove(old[-1])
     t=P[0];alt=f"One club, {W} stars, {week}: "+', '.join(f"{q[1]} {q[2]} ({q[0]})" for q in P)
-    N.insert(0,[out,alt,week,'All communities',f'One club, {W} stars: {week}',f"Our star from each community. {t[1]} won {t[2]} against {t[3]} ({t[4]}) on {t[0]}. Also on the poster: "+', '.join(f"{q[1]} ({q[0]}, {q[2]} v {q[3]})" for q in P[1:])+'.'])
+    N.insert(next((i for i,x in enumerate(N) if not x[0].startswith(('events/','news-rewards'))),0),[out,alt,week,'All communities',f'One club, {W} stars: {week}',f"Our star from each community. {t[1]} won {t[2]} against {t[3]} ({t[4]}) on {t[0]}. Also on the poster: "+', '.join(f"{q[1]} ({q[0]}, {q[2]} v {q[3]})" for q in P[1:])+'.'])
     s=s[:m.start(1)]+json.dumps(N,ensure_ascii=False)+s[m.end(1):]
     sl=(f'<!--ALLSTARS-SLIDE--><a class="fsl" href="#news" data-more="See all news" data-poster="{out}"><img loading="lazy" decoding="async" src="{out}" alt="{e(alt)}" style="object-position:50% 40%">'
         f'<div class="fcap"><span class="kick">All communities</span><h2>One club. {W.capitalize()} stars.</h2><span class="dt">{week} · tap to see the full poster</span></div></a><!--/ALLSTARS-SLIDE-->')

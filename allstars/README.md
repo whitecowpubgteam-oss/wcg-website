@@ -1,6 +1,6 @@
 # "One club. N stars" poster (every Friday; Romel, 25 Dec 2026)
 
-One WCG player from each community with his score, the opponent and the opponent's club. Design A1 ("pop-out", heads come out of the cards; the design Romel confirmed). Goes in News AND the home slider.
+One WCG player from each community with his score, the opponent and the opponent's club. Design: style N, Neon Esports Dark (since 1 Jan 2027), cut-outs from cut/ + HDS; the old light design A1 is no longer used. Goes in News AND the home slider.
 1. Collect real played matches from the last 7 days (at most 10 if a community had none). Never use walkovers: skip "AUTO WIN", 0-0 auto results,
    "Home Player"/"Away Player", and 1-0 rows from a match the club won 12-0 or 36-0 style.
    | Community | Where |
@@ -15,4 +15,5 @@ One WCG player from each community with his score, the opponent and the opponent
    with the biggest total and give the other place to the next best player. Players who left the club (WCG_LEFT) and "Test Player" never appear.
 3. Write `spec-<YYYY-MM-DD>.json` (best win first, 4 to 8 players; fewer than 4 = no poster that week) and run
    `python3 tools/allstars/make.py tools/allstars/spec-<date>.json --publish` with the repo served on :8765. LOOK at the poster before pushing.
-4. Send Romel the poster with a ready Facebook caption and hashtags. Name anybody without a cut-out, so he can send a photo.
+4. No Facebook text (Romel, 31 Dec 2026). Report in 1-2 short lines.
+   Notes: a scorecard date wins over the date on the community site. COBEG: cobegbd.com/api/club/mirror?id=1163&matches=1 has formLast25 (all single games); the opponent club is the one whose own mirror shows the same game. ECOB: match dates come from club/fixture.php, the opponent club from club/view.php. When a community needs the 10-day window, start the "week" text at its date.

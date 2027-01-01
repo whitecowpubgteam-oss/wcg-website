@@ -19,7 +19,8 @@
 "100-wins-club-28-december-2026": "wins/100-2026-12-28.jpg|730284",
 "cobeg-top-players-29-december-2026": "community/cobeg-2026-12-29.jpg|512879",
 "wcg-club-anniversary-2027": "events/club-anniversary-2027b.jpg|180147",
-"big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938"
+"big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938",
+"one-club-stars-1-january-2027": "allstars/2027-01-01.jpg|583024"
 },
 "st": {
 "record-holders-december-2026": {
@@ -614,6 +615,33 @@
 ],
 "slug": "big-wins-1-january-2027",
 "q": "e0e1d6fdf685",
+"mod": "2027-01-01"
+},
+"one-club-stars-1-january-2027": {
+"src": "allstars/2027-01-01.jpg",
+"alt": "One club, five stars, 23 – 31 December 2026: Nazmul Nayem 7–1 (PESBD), Protham Sarker 4–0 (eFCOB), Khan Arif 5–2 (EFOB), Tasriq Alam 4–1 (COBEG), NH Rony 4–1 (ECOB)",
+"kick": "All communities",
+"when": "23 – 31 December 2026",
+"date": "2027-01-01",
+"title": "One club, five stars: Nazmul Nayem wins 7–1",
+"desc": "Our star from each community. Nazmul Nayem won 7–1 against shimul nazir (NG Thunder Elite FC) on PESBD. Also on the poster: Protham Sarker (eFCOB, 4–0 v…",
+"intro": [
+"Our star from each community. Nazmul Nayem won 7–1 against shimul nazir (NG Thunder Elite FC) on PESBD. Also on the poster: Protham Sarker (eFCOB, 4–0 v Tahasan Bhuiyan), Khan Arif (EFOB, 5–2 v Shokal Shaha), Tasriq Alam (COBEG, 4–1 v Yeasin Arafat), NH Rony (ECOB, 4–1 v Nazmul Ahmed Tanvir)."
+],
+"sec": [
+[
+"The star of each community",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Community</th><th scope=\"col\">WCG player</th><th scope=\"col\">Score</th><th scope=\"col\">Opponent</th><th scope=\"col\">Date</th></tr></thead><tbody><tr><td><b>PESBD</b></td><td>Nazmul Nayem</td><td>7–1</td><td>shimul nazir (NG Thunder Elite FC)</td><td>26 Dec</td></tr><tr><td><b>eFCOB</b></td><td>Protham Sarker</td><td>4–0</td><td>Tahasan Bhuiyan (Universal eFootball Club)</td><td>29 Dec</td></tr><tr><td><b>EFOB</b></td><td>Khan Arif</td><td>5–2</td><td>Shokal Shaha (Reign Of CHAOS eFC)</td><td>24 Dec</td></tr><tr><td><b>COBEG</b></td><td>Tasriq Alam</td><td>4–1</td><td>Yeasin Arafat (Htm Avengers United)</td><td>29 Dec</td></tr><tr><td><b>ECOB</b></td><td>NH Rony</td><td>4–1</td><td>Nazmul Ahmed Tanvir (Chandpur Warrior fc)</td><td>23 Dec</td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"এক ক্লাব, ৫ তারকা",
+[
+"প্রতিটি কমিউনিটি থেকে WCG-র একজন করে তারকা: Nazmul Nayem (PESBD, ৭–১), Protham Sarker (eFCOB, ৪–০), Khan Arif (EFOB, ৫–২), Tasriq Alam (COBEG, ৪–১), NH Rony (ECOB, ৪–১)।"
+]
+],
+"slug": "one-club-stars-1-january-2027",
+"q": "b4161a4a9f58",
 "mod": "2027-01-01"
 }
 },
@@ -1224,11 +1252,11 @@
 "2026-12-26"
 ],
 "news/": [
-"56721b40eff8",
+"1ad65c1de743",
 "2027-01-01"
 ],
 "bn/": [
-"d3d02132c44d",
+"f26e133cffc8",
 "2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1264,7 +1292,11 @@
 "2026-12-31"
 ],
 "big-wins-1-january-2027": [
-"74d79baf7eee",
+"18acacd38831",
+"2027-01-01"
+],
+"one-club-stars-1-january-2027": [
+"e1313bca06c1",
 "2027-01-01"
 ]
 }
