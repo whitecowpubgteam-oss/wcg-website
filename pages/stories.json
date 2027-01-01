@@ -1076,15 +1076,6 @@
 11,
 "Reign Of CHAOS eFC"
 ],
-"PESBD|2026-12-21|wcg|dhaka-ferocious-fasties|pesbd-premier-leag": [
-"PESBD",
-"2026-12-21",
-"PESBD Premier League",
-"WCG",
-10,
-2,
-"Dhaka Ferocious Fasties"
-],
 "eKickHub|2026-12-18|extreme-hunter|wcg|ekickhub-clash-of-": [
 "eKickHub",
 "2026-12-18",
@@ -1092,24 +1083,6 @@
 "Extreme Hunter",
 3,
 5,
-"WCG"
-],
-"PESBD|2026-12-25|dedicated-warriors-fc|wcg|pesbd-summer-slam": [
-"PESBD",
-"2026-12-25",
-"PESBD Summer Slam",
-"Dedicated Warriors FC",
-2,
-7,
-"WCG"
-],
-"PESBD|2026-12-26|ng-thunder-elite-fc|wcg|pesbd-ligue-1": [
-"PESBD",
-"2026-12-26",
-"PESBD Ligue 1",
-"NG Thunder Elite FC",
-4,
-8,
 "WCG"
 ],
 "COBEG|2026-12-28|wcg|dream-efc-united|redoan-sarder-birt": [
@@ -1273,6 +1246,195 @@
 15,
 18,
 "WCG Titans"
+],
+"PESBD|2026-12-28|wcg|silent-thunder-reign|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-28",
+"PESBD Ligue 1 · Game week 5",
+"WCG",
+4,
+6,
+"Silent Thunder Reign"
+],
+"PESBD|2026-12-27|comrades-fc|wcg|pesbd-summer-slam-": [
+"PESBD",
+"2026-12-27",
+"PESBD Summer Slam · Round 6 (Leg 2)",
+"Comrades FC",
+0,
+21,
+"WCG"
+],
+"PESBD|2026-12-26|wcg|blackout-dynasty|pesbd-premier-leag": [
+"PESBD",
+"2026-12-26",
+"PESBD Premier League · Game week 19",
+"WCG",
+3,
+9,
+"Blackout Dynasty"
+],
+"PESBD|2026-12-26|ng-thunder-elite-fc|wcg|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-26",
+"PESBD Ligue 1 · Game week 19",
+"NG Thunder Elite FC",
+4,
+8,
+"WCG"
+],
+"PESBD|2026-12-25|dedicated-warriors-fc|wcg|pesbd-summer-slam-": [
+"PESBD",
+"2026-12-25",
+"PESBD Summer Slam · Round 5 (Leg 2)",
+"Dedicated Warriors FC",
+2,
+7,
+"WCG"
+],
+"PESBD|2026-12-22|viper-strike-united|wcg|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-22",
+"PESBD Ligue 1 · Game week 18",
+"Viper Strike United",
+0,
+21,
+"WCG"
+],
+"PESBD|2026-12-21|wcg|dhaka-ferocious-fasties|pesbd-premier-leag": [
+"PESBD",
+"2026-12-21",
+"PESBD Premier League · Game week 18",
+"WCG",
+10,
+2,
+"Dhaka Ferocious Fasties"
+],
+"PESBD|2026-12-20|wcg|bikrampur-valiant|pesbd-summer-slam-": [
+"PESBD",
+"2026-12-20",
+"PESBD Summer Slam · Round 4 (Leg 2)",
+"WCG",
+12,
+0,
+"Bikrampur Valiant"
+],
+"PESBD|2026-12-19|empire-of-brothers|wcg|royal-dynasty-cup-": [
+"PESBD",
+"2026-12-19",
+"Royal Dynasty Cup · Round 7",
+"Empire of Brothers",
+6,
+2,
+"WCG"
+],
+"PESBD|2026-12-15|dream-weavers-fc|wcg|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-15",
+"PESBD Ligue 1 · Game week 14",
+"Dream Weavers FC",
+3,
+6,
+"WCG"
+],
+"PESBD|2026-12-14|the-royal-club|wcg|royal-dynasty-cup-": [
+"PESBD",
+"2026-12-14",
+"Royal Dynasty Cup · Round 6",
+"The Royal Club",
+0,
+21,
+"WCG"
+],
+"PESBD|2026-12-13|royal-dynasty-fc|wcg|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-13",
+"PESBD Ligue 1 · Game week 16",
+"Royal Dynasty FC",
+2,
+9,
+"WCG"
+],
+"PESBD|2026-12-12|royal-blancos|wcg|pesbd-classic-show": [
+"PESBD",
+"2026-12-12",
+"PESBD Classic Showdown · Quarter final",
+"Royal Blancos",
+6,
+5,
+"WCG"
+],
+"PESBD|2026-12-11|wcg|mighty-monarchs|pesbd-premier-leag": [
+"PESBD",
+"2026-12-11",
+"PESBD Premier League · Game week 16",
+"WCG",
+5,
+6,
+"Mighty Monarchs"
+],
+"PESBD|2026-12-10|multiverse-efootball-club|wcg|pesbd-ligue-1-game": [
+"PESBD",
+"2026-12-10",
+"PESBD Ligue 1 · Game week 11",
+"Multiverse Efootball Club",
+4,
+7,
+"WCG"
+],
+"PESBD|2026-12-07|wcg|apex-strikers|pesbd-summer-slam-": [
+"PESBD",
+"2026-12-07",
+"PESBD Summer Slam · Round 7",
+"WCG",
+8,
+4,
+"Apex Strikers"
+],
+"PESBD|2026-12-06|black-stars|wcg|pesbd-classic-show": [
+"PESBD",
+"2026-12-06",
+"PESBD Classic Showdown · Round of 16",
+"Black Stars",
+3,
+8,
+"WCG"
+],
+"PESBD|2026-12-06|wcg|phoenix-empire-soldiers|pesbd-premier-leag": [
+"PESBD",
+"2026-12-06",
+"PESBD Premier League · Game week 15",
+"WCG",
+3,
+7,
+"Phoenix Empire Soldiers"
+],
+"PESBD|2026-12-05|wcg|comrades-fc|pesbd-summer-slam-": [
+"PESBD",
+"2026-12-05",
+"PESBD Summer Slam · Round 6",
+"WCG",
+21,
+0,
+"Comrades FC"
+],
+"PESBD|2026-12-02|onyx-reapers-fc|wcg|royal-dynasty-cup-": [
+"PESBD",
+"2026-12-02",
+"Royal Dynasty Cup · Round 4",
+"Onyx Reapers FC",
+1,
+8,
+"WCG"
+],
+"PESBD|2026-12-01|wcg|ironclad-fc|pesbd-premier-leag": [
+"PESBD",
+"2026-12-01",
+"PESBD Premier League · Game week 14",
+"WCG",
+5,
+4,
+"Ironclad FC"
 ]
 },
 "2027-01": {
@@ -1284,13 +1446,22 @@
 6,
 4,
 "Elite Eleven"
+],
+"COBEG|2027-01-01|wcg-academy|forca-barca-efootball-club-academy|efootball-league-d": [
+"COBEG",
+"2027-01-01",
+"eFootball League Division 11 · Round 15",
+"WCG Academy",
+4,
+7,
+"Forca Barca efootball Club Academy"
 ]
 }
 },
 "mod": {
 "results-december-2026": [
-"b8bf8c179c3c",
-"2026-12-31"
+"af14b7a5d7bb",
+"2027-01-01"
 ],
 "win-milestones-december-2026": [
 "24508005b3db",
@@ -1341,11 +1512,11 @@
 "2026-12-26"
 ],
 "news/": [
-"edd64b871815",
+"02e455387742",
 "2027-01-01"
 ],
 "bn/": [
-"20536dded710",
+"9f1d504979d3",
 "2027-01-01"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1397,7 +1568,7 @@
 "2027-01-01"
 ],
 "results-january-2027": [
-"ee6e91a8b2ed",
+"d0be7f29d64a",
 "2027-01-01"
 ]
 }
