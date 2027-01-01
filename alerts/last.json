@@ -1,5 +1,10 @@
 {
  "sent": [
+  "events/club-anniversary-2027b.jpg",
+  "wins/150-2027-01-01.jpg",
+  "allstars/2027-01-01.jpg",
+  "bigwins/2027-01-01.jpg",
+  "community/cobeg-2026-12-29.jpg",
   "records/2026-12c.jpg",
   "records/2026-12b.jpg",
   "bestxi/2026-12d.jpg",
@@ -72,6 +77,18 @@
    "text": "7 WCG players are in it. See who is in it, in News. Tomorrow: the 150 Wins Club.",
    "pictures": [
     "wins/100-2026-12-28.jpg"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "title": "🎁 December event coins start today!",
+   "text": "Players start receiving them from today. Next: WCG Club Anniversary on 1 February. Countdown on our site.",
+   "pictures": [
+    "events/club-anniversary-2027b.jpg",
+    "wins/150-2027-01-01.jpg",
+    "allstars/2027-01-01.jpg",
+    "bigwins/2027-01-01.jpg",
+    "community/cobeg-2026-12-29.jpg"
    ]
   }
  ]
