@@ -297,7 +297,7 @@ def efcob():
         say('eFCOB', 'player season totals', diff(O, W, {1: 'played', 3: 'wins', 2: 'goals'}))
     em = P.read('EFM', 'pl'); en = [[n, max(v, motm.get(key(n), v))] for n, v in em]
     if en != em: P.write('EFM', 'pl', en); P.stamp('EFM'); say('eFCOB', 'MOTM totals', diff(em, en, {1: 'MOTM'}))
-    # club numbers: they stand in six places, English and Bangla
+    # club numbers: they stand in five places, English and Bangla
     r, st = d['rankings'], d['rankings']['statsMainAcademy']['main']; box = re.search(r'id="rkEf">(.*?)</div>\s*<p', P.t, re.S)[1]; f = lambda x: f'{x:,}'
     ork, oof, om, ow, od, opt = (re.search(q, box)[1] for q in (r'<b>#(\d+)</b>', r'of (\d+) clubs', r'<b>([\d,]+)</b> <span>Matches', r'<b>([\d,]+)</b> <span>Wins', r'Wins · ([\d,]+) draws', r'<b>([\d,.]+)</b> <span>Ranking points'))
     nrk, nof, nm, nw, nd, npt = str(int(r['rankMain'])), str(int(clubs)), f(st['matches']), f(st['wins']), f(st['draws']), f'{r["rankingPoints"]:,.2f}'
@@ -306,7 +306,7 @@ def efcob():
     if (ork, oof, om, ow, od, opt) != (nrk, nof, nm, nw, nd, npt):
         b = lambda x: x.translate(BN)
         for a, z in ((f'#{ork} of {oof} clubs', f'#{nrk} of {nof} clubs'), (f'{ow} wins from {om} matches', f'{nw} wins from {nm} matches'), (f'{om} matches · {ow} wins', f'{nm} matches · {nw} wins'),
-                     (f'<b>#{ork}</b> <span>eFCOB club ranking', f'<b>#{nrk}</b> <span>eFCOB club ranking'), (f'<b>{ow}</b> <span>eFCOB wins', f'<b>{nw}</b> <span>eFCOB wins'),
+                     (f'<b>#{ork}</b> <span>eFCOB club ranking', f'<b>#{nrk}</b> <span>eFCOB club ranking'),
                      (f'<b>#{ork}</b> <span>Overall eFCOB club ranking, of {oof} clubs', f'<b>#{nrk}</b> <span>Overall eFCOB club ranking, of {nof} clubs'), (f'<b>{om}</b> <span>Matches played', f'<b>{nm}</b> <span>Matches played'),
                      (f'<b>{ow}</b> <span>Wins · {od} draws', f'<b>{nw}</b> <span>Wins · {nd} draws'), (f'<b>{opt}</b> <span>Ranking points', f'<b>{npt}</b> <span>Ranking points'),
                      (f'{b(oof)} ক্লাবের মধ্যে WCG #{b(ork)}', f'{b(nof)} ক্লাবের মধ্যে WCG #{b(nrk)}'), (f'{b(om)} ম্যাচে {b(ow)} জয়', f'{b(nm)} ম্যাচে {b(nw)} জয়')):
