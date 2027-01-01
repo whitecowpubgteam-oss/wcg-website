@@ -10,9 +10,9 @@ with sync_playwright() as p:
         g.route('**/*', lambda r: r.abort() if any(k in r.request.url for k in OUT) else r.continue_())
         g.goto(f'http://localhost:8765/{path}', wait_until='load'); g.wait_for_timeout(2500)
         n = g.evaluate("""()=>{const c=q=>document.querySelectorAll(q).length,w=n=>window[n]&&window[n].pl?window[n].pl.length:0;return{cards:c('.moc'),fixtures:window.wcgFixtures?wcgFixtures().length:0,cobeg:(window.CBALL||[]).length,
-          gkec:w('GK'),ecob:w('EC'),efob:w('EB'),ekickhub:w('EK'),text:document.body.innerText.length,bad:(document.body.innerText.match(/.{0,30}\\b(?:undefined|NaN|\\[object)\\b.{0,30}/)||[''])[0],wide:document.documentElement.scrollWidth>innerWidth+1}}""")
+          gkec:w('GK'),ecob:w('EC'),efob:w('EB'),ekickhub:w('EK'),pesbd:w('PB'),text:document.body.innerText.length,bad:(document.body.innerText.match(/.{0,30}\\b(?:undefined|NaN|\\[object)\\b.{0,30}/)||[''])[0],wide:document.documentElement.scrollWidth>innerWidth+1}}""")
         print(path, w, n)
-        if n['bad'] or n['wide'] or n['text'] < 1500 or path == 'index.html' and min(n[k] for k in ('cards', 'cobeg', 'gkec', 'ecob', 'efob', 'ekickhub')) < 5: bad.append(f'{path} {w}px: {n}')
+        if n['bad'] or n['wide'] or n['text'] < 1500 or path == 'index.html' and min(n[k] for k in ('cards', 'cobeg', 'gkec', 'ecob', 'efob', 'ekickhub', 'pesbd')) < 5: bad.append(f'{path} {w}px: {n}')
         g.close()
     b.close()
 if bad: print('\n'.join(bad)); sys.exit(1)

@@ -183,7 +183,7 @@ def nice(n, comp=False):
     m = n if comp else re.sub(r'\s*\(\w{2,6}\)$', '', n)
     if key(m) in KNOWN: return KNOWN[key(m)]
     if len(m) > 5 and m.upper() == m and re.search('[A-Z]', m):
-        small = {'of', 'the', 'and', 'by'}; keep = {'FC', 'CF', 'EFC', 'WCG', 'ECOB', 'EFOB', 'GKEC', 'COBEG', 'PES', 'II', 'III', 'BD', 'S2', 'S3', 'PBOC'}
+        small = {'of', 'the', 'and', 'by'}; keep = {'FC', 'CF', 'EFC', 'WCG', 'ECOB', 'EFOB', 'GKEC', 'COBEG', 'PES', 'II', 'III', 'BD', 'S2', 'S3', 'PBOC', 'NG'}
         m = ' '.join(w if w.strip('()') in keep else w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(m.split()))
     return m
 is_wcg = lambda n: bool(re.match(r'wcg\b|whitecow', n, re.I))
@@ -551,6 +551,7 @@ def pesbd():
         if not n:
             if mp: rep['review'].append(f'PESBD: {c[1].split(" WCG ")[0]} plays for WCG there but is not in .github/scripts/players.json (pesbd {i[1]}).')
             continue
+        if abs(mp - w - d - l) == 1: mp = w + d + l                      # PESBD's own match count is one off for a player: his results are counted
         if mp != w + d + l: rep['review'].append(f'PESBD: {n}: {w}W {d}D {l}L is not {mp} matches, old numbers kept'); continue
         if mp: pl.append([n, n0(c[0]), mp, w, d, l, n0(c[7]), n0(c[8]), n0(c[9]), 0, n0(c[11])])
     if len(pl) < 20: raise Skip(f'PESBD showed only {len(pl)} of our players')
