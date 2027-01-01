@@ -601,8 +601,8 @@
 ],
 "sec": [
 [
-"The five biggest wins",
-"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Score</th><th scope=\"col\">Against</th><th scope=\"col\">Community</th></tr></thead><tbody><tr><td><b>Nazmul Nayem</b></td><td>7–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Rifat Hossain</b></td><td>6–1</td><td>Dedicated Warriors FC</td><td>PESBD</td></tr><tr><td><b>Raiyan Zaman</b></td><td>4–0</td><td></td><td></td></tr><tr><td><b>Protham Sarker</b></td><td>4–1</td><td>Dream Efc United</td><td>COBEG</td></tr><tr><td><b>Md Ferdous Hossen</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Touhidul Islam Roudra</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Nizamul Islam Ramim</b></td><td>3–0</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr></tbody></table></div>"
+"The biggest wins",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">Player</th><th scope=\"col\">Score</th><th scope=\"col\">Against</th><th scope=\"col\">Community</th></tr></thead><tbody><tr><td><b>Nazmul Nayem</b></td><td>7–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Rifat Hossain</b></td><td>6–1</td><td>Dedicated Warriors FC</td><td>PESBD</td></tr><tr><td><b>Raiyan Zaman</b></td><td>4–0</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Protham Sarker</b></td><td>4–1</td><td>Dream Efc United</td><td>COBEG</td></tr><tr><td><b>Md Ferdous Hossen</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Touhidul Islam Roudra</b></td><td>4–1</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr><tr><td><b>Nizamul Islam Ramim</b></td><td>3–0</td><td>NG Thunder Elite FC</td><td>PESBD</td></tr></tbody></table></div>"
 ]
 ],
 "bn": [
@@ -1264,7 +1264,7 @@
 "2026-12-31"
 ],
 "big-wins-1-january-2027": [
-"73bfdcc30731",
+"74d79baf7eee",
 "2027-01-01"
 ]
 }
