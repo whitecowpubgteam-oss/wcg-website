@@ -34,3 +34,4 @@ Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Cl
 - APP Home and News cards: "Club Red" (trophies/red.webp).
 - Player photos exactly as they are: no glow, no rim light, no brightness; only a soft dark shadow. He asked for this again on 2 Jan.
 - Studio style (black/red glitch, brush writing): shown on 2 Jan 2027, Romel does NOT like it. Do not use or show it again. Posters stay Fire + Blue.
+- 5 cut-outs with a colour cast were corrected (tools/firelook/fixcuts.py, files cut/*-n.webp). If another face looks red, pink, yellow or grey: same script, colour only.

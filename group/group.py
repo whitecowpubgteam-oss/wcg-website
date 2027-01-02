@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright as S
 U='http://localhost:8765/';t=open('index.html',encoding='utf-8').read();TZ=datetime.timezone(datetime.timedelta(hours=6));TD=datetime.datetime.now(TZ)
 H=json.loads(re.search(r'const HDS=(\{.*?\})',t).group(1));C=json.loads(re.search(r'const CUT=(\{.*?\})',t).group(1))
 SO='data:image/webp;base64,'+base64.b64encode(open('tools/milestone/cut/sohel.webp','rb').read()).decode();H['sohel']=[.512,.60,0];C['Md Zihadul Islam Sohel']='sohel'
-SH={'Mahbubur Rahmn':'Mahbubur Rahman','Md Zihadul Islam Sohel':'Zihadul Islam Sohel','Md Nipu Sheikh':'Nipu Sheikh','Md Wahidur Zzaman':'Wahidur Zzaman','Md Yousuf Howlader':'Yousuf Howlader','Abdullah AL Rafi':'Abdullah Al Rafi','ওয়াসিফ সাবাব':'Wasif Sabab','আসিফ আহমেদ':'Asif Ahmed','Redoan Al Aziz Rafy':'Redoan Al Aziz','MD Omor':'Md Omor'}
+SH={'Tanvir Ahmed':'Tanvir Ahmed Tanin','Mahbubur Rahmn':'Mahbubur Rahman','Md Zihadul Islam Sohel':'Zihadul Islam Sohel','Md Nipu Sheikh':'Nipu Sheikh','Md Wahidur Zzaman':'Wahidur Zzaman','Md Yousuf Howlader':'Yousuf Howlader','Abdullah AL Rafi':'Abdullah Al Rafi','ওয়াসিফ সাবাব':'Wasif Sabab','আসিফ আহমেদ':'Asif Ahmed','Redoan Al Aziz Rafy':'Redoan Al Aziz','MD Omor':'Md Omor'}
 nm=lambda n:SH.get(n,n)
 # Fire + Blue background for all new posters (Romel, 2 Jan 2027). Photos natural: no glow, no light, only the soft shadow
 FIRE='linear-gradient(#05080f40,#05080f40),linear-gradient(transparent 40%,#05080fee 57%),url(data:image/jpeg;base64,'+base64.b64encode(open('tools/firelook/pf.jpg','rb').read()).decode()+') 50% 0/100% 100%'
