@@ -23,3 +23,6 @@ One club a day: 27 Dec 50, 100, 150, 200, 250, 300, 350, 3 Jan 450, 4 Jan the Wi
 3. Look at the poster, then `python3 tools/milestone/wins_club_publish.py <club>` (News after the event items + explanation in English and Bangla + ONE home slider slide, replaced every day), then `python3 tools/light.py` and `python3 tools/pages.py`.
 4. `tools/health.py` takes over 2 minutes: run it in the background and wait. Commit, push, check the live site.
 5. The 10:15 job sends the alert. No emails, no Facebook text, no poster file to Romel. Report in 1-2 short lines.
+
+
+**2 Jan 2027:** the site totals (wcgTC) now include PESBD; wins_club_data.py and wins_wall_data.py take it out again, so the Wins Club series stays on SIX communities until the Wall on 7 Jan. The data step stops with an error if a total is not the sum of the six numbers.

@@ -43,9 +43,9 @@ HD0=json.loads(re.sub(r'(?<=[{,])([A-Za-z0-9_]+):',r'"\1":',re.search(r'HDS=(\{.
 def fig(r,w,x,y):
     n=r[0];k=CT.get(n) or (norm(n) and next((v for a,v in CT.items() if norm(a)==norm(n)),None));q=HD0.get(k) if k else None
     if not q and norm(n)=='mdzihadulislamsohel': # his only photo is a close selfie: cut-out just for posters, head at the top edge of the card (2 Jan 2027)
-        q=[.512,.60,0];w*=1.3;h=w/q[1];return f'<img src="data:image/webp;base64,{b(R+"tools/milestone/cut/sohel.webp")}" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:-4px;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent)">'
+        q=[.512,.60,0];w*=1.3;x+=22;h=w/q[1];return f'<img src="data:image/webp;base64,{b(R+"tools/milestone/cut/sohel.webp")}" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:-4px;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent),linear-gradient(#000 70%,transparent 96%);-webkit-mask-composite:source-in;mask-composite:intersect">'
     if not q:print('NO CUT-OUT, round photo used:',n);return f'<img src="{ph(r[3])}" style="position:absolute;width:{w*1.45:.0f}px;height:{w*1.45:.0f}px;border-radius:50%;left:{x-w*.72:.0f}px;top:{y}px;border:4px solid #E5A93B">'
-    h=w/q[1];return f'<img src="{U}cut/{k}.webp" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:{y-q[2]*h:.0f}px">'
+    h=w/q[1];return f'<img src="{U}cut/{k}.webp" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:{y-q[2]*h:.0f}px{";-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)" if k=="mahbuburrahman" else ""}">'
 def neon(k,idx):
     P=C[k];n=len(P);co=1 if n==1 else 3 if n>8 else 2;wide=co==2 and n%2 or n==1;rows=-(-(n+(1 if co==2 and wide else 0))//co);T0=372;G=14;H=(1228-T0-G*(rows-1))/rows;cd='';slot=0
     for i,r in enumerate(P):
