@@ -35,3 +35,6 @@ Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Cl
 - Player photos exactly as they are: no glow, no rim light, no brightness; only a soft dark shadow. He asked for this again on 2 Jan.
 - Studio style (black/red glitch, brush writing): shown on 2 Jan 2027, Romel does NOT like it. Do not use or show it again. Posters stay Fire + Blue.
 - 5 cut-outs with a colour cast were corrected (tools/firelook/fixcuts.py, files cut/*-n.webp). If another face looks red, pink, yellow or grey: same script, colour only.
+
+## Cut-outs, 2 Jan 2027
+Players complained about cut ears/hair. `tools/recut/recut.py` = hand-drawn outlines from originals with background (lead/*.jpg): tanin, ramim, sabid, rakin, nazmul, antu. `tools/recut/edge.py` = trims the edge fringe where there is no original. `tools/recut/install.py new.webp oldkey newkey` = puts it in cut/, CUT and HDS (never do a plain find/replace of a key: AL and EF tables use the same names). Every new photo: look at it on a blue background before installing.
