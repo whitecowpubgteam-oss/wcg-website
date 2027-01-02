@@ -4779,7 +4779,9 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else 
 @media(prefers-reduced-motion:reduce){.wtg .n.f .v{animation:none}}@media(min-width:821px){.wtg{flex:1;grid-template-rows:auto auto 1fr}.wtg .p{height:auto;min-height:204px}}
 </style>
 <script>/* Stars of the Season: the awards of the newest period in STARP (same as the poster), one player one award */
-(()=>{const G=document.getElementById('sosG');if(!G||window.wcgInApp)return;const e=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+/* runs f when the website is on screen: at once in a browser, and in the app the first time "Website" is opened (html without the class aui) */
+window.wcgWhenWeb=f=>{const H=document.documentElement,go=()=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();if(!H.classList.contains('aui'))return go();const o=new MutationObserver(()=>{if(!H.classList.contains('aui')){o.disconnect();go()}});o.observe(H,{attributes:true,attributeFilter:['class']})};
+(()=>{const G=document.getElementById('sosG');if(!G)return;const e=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const go=()=>{const P=window.STARP||[];if(!P.length)return;const per=P[0][1],L=P.filter(x=>x[1]===per),W=98;
  G.innerHTML=L.map(x=>{const n=x[0],k=wcgCut[n]||wcgCut[Object.keys(wcgCut).find(c=>wcgSqName(c)===n)],q=k&&wcgHDS[k];let im='';if(q){const h=Math.max(62/q[1],(150)/(1-q[2]));im='<img src="cut/'+k+'.webp" alt="" loading="lazy" style="height:'+h.toFixed(0)+'px;left:calc(50% - '+(q[0]*h).toFixed(0)+'px);top:'+(12-q[2]*h).toFixed(0)+'px">'}else{const s=wcgPhoto(n);if(s)im='<img class="r" src="'+e(s)+'" alt="">'}
   const [a,al]=x[2].split(', '),w=n.replace(/^(md\.?|s m) (?=\S+ )/i,'').split(' '),nm=w.length>2&&w.join(' ').length>16?w[0]+' '+w[w.length-1]:w.join(' ');return '<button type="button" data-p="'+e(n)+'">'+im+'<span><em>'+e(a)+'</em><b>'+e(nm)+'</b><u>'+(al?'All-time':e(per.split(' (')[0]))+'</u></span></button>'}).join('');
@@ -4787,7 +4789,7 @@ const go=()=>{const P=window.STARP||[];if(!P.length)return;const per=P[0][1],L=P
  document.getElementById('sosN').innerHTML='<b>'+M+' stars</b> · <span>counting now</span> · <span>winners on '+N+'</span>'};
 G.addEventListener('click',v=>{const b=v.target.closest('[data-p]');if(b)wcgOpenPlayer(b.dataset.p,b)});
 const T={efcob:'This eFCOB season',cobeg:'All-time on COBEG',gkec:'All matches on GKEC so far',ecob:'All matches on ECOB so far',efob:'All matches on EFOB so far',pesbd:'All matches on PESBD so far',ekickhub:'All matches on eKickHub so far'},c=()=>{const b=document.querySelector('#stTabs [aria-selected=true]');document.getElementById('clN').innerHTML='<span>Top 5 by wins</span> · <span>'+(T[b&&b.dataset.s]||'')+'</span>'};
-document.getElementById('stTabs').addEventListener('click',()=>setTimeout(c,0));c();document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();</script>
+document.getElementById('stTabs').addEventListener('click',()=>setTimeout(c,0));wcgWhenWeb(()=>{c();go()})})();</script>
 <script>/* WCG today: everything comes from the data already in the page, nothing to update by hand. Player of the day: by turn, in the order of CUT (players with a cut-out), 10 matches or more, one day each, changes at midnight Bangladesh time; new players go at the end of CUT so the order stays. */
 (function(){const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),D0=Date.UTC(2027,0,2),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bd=()=>new Date(Date.now()+216e5),dm=s=>{const d=new Date(s);return d.getUTCDate()+' '+MN[d.getUTCMonth()]},us=n=>/^(wcg|white ?cow)/i.test(n),vs=x=>{const h=us(x.h),u=h?x.h:x.a;return (u==='WCG'?'':u+' ')+'vs '+(h?x.a:x.h)};
 /* all communities of one player: [matches, wins] */
@@ -4796,7 +4798,7 @@ const cutOf=n=>wcgCut[n]||wcgCut[Object.keys(wcgCut).find(k=>wcgSqName(k)===n)];
 /* player of the day, the same one on the website and in the app */
 const dayNo=()=>{const d=bd();return Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-D0)/864e5)},pod=(A,day)=>{const P=[...new Set(Object.keys(wcgCut).map(n=>wcgSqName(n)))].map(n=>A.find(t=>t.n===n)).filter(t=>t&&t.p>=10);return P.length?P[(((day+6)%P.length)+P.length)%P.length]:null};
 let PD=null;window.wcgPod=()=>{const day=dayNo();if(!PD||PD.day!==day){const z=pod(wcgSquadNames().map(tot).filter(t=>t&&t.p),day);PD=z&&{day,n:z.n,w:z.w,p:z.p,cut:cutOf(z.n),dt:dm(D0+day*864e5)}}return PD};
-const G=document.getElementById('wtdG');if(!G||window.wcgInApp)return;
+const G=document.getElementById('wtdG');if(!G)return;const inA=()=>document.documentElement.classList.contains('aui');
 /* head w px wide, its middle at right px from the right edge, top of the head at y; never shorter than the box */
 const pic=(n,w,right,y,min)=>{const k=cutOf(n),q=k&&wcgHDS[k];if(!q){const s=wcgPhoto(n);return s?'<img class="r" src="'+e(s)+'" alt="" style="width:'+min*.68+'px;height:'+min*.68+'px;right:14px;top:'+min*.16+'px">':''}const h=Math.max(w/q[1],(min-y)/(1-q[2])+4);return '<img src="cut/'+k+'.webp" alt="" style="height:'+h.toFixed(0)+'px;left:calc(100% - '+(right+q[0]*h).toFixed(0)+'px);top:'+(y-q[2]*h).toFixed(0)+'px">'};
 let NX=[],ni=0,key='';
@@ -4810,9 +4812,9 @@ function draw(){const day=dayNo(),F=wcgFixtures({}),T=F.filter(x=>x.live||x.toda
  if(z)h+='<button type="button" class="p" data-p="'+e(z.n)+'"><span class="gl"></span>'+pic(z.n,70,76,16,innerWidth>820?270:212)+'<span class="sh"></span><span class="t"><em><span>Player of the day</span> · '+dm(D0+day*864e5)+'</em><b>'+e(z.n)+'</b><span class="lkm">Log in to see full stats</span><span class="st"><span><b>'+z.w+'</b><small>wins</small></span><span><b>'+z.p+'</b><small>matches</small></span><span><b>'+Math.round(z.w/z.p*100)+'%</b><small>win rate</small></span></span></span><span class="c">'+z.C.filter(c=>c[2]).map(c=>'<span>'+c[0]+' <i>'+c[2]+'</i></span>').join('')+'</span></button>';
  G.innerHTML=h;nx()}
 G.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.p)return wcgOpenPlayer(b.dataset.p,b);const t=document.querySelector('.afsw [data-v='+b.dataset.go+']');if(t)t.click();location.hash='#matches';document.getElementById('matches').scrollIntoView()});
-const go=()=>{try{draw()}catch(x){console.error('today',x)}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();setInterval(go,60000);
+const go=()=>{try{draw()}catch(x){console.error('today',x)}};wcgWhenWeb(go);setInterval(()=>{if(!inA())go()},60000);
 /* the three closest players take turns */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const b=G.querySelector('.n');if(!b||NX.length<2||document.hidden||b.matches(':focus-visible'))return;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ni++;b.classList.add('f');nx()},5000)})();</script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const b=G.querySelector('.n');if(!b||NX.length<2||document.hidden||inA()||b.matches(':focus-visible'))return;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ni++;b.classList.add('f');nx()},5000)})();</script>
 <script>/* wcgAutoUpd: reloads open pages when a newer site version is published */
 (function(){if(!/wcgefootball\.com$/.test(location.hostname))return;
 const base=Date.parse(document.lastModified)||Date.now();let busy=false,shown=false;
