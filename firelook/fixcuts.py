@@ -1,4 +1,5 @@
-"""Colour cast off the skin of 5 cut-outs (Romel, 2 Jan 2027: "Players face doesn't look good"). Originals stay in cut/; new files end in -n. Colour only, never the shape of a face, never lighter skin.
+"""DONE, do not run again (the rename below also hits other tables that use the same names: change only CUT and HDS, see tools/recut/install.py).
+Colour cast off the skin of 5 cut-outs (Romel, 2 Jan 2027: "Players face doesn't look good"). Originals stay in cut/; new files end in -n. Colour only, never the shape of a face, never lighter skin.
 If tools/app/cuts.py is run again, keep these -n names in CUT and HDS."""
 import sys,json,re;sys.path.insert(0,'tools/firelook')
 from skin import fix
