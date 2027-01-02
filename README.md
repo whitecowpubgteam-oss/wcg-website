@@ -57,3 +57,10 @@ PPD AWARDS: NOT decided, Romel tells the rules on 3 Jan 2027. Last idea: "WCG Pl
 January start for Community Leaders = tools/stars/snapshots/2027-01-communities.json (made with tools/stars/comm_snapshot.py). On 31 Jan / 1 Feb run it again on HEAD for 2027-02-communities.json. COBEG and ECOB give no draws/losses; goals: COBEG, eFCOB, EFOB, PESBD; conceded: EFOB, PESBD.
 
 COMMUNITY LEADERS LIST on the site (Romel, 2 Jan 20:31: 'Raju is everywhere', only most wins): top 5 by wins per community, each player once; tie = fewer matches first. The monthly 6-award poster stays as approved (one award per player).
+
+COMMUNITY LEADERS MONTHLY POSTER: FINAL RULE (Romel OK, 2 Jan 2027 20:37). REPLACES the 6-award plan above.
+- The WCG player with the MOST WINS that month on each of the 7 communities (eFCOB, COBEG, GKEC, ECOB, EFOB, PESBD, eKickHub). Month = end snapshot minus start snapshot (tools/stars/comm_snapshot.py; January start = snapshots/2027-01-communities.json; make the end one from the last update commit of the month). Real gains only; a player new in the end snapshot counts only if his matches are really from this month.
+- One player, one community: number 1 in two = he stays where he has more wins, the next player takes the other. Same wins = fewer matches first. No WCG win there = community left out. Never invent.
+- Poster: Fire + Blue, 7 players big, every face visible, name + community + wins, one small line: "Most wins in <month> on each community. One player, one community."
+- Details EN + BN (NHOW): what it is, which matches count (say the real start: PESBD counts from 1-2 January), sources (no PPD), same wins, number 1 in two, who came close (second player with wins), when the next one is.
+- News + home slide; the next month replaces the slide picture. First one early February 2027.
