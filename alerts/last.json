@@ -1,5 +1,8 @@
 {
  "sent": [
+  "wins/200-2027-01-02.jpg",
+  "community/pesbd-2027-01-02.jpg",
+  "signings/2027-01-01.jpg",
   "events/club-anniversary-2027b.jpg",
   "wins/150-2027-01-01.jpg",
   "allstars/2027-01-01.jpg",
@@ -89,6 +92,16 @@
     "allstars/2027-01-01.jpg",
     "bigwins/2027-01-01.jpg",
     "community/cobeg-2026-12-29.jpg"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "title": "🏅 200 Wins Club is out!",
+   "text": "6 WCG players are in it. Also new in News: our best on PESBD, and five new players join WCG.",
+   "pictures": [
+    "wins/200-2027-01-02.jpg",
+    "community/pesbd-2027-01-02.jpg",
+    "signings/2027-01-01.jpg"
    ]
   }
  ]
