@@ -4219,7 +4219,7 @@ function home(){let h='';const hr=new Date().getHours(),gr=hr<5||hr>=21?'Good ni
  const v=openVotes()[0],pw=slide(/^potw\//),T=[];
  if(v)T.push(B('votes','tl',TH(v[0],' style="object-position:50% 0"')+'<span><b>Vote for the MOTM</b><small>'+e(v[3])+'</small></span>'));
  let pd=null;try{pd=window.wcgPod&&wcgPod()}catch(x){console.error('pod',x)}
- if(pd&&HDS[pd.cut]){const q=HDS[pd.cut],H=Math.max(62/q[1],106/(1-q[2]));T.push(B('player:'+pd.n,'tl','<span class="pdy"><img class="ok" src="cut/'+pd.cut+'.webp" alt="" style="height:'+H.toFixed(0)+'px;left:calc(50% - '+(q[0]*H).toFixed(0)+'px);top:'+(8-q[2]*H).toFixed(0)+'px"><i>'+pd.dt+'</i></span><span><b>Player of the day</b><small>'+e(pd.n.replace(/^(md\.?|s m) (?=\S+ )/i,''))+' <span style="white-space:nowrap">· '+pd.w+' wins</span></small></span>'))}
+ if(pd&&HDS[pd.cut]){const q=HDS[pd.cut],H=Math.max(62/q[1],106/(1-q[2]));T.push(B('player:'+pd.n,'tl','<span class="pdy"><img class="ok" src="cut/'+pd.cut+'.webp" alt="" style="height:'+H.toFixed(0)+'px;left:calc(50% - '+(q[0]*H).toFixed(0)+'px);top:'+(8-q[2]*H).toFixed(0)+'px"><i>'+pd.dt+'</i></span><span><b>Player of the day</b><small>'+e(pd.n.replace(/^(md\.?|s m) (?=\S+ )/i,''))+' <u style="text-decoration:none;white-space:nowrap">· '+pd.w+' wins</u></small></span>'))}
  else if(pw)T.push(B('poster:'+pw.dataset.poster,'tl',TH(pw.dataset.poster)+'<span><b>Players of the Week</b><small>'+e(((window.POTWP||[])[0]||[])[1]||'')+'</small></span>'));
  const sr=slide(/^news-stars/);if(T.length<2&&sr)T.push(B('poster:'+sr.dataset.poster,'tl',TH(sr.dataset.poster)+'<span><b>Stars of the Month</b><small>'+e(((window.STARP||[])[0]||[])[1]||'')+'</small></span>'));
  if(T.length)h+='<div class="two">'+T.join('')+'</div>';
