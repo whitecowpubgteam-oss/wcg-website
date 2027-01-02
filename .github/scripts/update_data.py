@@ -512,6 +512,38 @@ def efob():
     if did: P.stamp('EB')
 
 # ---------- 7. eKickHub ----------
+def ek_match(text, link, year):
+    """one club match page -> (row, finished). row: [date, home, score, score, away, cup]. None = the page could not be read"""
+    L = [x.strip() for x in text.split('\n') if x.strip()]; i = next((n for n, x in enumerate(L) if re.search(r' · [A-Za-z]{3} \d{1,2}$', x)), 0); j = next((n for n, x in enumerate(L) if re.search(r'^\d+/\d+ played$', x, re.I)), 0)
+    if not 0 < i < j: return None
+    m = re.match(r'(.*) · ([A-Za-z]{3}) (\d{1,2})$', L[i]); part = re.findall(r'\n(\d+)(?=\n)', '\n' + '\n\n'.join(re.sub(r'^(\d+)\s*[:–-]\s*(\d+)$', r'\1\n\n\2', x) for x in L[i + 1:j]) + '\n')
+    who = [x for x in L[i + 1:j] if not re.match(r'[\d\s:–-]+$', x) and not re.search(r'\bvs\b|^(live|full.?time|ft|finished|completed|ended?|final)\b', x, re.I)]
+    if len(part) != 2 or len(who) != 2 or sum(is_wcg(w) for w in who) != 1: return None
+    a, b = map(int, L[j].split()[0].split('/')); day = dt.datetime.strptime(f'{m[2].title()} {m[3]} {year}', '%b %d %Y').date()
+    if day > NOW.date() + dt.timedelta(days=60): day = day.replace(year=year - 1)
+    nm = [('WCG' if is_wcg(w) else w.title()) for w in who]; cap = lambda s: re.sub(r'\bOf\b', 'of', s.title())
+    return [day.isoformat(), nm[0], int(part[0]), int(part[1]), nm[1], f'{cap(L[i - 1])} · {cap(m[1])}'], a == b > 0
+
+def ek_matches(g):
+    """WCG club matches. Their match pages and the live list on their home page are public (no login)"""
+    old = P.read('EK', 'fx'); links = [r[4] for r in old if r[4]]
+    g.goto('https://www.ekickhub.com/', wait_until='domcontentloaded', timeout=40000); g.wait_for_timeout(6000)
+    for h in g.evaluate("[...document.querySelectorAll('a[href*=\"/match/\"]')].filter(a=>/wcg e?football/i.test(a.textContent)).map(a=>a.getAttribute('href'))"):
+        h = h.split('/competition/')[-1]
+        if h not in links: links.append(h)
+    res, fx = [], []
+    for h in links:
+        keep = next((list(r) for r in old if r[4] == h), None); r = None
+        try: g.goto('https://www.ekickhub.com/competition/' + h, wait_until='domcontentloaded', timeout=40000); g.wait_for_function("/\\d+\\/\\d+ played/i.test(document.body.innerText)", timeout=20000); r = ek_match(g.evaluate("document.querySelector('main').innerText"), h, NOW.year)
+        except Exception: pass
+        if not r:
+            rep['review'].append(f'eKickHub: match page {h} could not be read, kept as it was.')
+            if keep: fx.append(keep)
+        elif r[1]: res.append(r[0])
+        else: fx.append([max(r[0][0], TODAY), r[0][1], r[0][4], r[0][5], h])
+    did = bool(res) and put_results('eKickHub', 'EK', 'res', res, lambda r: r[0], lambda r: (r[1], r[4]), Score(2, 3))
+    return put_fixtures('eKickHub', 'EK', sorted(fx)) or did
+
 def ekickhub():
     ROW = r"[...document.querySelectorAll('main button')].map(e=>e.innerText.replace(/\s+/g,' ').trim()).filter(t=>/^\d+ /.test(t))"; old = P.read('EK', 'pl'); got = {}; me = 'Wcg Efootball Club'
     same = lambda a, b: re.sub('^(md|muhammad)', '', key(a)) == re.sub('^(md|muhammad)', '', key(b))
@@ -535,6 +567,8 @@ def ekickhub():
         try:
             g.evaluate("[...document.querySelectorAll('main button')].find(e=>/^\\s*clubs/i.test(e.innerText)&&e.innerText.length<20).click()"); g.wait_for_timeout(3000); L = g.evaluate(ROW); club = next((t for t in L if me.lower() in t.lower()), None); total = len(L)
         except Exception: pass
+        try: mt = ek_matches(g)
+        except Exception as x: mt = False; rep['review'].append(f'eKickHub: club matches not read ({type(x).__name__}).')
     new = []; ranks = set()
     for k, r in got.items():
         k = key(re.sub(r'\(.*', '', r[0])); r[0] = next((o[0] for o in old if same(o[0], k)), None) or next((n for n in names if same(n, k)), r[0])
@@ -546,7 +580,7 @@ def ekickhub():
         v = list(map(int, m.groups())); c = P.read('EK', 'club')[0]
         did |= put_club('eKickHub', 'EK', [dict(t=c['t'], rk=v[0], of=max(total, c['of']), pts=v[9], p=v[2], w=v[3], d=v[4], l=v[5], gf=v[6], ga=v[7], motm=v[8], sq=v[1])])
     else: rep['review'].append('eKickHub: the club row could not be read, old club numbers kept.')
-    if did: P.stamp('EK')
+    if did or mt: P.stamp('EK')
 
 # ---------- 8. PESBD (pesbdofficial.com) ----------
 def pesbd():

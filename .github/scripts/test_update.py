@@ -51,4 +51,7 @@ def dates():
     for n in ('eFCOB','COBEG','GKEC','ECOB','EFOB','eKickHub'):u.checked(n)
     d=u.long(u.TODAY);return all(f'upd:"{d}"' in P.t[slice(*P.block(b))] for b in ('CBC','GK','EC','EB','EK')) and P.t.count(d+' (BD time)')>=2 and P.read('EC','pl')==base
 t('community read, nothing new -> only its date is new',dates)
-print(ok,'of 17 passed');sys.exit(ok!=17)
+PG='eKickHub\nCLASH OF TITANS\nQUARTER-FINAL · JAN 01\nCHATTALA EMPIRE\n3\n:\n1\nLIVE - 11 VS 11\nWCG EFOOTBALL CLUB\n4/11 played\nGoals 13-6\nMATCH\n1\nAbdullah\n4\n1'
+t('eKickHub match still being played -> not a result',lambda:u.ek_match(PG,'x',2027)==(['2027-01-01','Chattala Empire',3,1,'WCG','Clash of Titans · Quarter-Final'],False))
+t('eKickHub match finished -> result with our name',lambda:u.ek_match(PG.replace('4/11','11/11').replace('LIVE - 11 VS 11','FULL TIME').replace('3\n:\n1\n','3 : 8\n'),'x',2027)==(['2027-01-01','Chattala Empire',3,8,'WCG','Clash of Titans · Quarter-Final'],True))
+print(ok,'of 19 passed');sys.exit(ok!=19)
