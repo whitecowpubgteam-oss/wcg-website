@@ -1,7 +1,7 @@
-> 2 Jan 01:30: Romel said "Not good" to the crowd photo (group.py). NEW = front3.py: 3 big players with plates + cards below. Check his last answer in the chat before publishing.
+> FINAL, Romel 2 Jan 01:30: he likes the GROUP design (group.py); only the players had to be easier to see, done. front3.py = not used.
 
 # READ FIRST (Romel, 2 Jan 2027): Wins Club posters use the GROUP PHOTO design
-1. `python3 tools/milestone/wins_club_data.py`  2. `python3 tools/group/front3.py wins 200` (writes /tmp/lg/c200.png; more than 7 players or no cut-out: wins_club.py as before)  3. look at it  4. wins_club_publish.py as before. The wins per community go in window.NHOW (English and Bangla). No Facebook text.
+1. `python3 tools/milestone/wins_club_data.py`  2. `python3 tools/group/group.py wins 200` (writes /tmp/lg/c200.png; more than 7 players or no cut-out: wins_club.py as before)  3. look at it  4. wins_club_publish.py as before. The wins per community go in window.NHOW (English and Bangla). No Facebook text.
 
 # Win milestone posters (design K, chosen by Romel on 25 Dec 2026)
 
