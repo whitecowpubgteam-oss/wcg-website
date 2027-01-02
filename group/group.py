@@ -20,7 +20,7 @@ def fig(n,w,x,y,f=''):
 # x, head width, y from the base line, layer; first = the best player
 SL={1:[(540,250,-20,9)],2:[(318,206,10,9),(762,206,10,8)],3:[(540,160,10,9),(216,140,44,7),(864,140,44,7)],4:[(405,134,30,9),(675,134,30,8),(146,126,44,7),(934,126,44,7)],
 5:[(540,142,30,9),(306,128,20,7),(774,128,20,7),(118,112,74,6),(962,112,74,6)],6:[(418,130,56,9),(664,130,56,8),(146,118,64,7),(936,118,64,7),(284,108,-62,4),(800,108,-62,4)],7:[(540,138,56,9),(304,124,24,7),(776,124,24,7),(112,108,80,6),(968,108,80,6),(422,98,-82,3),(658,98,-82,3)]}
-def squad(names,Y,base):
+def squad(names,Y,base,gr=1): # gr = players bigger when the list is small
     L=list(names);sl=SL[len(L)];SEL='Md Zihadul Islam Sohel'
     if len(L)>=6 and SEL in L: # close selfie without a body: never in the back row
         i=L.index(SEL)
@@ -28,11 +28,12 @@ def squad(names,Y,base):
     h=''
     for n,(x,w,y,z) in zip(L,sl):
         if len(L)>2:w*=1.14 if z>5 else 1.1;y=y*1.12 if y>0 else y*1.05
+        b4=z<5;w*=gr*(.99 if b4 and gr>1 else 1);y=y*gr-(50 if b4 and gr>1 else 0)
         q=H[C[n]]
         if n==SEL:y+=62
         elif z>5:w=min(w*1.16,max(w,(base-Y-y)*q[1]/(1-q[2])))  # the body goes down to the list
         bk='';
-        if z<5:w=max(w,min(w*1.2,400*q[1]));y+=14;bk='-webkit-mask:linear-gradient(#000 82%,transparent);' if w/q[1]<480 else ''  # back row: no straight bottom edge
+        if z<5:w=w if gr>1 else max(w,min(w*1.2,400*q[1]));y+=14;bk='-webkit-mask:linear-gradient(#000 82%,transparent);' if w/q[1]<480*gr else ''  # back row: no straight bottom edge
         h+=fig(n,w,x,Y+y,f'z-index:{z};filter:drop-shadow(0 4px 12px #0009);{bk}')
     return h
 F=f'''<meta charset=utf-8><style>@font-face{{font-family:BC;font-weight:800;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:IN;font-weight:100 900;src:url({U}tools/potw/inter-wght-normal.ttf.woff2)}}*{{box-sizing:border-box;margin:0}}u,i,em{{text-decoration:none;font-style:normal}}body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:IN;color:#fff;background:#070B12}}.hd{{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:22px;font-weight:700;z-index:20}}.hd img{{height:50px}}.ft{{position:absolute;left:38px;right:38px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;font-size:17.5px;line-height:1.35;color:#b9c5d6;z-index:20}}.ft b{{color:#fff;font-size:21px}}.up{{color:#2fd06b}}.dn{{color:#ff7a84}}.st{{position:absolute;inset:0 0 auto;overflow:hidden}}.fd{{position:absolute;left:0;right:0;z-index:10}}.g{{position:absolute;left:38px;right:38px;display:grid;grid-template-columns:1fr 1fr;z-index:12}}.r{{display:flex;align-items:center;gap:15px;border-radius:16px;padding:0 18px;min-width:0}}.r div{{flex:1;min-width:0}}.r b{{display:block;font:800 35px/1.05 BC;white-space:nowrap}}.r small{{font-size:16px;color:#c3cedd;font-weight:600;white-space:nowrap}}.r>span{{font-size:22px;font-weight:800;white-space:nowrap}}</style><div class=hd><img src="{U}wlogo.png">WHITECOW GAMING · WCG eFootball Club</div>'''
@@ -40,16 +41,20 @@ def shot(html,out,sc=1.5):
     with S() as s:
         b=s.chromium.launch(args=["--host-resolver-rules=MAP * 127.0.0.1:9, EXCLUDE localhost"]);g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=sc);g.goto(U+'robots.txt');g.set_content(html);g.wait_for_timeout(1700)
         bad=g.evaluate("[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)");assert not bad,bad
-        g.evaluate("document.querySelectorAll('.r div>b').forEach(e=>{let s=35;while(e.scrollWidth>e.clientWidth&&s>18)e.style.fontSize=--s+'px'})")
+        g.evaluate("document.querySelectorAll('.r div>b').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>18)e.style.setProperty('font-size',--s+'px','important')})")
         i=Image.open(io.BytesIO(g.screenshot())).convert('RGB');i.save(out,**({'quality':91,'optimize':True} if out.endswith('jpg') else {}));b.close();print('made',out)
 GD='linear-gradient(180deg,#fff3c4,#f3c767 38%,#c98a22 72%,#ffe7a3)'
 if sys.argv[1]=='wins':
     K=int(sys.argv[2]);W=[r for r in json.load(open('/tmp/lg/club.json')) if K<=r[1]<K+50];no=[r[0] for r in W if r[0] not in C];assert not no and len(W)<8,('no cut-out or more than 7 players: use wins_club.py',no,len(W))
     n=len(W);odd=n%2;rows=(n+1)//2;gh={1:200,2:150,3:118,4:84}.get(rows,84);rh=min(150,(330-12*(rows-1))/rows) if n>1 else 130;big=n<3;rh=min(rh,82);top=1262-rows*rh-(rows-1)*12;top,rh=(1068,160) if big else (top,rh)
+    # Romel, 2 Jan 2027: details small and low, players big: 3+ players = compact boxes, 3 or 4 in a line
+    cp=n>2;per={3:[3],4:[4],5:[2,3],6:[3,3],7:[3,4]}.get(n,[n]);rows=len(per) if cp else rows
+    if cp:rh=60;top=1284-rows*rh-(rows-1)*10
+    span=[12//c for c in per for _ in range(c)];TS,TT=(62,70) if cp else (78,92);base=top-(52 if cp else 90);gr=1.2 if n>4 else 1.3 if n==4 else 1.25 if cp else 1;YY={5:478,6:500,7:500}.get(n,455 if cp else 430)
     day=f'{TD.day} {TD:%B %Y}'
     chips=lambda r:'<p>'+''.join(f'<q>{a} <b>{v}</b></q>' for a,v in r[4].items() if v)+'</p>'
-    L=''.join(f'<div class=r style="{"grid-column:1/-1;" if odd and i==0 else ""}"><em>{r[1]}</em><div><b>{nm(r[0])}</b><small>wins in {r[2]} matches</small>{chips(r) if big else ""}</div></div>' for i,r in enumerate(W))
-    html=F+f'''<style>body{{background:{FIRE}}}.n{{position:absolute;left:0;right:0;top:66px;text-align:center;font:800 430px/.9 BC;letter-spacing:-6px;background:{GD};-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #2a0d02) drop-shadow(0 0 26px #000a)}}.st{{height:{top-78}px}}.fd{{top:{top-190}px;height:114px;background:linear-gradient(transparent,#070B12 92%)}}.t{{position:absolute;left:0;right:0;top:{top-92}px;text-align:center;z-index:12;font:800 78px/1 BC;text-shadow:0 4px 20px #000}}.t span{{color:#FFC24A}}.fd{{display:none!important}}.st{{-webkit-mask:linear-gradient(#000 84%,transparent 99%)}}.g{{top:{top}px;gap:12px 16px;grid-auto-rows:{rh:.0f}px}}.r{{background:#0a101ce6;border:2px solid #7a4a14}}.r em{{font:800 {62 if rows>1 else 84}px/1 BC;color:#F2BC55;min-width:106px}}.r p{{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}}.r q{{quotes:none;font-size:13.5px;font-weight:600;color:#F2BC55;background:#0a0f18;border:1px solid #4a3a1a;border-radius:6px;padding:1px 6px}}.r q:before,.r q:after{{content:none}}.r q b{{display:inline;font:700 13.5px IN}}</style><div class=n>{K}</div><div class=st>{squad([r[0] for r in W],430,top-90)}</div><div class=fd></div><div class=t><span>{K}</span> WINS CLUB</div><div class=g>{L}</div><div class=ft><p>Official wins in COBEG, eFCOB, EFOB, GKEC, ECOB and eKickHub together.<br>{K} to {K+49} wins. A draw is not a win. Up to {day}.</p><b>wcgefootball.com</b></div>'''
+    L=''.join(f'<div class=r style="{f"grid-column:span {span[i]};" if cp else "grid-column:1/-1;" if odd and i==0 else ""}"><em>{r[1]}</em><div><b>{nm(r[0])}</b><small>{'' if cp else 'wins '}in {r[2]} matches</small>{chips(r) if big else ""}</div></div>' for i,r in enumerate(W))
+    html=F+f'''<style>body{{background:{FIRE}}}.n{{position:absolute;left:0;right:0;top:66px;text-align:center;font:800 430px/.9 BC;letter-spacing:-6px;background:{GD};-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #2a0d02) drop-shadow(0 0 26px #000a)}}.st{{height:{top-78}px}}.fd{{top:{top-190}px;height:114px;background:linear-gradient(transparent,#070B12 92%)}}.t{{position:absolute;left:0;right:0;top:{top-TT}px;text-align:center;z-index:12;font:800 {TS}px/1 BC;text-shadow:0 4px 20px #000}}.t span{{color:#FFC24A}}.fd{{display:none!important}}.st{{-webkit-mask:linear-gradient(#000 84%,transparent 99%)}}.g{{top:{top}px;gap:{'10px' if cp else '12px 16px'};grid-auto-rows:{rh:.0f}px;{'grid-template-columns:repeat(12,1fr)!important' if cp else ''}}}.r{{background:#0a101ce6;border:2px solid #7a4a14}}.r em{{font:800 {62 if rows>1 else 84}px/1 BC;color:#F2BC55;min-width:106px}}.r p{{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}}.r q{{quotes:none;font-size:13.5px;font-weight:600;color:#F2BC55;background:#0a0f18;border:1px solid #4a3a1a;border-radius:6px;padding:1px 6px}}.r q:before,.r q:after{{content:none}}.r q b{{display:inline;font:700 13.5px IN}}{'.r{padding:0 12px!important;gap:10px!important;min-width:0}.r em{font-size:46px!important;min-width:0!important}.r div{min-width:0}.r div>b{font-size:27px!important;line-height:1.1!important;white-space:nowrap;overflow:hidden}.r small{font-size:14px!important;line-height:1.2!important}.ft{font-size:15px;bottom:16px}' if cp else ''}</style><div class=n>{K}</div><div class=st>{squad([r[0] for r in W],YY,base,gr)}</div><div class=fd></div><div class=t><span>{K}</span> WINS CLUB</div><div class=g>{L}</div><div class=ft><p>Official wins in COBEG, eFCOB, EFOB, GKEC, ECOB and eKickHub together.{' ' if 0 else '<br>'}{K} to {K+49} wins. A draw is not a win. Up to {day}.</p><b>wcgefootball.com</b></div>'''
     shot(html,f'/tmp/lg/c{K}.png',2)
 else:
     c=sys.argv[2];out=sys.argv[3]
