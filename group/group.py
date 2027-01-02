@@ -15,7 +15,7 @@ FIRE='linear-gradient(#05080f40,#05080f40),linear-gradient(transparent 40%,#0508
 def fig(n,w,x,y,f=''):
     k=C[n];q=H[k]
     if k=='sohel':w*=1.3
-    h=w/q[1];m='-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;' if k=='sohel' else '-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);' if k=='mahbuburrahman' else ''
+    h=w/q[1];m='-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;' if k=='sohel' else '-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);' if k=='mahbuburrahman' else '-webkit-mask:linear-gradient(90deg,#000 88%,transparent 99%);' if k=='tanvirahmed-r' else ''
     return f'<img src="{SO if k=="sohel" else U+"cut/"+k+".webp"}" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:{y-q[2]*h:.0f}px;{m}{f}">'
 # x, head width, y from the base line, layer; first = the best player
 SL={1:[(540,250,-20,9)],2:[(318,206,10,9),(762,206,10,8)],3:[(540,160,10,9),(216,140,44,7),(864,140,44,7)],4:[(405,134,30,9),(675,134,30,8),(146,126,44,7),(934,126,44,7)],
