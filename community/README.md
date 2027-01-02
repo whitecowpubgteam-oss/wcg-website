@@ -1,3 +1,9 @@
+# READ FIRST (Romel, 2 Jan 2027, 01:18): "Efob we already posted than why again"
+- NEVER post the same community again after one week. EFOB is NOT posted on 2 January, even if the job prompt says so.
+- Already posted: eKickHub 25 Dec, EFOB 26 Dec, ECOB 27 Dec, COBEG 29 Dec. Not yet: PESBD, eFCOB, GKEC.
+- Proposed to him: first the ones not posted yet (PESBD Sat 2 Jan, eFCOB Wed 6 Jan, GKEC Thu 7 Jan), then each community once a month. Check his answer in the chat before posting.
+- Design proposed: C "Table" (table_design.py = EFOB sample, table_pesbd.py = PESBD with live data, output in /tmp).
+
 # WCG on <community>: one poster a day (Romel, 25 Dec 2026)
 
 > **ON AGAIN since 31 Dec 2026 (Romel).** Tue, Wed, Thu, Sat, Sun 09:10 UK. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
