@@ -1,0 +1,43 @@
+"""Players of the Week poster since 4 Jan 2027 (Romel chose design 1, "Squad photo", 10 players).
+Usage (repo root, site served on :8765): python3 tools/potw/make_week.py tools/potw/last-spec.json [out.jpg] [1|3]
+Design 1 = all players together + list. If a player has no cut-out (CUT + HDS in index.html) design 3 (player cards, round photo) is used by itself.
+Always look at the poster before publishing: every face must be visible."""
+import json,re,sys,io,unicodedata
+from PIL import Image
+from playwright.sync_api import sync_playwright as S
+U='http://localhost:8765/';t=open('index.html',encoding='utf-8').read()
+H=json.loads(re.search(r'const HDS=(\{.*?\})',t).group(1));C=json.loads(re.search(r'const CUT=(\{.*?\})',t).group(1))
+sp=json.load(open(sys.argv[1]));P=sp['players'][:10];out=sys.argv[2] if len(sys.argv)>2 else sp['out'];week=sp['week'].upper()
+k_=lambda s:re.sub(r'[^a-z0-9\u0980-\u09ff]','',unicodedata.normalize('NFKD',s).lower())
+CK={k_(a):b for a,b in C.items()};cut=lambda p:(lambda k:k if k in H else None)(CK.get(k_(p['n'])))
+miss=[p['n'] for p in P if not cut(p)];D=sys.argv[3] if len(sys.argv)>3 else ('3' if miss else '1')
+if miss:print('NO CUT-OUT:',', '.join(miss),'-> design',D)
+SH={'Redoan Al Aziz Rafy':'Redoan Al Aziz','Abdullah AL Rafi':'Abdullah Al Rafi','ওয়াসিফ সাবাব':'Wasif Sabab','আসিফ আহমেদ':'Asif Ahmed','Mahbubur Rahmn':'Mahbubur Rahman','RiFaT UL IsLaM RiDoY':'Rifat Ul Islam Ridoy','MD Omor':'Md Omor'}
+nm=lambda p:SH.get(p['n'],p['n']);pts=lambda p:'%g'%p['pts']
+def fig(k,w,x,y,f=''):
+    q=H[k];h=w/q[1];return f'<img src="{U}cut/{k}.webp" style="position:absolute;height:{h:.0f}px;left:{x-q[0]*h:.0f}px;top:{y-q[2]*h:.0f}px;{f}">'
+g=lambda p,r:(lambda m:m.group(1) if m else '0')(re.search(r,p['line']))
+F=f'''@font-face{{font-family:BC;font-weight:800;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:IN;font-weight:100 900;src:url({U}tools/potw/inter-wght-normal.ttf.woff2)}}*{{box-sizing:border-box;margin:0}}u,i,em{{text-decoration:none;font-style:normal}}body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:IN;color:#fff}}.ft{{position:absolute;left:36px;right:36px;bottom:20px;display:flex;justify-content:space-between;font-size:19px;color:#c6d0de}}.ft b{{color:#fff}}'''
+PT='<b>Points:</b> win 3 · draw 1 · MOTM 5 · goal 0.5'
+if D=='1':
+    SL=[(540,142,338,9),(300,132,330,7),(790,132,330,7),(122,112,392,6),(958,112,392,6),(212,92,236,4),(400,92,214,3),(672,92,214,3),(862,92,236,4),(540,96,188,3)]
+    fs=''.join(fig(cut(p),w,x,y,f'z-index:{z};filter:brightness({1 if z>5 else .84}) drop-shadow(0 0 14px #000a)') for p,(x,w,y,z) in zip(P,SL))
+    n=-(-len(P)//2);rh=min(110,(446-9*(n-1))/n)
+    rows=''.join(f'''<div class="r {'a' if i==0 else 'b' if i<3 else ''}"><u>{i+1}</u><div><b class=fit>{nm(p)}</b><small>{p['line']}</small></div><em>{pts(p)}</em></div>''' for i,p in enumerate(P))
+    html=f'''<meta charset=utf-8><style>{F}body{{background:radial-gradient(760px 520px at 50% 34%,#a3152a,#3b0b17 55%,transparent 80%),#070B12}}.ray{{position:absolute;inset:0;background:conic-gradient(from 160deg at 50% -10%,transparent 0,#ffffff22 5deg,transparent 10deg,transparent 17deg,#ffffff18 22deg,transparent 27deg);opacity:.6}}
+.hd{{position:absolute;left:0;right:0;top:22px;text-align:center}}.hd small{{display:flex;justify-content:center;align-items:center;gap:10px;font-size:20px;font-weight:700}}.hd small img{{height:46px}}.hd b{{display:block;font:800 104px/.95 BC;margin-top:4px}}.hd b span{{color:#00D4FF}}.wk{{position:absolute;left:50%;transform:translateX(-50%);top:744px;z-index:12;background:#D61C2A;padding:8px 26px;border-radius:30px;font:800 30px BC;white-space:nowrap}}
+.fd{{position:absolute;left:0;right:0;top:600px;height:240px;z-index:10;background:linear-gradient(transparent,#070B12 76%)}}.st{{position:absolute;left:0;top:0;width:1080px;height:830px;overflow:hidden}}
+.g{{position:absolute;left:34px;right:34px;top:806px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat({n},{rh:.0f}px);gap:9px 14px;z-index:12}}.r{{display:flex;align-items:center;gap:13px;background:#101724;border:2px solid #24384f;border-radius:15px;padding:0 15px;min-width:0}}.r u{{font:800 34px BC;width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:#1e2d42;color:#9fdcf0;flex:none}}.r.a{{background:linear-gradient(90deg,#5c3c09,#1d1a17);border-color:#E5A93B}}.r.a u,.r.b u{{background:#E5A93B;color:#1a1206}}.r.b{{border-color:#8f6a27}}.r div{{flex:1;min-width:0}}.r b{{display:block;font:800 31px/1.05 BC;white-space:nowrap}}.r small{{font-size:15px;color:#b9c5d6;font-weight:600;white-space:nowrap}}.r em{{font:800 46px BC;color:#00D4FF}}</style><div class=ray></div><div class=hd><small><img src="{U}wlogo.png">WHITECOW GAMING · WCG eFootball Club</small><b>PLAYERS OF THE <span>WEEK</span></b></div><div class=st>{fs}</div><div class=fd></div><div class=wk>{week}</div><div class=g>{rows}</div><div class=ft><p>{PT}</p><b>wcgefootball.com</b></div>'''
+else:
+    def cd(i,p):
+        c=5 if len(P)>8 else 4 if len(P)>4 else max(1,len(P));W=194 if c==5 else 243;x=34+(i%c)*(W+(1012-c*W)/max(1,c-1));y=236+(i//c)*528;k=cut(p)
+        im=fig(k,92,W/2+6,84,'z-index:1') if k else f'<img src="{U}{p["ph"]}" style="position:absolute;z-index:1;left:{W/2-69}px;top:112px;width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #fff">'
+        return f'<div class="k {"g" if i==0 else "s" if i<3 else ""}" style="left:{x:.0f}px;top:{y}px;width:{W}px"><div class=in><div class=pt>{pts(p)}</div><div class=rk>#{i+1}</div>{im}<div class=f></div><div class=nn><b>{nm(p)}</b><div class=q><span><b>{g(p,r"(\d+)W")}</b>wins</span><span><b>{g(p,r"(\d+) goal")}</b>goals</span><span><b>{g(p,r"(\d+) MOTM")}</b>MOTM</span></div></div></div></div>'
+    html=f'''<meta charset=utf-8><style>{F}body{{background:linear-gradient(115deg,transparent 48%,#D61C2A22 48% 54%,transparent 54%),linear-gradient(115deg,transparent 62%,#00D4FF18 62% 65%,transparent 65%),radial-gradient(800px 500px at 50% 0,#43101c,transparent),#070B12}}.hd{{position:absolute;left:34px;right:34px;top:44px;display:flex;align-items:center;gap:18px}}.hd img{{height:120px}}.hd b{{display:block;font:800 100px/.95 BC;white-space:nowrap}}.hd b span{{color:#D61C2A}}.hd p{{font-size:23px;font-weight:600;color:#c3cedd}}.hd p i{{color:#00D4FF;font-weight:800}}
+.k{{position:absolute;height:510px;padding:4px;border-radius:20px 20px 60px 60px;background:linear-gradient(#00D4FF,#0c4a5e)}}.k.g{{background:linear-gradient(#ffe9a6,#a06d12);box-shadow:0 0 34px #E5A93B88}}.k.s{{background:linear-gradient(#f1f5fa,#7d8796)}}.in{{position:relative;width:100%;height:100%;border-radius:17px 17px 57px 57px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#14627c,#0b1a28 70%)}}.g .in{{background:radial-gradient(circle at 50% 30%,#8c641a,#2a1c08 70%)}}.s .in{{background:radial-gradient(circle at 50% 30%,#64707f,#1a212c 70%)}}.pt{{position:absolute;left:12px;top:8px;font:800 64px/1 BC;z-index:3;text-shadow:0 3px 10px #000a}}.rk{{position:absolute;right:12px;top:14px;font:800 32px BC;color:#00D4FF;z-index:3}}.g .rk,.g .pt{{color:#ffe08a}}.f{{position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 46%,#090e17f5 70%)}}.nn{{position:absolute;z-index:3;left:6px;right:6px;bottom:30px;text-align:center}}.nn>b{{font:800 30px/1 BC;min-height:60px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}}.q{{display:flex;justify-content:space-around;border-top:2px solid #ffffff2e;padding-top:9px}}.q span{{font-size:13.5px;color:#c3cedd;font-weight:600}}.q b{{display:block;font:800 34px/1 BC;color:#fff}}</style><div class=hd><img src="{U}wlogo.png"><div><b>PLAYERS OF THE <span>WEEK</span></b><p>WHITECOW GAMING · WCG eFootball Club · <i>{week}</i></p></div></div>{''.join(cd(i,p) for i,p in enumerate(P))}<div class=ft><p>{PT} · big number = points</p><b>wcgefootball.com</b></div>'''
+with S() as s:
+    b=s.chromium.launch(args=["--host-resolver-rules=MAP * 127.0.0.1:9, EXCLUDE localhost"]);g_=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=1.5);g_.goto(U+'robots.txt');g_.set_content(html);g_.wait_for_timeout(1800)
+    g_.evaluate("document.querySelectorAll('.fit').forEach(e=>{let s=31;while(e.scrollWidth>e.clientWidth&&s>18)e.style.fontSize=--s+'px'})")
+    bad=g_.evaluate("[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)");assert not bad,bad
+    Image.open(io.BytesIO(g_.screenshot())).convert('RGB').save(out,quality=91,optimize=True);b.close()
+print('made',out,'design',D,len(P),'players')

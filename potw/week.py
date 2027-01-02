@@ -6,7 +6,7 @@ Usage (from repo root, site served on :8765):
 Points per player for the week (difference between two snapshots). Sources: club performance sheet (Player Performance Database),
   eFCOB, GKEC, ECOB, EFOB. Community gains are summed; the club sheet and the community sum are never added together (the bigger counts).
   3 per win · 1 per draw · 5 per MOTM award · 0.5 per goal (where the source counts goals).
-Only players with at least 1 new match or MOTM count. Ties: more wins, then more goals. Max 12, best first."""
+Only players with at least 1 new match or MOTM count. Ties: more wins, then more goals. Max 10 (Romel, 2 Jan 2027), best first."""
 import json,sys,os,subprocess
 D=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(os.path.join(D,'..','..'))
 def snap(date):
@@ -83,7 +83,7 @@ def pick(old,new,week,style,out,extra=None):
         rows.append({'n':n,'ph':d.get('photo',''),'pts':int(pts) if pts==int(pts) else round(pts,1),'line':line,'played':P,'w':W,'g':G,'src':src,'_k':(pts,W,G)})
     rows.sort(key=lambda r:r['_k'],reverse=True)
     for r in rows:r.pop('_k')
-    top=rows[:12]
+    top=rows[:10]
     for r in top:print(f"{r['n']:<24}{r['pts']:>6}  {r['line']:<34}{','.join(r['src'])}")
     spec={'week':week,'style':style,'out':out,'players':top}
     json.dump(spec,open(os.path.join(D,'last-spec.json'),'w'),ensure_ascii=False,indent=1)

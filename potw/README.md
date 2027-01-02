@@ -1,3 +1,9 @@
+# READ FIRST: new since 2 Jan 2027 (Romel)
+- **10 players, not 12.** Poster = `python3 tools/potw/make_week.py tools/potw/last-spec.json` (design 1 "Squad photo", 1620x2025; changes to design 3 "Player cards" by itself when somebody has no cut-out). make_potw.py and styles A-D are OLD, do not use them, even if a job prompt says so.
+- First used for the poster of Monday 4 January 2027. Last week's poster (22-27 Dec, 12 players) stays as it was.
+- Look at the picture before publishing (every face visible). In window.NHOW write "10 players" and the exact days, communities and points, English and Bangla.
+- No Facebook text.
+
 # Weekly "Players of the Week" poster
 
 
