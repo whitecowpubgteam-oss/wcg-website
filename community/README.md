@@ -2,6 +2,8 @@
 
 > **ON AGAIN since 31 Dec 2026 (Romel).** Tue, Wed, Thu, Sat, Sun 09:10 UK. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
 
+> **Style since 2 Jan 2027: Neon Esports Dark for every community** (make.py does it by itself; `--old` = the old red/white/dark looks, do not use). Also write window.NHOW (English and Bangla). No Facebook text.
+
 | Dhaka day | Poster |
 |---|---|
 | Mon | Players of the Week (own job) |
