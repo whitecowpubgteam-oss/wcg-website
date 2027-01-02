@@ -16,3 +16,11 @@ After publishing, also make the teaser and a Facebook text that does NOT give aw
 
 ## COBEG MOTM (26 Dec 2026)
 `mt` now includes COBEG's own total (`mo.cb`). The 2026-12 snapshot was given the matching COBEG baseline, so January's difference counts only new awards, not all old ones.
+
+## NEW from 2 Jan 2027 (Romel): "Stars of the Season", 6 stars, one award each
+Design in season/poster.py (big gold star, 3 large players, 3 cards) and season/cards.py (personal card: big photo, little text). Output goes to /tmp; numbers are typed in the two files.
+- NOT a ranking: the Club Rank poster (Top 8 by PPD points) already does that and stays as it is, every month when Romel sends the PPD (about the 30th).
+- From February: Top scorer, Best win rate (wins / matches), Hardest to beat (losses / matches), Goal Machine (goals / match), Most improved (places climbed in the PPD), MOTM King (that period, from the community sites). All but MOTM from the PPD only; never add PPD and community numbers together.
+- Minimum 10 matches a month (20 for two months). One player, one award: if he is best at two, he takes the bigger one and the next player gets the other; say so in the explanation.
+- Send Romel the 6 names with numbers FIRST; he says OK or changes one. Then poster, cards (STARP), News and window.NHOW (English and Bangla, exact numbers and who came close).
+- Nov-Dec 2026 only: MOTM King and Clean Sheet King were all-time records (blue).
