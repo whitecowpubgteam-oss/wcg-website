@@ -47,3 +47,5 @@ Also locked with html.gst + .lkm: #aSl (achievements slideshow), #pcSl (player c
 
 ## Stars section (Romel, 2 Jan 2027, LIVE)
 "Stars of the Season (PPD)" = the newest period in STARP, drawn by itself (one award per player; ", all-time" in the award text shows "All-time"). Below it "Community leaders" = automatic number 1 per community (starsDraw). Two different posters are fine: Stars (PPD, on the 1st) and Community Leaders (community sites, mid-month, Fire + Blue, players big). Community Leaders poster: date not confirmed by Romel yet.
+
+STARS RULE CHANGED (Romel, 2 Jan 2027 19:50): Stars of the Season ONLY from the PPD, nothing from community sites (no MOTM King, no Clean Sheet King, no all-time). Community Leaders ONLY from the community sites. Monthly awards from January: Top scorer, Best win rate, Hardest to beat, Goal Machine, Most wins, Most improved. Nov-Dec: proposed to him to replace MOTM King (Wahidur) and Clean Sheet King (Raju) by Most wins = Antu (61; Protham has 69 but already Top scorer) and Best defence = Md Zihadul Islam Sohel (89 conceded in 66 = 1.35); WAIT for his OK, then poster, cards, STARP, News, NHOW, home slide, h2 section.
