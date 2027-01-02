@@ -28,3 +28,8 @@ Founding years (Romel, 31 Dec 2026): WhiteCow Gaming est. 2020; WCG eFootball Cl
 - App score: same formula as before, PESBD counts in matches, wins, draws and MOTM; the "Communities" part is full at 6 communities.
 - Wins Club posters still count six communities until the series is finished; the home page "Club wins" counts seven.
 - Player by player check after an update: tools/playercheck/check.py
+
+## Look of posters and app since 2 Jan 2027 (Romel said yes)
+- NEW POSTERS: "Fire + Blue" (tools/firelook/pf.jpg, already built into tools/group/group.py for Wins Club and community posters). Players of the Week from 4 Jan, Stars, Big Wins, One Club and other new posters use the same background. Old posters stay as they are.
+- APP Home and News cards: "Club Red" (trophies/red.webp).
+- Player photos exactly as they are: no glow, no rim light, no brightness; only a soft dark shadow. He asked for this again on 2 Jan.
