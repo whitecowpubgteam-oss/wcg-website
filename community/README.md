@@ -2,7 +2,7 @@
 - NEVER post the same community again after one week. EFOB is NOT posted on 2 January, even if the job prompt says so.
 - Already posted: eKickHub 25 Dec, EFOB 26 Dec, ECOB 27 Dec, COBEG 29 Dec. Not yet: PESBD, eFCOB, GKEC.
 - Proposed to him: first the ones not posted yet (PESBD Sat 2 Jan, eFCOB Wed 6 Jan, GKEC Thu 7 Jan), then each community once a month. Check his answer in the chat before posting.
-- Design proposed: C "Table" (table_design.py = EFOB sample, table_pesbd.py = PESBD with live data, output in /tmp).
+- DESIGN CHOSEN by Romel 2 Jan: GROUP PHOTO = `python3 tools/group/group.py community PESBD community/pesbd-2027-01-02.jpg`, then put it in News and the COMM slide like make.py --publish does, add window.NHOW (EN, BN), save the snapshot in snap/. (Not used: "Table" (table_design.py = EFOB sample, table_pesbd.py = PESBD with live data, output in /tmp).)
 
 # WCG on <community>: one poster a day (Romel, 25 Dec 2026)
 

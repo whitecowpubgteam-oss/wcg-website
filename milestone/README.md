@@ -1,3 +1,6 @@
+# READ FIRST (Romel, 2 Jan 2027): Wins Club posters use the GROUP PHOTO design
+1. `python3 tools/milestone/wins_club_data.py`  2. `python3 tools/group/group.py wins 200` (writes /tmp/lg/c200.png; more than 7 players or no cut-out: wins_club.py as before)  3. look at it  4. wins_club_publish.py as before. The wins per community go in window.NHOW (English and Bangla). No Facebook text.
+
 # Win milestone posters (design K, chosen by Romel on 25 Dec 2026)
 
 > **ON AGAIN since 31 Dec 2026 (Romel).** Wins Club: 09:40 UK, 1 Jan 150, 2 Jan 200, 3 Jan 250, 4 Jan 300, 5 Jan 350, 6 Jan 450, 7 Jan Wins Wall; then Thursdays, only when somebody moved up. The alert is sent by the 10:15 job. Runs in the main chat. Numbers come from live main (GitHub Actions); do not mirror to the old claude.ai copy.
