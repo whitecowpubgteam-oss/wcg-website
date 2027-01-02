@@ -14,13 +14,13 @@ en=[['Who is in it?',f'Every WCG player who has {K} to {K+49} wins today. The pl
 ['How do we count the wins?','We add his official wins from six communities: COBEG, ECOB, EFOB and eKickHub (all matches), eFCOB (2025/26 season) and GKEC (2026). A draw is not a win.'],
 ['Each player, community by community',' · '.join(f'{nm(r)}: {br(r)} = {r[1]} wins in {r[2]} matches' for r in P)+'.'],
 ['Why is my number different on COBEG?','COBEG shows two boxes. All-Time is official matches. Career is the same matches plus unofficial ones. We count only official matches, so no match is counted twice.'],
-['What is not counted?','PESBD and TTSBD, because full player numbers cannot be read there.'],
+['What is not counted?','PESBD and TTSBD. This series started before we could read PESBD, so all its posters use the same six communities. TTSBD numbers cannot be read.'],
 ['I am not in it. Why?',f'You may be in another Wins Club, or not at 50 wins yet. When you reach the next number, you move up. Numbers are from {nice}.']]
 bn=[['কারা আছেন?',f'আজ পর্যন্ত যে WCG খেলোয়াড়দের {K} থেকে {K+49} জয় আছে, তারা সবাই। বেশি জয় যার, তিনি আগে।'],
 ['জয় কীভাবে গোনা হয়?','ছয়টি কমিউনিটির অফিসিয়াল জয় যোগ করা হয়: COBEG, ECOB, EFOB ও eKickHub (সব ম্যাচ), eFCOB (২০২৫/২৬ সিজন) এবং GKEC (২০২৬)। ড্র জয় হিসেবে ধরা হয় না।'],
 ['প্রত্যেক খেলোয়াড়ের হিসাব',' · '.join(f'{nm(r)}: {br(r)} = {r[1]} জয়, {r[2]} ম্যাচ' for r in P)+'।'],
 ['COBEG-এ আমার সংখ্যা আলাদা কেন?','COBEG-এ All-Time মানে অফিসিয়াল ম্যাচ। Career মানে সেই একই ম্যাচের সঙ্গে আনঅফিসিয়াল ম্যাচও। আমরা শুধু অফিসিয়াল ম্যাচ গুনি, তাই কোনো ম্যাচ দুইবার গোনা হয় না।'],
-['কী গোনা হয়নি?','PESBD ও TTSBD, কারণ সেখানে খেলোয়াড়দের পুরো সংখ্যা দেখা যায় না।'],
+['কী গোনা হয়নি?','PESBD ও TTSBD। PESBD-এর সংখ্যা পাওয়ার আগেই এই সিরিজ শুরু হয়েছে, তাই সব পোস্টারে একই ছয়টি কমিউনিটি ধরা হয়। TTSBD-এর সংখ্যা পাওয়া যায় না।'],
 ['আমি নেই কেন?',f'আপনি হয়তো অন্য Wins Club-এ আছেন, অথবা এখনো ৫০ জয় হয়নি। পরের সংখ্যায় পৌঁছালে আপনি উপরের ক্লাবে যাবেন। সংখ্যাগুলো {nice}-এর।']]
 item=[f,f'WCG {K} Wins Club, {nice}: '+', '.join(f'{nm(r)} {r[1]} wins' for r in P),nice,'Milestones',f'WCG {K} Wins Club',
  (f'{nm(P[0])} is the only WCG player with {K} to {K+49} wins: {P[0][1]} wins in {P[0][2]} matches.' if one else f'{who} have {K} to {K+49} wins for WCG. {nm(P[0])} is first with {P[0][1]}. Also in the club: '+', '.join(f'{nm(r)} ({r[1]})' for r in P[1:])+'.')+(f' Next poster: the {nx} Wins Club.' if nx else '')]

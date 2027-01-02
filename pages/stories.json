@@ -22,7 +22,9 @@
 "big-wins-1-january-2027": "bigwins/2027-01-01.jpg|626938",
 "one-club-stars-1-january-2027": "allstars/2027-01-01.jpg|583024",
 "150-wins-club-1-january-2027": "wins/150-2027-01-01.jpg|645607",
-"new-signings-1-january-2027": "signings/2027-01-01.jpg|646700"
+"new-signings-1-january-2027": "signings/2027-01-01.jpg|646700",
+"pesbd-top-players-2-january-2027": "community/pesbd-2027-01-02.jpg|490990",
+"200-wins-club-2-january-2027": "wins/200-2027-01-02.jpg|643908"
 },
 "st": {
 "record-holders-december-2026": {
@@ -721,6 +723,67 @@
 "slug": "new-signings-1-january-2027",
 "q": "5113ab2039eb",
 "mod": "2027-01-01"
+},
+"200-wins-club-2-january-2027": {
+"src": "wins/200-2027-01-02.jpg",
+"alt": "WCG 200 Wins Club, 2 January 2027: Fa Him 242 wins, Md Nipu Sheikh 234 wins, Zihadul Islam Sohel 228 wins, Mahbubur Rahman 216 wins, NH Rony 210 wins, Rifat Hossain 209 wins",
+"kick": "Milestones",
+"when": "2 January 2027",
+"date": "2027-01-02",
+"title": "WCG 200 Wins Club: 6 players with 200 to 249 wins",
+"desc": "6 players have 200 to 249 wins for WCG. Fa Him is first with 242. Also in the club: Md Nipu Sheikh (234), Zihadul Islam Sohel (228), Mahbubur Rahman (216)…",
+"intro": [
+"6 players have 200 to 249 wins for WCG. Fa Him is first with 242. Also in the club: Md Nipu Sheikh (234), Zihadul Islam Sohel (228), Mahbubur Rahman (216), NH Rony (210), Rifat Hossain (209). Next poster: the 250 Wins Club."
+],
+"sec": [
+[
+"Players in the 200 Wins Club, 2 January 2027",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th><th scope=\"col\">Wins</th></tr></thead><tbody><tr><td>1</td><td><b>FaHim</b></td><td>242</td></tr><tr><td>2</td><td><b>Md Nipu Sheikh</b></td><td>234</td></tr><tr><td>3</td><td><b>Zihadul Islam Sohel</b></td><td>228</td></tr><tr><td>4</td><td><b>Mahbubur Rahman</b></td><td>216</td></tr><tr><td>5</td><td><b>NH Rony</b></td><td>210</td></tr><tr><td>6</td><td><b>Rifat Hossain</b></td><td>209</td></tr></tbody></table></div>"
+],
+[
+"How we counted",
+"<div class=\"card\"><b>Who is in it?</b><br>Every WCG player who has 200 to 249 wins today. The player with the most wins comes first.</div><div class=\"card\"><b>How do we count the wins?</b><br>We add his official wins from six communities: COBEG, ECOB, EFOB and eKickHub (all matches), eFCOB (2025/26 season) and GKEC (2026). A draw is not a win.</div><div class=\"card\"><b>Each player, community by community</b><br>Fa Him: COBEG 154 + eFCOB 43 + EFOB 15 + GKEC 13 + ECOB 16 + eKickHub 1 = 242 wins in 482 matches · Md Nipu Sheikh: COBEG 164 + eFCOB 27 + GKEC 26 + ECOB 15 + eKickHub 2 = 234 wins in 391 matches · Zihadul Islam Sohel: COBEG 197 + eFCOB 20 + EFOB 3 + GKEC 5 + ECOB 3 = 228 wins in 526 matches · Mahbubur Rahman: COBEG 106 + eFCOB 36 + EFOB 44 + GKEC 15 + ECOB 14 + eKickHub 1 = 216 wins in 464 matches · NH Rony: COBEG 118 + eFCOB 27 + EFOB 38 + GKEC 9 + ECOB 18 = 210 wins in 353 matches · Rifat Hossain: COBEG 140 + eFCOB 19 + EFOB 32 + GKEC 8 + ECOB 10 = 209 wins in 395 matches.</div><div class=\"card\"><b>Why is my number different on COBEG?</b><br>COBEG shows two boxes. All-Time is official matches. Career is the same matches plus unofficial ones. We count only official matches, so no match is counted twice.</div><div class=\"card\"><b>What is not counted?</b><br>PESBD and TTSBD. This series started before we could read PESBD, so all its posters use the same six communities. TTSBD numbers cannot be read.</div><div class=\"card\"><b>I am not in it. Why?</b><br>You may be in another Wins Club, or not at 50 wins yet. When you reach the next number, you move up. Numbers are from 2 January 2027.</div>"
+]
+],
+"bn": [
+"WCG ২০০ Wins Club: ৬ জন খেলোয়াড়",
+[
+"২০০ থেকে ২৪৯ জয় আছে এমন WCG খেলোয়াড়: Fa Him (২৪২), Md Nipu Sheikh (২৩৪), Zihadul Islam Sohel (২২৮), Mahbubur Rahman (২১৬), NH Rony (২১০), Rifat Hossain (২০৯)।",
+"ছয়টি কমিউনিটির অফিসিয়াল জয় একসঙ্গে যোগ করা হয়েছে।"
+]
+],
+"slug": "200-wins-club-2-january-2027",
+"q": "7bb2046f3c90",
+"mod": "2027-01-02"
+},
+"pesbd-top-players-2-january-2027": {
+"src": "community/pesbd-2027-01-02.jpg",
+"alt": "WCG on PESBD poster, 2 January 2027: Shojib Hossain #38, Al Vèè #44, Protham Sarker #86, Antu #182, Md Wahidur Zzaman #187, Fazle Rabby #227, Md. Raju #230",
+"kick": "PESBD",
+"when": "2 January 2027",
+"date": "2027-01-02",
+"title": "WCG on PESBD: Shojib Hossain is ranked #38",
+"desc": "Shojib Hossain is ranked #38 with 164 points, 32 wins in 51 matches. Also on the poster: Al Vèè (#44), Protham Sarker (#86), Antu (#182), Md Wahidur Zzaman…",
+"intro": [
+"Shojib Hossain is ranked #38 with 164 points, 32 wins in 51 matches. Also on the poster: Al Vèè (#44), Protham Sarker (#86), Antu (#182), Md Wahidur Zzaman (#187), Fazle Rabby (#227), Md. Raju (#230).",
+"These are the seven WCG players shown on our PESBD poster of 2 January 2027, with their place in the PESBD player ranking on that day."
+],
+"sec": [
+[
+"WCG players in the PESBD ranking, 2 January 2027",
+"<div class=\"tb\"><table><thead><tr><th scope=\"col\">#</th><th scope=\"col\">Player</th></tr></thead><tbody><tr><td>#38</td><td><b>Shojib Hossain</b></td></tr><tr><td>#44</td><td><b>Al Vèè</b></td></tr><tr><td>#86</td><td><b>Protham Sarker</b></td></tr><tr><td>#182</td><td><b>Antu</b></td></tr><tr><td>#187</td><td><b>Md Wahidur Zzaman</b></td></tr><tr><td>#227</td><td><b>Fazle Rabby</b></td></tr><tr><td>#230</td><td><b>Md. Raju</b></td></tr></tbody></table></div>"
+]
+],
+"bn": [
+"PESBD-এ WCG: Shojib Hossain এখন #৩৮",
+[
+"২ জানুয়ারি ২০২৭ তারিখের PESBD প্লেয়ার র‍্যাঙ্কিংয়ে WCG-র সেরা অবস্থান Shojib Hossain-এর, #৩৮। তিনি ৫১ ম্যাচে ৩২টি জয় পেয়েছেন।",
+"পোস্টারে আরও আছেন: Al Vèè (#৪৪), Protham Sarker (#৮৬), Antu (#১৮২), Md Wahidur Zzaman (#১৮৭), Fazle Rabby (#২২৭), Md. Raju (#২৩০)।"
+]
+],
+"slug": "pesbd-top-players-2-january-2027",
+"q": "4d57f2cc84a0",
+"mod": "2027-01-02"
 }
 },
 "res": {
@@ -1611,11 +1674,11 @@
 "2026-12-26"
 ],
 "news/": [
-"0093b23782d4",
+"6b5cdbedc72b",
 "2027-01-02"
 ],
 "bn/": [
-"4680341a3549",
+"37e9a9f9c1fe",
 "2027-01-02"
 ],
 "ecob-top-players-27-december-2026": [
@@ -1669,6 +1732,14 @@
 "results-january-2027": [
 "d0be7f29d64a",
 "2027-01-01"
+],
+"pesbd-top-players-2-january-2027": [
+"be0f2989c0cd",
+"2027-01-02"
+],
+"200-wins-club-2-january-2027": [
+"3cc9a805ea3f",
+"2027-01-02"
 ]
 }
 }
