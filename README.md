@@ -43,3 +43,4 @@ STANDING RULE (Romel, 2 Jan 16:29): "always make sure players are visible more".
 
 ## Members only (Romel, 2 Jan 2027 17:53) - LIVE
 Full player stats need a log-in with an APPROVED profile; a card can be taken only by its own player (website + app). One place decides: `wcgGate()` / `wcgOwn(name)` / `wcgLock()` in index.html, used by `open()` (player page), `showPeek()` (profile page), `pvx()` and search in the app, `.moshare`. Open for everyone: names, photos, role, MOTM count, rankings, posters, news, matches. Any NEW place that shows a player's full stats or a card download must ask wcgGate()/wcgOwn() first. Test: tools/appstyle/gate_test.py
+Also locked with html.gst + .lkm: #aSl (achievements slideshow), #pcSl (player cards), #wtdG player of the day.
