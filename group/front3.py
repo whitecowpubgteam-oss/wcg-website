@@ -21,12 +21,12 @@ def fig(n,w,x,y,f=''):
 SEL='Md Zihadul Islam Sohel'
 LT='filter:brightness(1.06) contrast(1.03);'
 def front(P,acc,Y=262): # P = [(name, big number, unit, small line)], best first: 3 large players with a plate, the rest in cards
-    f=P[:3];pos={1:[(540,250,0)],2:[(310,206,20),(770,206,20)],3:[(540,172,0),(196,146,66),(884,146,66)]}[len(f)];h=''
-    PT=706 if len(P)>3 else 950
+    f=P[:3];pos={1:[(540,290,0)],2:[(290,226,20),(790,226,20)],3:[(540,172,0),(196,146,66),(884,146,66)]}[len(f)];h=''
+    PT=706 if len(P)>3 else 1072
     for k in range(len(f))[::-1]:
         n,v,un,sm=f[k];x,w,y=pos[k];one=k==0;y+=(72 if n==SEL and len(P)>3 else 0);W=(372 if one else 326) if len(f)==3 else 500 if len(f)==2 else 620;py=PT-(24 if one and len(f)==3 else 0)
         h+=fig(n,w,x,Y+y,f'z-index:{5 if one else 3};'+LT)+f'<div class="pl {"one" if one else ""}" style="left:{x-W/2}px;width:{W}px;top:{py}px"><b class=fit>{nm(n)}</b><em>{v}<small> {un}</small></em><p>{sm}</p></div>'
-    h=f'<div style="position:absolute;left:0;top:0;width:1080px;height:{PT+172}px;overflow:hidden;z-index:2">{h}<div style="position:absolute;left:0;right:0;top:{PT-60}px;height:240px;z-index:6;background:linear-gradient(transparent,#090c12 62%)"></div></div>'
+    h=f'<div style="position:absolute;left:0;top:0;width:1080px;height:{PT+(172 if len(P)>3 else 200)}px;overflow:hidden;z-index:2">{h}<div style="position:absolute;left:0;right:0;top:{PT-60}px;height:240px;z-index:6;background:linear-gradient(transparent,#090c12 62%)"></div></div>'
     R=P[3:];m=len(R)
     if m:
         g=14;W=(1012-g*(m-1))/m;big=m<4
