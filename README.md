@@ -76,3 +76,4 @@ COMMUNITY LEADERS MONTHLY POSTER: FINAL RULE (Romel OK, 2 Jan 2027 20:37). REPLA
 - Each monthly poster its own look: Club Rank = ranking table, Stars = big gold star, Community Leaders = community names.
 TITLE CHANGED (Romel, 2 Jan 2027 21:02, beats the lines above and the text in the 1 Feb job): "Stars of the Month (Nov–Dec 2026)" now, and always with the month in brackets: "Stars of the Month (January 2027)".
 FADE-IN: website parts now start to show before they come on screen (rootMargin 60%, no delay): he saw a title with nothing under it. Keep it like this.
+WEBSITE INSIDE THE APP (Romel, 2 Jan 2027 21:26, WCG today and Stars were empty there): never stop a website section with `if(window.wcgInApp)return`, because the app's "Website" button shows the same page. Use wcgWhenWeb(f). Check every new section with /?apptest > Website too (html class aweb).
