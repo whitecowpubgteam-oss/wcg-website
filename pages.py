@@ -28,7 +28,7 @@ def read():
     with sync_playwright() as p:
         b=p.chromium.launch();g=b.new_page();g.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url else r.abort());g.goto(B,wait_until='domcontentloaded');g.wait_for_function('window.wcgFixtures&&window.CBALL&&window.CB_ALL&&window.RS_ALL',timeout=30000)
         D=g.evaluate("""()=>({FX:wcgFixtures().map(x=>({c:x.c,t:x.t,h:x.h,a:x.a,comp:x.comp,timed:x.timed,day:x.day})),HOW:window.NHOW||{},MILEP:MILEP,CB:CBALL,POTW:POTWP,RANK:RANKP,STAR:STARP,RS:RS_ALL,CBR:CB_ALL,
-          GK:{res:GK.res,club:GK.club},EC:{res:EC.res,club:EC.club},EB:{res:EB.res,club:EB.club},PB:{res:PB.res.map(r=>r.slice(0,6)),club:PB.club},EK:{club:EK.club||null},CBC:window.CBCLUB,MC:MC,members:(document.getElementById('clubN')||{}).textContent,ef:[...document.querySelectorAll('.club4 b')].map(e=>e.textContent)})""")
+          GK:{res:GK.res,club:GK.club},EC:{res:EC.res,club:EC.club},EB:{res:EB.res,club:EB.club},PB:{res:PB.res.map(r=>r.slice(0,6)),club:PB.club},EK:{res:EK.res||[],club:EK.club||null},CBC:window.CBCLUB,MC:MC,members:(document.getElementById('clubN')||{}).textContent,ef:[...document.querySelectorAll('.club4 b')].map(e=>e.textContent)})""")
         b.close()
     sv.shutdown();return D
 S=open('index.html',encoding='utf-8').read();N=json.loads(re.search(r'^const N=(\[.*?\]);$',S,re.M).group(1))
@@ -200,11 +200,13 @@ def build():
         h,a=short(h),short(a);STORE['res'].setdefault(d[:7],{})['|'.join([c,d,slugify(h),slugify(a),slugify(comp)[:18]])]=[c,d,comp,h,hs,as_,a]
     for r in D['RS']:add('eFCOB',day(r[1]),r[0],*r[2:6])
     for r in D['CBR']:add('COBEG',day(r[1]),r[0]+' · '+re.sub(r' · \d.*$','',r[1]),*r[2:6])
-    for c in('GK','EC','EB','PB'):
-        for r in D[c]['res']:add({'GK':'GKEC','EC':'ECOB','EB':'EFOB','PB':'PESBD'}[c],r[0],r[5],*r[1:5])
+    for d in STORE['res'].values():
+        for q in [q for q in d if q.startswith('eKickHub|')]:del d[q]   # from the match list below, not from the scorecards
+    for c in('GK','EC','EB','PB','EK'):
+        for r in D[c]['res']:add({'EK':'eKickHub','GK':'GKEC','EC':'ECOB','EB':'EFOB','PB':'PESBD'}[c],r[0],r[5],*r[1:5])
     for m in D['MC']:
         x=re.match(r'(.*?) (\d+)–(\d+) (.*)$',m[3])
-        if m[1]=='score' and m[2] in('eKickHub','TTSBD') and x:add(m[2],day(m[4]),re.sub(r' · \d{1,2} \w+ \d{4}.*$','',m[4]),x[1],int(x[2]),int(x[3]),x[4])
+        if m[1]=='score' and m[2]=='TTSBD' and x:add(m[2],day(m[4]),re.sub(r' · \d{1,2} \w+ \d{4}.*$','',m[4]),x[1],int(x[2]),int(x[3]),x[4])
     fx=[x for x in D['FX'] if x['day'] and x['day']>=BDAY];cur=BDAY[:7];MP=[]
     fxrow=lambda x,bn=0:(lambda T:f'<div class="card" data-d="{x["day"]}"><b>{E(x["h"])} vs {E(x["a"])}</b><br><small>{E(x["c"])} · {E(x["comp"])}<br>{T}</small></div>')((nbn(x['day'])+(', '+BN(x['t'][11:16])+' (বাংলাদেশ সময়)' if x['timed'] else ', সময় এখনো ঠিক হয়নি')) if bn else nice(x['day'])+(', '+x['t'][11:16]+' Bangladesh time' if x['timed'] else ', time not set yet'))
     HIDE='<script>/* a match that is over is never shown as "next" */(function(){var t=new Date(Date.now()+216e5).toISOString().slice(0,10);document.querySelectorAll("[data-d]").forEach(function(e){if(e.dataset.d<t)e.remove()})})()</script>'

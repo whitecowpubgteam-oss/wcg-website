@@ -323,7 +323,7 @@ const outc=r=>{const h=/wcg|white ?cow/i.test(r[2]);if(r[3]==='W/O'||r[4]==='W/O
 /* results of every community in one list, newest first: [competition, date, home, home score, away score, away, community, time] */
 const results=()=>{const o=[],D8=t=>t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).replace('Sept','Sep'),sh=n=>/^wcg efootball club$/i.test(n)?'WCG':n,A=(c,cp,d,h,x,y,a)=>{const t=Date.parse(d+' 12:00 UTC');if(!isNaN(t))o.push([cp,D8(new Date(t)),sh(h),x,y,sh(a),c,t])};
  (window.RS_ALL||[]).forEach(q=>A('eFCOB',q[0],q[1],q[2],q[3],q[4],q[5]));(window.CB_ALL||[]).forEach(q=>{const m=String(q[1]).match(/^(?:(.*) · )?(\d{1,2} \w+ \d{4})$/);if(m)A('COBEG',q[0]+(m[1]?' · '+m[1]:''),m[2],q[2],q[3],q[4],q[5])});
- [['GKEC','GK'],['ECOB','EC'],['EFOB','EB'],['PESBD','PB']].forEach(([c,k])=>((window[k]||{}).res||[]).forEach(q=>A(c,q[5]||c,new Date(q[0]+'T12:00:00Z').toUTCString().slice(5,16),q[1],q[2],q[3],q[4])));
+ [['GKEC','GK'],['ECOB','EC'],['EFOB','EB'],['PESBD','PB'],['eKickHub','EK']].forEach(([c,k])=>((window[k]||{}).res||[]).forEach(q=>A(c,q[5]||c,new Date(q[0]+'T12:00:00Z').toUTCString().slice(5,16),q[1],q[2],q[3],q[4])));
  const W=q=>q[3]==='W/O'||q[4]==='W/O'?1:0;return o.map((q,i)=>[q,i]).sort((a,b)=>b[0][7]-a[0][7]||W(a[0])-W(b[0])||a[1]-b[1]).map(q=>q[0])};
 const LB={w:'WIN',l:'LOSS',dr:'DRAW'};
 const resRow=r=>{const o=outc(r),wo=r[3]==='W/O'||r[4]==='W/O',t=(n,c)=>'<b class="'+c+(/^wcg|white ?cow/i.test(n)?' us':'')+'">'+e(n)+'</b>';

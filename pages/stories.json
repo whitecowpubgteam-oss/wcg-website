@@ -1076,15 +1076,6 @@
 11,
 "Reign Of CHAOS eFC"
 ],
-"eKickHub|2026-12-18|extreme-hunter|wcg|ekickhub-clash-of-": [
-"eKickHub",
-"2026-12-18",
-"eKickHub Clash of Titans · Group A · Round 7",
-"Extreme Hunter",
-3,
-5,
-"WCG"
-],
 "COBEG|2026-12-28|wcg|dream-efc-united|redoan-sarder-birt": [
 "COBEG",
 "2026-12-28",
@@ -1471,6 +1462,78 @@
 21,
 0,
 "Walkover"
+],
+"eKickHub|2026-12-25|wcg|bd-army-71|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-25",
+"Clash of Titans · Group A · Round 10",
+"WCG",
+5,
+5,
+"Bd Army 71"
+],
+"eKickHub|2026-12-23|wcg|el-madridista-ctg|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-23",
+"Clash of Titans · Group A · Round 9",
+"WCG",
+11,
+0,
+"El Madridista Ctg"
+],
+"eKickHub|2026-12-18|extreme-hunter|wcg|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-18",
+"Clash of Titans · Group A · Round 7",
+"Extreme Hunter",
+3,
+5,
+"WCG"
+],
+"eKickHub|2026-12-14|warriors-of-pboc|wcg|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-14",
+"Clash of Titans · Group A · Round 6",
+"Warriors Of Pboc",
+2,
+8,
+"WCG"
+],
+"eKickHub|2026-12-11|bd-army-71|wcg|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-11",
+"Clash of Titans · Group A · Round 5",
+"Bd Army 71",
+6,
+4,
+"WCG"
+],
+"eKickHub|2026-12-09|el-madridista-ctg|wcg|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-09",
+"Clash of Titans · Group A · Round 4",
+"El Madridista Ctg",
+0,
+11,
+"WCG"
+],
+"eKickHub|2026-12-04|wcg|extreme-hunter|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-04",
+"Clash of Titans · Group A · Round 2",
+"WCG",
+5,
+4,
+"Extreme Hunter"
+],
+"eKickHub|2026-12-01|wcg|warriors-of-pboc|clash-of-titans-gr": [
+"eKickHub",
+"2026-12-01",
+"Clash of Titans · Group A · Round 1",
+"WCG",
+1,
+7,
+"Warriors Of Pboc"
 ]
 },
 "2027-01": {
@@ -1496,8 +1559,8 @@
 },
 "mod": {
 "results-december-2026": [
-"72c8df305a7c",
-"2027-01-01"
+"eeca727e5683",
+"2027-01-02"
 ],
 "win-milestones-december-2026": [
 "24508005b3db",
@@ -1548,12 +1611,12 @@
 "2026-12-26"
 ],
 "news/": [
-"926ed1e7f7a4",
+"0093b23782d4",
 "2027-01-02"
 ],
 "bn/": [
-"9f1d504979d3",
-"2027-01-01"
+"4680341a3549",
+"2027-01-02"
 ],
 "ecob-top-players-27-december-2026": [
 "2ffbd753067d",
