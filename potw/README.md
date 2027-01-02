@@ -3,6 +3,7 @@
 - First used for the poster of Monday 4 January 2027. Last week's poster (22-27 Dec, 12 players) stays as it was.
 - Look at the picture before publishing (every face visible). In window.NHOW write "10 players" and the exact days, communities and points, English and Bangla.
 - No Facebook text.
+- Romel, 2 Jan 01:25 about the group posters: "too much colour, not clear enough, players look hidden, we should highlight players". Before Monday give make_week.py the same look as tools/group/group.py: neutral dark background, no coloured glow on the players, bigger and brighter cut-outs with the thin light edge, two clean rows, nobody covered, smaller list.
 
 # Weekly "Players of the Week" poster
 
