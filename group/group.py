@@ -1,7 +1,7 @@
 """Group-photo posters (Romel, 2 Jan 2027: "I like group poster"). Site served on :8765, run from the repo root.
   python3 tools/group/group.py wins 200              needs /tmp/lg/club.json (wins_club_data.py) -> /tmp/lg/c200.png (wins_club_publish.py takes it from there)
   python3 tools/group/group.py community PESBD out.jpg      live numbers from the page; arrows/climber from tools/community/snap when a snapshot is 5+ days old
-Always look at the picture: every face visible. Romel, 2 Jan 01:30: he LIKES this design (coloured glow, big 200), only the players must be easy to see: big, bright, no dark fade over the bodies."""
+Always look at the picture: every face visible. Romel, 2 Jan 01:30: he LIKES this design (coloured glow, big 200), only the players must be easy to see: big, no dark fade over the bodies. 01:33: photos must look NATURAL: no brightness, contrast, colour or white edge on them."""
 import json,re,sys,io,os,base64,datetime
 from PIL import Image
 from playwright.sync_api import sync_playwright as S
@@ -29,7 +29,7 @@ def squad(names,Y,base):
         q=H[C[n]]
         if n==SEL:y+=62
         elif z>5:w=min(w*1.16,max(w,(base-Y-y)*q[1]/(1-q[2])))  # the body goes down to the list
-        h+=fig(n,w,x,Y+y,f'z-index:{z};filter:brightness({1.13 if z>5 else 1.08}) contrast(1.04) saturate(.93) drop-shadow(0 0 1.2px #ffffff90) drop-shadow(0 0 14px #000c);')
+        h+=fig(n,w,x,Y+y,f'z-index:{z};filter:drop-shadow(0 4px 12px #0009);')
     return h
 F=f'''<meta charset=utf-8><style>@font-face{{font-family:BC;font-weight:800;src:url({U}tools/potw/barlowcondensed-800-normal.ttf.woff2)}}@font-face{{font-family:IN;font-weight:100 900;src:url({U}tools/potw/inter-wght-normal.ttf.woff2)}}*{{box-sizing:border-box;margin:0}}u,i,em{{text-decoration:none;font-style:normal}}body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:IN;color:#fff;background:#070B12}}.hd{{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:22px;font-weight:700;z-index:20}}.hd img{{height:50px}}.ft{{position:absolute;left:38px;right:38px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;font-size:17.5px;line-height:1.35;color:#b9c5d6;z-index:20}}.ft b{{color:#fff;font-size:21px}}.up{{color:#2fd06b}}.dn{{color:#ff7a84}}.st{{position:absolute;inset:0 0 auto;overflow:hidden}}.fd{{position:absolute;left:0;right:0;z-index:10}}.g{{position:absolute;left:38px;right:38px;display:grid;grid-template-columns:1fr 1fr;z-index:12}}.r{{display:flex;align-items:center;gap:15px;border-radius:16px;padding:0 18px;min-width:0}}.r div{{flex:1;min-width:0}}.r b{{display:block;font:800 35px/1.05 BC;white-space:nowrap}}.r small{{font-size:16px;color:#c3cedd;font-weight:600;white-space:nowrap}}.r>span{{font-size:22px;font-weight:800;white-space:nowrap}}</style><div class=hd><img src="{U}wlogo.png">WHITECOW GAMING · WCG eFootball Club</div>'''
 def shot(html,out,sc=1.5):
