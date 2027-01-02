@@ -1,3 +1,5 @@
+# NEWEST RULE: see "POSTER PLAN AND STAR SCORE" in tools/README.md (2 Jan 2027). It replaces the "PPD only" and "six awards" parts below.
+
 # Monthly "Stars of the month" poster
 
 - `snapshot.py YYYY-MM` saves every player's stats (from index.html) to `snapshots/YYYY-MM.json`.

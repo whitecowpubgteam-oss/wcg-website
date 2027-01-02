@@ -64,3 +64,13 @@ COMMUNITY LEADERS MONTHLY POSTER: FINAL RULE (Romel OK, 2 Jan 2027 20:37). REPLA
 - Poster: Fire + Blue, 7 players big, every face visible, name + community + wins, one small line: "Most wins in <month> on each community. One player, one community."
 - Details EN + BN (NHOW): what it is, which matches count (say the real start: PESBD counts from 1-2 January), sources (no PPD), same wins, number 1 in two, who came close (second player with wins), when the next one is.
 - News + home slide; the next month replaces the slide picture. First one early February 2027.
+
+## POSTER PLAN AND STAR SCORE (Romel, 2 Jan 2027 20:47-20:53, "Do what will be the best"). Newest rule, REPLACES every older line above about Stars, "PPD only", "6 awards" and "not decided".
+- PPD: Romel sends it on the LAST DAY of every month (not "about the 30th").
+- Weekly (2): Players of the Week (Mon), Big Wins (Fri).
+- Monthly (3): Club Rank (last day, when the PPD arrives; PPD points, Top 8), Stars of the Month (1st), Community Leaders (4th, final rule above).
+- Only when something changes: Wins Club, Record Holders. Best XI every 3 months (28 March next).
+- STOPPED: One Club (job switched off), single community posters after eFCOB 6 Jan and GKEC 7 Jan.
+- STAR SCORE (100) = month's PPD points / best x 50 + community wins / best x 30 + MOTM / best x 20. Min 10 matches. 4 best overall + 2 most improved (places climbed in the PPD, not one of the 4). NEVER add PPD matches to community matches (the PPD holds the same matches). January start: snapshots/2027-01-communities.json (wins), 2027-01.json field mo (MOTM). Names to Romel first. He may still change details on 3 Jan.
+- Names on the site: "WCG Stars · Nov–Dec 2026" now (old rules, so no claim about how they were picked), from 1 Feb "Stars of the Month · January 2027" with the line "Best overall: PPD + all communities + Man of the Match". "Player rankings" is now "WCG Club Rank (PPD)" (WCG in front because "Club rankings" = our club against other clubs).
+- Each monthly poster its own look: Club Rank = ranking table, Stars = big gold star, Community Leaders = community names.
