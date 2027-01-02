@@ -3299,7 +3299,7 @@ function open(n,btn,orig){last=btn;const d=build(n,orig);let h=d.head+d.stats;co
 $('sqList').addEventListener('click',e=>{const b=e.target.closest('button.pl');if(b)open(b.dataset.n,b)});
 const R2SQ={};SQ.forEach(n=>{const r=findR(n);if(r&&!R2SQ[r.n])R2SQ[r.n]=n});
 const RAL={"Mir Raiyan Zaman":"Raiyan Zaman","Noor Al Sajid":"Noor Alam Sajid","Md Tamzid Hossain":"Md Tamzid Hossen","Wasif Sabab":"ওয়াসিফ সাবাব","Asif Ahmed":"আসিফ আহমেদ"};
-window.wcgSqName=n=>R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)&&k(q)===k(n)))||(SQ.includes(n)?n:0)||n;
+window.wcgSqName=n=>/^mahbubur rahman$/i.test(n)&&SQ.includes('Mahbubur Rahmn')?'Mahbubur Rahmn':R2SQ[n]||(RAL[n]&&SQ.includes(RAL[n])?RAL[n]:0)||(SQ.find(q=>k(q)&&k(q)===k(n)))||(SQ.includes(n)?n:0)||n;
 window.wcgPhoto=n=>{const q=window.wcgSqName(n);let c=null;try{c=capOf(q)}catch(e){}return (c&&c[3])||PH[q]||''};
 /*SIGNP-START*/ /* signing posters of new players: [squad name, date, poster, small picture]. tools/signings/profiles.py */
 window.SIGNP=[["Alamin Hossain", "1 January 2027", "signings/alamin-hossain.jpg", "signings/alamin-hossain-640.webp"], ["Showroar Islam Shajib", "1 January 2027", "signings/showroar-islam-shajib.jpg", "signings/showroar-islam-shajib-640.webp"], ["Inzamul Hassan", "1 January 2027", "signings/inzamul-hassan.jpg", "signings/inzamul-hassan-640.webp"], ["আসিফ আহমেদ", "1 January 2027", "signings/asif-ahmed.jpg", "signings/asif-ahmed-640.webp"], ["Fahim Moon M", "1 January 2027", "signings/fahim-moon-m.jpg", "signings/fahim-moon-m-640.webp"]];
